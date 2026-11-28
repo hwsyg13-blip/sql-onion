@@ -1443,3 +1443,5 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 61-2-46 | 0건 MIN + 숫자 = NULL | 0건 집계 + NVL, COUNT(SAL) 의 NULL 제외까지 합친 값 | PostgreSQL 16(COALESCE) → 2801. 390px 화면 확인 |
 | 56-2-15 | KEEP FIRST 결과 하나 | 그룹별 KEEP FIRST·LAST + 정렬 칼럼 NULL(NULLS LAST) | PostgreSQL 16 그룹별 DENSE_RANK 로 재현 → A 20·30, B 50·5. 390px 화면 확인 |
 | 56-2-35 | 카티션 곱 10 × 10 | 카티션 곱·= 조인·<> 조인 행 수 (중복 값, NULL) | PostgreSQL 16 → 12, 3, 6. 390px 화면 확인 |
+| 55-2-19 | SUM + SUM 설명 고르기 | SUM(C1)+SUM(C2) / SUM(C1+C2) / NVL 합 세 값 (NULL 이 칼럼마다 다른 행) | PostgreSQL 16(COALESCE) → 690, 440, 690. 390px 화면 확인 |
+| 55-2-34 | HAVING COUNT 절 빈칸 | COUNT(*) / COUNT(칼럼) / COUNT(DISTINCT) 로 걸리는 고객 수 (중복·NULL 행) | PostgreSQL 16 → 3, 2, 1명. 390px 화면 확인 |

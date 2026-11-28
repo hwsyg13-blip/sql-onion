@@ -797,15 +797,15 @@ export const ROUND_55: QuizQuestion[] = [
     "round": 55,
     "subject": "2과목",
     "number": 19,
-    "title": "아래 T 테이블에 대한 SQL 의 결과로 적절한 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 A, B, C 의 값으로 옳은 것은?",
     "options": [
-      "두 컬럼에 NULL 이 있으면 전체 결과가 NULL 이 된다.",
-      "첫 번째 컬럼 SUM 만 계산된다.",
-      "각 컬럼의 SUM 을 수행한 후 더한 값이 반환된다.",
-      "SUM 은 NULL 을 0 으로 변환한다."
+      "690, 690, 690",
+      "440, 440, 690",
+      "690, 440, 690",
+      "NULL, 440, 690"
     ],
     "correctIndex": 2,
-    "explanation": "`SUM(C1)` 과 `SUM(C2)` 는 각각 NULL 을 자동 제외하고 집계한 후, 두 집계 값을 더한다. 본 데이터에서 `SUM(C1)` = 100+200+300 = 600, `SUM(C2)` = 10+30 = 40, 합계 640. NVL 은 결과가 NULL 인 경우만 0 으로 치환 (이 케이스는 NULL 아니라 그대로 640). ① SUM 은 NULL 을 건너뛰므로 C2 의 NULL 때문에 전체가 NULL 이 되지 않고, ② 두 SUM 모두 계산되며, ④ SUM 은 NULL 을 0 으로 바꾸는 것이 아니라 건너뛴다(값이 모두 NULL 이면 결과도 NULL).",
+    "explanation": "A 는 칼럼마다 따로 더한 뒤 합친다. SUM 은 NULL 을 건너뛰므로 SUM(C1) = 100 + 200 + 300 = 600, SUM(C2) = 10 + 30 + 50 = 90 이고 A = 690 이다. B 는 행마다 C1 + C2 를 먼저 계산한다. 두 번째 행(200 + NULL)과 네 번째 행(NULL + 50)은 NULL 이 되어 SUM 에서 빠지고, 110 + 330 = 440 만 남는다. C 는 NVL 로 NULL 을 0 으로 바꾼 뒤 더하므로 110 + 200 + 330 + 50 = 690 이다. 정답은 ③번이다. ① 은 B 에서도 NULL 이 칼럼별로 건너뛰어진다고 보았다. ② 는 A 에서도 NULL 이 있는 행이 통째로 빠진다고 착각했다. ④ 는 C2 에 NULL 이 있으면 SUM(C2) 가 NULL 이 된다고 본 결과다. SUM 은 값이 모두 NULL 일 때만 NULL 이다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행한 결과도 690, 440, 690 이다.",
     "_source": "authored",
     "references": [
       {
@@ -822,17 +822,21 @@ export const ROUND_55: QuizQuestion[] = [
           ],
           [
             "200",
-            "(NULL)"
+            "NULL"
           ],
           [
             "300",
             "30"
+          ],
+          [
+            "NULL",
+            "50"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT NVL(SUM(C1) + SUM(C2), 0)\nFROM T;"
+        "code": "SELECT SUM(C1) + SUM(C2) AS A,\n       SUM(C1 + C2)      AS B,\n       SUM(NVL(C1, 0)\n         + NVL(C2, 0))   AS C\nFROM   T;"
       }
     ]
   },
@@ -1612,15 +1616,15 @@ export const ROUND_55: QuizQuestion[] = [
     "round": 55,
     "subject": "2과목",
     "number": 34,
-    "title": "아래 주문 테이블에서 3 회 이상 주문한 고객을 조회하려 한다. 빈칸에 들어갈 절로 옳은 것은?",
+    "title": "아래 주문 테이블에 SQL 을 실행하려 한다. 빈칸에 ㉠, ㉡, ㉢ 을 각각 넣었을 때 조회되는 고객 수로 옳은 것은?",
     "options": [
-      "HAVING COUNT(구매번호) >= 3",
-      "HAVING SUM(구매번호) >= 3",
-      "WHERE COUNT(구매번호) >= 3",
-      "HAVING 구매번호 = 3"
+      "3명, 2명, 1명",
+      "3명, 3명, 1명",
+      "2명, 2명, 1명",
+      "3명, 2명, 2명"
     ],
     "correctIndex": 0,
-    "explanation": "그룹으로 묶은 뒤의 조건은 HAVING 절에 쓰고, 주문 횟수는 COUNT(구매번호) 로 센다. C001 만 3건이라 C001 이 조회된다(①). ② SUM 은 값을 더하는 함수라 횟수가 아니고(구매번호가 문자라 더할 수도 없다), ③ WHERE 절에는 집계 함수를 쓸 수 없으며, ④ 는 그룹마다 여러 값인 구매번호를 집계 없이 비교해 오류다. ※ 복원 자료의 SQL 에 HAVING 이 미리 적혀 있어 보기 ③(WHERE) 이 바로 걸러진다는 제보가 있어, 빈칸을 절 전체로 바꿨다.",
+    "explanation": "㉠ COUNT(*) 는 값과 상관없이 행을 센다. 세 고객 모두 3행이라 3명이다. ㉡ COUNT(구매번호) 는 NULL 이 아닌 값만 센다. C002 는 P4 하나뿐이라 1 이 되어 빠지고, C001(3)·C003(3) 2명이 남는다. ㉢ COUNT(DISTINCT 구매번호) 는 NULL 을 빼고 서로 다른 값만 센다. C001 은 P2 가 두 번이라 P1, P2 의 2 가 되어 빠지고, C003 1명만 남는다. 정답은 ①번이다. ② 는 COUNT(구매번호) 가 NULL 도 센다고 보았다. ③ 은 COUNT(*) 에서도 NULL 행이 빠진다고 착각했다. ④ 는 DISTINCT 가 중복된 P2 를 지우지 않는다고 본 결과다. PostgreSQL 16 에서 실행하면 ㉠ C001·C002·C003, ㉡ C001·C003, ㉢ C003 이다.",
     "_source": "authored",
     "references": [
       {
@@ -1641,11 +1645,19 @@ export const ROUND_55: QuizQuestion[] = [
           ],
           [
             "C001",
-            "P3"
+            "P2"
           ],
           [
             "C002",
             "P4"
+          ],
+          [
+            "C002",
+            "NULL"
+          ],
+          [
+            "C002",
+            "NULL"
           ],
           [
             "C003",
@@ -1654,12 +1666,20 @@ export const ROUND_55: QuizQuestion[] = [
           [
             "C003",
             "P6"
+          ],
+          [
+            "C003",
+            "P7"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT 고객ID\nFROM   주문\nGROUP BY 고객ID\n( ? );"
+        "code": "SELECT 고객ID\nFROM   주문\nGROUP  BY 고객ID\nHAVING ( ? ) >= 3;"
+      },
+      {
+        "type": "text",
+        "content": "㉠ COUNT(*)\n㉡ COUNT(구매번호)\n㉢ COUNT(DISTINCT 구매번호)"
       }
     ]
   },
