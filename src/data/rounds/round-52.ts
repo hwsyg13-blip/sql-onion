@@ -797,19 +797,20 @@ export const ROUND_52: QuizQuestion[] = [
     "round": 52,
     "subject": "2과목",
     "number": 23,
-    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "title": "아래 TAB1 테이블에 SQL 을 실행했을 때 A, B, C 의 값으로 옳은 것은? (Oracle 기준)",
     "options": [
-      "0",
-      "1",
-      "6",
-      "14"
+      "6, 5, 1",
+      "6, 13, 5",
+      "6, 13, 1",
+      "6, 13, 2"
     ],
     "correctIndex": 2,
-    "explanation": "COALESCE(C1, C2, C3) 는 행마다 처음 NULL 이 아닌 값을 고른다. 1행은 C1 = 1, 2행은 C1 이 NULL 이라 C2 = 2, 3행은 C1·C2 가 NULL 이라 C3 = 3 이다. SUM 은 1 + 2 + 3 = 6 이다(③). ② 1 은 C1 만 더한 값, ④ 14 는 NULL 을 빼고 모든 칸을 더한 값(1+2+3+2+3+3)이다.",
+    "explanation": "A 의 COALESCE 는 행마다 처음 NULL 이 아닌 값을 고른다. 1, 2, 3, NULL, 0 이고 SUM 은 NULL 을 건너뛰어 6 이다. B 의 NVL2(C1, C2, C3) 는 C1 이 NULL 이 아니면 C2, NULL 이면 C3 를 돌려준다. 1행 2, 2행 3, 3행 3, 4행 NULL, 5행 5 로 합은 13 이다. 5행의 C1 은 0 이지만 NULL 은 아니라서 C2 를 고른다. C 의 NULLIF(C1, 0) 은 C1 이 0 이면 NULL 을 돌려준다. 1행만 1 이 되고 나머지는 모두 NULL 이라 COUNT 는 1 이다. 정답은 ③번이다. ① 은 NVL2 의 두 번째·세 번째 인수를 거꾸로 적용했다. ② 는 COUNT(칼럼) 이 NULL 까지 센다고 보았다. ④ 는 NULLIF(0, 0) 이 0 을 그대로 둔다고 착각했다. PostgreSQL 16 에서 NVL2 를 CASE 로 바꿔 실행한 결과도 6, 13, 1 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
+        "caption": "TAB1 테이블",
         "headers": [
           "C1",
           "C2",
@@ -830,13 +831,22 @@ export const ROUND_52: QuizQuestion[] = [
             "NULL",
             "NULL",
             "3"
+          ],
+          [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "0",
+            "5",
+            "NULL"
           ]
-        ],
-        "caption": "TAB1 테이블"
+        ]
       },
       {
         "type": "sql",
-        "code": "SELECT SUM(COALESCE(C1, C2, C3))\nFROM TAB1;"
+        "code": "SELECT SUM(COALESCE(C1, C2, C3))\n         AS A,\n       SUM(NVL2(C1, C2, C3)) AS B,\n       COUNT(NULLIF(C1, 0))  AS C\nFROM   TAB1;"
       }
     ]
   },
@@ -1501,44 +1511,61 @@ export const ROUND_52: QuizQuestion[] = [
     "round": 52,
     "subject": "2과목",
     "number": 40,
-    "title": "아래 T 테이블에 대해 WHERE NOT(COL <= 2) 조건의 결과로 반환되는 COL 값은?",
+    "title": "아래 T 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
-      "NULL, 3, 4",
-      "1, 2",
-      "3, 4",
-      "전체 행"
+      "3, 5",
+      "1, 5",
+      "1, 4",
+      "0, 4"
     ],
     "correctIndex": 2,
-    "explanation": "NULL 과의 비교는 UNKNOWN 을 반환하고 NOT(UNKNOWN) 도 UNKNOWN 이므로 COL 이 NULL 인 행은 제외된다. COL <= 2 는 1, 2 에 대해 TRUE 이고 그 NOT 은 FALSE 이므로 1, 2 도 제외된다. 결과적으로 COL > 2 를 만족하는 3, 4 만 반환된다. ① 은 NULL 행을 남긴 결과, ② 는 NOT 을 무시한 결과, ④ 는 조건을 무시한 결과다.",
+    "explanation": "NULL 과 비교하면 TRUE 도 FALSE 도 아닌 UNKNOWN 이 되고, NOT UNKNOWN 도 UNKNOWN 이라 WHERE 를 통과하지 못한다. ㉠ 은 괄호 안 OR 가 FALSE 인 행만 남는다. ID 1·2 는 C1 <= 2 가 TRUE, ID 5 는 C2 > 4 가 TRUE 라 빠진다. ID 3 은 FALSE OR UNKNOWN, ID 4 는 UNKNOWN OR FALSE 로 UNKNOWN 이라 빠진다. 둘 다 FALSE 인 ID 6 만 남아 1행이다. ㉡ 은 괄호 안 AND 가 FALSE 인 행이 남는다. FALSE 가 하나라도 있으면 AND 는 FALSE 다. ID 3·4·5·6 은 한쪽이 FALSE 라 남는다. ID 2 는 TRUE AND TRUE 라 빠지고, ID 1 은 TRUE AND UNKNOWN 이 UNKNOWN 이라 빠진다. 4행이다. 정답은 ③번이다. ① 은 UNKNOWN 을 FALSE 로 보고 나서 NOT 을 적용해 NULL 이 있는 행을 남겼다. ② 는 ㉡ 에서만 그렇게 계산했다. ④ 는 ㉠ 에서 ID 6 까지 빠진다고 보았다. PostgreSQL 16 에서 실행하면 ㉠ 은 ID 6, ㉡ 은 ID 3·4·5·6 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
         "caption": "T 테이블",
         "headers": [
-          "COL"
+          "ID",
+          "C1",
+          "C2"
         ],
         "rows": [
           [
+            "1",
+            "1",
             "NULL"
           ],
           [
+            "2",
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "3",
+            "NULL"
+          ],
+          [
+            "4",
+            "NULL",
             "1"
           ],
           [
+            "5",
+            "4",
+            "9"
+          ],
+          [
+            "6",
+            "5",
             "2"
-          ],
-          [
-            "3"
-          ],
-          [
-            "4"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT COL FROM T WHERE NOT (COL <= 2);"
+        "code": "-- ㉠\nSELECT ID FROM T\nWHERE  NOT (C1 <= 2 OR C2 > 4);\n-- ㉡\nSELECT ID FROM T\nWHERE  NOT (C1 <= 2 AND C2 > 4);"
       }
     ]
   },

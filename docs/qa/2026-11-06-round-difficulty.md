@@ -1445,3 +1445,5 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 56-2-35 | 카티션 곱 10 × 10 | 카티션 곱·= 조인·<> 조인 행 수 (중복 값, NULL) | PostgreSQL 16 → 12, 3, 6. 390px 화면 확인 |
 | 55-2-19 | SUM + SUM 설명 고르기 | SUM(C1)+SUM(C2) / SUM(C1+C2) / NVL 합 세 값 (NULL 이 칼럼마다 다른 행) | PostgreSQL 16(COALESCE) → 690, 440, 690. 390px 화면 확인 |
 | 55-2-34 | HAVING COUNT 절 빈칸 | COUNT(*) / COUNT(칼럼) / COUNT(DISTINCT) 로 걸리는 고객 수 (중복·NULL 행) | PostgreSQL 16 → 3, 2, 1명. 390px 화면 확인 |
+| 52-2-40 | NOT(COL <= 2) 결과 | NOT (OR) 와 NOT (AND) 에서 NULL 이 섞인 행의 3값 논리 행 수 | PostgreSQL 16 → ㉠ ID 6(1행), ㉡ ID 3·4·5·6(4행). 390px 화면 확인 |
+| 52-2-23 | COALESCE 합 | COALESCE 합 + NVL2 합 + COUNT(NULLIF(C1, 0)) | PostgreSQL 16(NVL2 → CASE) → 6, 13, 1. 390px 화면 확인 |
