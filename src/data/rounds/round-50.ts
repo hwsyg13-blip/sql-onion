@@ -547,15 +547,15 @@ export const ROUND_50: QuizQuestion[] = [
     "round": 50,
     "subject": "2과목",
     "number": 14,
-    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "abcd",
-      "defg",
-      "cdefg",
-      "efg"
+      "-202, 11, 10, 10",
+      "2026, 11, 10, 10",
+      "2026, 11, 12, 10",
+      "2026, 11, 10, 5"
     ],
     "correctIndex": 1,
-    "explanation": "T 의 단일 행에 STR='abcdefg' 가 들어 있으므로 LENGTH(STR)=7 이고 LENGTH(STR)-3 = 4 이다. SUBSTR('abcdefg', 4) 는 4번째 문자부터 끝까지를 반환하므로 'defg' 이다. 정답은 ②. ① abcd 는 앞 4글자, ③ cdefg 는 시작 위치를 3 으로, ④ efg 는 5 로 본 결과다.",
+    "explanation": "STR 은 'SQLD-2026-11' 로 12글자다. A 는 첫 번째 '-' 의 위치 5 에 1 을 더한 6번째 글자부터 4글자라 '2026' 이다. B 처럼 SUBSTR 의 시작 위치가 음수면 뒤에서부터 센다. 뒤에서 2번째 글자부터 끝까지라 '11' 이다. C 의 REPLACE 는 세 번째 인수를 빼면 찾은 문자열을 지운다. '-' 두 개가 빠진 'SQLD202611' 은 10글자다. D 의 INSTR(STR, '-', 1, 2) 는 1번째 글자부터 찾아 두 번째로 나오는 '-' 의 위치이므로 10 이다. 정답은 ②번이다. ① 은 A 에서 + 1 을 빼먹고 '-' 부터 잘랐다. ③ 은 세 번째 인수가 없으면 REPLACE 가 아무것도 바꾸지 않는다고 보았다. ④ 는 D 의 네 번째 인수 2 를 무시하고 첫 번째 '-' 의 위치를 적었다. PostgreSQL 16 에서 같은 뜻의 함수(strpos, right, replace(STR, '-', ''), regexp_instr)로 실행한 결과도 2026, 11, 10, 10 이다.",
     "_source": "authored",
     "references": [
       {
@@ -566,13 +566,13 @@ export const ROUND_50: QuizQuestion[] = [
         ],
         "rows": [
           [
-            "abcdefg"
+            "SQLD-2026-11"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- STR = 'abcdefg'\nSELECT SUBSTR(STR, LENGTH(STR) - 3)\nFROM T;"
+        "code": "SELECT SUBSTR(STR,\n         INSTR(STR, '-') + 1, 4) AS A,\n       SUBSTR(STR, -2)          AS B,\n       LENGTH(REPLACE(STR, '-')) AS C,\n       INSTR(STR, '-', 1, 2)    AS D\nFROM   T;"
       }
     ]
   },
@@ -1899,32 +1899,20 @@ export const ROUND_50: QuizQuestion[] = [
     "round": 50,
     "subject": "2과목",
     "number": 44,
-    "title": "아래 SQL 실행 후 최대값으로 옳은 것은?",
+    "title": "T 테이블이 비어 있을 때 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과로 옳은 것은? (Oracle 기준)",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "3, 6",
+      "3, 9",
+      "1, 3",
+      "2, 7"
     ],
     "correctIndex": 3,
-    "explanation": "T 는 비어 있는 상태로 시작한다. INSERT 1, INSERT 2 로 T={1,2}. SAVEPOINT SV1 후 UPDATE VAL=4 WHERE VAL=1 → T={4,2}. 같은 이름의 SAVEPOINT SV1 을 다시 선언하면 직전 SV1 은 사라지고 현재 시점이 새 SV1 이 된다(T={4,2}). DELETE VAL=2 → T={4}. ROLLBACK TO SAVEPOINT SV1 → T={4,2} 로 복원. INSERT 3 → T={4,2,3}. COMMIT 후 MAX(VAL)=4. 정답은 ④. ③ 3 은 ROLLBACK TO SV1 이 첫 번째 SV1(UPDATE 전)으로 돌아간다고 본 값이다.",
+    "explanation": "같은 이름으로 SAVEPOINT 를 다시 만들면 앞의 것은 없어지고 새 시점으로 바뀐다. 차례로 따라가면 1, 2 를 넣고(1, 2), 첫 SV1 다음 UPDATE 로 1 이 4 가 된다(4, 2). SV2 다음 DELETE 로 2 가 빠지고(4), 여기서 SV1 을 다시 만든다. 5 를 넣어 (4, 5) 가 된 뒤 ROLLBACK TO SAVEPOINT SV1 은 새 SV1 시점인 (4) 로 돌아간다. 3 을 넣어 (4, 3) 을 COMMIT 하므로 2건, 합 7 이다. 정답은 ④번이다. ① 은 처음 만든 SV1 시점인 (1, 2) 로 돌아간다고 보았다. ② 는 SV2 시점인 (4, 2) 로 돌아간다고 착각했다. ③ 은 ROLLBACK TO SAVEPOINT 를 트랜잭션 전체 ROLLBACK 처럼 본 결과다. PostgreSQL 16 에서 한 트랜잭션으로 실행한 결과도 2, 7 이다.",
     "_source": "authored",
     "references": [
       {
-        "type": "table",
-        "caption": "T 테이블 (초기 상태)",
-        "headers": [
-          "VAL"
-        ],
-        "rows": [
-          [
-            "(empty)"
-          ]
-        ]
-      },
-      {
         "type": "sql",
-        "code": "INSERT INTO T VALUES (1);\nINSERT INTO T VALUES (2);\nSAVEPOINT SV1;\nUPDATE T SET VAL = 4 WHERE VAL = 1;\nSAVEPOINT SV1;\n-- 덮어쓰기 (이전 SV1 폐기)\nDELETE FROM T WHERE VAL = 2;\nROLLBACK TO SAVEPOINT SV1;\nINSERT INTO T VALUES (3);\nCOMMIT;\nSELECT MAX(VAL) FROM T;"
+        "code": "INSERT INTO T VALUES (1);\nINSERT INTO T VALUES (2);\nSAVEPOINT SV1;\nUPDATE T SET VAL = 4 WHERE VAL = 1;\nSAVEPOINT SV2;\nDELETE FROM T WHERE VAL = 2;\nSAVEPOINT SV1;\nINSERT INTO T VALUES (5);\nROLLBACK TO SAVEPOINT SV1;\nINSERT INTO T VALUES (3);\nCOMMIT;\nSELECT COUNT(*), SUM(VAL) FROM T;"
       }
     ]
   },

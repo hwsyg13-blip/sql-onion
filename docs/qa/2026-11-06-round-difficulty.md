@@ -1449,3 +1449,5 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 52-2-23 | COALESCE 합 | COALESCE 합 + NVL2 합 + COUNT(NULLIF(C1, 0)) | PostgreSQL 16(NVL2 → CASE) → 6, 13, 1. 390px 화면 확인 |
 | 51-2-42 | RANGE ±2 합 | 값 간격·동점이 있는 RANGE 2 PRECEDING 합 (ROWS·FOLLOWING 함정) | PostgreSQL 16 → RANGE 1, 5, 5, 5, 9 / ROWS 1, 3, 5, 9, 16. 390px 화면 확인 |
 | 51-2-24 | LEFT → RIGHT 조인 SUM | LEFT 뒤 RIGHT 조인의 행 수·양쪽 합 (조건 칼럼이 B) | PostgreSQL 16 → 3, 1, 9. 390px 화면 확인 |
+| 50-2-14 | SUBSTR(LENGTH-3) 하나 | INSTR+SUBSTR, 음수 SUBSTR, 인수 2개 REPLACE, n번째 INSTR | PostgreSQL 16(strpos·right·replace·regexp_instr) → 2026, 11, 10, 10. 390px 화면 확인 |
+| 50-2-44 | 같은 이름 SAVEPOINT 후 MAX (주석 힌트) | 힌트 주석 삭제, SV1 재생성 + SV2 사이 ROLLBACK 후 COUNT·SUM | PostgreSQL 16 한 트랜잭션 → 2, 7. 390px 화면 확인 |
