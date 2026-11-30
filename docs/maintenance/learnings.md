@@ -246,3 +246,4 @@
 - (11-25 밤) 7일 창 배분: 큰 대화 맥락에서는 한 턴마다 5시간 창이 0.005~0.01 씩 오르고 7일 창도 함께 오른다(이번 실행 0.11→0.21). 7일 초기화까지 남은 정기 실행 수로 나눠 한 실행당 7일 창 몫을 정해 두고, 사용자 기간 지시(예: 11-30 까지 매 실행 2문항)가 막히지 않게 한다. 5시간 창이 곧 초기화되더라도 7일 창 몫을 넘기면 멈춘다.
 - (11-25 밤) 1140 풀의 쉬운 정의형은 상향한 문항과 개념이 같으면 같은 내용으로 맞춰 묶는 '통합'이 빠르고 효과가 크다(한 번에 수십 개). 화면에 실제로 나오는지는 src/data/rounds/ai-mock.ts 에 제목이 있는지로 확인(범위 밖·사본은 이미 빠져 있을 수 있음).
 - (11-26) wt-maint 동기화는 반드시 'git fetch origin maintenance/maintainer-agent:refs/remotes/origin/maintenance/maintainer-agent' 처럼 받을 곳까지 적는다. 받을 곳 없이 fetch 하면 FETCH_HEAD 만 바뀌어, 이어서 reset --hard 하면 옛 커밋으로 돌아간다.
+- (11-30 22시) 컨테이너 교체로 scratchpad 전체가 사라졌다(worktree, 패치 도구, 검사·캡처 스크립트). 브랜치는 푸시돼 있어 내용 손실은 없었지만 도구를 다시 만드는 데 한 실행 몫의 시간이 들었다. 도구는 docs/maintenance/tools/ 에 두고, 실행 시작 때 scratchpad 에 없으면 `cp docs/maintenance/tools/{patch_c2_lib.py,chk.sh,shotc2.cjs,scan390.cjs} ..` 로 복사한다. worktree 는 `git worktree add <SP>/wt-d21 -B <브랜치> origin/<브랜치>` 후 npm ci.
