@@ -2061,15 +2061,15 @@ export const ROUND_50: QuizQuestion[] = [
     "round": 50,
     "subject": "2과목",
     "number": 48,
-    "title": "아래 SQL 의 조인 형태와 결과로 옳은 것은?",
+    "title": "아래 두 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 COUNT(*) 결과로 옳은 것은?",
     "options": [
-      "INNER JOIN, 2",
-      "NATURAL JOIN, 6",
-      "OUTER JOIN, 12",
-      "CROSS JOIN(카티션 곱), 6"
+      "2, 3, 3",
+      "6, 4, 3",
+      "6, 3, 2",
+      "6, 3, 3"
     ],
     "correctIndex": 3,
-    "explanation": "FROM 에 두 테이블을 나열하고 두 테이블을 잇는 조건이 없으면 모든 행끼리 짝을 짓는 CROSS JOIN(카티션 곱)이 된다. WHERE 의 SAL > 300 은 EMP 만 거르는 조건이라 조인 조건이 아니다. EMP 에서 SAL > 300 인 행은 2명(400, 500)이고, 이들이 DEPT 3행과 모두 짝을 지어 2 × 3 = 6 이다. 정답은 ④번이다. ② NATURAL JOIN 은 이름이 같은 칼럼으로 잇는데 두 테이블에는 같은 이름 칼럼이 없다. ③ 12 는 필터 없이 4 × 3 을 센 값이다.",
+    "explanation": "㉠ 은 두 테이블을 잇는 조건이 없다. WHERE 의 SAL > 300 은 EMP 만 거르므로, 남은 EMP 2행(400, 500)이 DEPT 3행과 모두 짝을 지어 2 × 3 = 6 이다(카티션 곱). ㉡ 의 NATURAL JOIN 은 이름이 같은 DEPTNO 로 잇는다. EMP 1·2 는 10, EMP 3 은 20 과 맞고, DEPTNO 가 NULL 인 EMP 4 는 어떤 부서와도 같지 않아 빠진다. 3 이다. ㉢ 은 DEPT 를 기준으로 남기는 RIGHT OUTER JOIN 이고, SAL > 300 이 WHERE 가 아니라 ON 에 있다. ON 의 조건은 짝을 고를 때만 쓰여 DEPT 행을 지우지 않는다. 10 은 EMP 2 와, 20 은 EMP 3 과 짝이 되고, 30 은 짝 없이 NULL 로 남아 3 이다. 정답은 ④번이다. ① 은 ㉠ 을 EMP 만 거른 행 수로 보았다. ② 는 NATURAL JOIN 에서 NULL 끼리도 맞는다고 착각했다. ③ 은 ON 의 조건을 WHERE 처럼 적용해 짝 없는 30 을 지웠다(WHERE 였다면 2). PostgreSQL 16 에서 실행한 결과도 6, 3, 3 이고, 조건을 WHERE 로 옮기면 ㉢ 은 2 다.",
     "_source": "authored",
     "references": [
       {
@@ -2077,23 +2077,28 @@ export const ROUND_50: QuizQuestion[] = [
         "caption": "EMP",
         "headers": [
           "EMPNO",
+          "DEPTNO",
           "SAL"
         ],
         "rows": [
           [
             "1",
+            "10",
             "200"
           ],
           [
             "2",
+            "10",
             "400"
           ],
           [
             "3",
+            "20",
             "500"
           ],
           [
             "4",
+            "NULL",
             "300"
           ]
         ]
@@ -2122,7 +2127,7 @@ export const ROUND_50: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM   EMP, DEPT\nWHERE  EMP.SAL > 300;"
+        "code": "-- ㉠\nSELECT COUNT(*)\nFROM   EMP, DEPT\nWHERE  EMP.SAL > 300;\n-- ㉡\nSELECT COUNT(*)\nFROM   EMP NATURAL JOIN DEPT;\n-- ㉢\nSELECT COUNT(*)\nFROM   EMP RIGHT OUTER JOIN DEPT\n  ON   EMP.DEPTNO = DEPT.DEPTNO\n AND   EMP.SAL > 300;"
       }
     ]
   },

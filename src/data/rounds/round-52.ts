@@ -711,16 +711,22 @@ export const ROUND_52: QuizQuestion[] = [
     "round": 52,
     "subject": "2과목",
     "number": 20,
-    "title": "명령어와 분류가 올바르게 짝지어지지 않은 것은?",
+    "title": "T 테이블(칼럼 C)이 비어 있을 때 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과로 옳은 것은? (Oracle 기준)",
     "options": [
-      "REVOKE — TCL",
-      "MERGE — DML",
-      "SAVEPOINT — TCL",
-      "RENAME — DDL"
+      "3",
+      "2",
+      "4",
+      "0"
     ],
     "correctIndex": 0,
-    "explanation": "REVOKE 는 GRANT 로 준 권한을 회수하는 명령이라 DCL(데이터 제어어)이다. TCL 로 짝지은 ① 이 틀렸다. 정답은 ①번이다. ② MERGE 는 조건에 따라 INSERT·UPDATE 를 함께 하는 DML 이다. ③ SAVEPOINT 는 COMMIT·ROLLBACK 과 함께 트랜잭션을 다루는 TCL 이다. ④ RENAME 은 객체 이름을 바꾸는 DDL 이다. 분류가 중요한 이유: Oracle 에서 DDL·DCL 은 실행 전후로 자동 COMMIT 되어 ROLLBACK 으로 되돌릴 수 없다.",
-    "_source": "authored"
+    "explanation": "명령어의 분류가 결과를 정한다. CREATE TABLE 은 DDL, GRANT 는 DCL 이고, Oracle 에서 둘 다 실행 전후로 자동 COMMIT 된다. INSERT·DELETE 는 DML, SAVEPOINT·ROLLBACK 은 TCL 이다. 차례로 따라가면 1, 2 를 넣은 뒤 CREATE TABLE 에서 COMMIT 된다. 3 을 넣고 S1 을 만든 뒤 1 을 지웠다가 ROLLBACK TO SAVEPOINT S1 로 되돌려 (1, 2, 3) 이다. GRANT 에서 다시 COMMIT 되어 (1, 2, 3) 이 확정된다. 4 를 넣은 뒤 ROLLBACK 은 마지막 COMMIT 이후만 되돌리므로 4 만 사라진다. 3 이다. 정답은 ①번이다. ② 는 GRANT 가 COMMIT 하지 않는다고 보고, ROLLBACK 이 CREATE TABLE 시점까지 돌아간다고 계산했다. ③ 은 ROLLBACK 이 SAVEPOINT 까지만 되돌린다고 보았다. ④ 는 DDL·DCL 의 자동 COMMIT 을 모르고 전부 되돌린다고 본 결과다. PostgreSQL 은 DDL 도 트랜잭션 안에서 되돌릴 수 있어서, CREATE TABLE·GRANT 자리에 COMMIT 을 넣어 Oracle 과 같게 맞춰 실행했고 3 이 나왔다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "INSERT INTO T VALUES (1);\nINSERT INTO T VALUES (2);\nCREATE TABLE T2 (C NUMBER);\nINSERT INTO T VALUES (3);\nSAVEPOINT S1;\nDELETE FROM T WHERE C = 1;\nROLLBACK TO SAVEPOINT S1;\nGRANT SELECT ON T TO U1;\nINSERT INTO T VALUES (4);\nROLLBACK;\nSELECT COUNT(*) FROM T;"
+      }
+    ]
   },
   {
     "id": 10420,
