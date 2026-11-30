@@ -1453,3 +1453,5 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 50-2-44 | 같은 이름 SAVEPOINT 후 MAX (주석 힌트) | 힌트 주석 삭제, SV1 재생성 + SV2 사이 ROLLBACK 후 COUNT·SUM | PostgreSQL 16 한 트랜잭션 → 2, 7. 390px 화면 확인 |
 | 49-2-34 | DISTINCT 뒤 COUNT 2개 | NULL 이 섞인 DISTINCT 뒤 COUNT(*)·COUNT(칼럼) 두 개 | PostgreSQL 16 → 4, 3, 2. 390px 화면 확인 |
 | 49-2-42 | INTERSECT 와 NULL | MINUS 뒤 UNION 계산 순서 + NULL + MINUS ALL 함정 | PostgreSQL 16 EXCEPT → A, C, NULL (EXCEPT ALL → A, B, C, NULL). 390px 화면 확인 |
+| 48-2-47 | CASE 정렬 키 세 번째 값 | CASE 정렬 키 + NULL 키의 DESC 위치(NULLS FIRST) 전체 순서 | PostgreSQL 16 → NULL, 3, 6, 4, 1, 2. 390px 화면 확인 |
+| 48-2-42 | ORDER BY 2 의 뜻 | GROUP BY 뒤 ORDER BY 2 DESC, 1 (동점·NULL 그룹·DESC 범위) | PostgreSQL 16 → A, B, NULL, C. 390px 화면 확인 |
