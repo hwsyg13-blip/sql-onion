@@ -1451,3 +1451,5 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 51-2-24 | LEFT → RIGHT 조인 SUM | LEFT 뒤 RIGHT 조인의 행 수·양쪽 합 (조건 칼럼이 B) | PostgreSQL 16 → 3, 1, 9. 390px 화면 확인 |
 | 50-2-14 | SUBSTR(LENGTH-3) 하나 | INSTR+SUBSTR, 음수 SUBSTR, 인수 2개 REPLACE, n번째 INSTR | PostgreSQL 16(strpos·right·replace·regexp_instr) → 2026, 11, 10, 10. 390px 화면 확인 |
 | 50-2-44 | 같은 이름 SAVEPOINT 후 MAX (주석 힌트) | 힌트 주석 삭제, SV1 재생성 + SV2 사이 ROLLBACK 후 COUNT·SUM | PostgreSQL 16 한 트랜잭션 → 2, 7. 390px 화면 확인 |
+| 49-2-34 | DISTINCT 뒤 COUNT 2개 | NULL 이 섞인 DISTINCT 뒤 COUNT(*)·COUNT(칼럼) 두 개 | PostgreSQL 16 → 4, 3, 2. 390px 화면 확인 |
+| 49-2-42 | INTERSECT 와 NULL | MINUS 뒤 UNION 계산 순서 + NULL + MINUS ALL 함정 | PostgreSQL 16 EXCEPT → A, C, NULL (EXCEPT ALL → A, B, C, NULL). 390px 화면 확인 |
