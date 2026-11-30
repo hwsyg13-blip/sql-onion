@@ -1573,19 +1573,20 @@ export const ROUND_49: QuizQuestion[] = [
     "round": 49,
     "subject": "2과목",
     "number": 34,
-    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "title": "아래 TAB1 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
     "options": [
-      "2, 2",
-      "4, 4",
-      "1, 2",
-      "2, 1"
+      "4, 3, 2",
+      "6, 4, 4",
+      "4, 2, 2",
+      "4, 4, 4"
     ],
     "correctIndex": 0,
-    "explanation": "인라인 뷰의 DISTINCT COL1, COL2 는 중복 행을 없애 (1, A), (1, B) 두 행을 만든다. 바깥 쿼리의 COUNT(COL1), COUNT(COL2) 는 이 두 행을 세므로 둘 다 2 다(①). DISTINCT 전 4행을 세면 4, 4(②)이고, COUNT 는 행 수를 세므로 COL1 값이 같아도 1 이 되지 않는다(③④).",
+    "explanation": "DISTINCT 는 두 칼럼 값이 모두 같은 행을 하나로 줄인다. 이때 NULL 끼리는 같은 값으로 본다. (1, A) 두 행과 (NULL, B) 두 행이 각각 하나가 되어 (1, A), (1, NULL), (NULL, B), (2, NULL) 의 4행이 남는다. COUNT(*) 는 4, COUNT(COL1) 은 NULL 이 아닌 1, 1, 2 를 세어 3, COUNT(COL2) 는 A, B 만 세어 2 다. 정답은 ①번이다. ② 는 DISTINCT 를 빼고 원래 6행을 센 결과다. ③ 은 COUNT(COL1) 이 서로 다른 값(1, 2)만 센다고 보았는데, 그것은 COUNT(DISTINCT COL1) 이다. ④ 는 COUNT(칼럼) 도 NULL 을 센다고 본 결과다. PostgreSQL 16 에서 실행한 결과도 4, 3, 2 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
+        "caption": "TAB1 테이블",
         "headers": [
           "COL1",
           "COL2"
@@ -1601,18 +1602,25 @@ export const ROUND_49: QuizQuestion[] = [
           ],
           [
             "1",
+            "NULL"
+          ],
+          [
+            "NULL",
             "B"
           ],
           [
-            "1",
+            "NULL",
             "B"
+          ],
+          [
+            "2",
+            "NULL"
           ]
-        ],
-        "caption": "TAB1 테이블"
+        ]
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(COL1), COUNT(COL2)\nFROM (SELECT DISTINCT COL1, COL2\n        FROM TAB1);"
+        "code": "SELECT COUNT(*), COUNT(COL1),\n       COUNT(COL2)\nFROM  (SELECT DISTINCT COL1, COL2\n         FROM TAB1);"
       }
     ]
   },
@@ -1930,15 +1938,15 @@ export const ROUND_49: QuizQuestion[] = [
     "round": 49,
     "subject": "2과목",
     "number": 42,
-    "title": "아래 두 테이블에 대한 SQL 의 결과로 옳은 것은?",
+    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과로 나오는 V 값으로 옳은 것은? (순서 무관)",
     "options": [
-      "B, C",
-      "B, C, NULL",
-      "B, B, C, NULL",
-      "A, D"
+      "A",
+      "A, C, NULL",
+      "A, C",
+      "A, B, C, NULL"
     ],
     "correctIndex": 1,
-    "explanation": "INTERSECT 는 두 결과에 모두 있는 행을 남기고 중복을 지운다. 공통 값은 B, C, NULL 이다. 집합 연산에서는 NULL 끼리도 같은 값으로 보므로 NULL 도 교집합에 들어가고, B 는 양쪽에 두 개씩 있어도 한 번만 나온다. 결과는 B, C, NULL 이다(②). ① 은 NULL 은 비교할 수 없어 교집합이 아니라고 본 결과(WHERE 의 = 비교와 헷갈린 것), ③ 은 중복을 남기는 INTERSECT ALL 로 본 결과, ④ 는 한쪽에만 있는 값(MINUS 를 양쪽으로 한 것)이다.",
+    "explanation": "괄호가 없으면 집합 연산자는 위에서부터 차례로 계산한다. 먼저 T1 MINUS T2 는 T2 에 없는 값만 남기고 중복을 지운다. B, C, NULL 은 T2 에도 있어 빠지고 A 만 남는다. 집합 연산에서는 NULL 끼리도 같은 값으로 보므로 NULL 도 지워진다. 여기에 T3 를 UNION 하면 A, C, NULL 이다. 정답은 ②번이다. ① 은 뒤쪽 T2 UNION T3 를 먼저 계산해 T1 에서 뺀 결과다. ③ 은 NULL 은 비교할 수 없어 UNION 결과에도 남지 않는다고 보았다. ④ 는 MINUS 가 T2 에 있는 개수만큼만 빼서 T1 의 B 하나가 남는다고 본 결과로, 그것은 MINUS ALL(PostgreSQL 의 EXCEPT ALL) 이다. PostgreSQL 16 에서 EXCEPT 로 실행하면 A, C, NULL, EXCEPT ALL 로 실행하면 A, B, C, NULL 이다.",
     "_source": "authored",
     "references": [
       {
@@ -1976,9 +1984,6 @@ export const ROUND_49: QuizQuestion[] = [
             "B"
           ],
           [
-            "B"
-          ],
-          [
             "C"
           ],
           [
@@ -1990,8 +1995,23 @@ export const ROUND_49: QuizQuestion[] = [
         ]
       },
       {
+        "type": "table",
+        "caption": "T3 테이블",
+        "headers": [
+          "V"
+        ],
+        "rows": [
+          [
+            "C"
+          ],
+          [
+            "NULL"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT V FROM T1\nINTERSECT\nSELECT V FROM T2;"
+        "code": "SELECT V FROM T1\nMINUS\nSELECT V FROM T2\nUNION\nSELECT V FROM T3;"
       }
     ]
   },
