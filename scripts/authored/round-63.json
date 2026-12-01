@@ -574,16 +574,44 @@
     {
       "subject": "2과목",
       "number": 18,
-      "title": "ID 칼럼에서 밑줄(_) 문자가 들어 있는 값(예: CLK_98, BL_22)만 고르려 한다. WHERE 절로 옳은 것은? (Oracle 기준)",
+      "title": "아래 T 테이블에서 ID 에 밑줄(_) 문자가 들어 있는 행만 정확히 조회하는 SQL 은? (Oracle 기준)",
       "options": [
-        "WHERE ID LIKE '%_%'",
-        "WHERE ID LIKE '%\\_%'",
-        "WHERE ID LIKE '%@_%' ESCAPE '@'",
-        "WHERE ID LIKE '%_%' ESCAPE '_'"
+        "SELECT ID FROM T WHERE ID LIKE '%_%';",
+        "SELECT ID FROM T WHERE ID LIKE '%\\_%';",
+        "SELECT ID FROM T WHERE ID LIKE '%@_%' ESCAPE '@';",
+        "SELECT ID FROM T WHERE ID LIKE '%_%' ESCAPE '_';"
       ],
       "correctIndex": 2,
-      "explanation": "LIKE 에서 _ 는 '아무 글자 하나' 라는 뜻이라, 진짜 밑줄을 찾으려면 ESCAPE 로 지정한 문자를 앞에 붙여 특별한 뜻을 없애야 한다. ③ 은 @ 를 이스케이프 문자로 정하고 @_ 로 밑줄 자체를 찾는다. 정답은 ③번이다. ① 은 한 글자 이상인 모든 값을 고른다. ② 는 Oracle 에서 ESCAPE 를 지정하지 않으면 \\ 도 그냥 문자일 뿐이라, '\\ 다음에 아무 글자' 를 찾게 된다. ④ 처럼 와일드카드 _ 자체를 이스케이프 문자로 정하면 패턴을 의도대로 해석할 수 없다. 이스케이프 문자는 데이터에 잘 나오지 않는 문자(@, \\, # 등)로 고른다.",
-      "references": []
+      "explanation": "LIKE 에서 _ 는 '아무 글자 하나', % 는 '0글자 이상' 이라는 뜻이다. 진짜 밑줄을 찾으려면 ESCAPE 로 정한 문자를 _ 앞에 붙여 특별한 뜻을 없애야 한다. ③ 은 @ 를 이스케이프 문자로 정하고 @_ 로 밑줄 자체를 찾으므로 CLK_98, BL_22, MN_ 만 나온다. 정답은 ③번이다. ① 의 _ 는 아무 글자 하나라서, 한 글자 이상인 6행이 모두 나온다. ② 는 Oracle 에서 ESCAPE 를 지정하지 않으면 \\ 도 그냥 문자다. '\\ 다음에 아무 글자' 가 들어 있는 값을 찾게 되어 K\\Q7 만 나온다. ④ 는 와일드카드 _ 를 이스케이프 문자로 정했다. 그러면 패턴의 _% 가 '진짜 % 문자' 가 되어 '끝이 % 로 끝나는 값' 을 찾는다. T 에는 그런 값이 없어 한 행도 나오지 않는다(X%5 는 % 뒤에 5 가 있다). 이스케이프 문자는 데이터에 잘 나오지 않는 문자(@, # 등)로 고른다. PostgreSQL 16 에서 Oracle 처럼 기본 이스케이프를 끄고(ESCAPE '') 실행하면 ① 6행, ② K\\Q7, ③ CLK_98·BL_22·MN_, ④ 0행이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "ID"
+          ],
+          "rows": [
+            [
+              "CLK_98"
+            ],
+            [
+              "BL_22"
+            ],
+            [
+              "AB12"
+            ],
+            [
+              "X%5"
+            ],
+            [
+              "K\\Q7"
+            ],
+            [
+              "MN_"
+            ]
+          ]
+        }
+      ]
     },
     {
       "subject": "2과목",
@@ -607,7 +635,7 @@
     {
       "subject": "2과목",
       "number": 20,
-      "title": "아래 SQL 의 NVL(MAX(C1), 0) + 1 과 언제나 같은 값을 돌려주는 식은? (Oracle 기준)",
+      "title": "아래 SQL 을 T1, T2 에 각각 실행했다. 식 NVL(MAX(C1), 0) + 1 대신 넣었을 때 두 테이블 모두에서 같은 값을 돌려주는 식은? (Oracle 기준)",
       "options": [
         "COALESCE(MAX(C1) + 1, 1)",
         "NULLIF(MAX(C1) + 1, NULL)",
@@ -615,11 +643,44 @@
         "CASE WHEN MAX(C1) = NULL THEN 1 ELSE MAX(C1) + 1 END"
       ],
       "correctIndex": 0,
-      "explanation": "T 가 비어 있거나 C1 이 모두 NULL 이면 MAX(C1) 은 NULL 이고, 원래 식은 NVL 로 0 을 만든 뒤 1 을 더해 1 이 된다. 값이 있으면 MAX + 1 이다. ① 은 MAX(C1) + 1 이 NULL 이면 1, 아니면 그 값이라 언제나 같다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. MAX 가 NULL 이면 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다.",
+      "explanation": "원래 식은 T1 에서 MAX(C1) = 7 이라 8, T2 에서는 C1 이 모두 NULL 이라 MAX 가 NULL 이고 NVL 로 0 을 만든 뒤 1 을 더해 1 이다. 네 식 모두 T1 에서는 8 이 나오므로, 갈리는 곳은 MAX 가 NULL 인 T2 다. ① COALESCE(MAX(C1) + 1, 1) 은 MAX(C1) + 1 이 NULL 이면 1 을 돌려줘 T2 에서도 1 이다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. T2 에서 x 가 NULL 이라 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행하면 T1 은 다섯 식 모두 8, T2 는 원래 식과 ① 만 1 이고 나머지는 NULL 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "T1",
+          "headers": [
+            "C1"
+          ],
+          "rows": [
+            [
+              "3"
+            ],
+            [
+              "NULL"
+            ],
+            [
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "T2",
+          "headers": [
+            "C1"
+          ],
+          "rows": [
+            [
+              "NULL"
+            ],
+            [
+              "NULL"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T;"
+          "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T1;   -- T2 도 같은 방식"
         }
       ]
     },
