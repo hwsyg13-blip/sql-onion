@@ -1,0 +1,2243 @@
+// Auto-generated from PDF + blog + scripts/authored/round-63.json
+// 제63회 — 2026년 11월 · 50문항
+// ⚠ 직접 편집 금지. 출처별 데이터를 고친 뒤 'node scripts/build-quiz-bank.mjs' 재실행.
+import type { QuizQuestion } from '../quizBank';
+
+export const ROUND_63: QuizQuestion[] = [
+  {
+    "id": 9850,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 1,
+    "title": "데이터 모델링의 세 가지 관점 중, 업무에 어떤 데이터가 필요한지와 그 데이터들이 서로 어떻게 연결되는지에 초점을 두는 관점은?",
+    "options": [
+      "데이터 관점",
+      "프로세스 관점",
+      "데이터와 프로세스의 상관 관점",
+      "유연성 관점"
+    ],
+    "correctIndex": 0,
+    "explanation": "데이터 모델링은 세 방향에서 업무를 본다. 데이터 관점(What)은 업무와 관련된 데이터가 무엇이고 데이터끼리 어떤 관계인지를 본다. 프로세스 관점(How)은 업무가 실제로 하는 일을 보고, 상관 관점(Interaction)은 일하는 방법에 따라 데이터가 어떤 영향을 받는지를 본다. 정답은 ①번이다. ② 는 '무슨 일을 하는가' 를 보는 관점이고, ③ 은 일과 데이터가 서로 주고받는 영향을 보는 관점이다. ④ 유연성은 모델링 관점이 아니라 좋은 모델이 갖춰야 할 성질(변경에 잘 견디는가) 쪽 이야기다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9851,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 2,
+    "title": "물리적 데이터 모델링에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "누가 어떤 데이터에 어떻게 접근하는지를 정리하는 것이 물리적 모델링의 핵심이다.",
+      "데이터가 실제로 저장되는 구조인 내부 스키마가 물리적 모델링의 결과물이다.",
+      "테이블과 칼럼이 저장장치에 어떤 형태로 놓이는지, 인덱스·파티션 같은 저장 방식을 정한다.",
+      "계층형·네트워크형처럼 저장 구조에 많이 기대는 DBMS 일수록 물리 설계에 시간을 더 들여야 한다."
+    ],
+    "correctIndex": 0,
+    "explanation": "누가, 어떤 데이터에, 어떻게 접근하는지(업무 규칙과 데이터의 관계)를 정리하는 것은 논리적 데이터 모델링의 핵심이다. 물리적 모델링은 그 논리 모델을 특정 DBMS 위에서 어떻게 저장하고 빨리 찾을지(테이블 공간, 인덱스, 파티션, 데이터 타입)를 정한다. 정답은 ①번이다. ② 데이터베이스 3단계 구조에서 실제 저장 구조를 정의하는 내부 스키마가 물리 모델에 해당한다. ③ 저장 형태와 접근 경로를 정하는 일이 물리 모델링의 본래 일이다. ④ 저장 구조에 많이 의존하는 DBMS 는 물리 설계가 잘못되면 되돌리기 어려워 시간을 더 들인다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9852,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 3,
+    "title": "업무에 처음부터 있는 데이터로, 다른 엔터티에 기대지 않고 스스로 생기며 다른 엔터티의 부모 역할을 하는 엔터티는?",
+    "options": [
+      "유형 엔터티",
+      "개념 엔터티",
+      "기본 엔터티",
+      "사건 엔터티"
+    ],
+    "correctIndex": 2,
+    "explanation": "발생 시점으로 나누면 엔터티는 기본(키) 엔터티, 중심 엔터티, 행위 엔터티가 된다. 고객·상품처럼 업무에 원래 있고, 자기만의 주식별자를 가지며, 다른 엔터티로부터 식별자를 물려받지 않고 오히려 부모가 되는 것이 기본 엔터티다. 주문처럼 기본 엔터티에서 생기는 것이 중심 엔터티, 주문내역처럼 둘 이상이 만나 생기는 것이 행위 엔터티다. 정답은 ③번이다. ① 유형·② 개념·④ 사건 엔터티는 '물리적 형태가 있는가' 로 나눈 분류라, 독립해서 생기고 부모가 된다는 발문의 기준과 다르다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9853,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 4,
+    "title": "속성을 특성에 따라 나눈 아래 설명의 (ㄱ), (ㄴ) 에 들어갈 말로 옳은 것은?",
+    "options": [
+      "(ㄱ) 기본속성, (ㄴ) 파생속성",
+      "(ㄱ) 기본속성, (ㄴ) 설계속성",
+      "(ㄱ) 일반속성, (ㄴ) 파생속성",
+      "(ㄱ) 일반속성, (ㄴ) 설계속성"
+    ],
+    "correctIndex": 0,
+    "explanation": "업무에서 바로 뽑아낸 속성(주문수량, 단가)은 기본속성, 다른 속성을 계산하거나 바꿔서 만든 속성(주문금액 = 수량 × 단가)은 파생속성이다. 업무에는 없지만 설계하면서 새로 만든 속성(주문번호 같은 일련번호, 상태코드)은 설계속성이다. 정답은 ①번이다. ② 설계속성은 계산으로 만든 값이 아니라 설계자가 새로 정한 값이라 (ㄴ) 과 맞지 않다. ③·④ 의 '일반속성' 은 특성에 따른 분류 이름이 아니다. 파생속성은 원래 값이 바뀔 때 함께 고쳐야 해 정합성이 깨지기 쉬우므로 꼭 필요할 때만 둔다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "(ㄱ) 업무로부터 바로 뽑아낸 속성\n(ㄴ) 다른 속성을 계산하거나 바꿔서 만든 속성"
+      }
+    ]
+  },
+  {
+    "id": 9854,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 5,
+    "title": "바커(Barker) 표기법으로 엔터티 A 와 B 의 관계를 그렸다. 'A 는 반드시 하나 이상의 B 와 관계를 맺는다' 를 나타낸 것은? (각 표기는 아래 표 참고)",
+    "options": [
+      "그림 ①",
+      "그림 ②",
+      "그림 ③",
+      "그림 ④"
+    ],
+    "correctIndex": 0,
+    "explanation": "바커 표기법에서는 관계선을 반으로 나눠, 각 엔터티 쪽 절반으로 그 엔터티의 참여 여부를 그린다. 실선은 필수(반드시), 점선은 선택(그럴 수도)이다. 상대 쪽 끝의 까마귀발은 '여러 개' 를 뜻한다. 'A 는 반드시 하나 이상의 B' 이려면 A 쪽 절반이 실선이고 B 쪽 끝에 까마귀발이 있어야 한다. 그림 ① 이 그렇다. 정답은 ①번이다. ② 는 A 쪽이 점선이라 A 의 참여가 선택이고, 까마귀발이 없어 B 하나와만 맺는다. ③ 은 까마귀발은 있지만 A 쪽이 점선이라 '반드시' 가 아니다. B 쪽 끝의 가로지르는 막대는 관계가 B 의 식별자에 들어간다는 표시일 뿐 필수 여부와 상관없다. ④ 는 A 쪽 점선에 까마귀발도 없다. IE 표기법에서는 점선이 비식별 관계를 뜻하므로, 표기법이 바뀌면 같은 점선도 다르게 읽어야 한다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "그림 설명 (A 는 왼쪽, B 는 오른쪽)",
+        "headers": [
+          "그림",
+          "A 쪽 절반",
+          "B 쪽 절반",
+          "B 쪽 끝"
+        ],
+        "rows": [
+          [
+            "①",
+            "실선",
+            "실선",
+            "까마귀발"
+          ],
+          [
+            "②",
+            "점선",
+            "실선",
+            "막대"
+          ],
+          [
+            "③",
+            "점선",
+            "실선",
+            "까마귀발 + 막대"
+          ],
+          [
+            "④",
+            "점선",
+            "실선",
+            "없음"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9855,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 6,
+    "title": "고객과 서비스가 M:N 관계다. 한 고객은 같은 서비스를 두 번 계약할 수 없다는 규칙까지 지키도록 이 관계를 해소한 ERD 로 가장 적절한 것은? (실선은 식별 관계, 점선은 비식별 관계)",
+    "options": [
+      "서비스계약과 고객·서비스가 각각 1:1 식별 관계이고, 서비스계약의 주식별자는 (계약번호, 고객번호, 서비스번호)다.",
+      "서비스계약과 고객·서비스가 각각 1:M 식별 관계이고, 서비스계약의 주식별자는 (계약번호, 고객번호, 서비스번호)다.",
+      "서비스계약과 고객·서비스가 각각 1:M 비식별 관계이고, 서비스계약의 주식별자는 계약번호뿐이다.",
+      "서비스계약과 고객·서비스가 각각 1:M 식별 관계이고, 서비스계약의 주식별자는 (고객번호, 서비스번호)다."
+    ],
+    "correctIndex": 3,
+    "explanation": "M:N 관계는 둘 사이에 교차 엔터티(서비스계약)를 두고 1:M 관계 두 개로 푼다. '같은 고객이 같은 서비스를 두 번 계약할 수 없다' 는 규칙은 (고객번호, 서비스번호) 조합이 겹치지 않아야 한다는 뜻이다. 이 조합을 서비스계약의 주식별자로 두고 두 관계를 식별 관계로 그리면, 주식별자만으로 중복이 막힌다. 정답은 ④번이다. ① 은 1:1 이라 한 고객이 계약을 하나만 가질 수 있어 M:N 을 나타내지 못한다. ② 는 계약번호까지 주식별자에 들어가, 번호만 다르면 같은 고객·서비스 조합이 또 들어간다. ③ 은 계약번호 하나가 주식별자라 같은 조합의 중복을 막지 못한다. 인조식별자(계약번호)를 쓰고 싶다면 (고객번호, 서비스번호) 에 따로 유일 제약을 걸어야 한다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "erd",
+        "caption": "해소 전: 고객과 서비스의 M:N 관계",
+        "mermaid": "erDiagram\n    고객 }o..o{ 서비스 : \"계약\"\n    고객 {\n        string 고객번호 PK\n    }\n    서비스 {\n        string 서비스번호 PK\n    }"
+      }
+    ],
+    "optionReferences": [
+      [
+        {
+          "type": "erd",
+          "caption": "①",
+          "mermaid": "erDiagram\n    고객 ||--|| 서비스계약 : \"\"\n    서비스 ||--|| 서비스계약 : \"\"\n    서비스계약 {\n        int 계약번호 PK\n        string 고객번호 PK, FK\n        string 서비스번호 PK, FK\n    }"
+        }
+      ],
+      [
+        {
+          "type": "erd",
+          "caption": "②",
+          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 계약번호 PK\n        string 고객번호 PK, FK\n        string 서비스번호 PK, FK\n    }"
+        }
+      ],
+      [
+        {
+          "type": "erd",
+          "caption": "③",
+          "mermaid": "erDiagram\n    고객 ||..o{ 서비스계약 : \"\"\n    서비스 ||..o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 계약번호 PK\n        string 고객번호 FK\n        string 서비스번호 FK\n    }"
+        }
+      ],
+      [
+        {
+          "type": "erd",
+          "caption": "④",
+          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        string 고객번호 PK, FK\n        string 서비스번호 PK, FK\n    }"
+        }
+      ]
+    ]
+  },
+  {
+    "id": 9856,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 7,
+    "title": "주식별자의 특징 중 '주식별자를 이루는 속성에는 반드시 값이 있어야 하고 NULL 이 올 수 없다' 에 해당하는 것은?",
+    "options": [
+      "최소성",
+      "존재성",
+      "유일성",
+      "불변성"
+    ],
+    "correctIndex": 1,
+    "explanation": "주식별자는 네 가지 특징을 가진다. 유일성은 모든 인스턴스를 하나씩 구별할 수 있어야 한다는 것, 최소성은 그렇게 구별하는 데 꼭 필요한 속성만으로 이뤄져야 한다는 것, 불변성은 한 번 정해진 값이 바뀌지 않아야 한다는 것, 존재성은 값이 반드시 있어야(NULL 불가) 한다는 것이다. 정답은 ②번이다. ① 최소성은 속성 수를 줄이는 이야기, ③ 유일성은 중복이 없어야 한다는 이야기, ④ 불변성은 값이 변하지 않아야 한다는 이야기라 NULL 금지와는 다르다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9857,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 8,
+    "title": "식별자 관계와 비식별자 관계에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "식별자 관계는 부모와 자식이 비식별자 관계보다 강하게 묶인다.",
+      "식별자 관계에서는 부모의 주식별자가 자식의 주식별자 일부(또는 전부)가 된다.",
+      "비식별자 관계에서는 부모 쪽 참여가 반드시 필수여야 한다.",
+      "비식별자 관계에서 자식은 부모와 상관없는 자기만의 주식별자를 가질 수 있다."
+    ],
+    "correctIndex": 2,
+    "explanation": "비식별자 관계는 부모의 주식별자가 자식의 일반 속성(외래키)으로만 내려가는 관계다. 부모 없이 자식이 먼저 생길 수 있으면 외래키 칼럼에 NULL 을 허용하는 선택 관계로 둔다. 그래서 비식별자 관계가 반드시 필수 관계일 필요는 없다. 정답은 ③번이다. ① 식별자 관계는 부모가 있어야 자식이 생기는 강한 연결이다. ② 부모의 주식별자가 자식 주식별자에 들어가는 것이 식별자 관계의 정의다. ④ 비식별자 관계에서는 자식이 자기 식별자(예: 주문번호)를 따로 갖는다. 식별자 관계만 계속 이어지면 자식으로 갈수록 주식별자 칼럼이 늘어나므로, 독립적으로 관리할 자식은 비식별자 관계로 끊는다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9858,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 9,
+    "title": "부분 함수 종속을 없애 모든 일반 속성이 주식별자 전체에 종속(완전 함수 종속)되도록 만든 정규형은?",
+    "options": [
+      "제1정규형",
+      "제2정규형",
+      "제3정규형",
+      "BCNF"
+    ],
+    "correctIndex": 1,
+    "explanation": "주식별자가 (주문번호, 상품코드) 인 주문상세에서 상품명이 상품코드만으로 정해진다면, 주식별자의 일부에만 기대는 부분 함수 종속이다. 이것을 떼어 내 일반 속성이 주식별자 전체에 종속되게 만든 상태가 제2정규형이다. 정답은 ②번이다. ① 제1정규형은 한 칸에 값 하나(원자값)를 두는 단계다. ③ 제3정규형은 일반 속성끼리의 종속(이행 종속)을 없앤다. ④ BCNF 는 주식별자가 아닌 결정자를 없애는 단계다. 부분 종속은 주식별자가 여러 속성으로 된 경우에만 생긴다는 점도 같이 기억해 둔다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9859,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "1과목",
+    "number": 10,
+    "title": "인조식별자를 만드는 방법으로 가장 적절하지 않은 것은?",
+    "options": [
+      "IDENTITY 칼럼으로 정의해 행이 들어올 때 DBMS 가 번호를 자동으로 매기게 한다.",
+      "UUID 처럼 어디서 만들어도 겹치지 않는 값을 생성해 식별자로 쓴다.",
+      "테이블의 모든 칼럼 값을 이어 붙여 하나의 식별자로 쓴다.",
+      "시퀀스(SEQUENCE) 객체에서 번호를 받아 식별자로 쓴다."
+    ],
+    "correctIndex": 2,
+    "explanation": "인조식별자는 업무에 원래 있던 값이 아니라, 구별만을 위해 새로 만든 값이다. IDENTITY, 시퀀스, UUID 처럼 업무와 상관없이 겹치지 않는 값을 만들어 낸다. 모든 칼럼 값을 이어 붙이는 것은 업무 데이터를 조합한 것이라 인조식별자가 아니고, 값이 바뀌면 식별자도 바뀌어 불변성이 깨지며 최소성도 지키지 못한다. 정답은 ③번이다. ①·④ 는 DBMS 가 일련번호를 매겨 주는 대표적인 방법이다. ② UUID 는 여러 서버에서 동시에 만들어도 겹치지 않아 분산 환경에서 쓴다. 인조식별자를 쓰면 본질식별자(업무상 구별 기준)의 중복은 따로 유일 제약으로 막아야 한다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9860,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 11,
+    "title": "SQL 명령어와 그 분류를 짝지은 것 중 틀린 것은?",
+    "options": [
+      "INSERT — DCL",
+      "UPDATE — DML",
+      "DROP — DDL",
+      "COMMIT — TCL"
+    ],
+    "correctIndex": 0,
+    "explanation": "INSERT 는 테이블에 행을 넣는 명령이라 UPDATE·DELETE·MERGE 와 함께 DML(데이터 조작어)이다. DCL(데이터 제어어)은 GRANT·REVOKE 처럼 권한을 주고 거두는 명령이다. 정답은 ①번이다. ② UPDATE 는 DML, ③ DROP 은 CREATE·ALTER·TRUNCATE 와 함께 구조를 다루는 DDL, ④ COMMIT 은 ROLLBACK·SAVEPOINT 와 함께 트랜잭션을 다루는 TCL 이다. Oracle 에서 DDL·DCL 은 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다는 점까지 같이 기억해 둔다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9861,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 12,
+    "title": "사용자 U1 이 자기 소유의 테이블 T1(칼럼 C1)에 U1 으로 접속해 아래 SQL 을 실행할 때 오류가 나는 것은? (Oracle 기준)",
+    "options": [
+      "SELECT C1 FROM T1 A;",
+      "SELECT T1.C1 FROM U1.T1;",
+      "SELECT T1.C1 FROM U1.T1 A;",
+      "SELECT U1.T1.C1 FROM U1.T1;"
+    ],
+    "correctIndex": 2,
+    "explanation": "FROM 절에서 테이블에 별칭(A)을 붙이면, 그 문장 안에서는 테이블을 별칭으로만 불러야 한다. ③ 은 별칭 A 를 붙여 놓고 SELECT 에서 T1.C1 으로 불러 ORA-00904(부적합한 식별자) 오류가 난다. 정답은 ③번이다. ① 은 별칭을 붙였지만 칼럼을 테이블 이름 없이 C1 으로만 불러 문제없다. ② 는 별칭이 없으니 T1.C1 으로 부를 수 있다. ④ 는 스키마.테이블.칼럼 으로 끝까지 적은 형태라 맞다. 별칭을 쓰면 A.C1 처럼 별칭으로 통일하는 습관을 들이면 이런 실수가 없다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9862,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 13,
+    "title": "아래 EMP 테이블에 SQL 을 실행했을 때 출력되는 ENAME 을 모두 고른 것은? (순서 무관)",
+    "options": [
+      "KING",
+      "SMITH, ADAMS, JAMES, KING",
+      "SMITH, CLARK, ADAMS, JAMES, KING",
+      "SMITH, ADAMS, JAMES"
+    ],
+    "correctIndex": 1,
+    "explanation": "AND 가 OR 보다 먼저 계산된다. 그래서 조건은 JOB = 'CLERK' OR (ENAME LIKE 'K%' AND SAL >= 3000) 로 읽힌다. 앞쪽 조건으로 CLERK 인 SMITH, ADAMS, JAMES 가 나오고, 뒤쪽 조건으로 K 로 시작하고 급여가 3000 이상인 KING 이 나온다. 정답은 ②번이다. ① 은 OR 를 먼저 묶어 (CLERK 이거나 K 로 시작) AND SAL >= 3000 으로 계산한 결과다. ③ 은 MANAGER 인 CLARK 까지 넣었는데 어느 쪽 조건에도 맞지 않는다. ④ 는 KING 을 빠뜨렸다. 의도와 다르게 읽힐 수 있는 조건은 괄호로 묶어 쓰는 것이 안전하다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "ENAME",
+          "JOB",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "7369",
+            "SMITH",
+            "CLERK",
+            "800"
+          ],
+          [
+            "7698",
+            "BLAKE",
+            "MANAGER",
+            "2850"
+          ],
+          [
+            "7782",
+            "CLARK",
+            "MANAGER",
+            "2450"
+          ],
+          [
+            "7839",
+            "KING",
+            "PRESIDENT",
+            "5000"
+          ],
+          [
+            "7876",
+            "ADAMS",
+            "CLERK",
+            "1100"
+          ],
+          [
+            "7900",
+            "JAMES",
+            "CLERK",
+            "950"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT ENAME\nFROM   EMP\nWHERE  JOB = 'CLERK'\n   OR  ENAME LIKE 'K%'\n  AND  SAL >= 3000;"
+      }
+    ]
+  },
+  {
+    "id": 9863,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 14,
+    "title": "아래 연산자를 먼저 계산되는 것부터 차례로 나열한 것은?",
+    "options": [
+      "ㄱ → ㄴ → ㄷ → ㄹ",
+      "ㄴ → ㄷ → ㄹ → ㄱ",
+      "ㄷ → ㄱ → ㄹ → ㄴ",
+      "ㄷ → ㄴ → ㄹ → ㄱ"
+    ],
+    "correctIndex": 3,
+    "explanation": "WHERE 절의 연산 순서는 괄호 → 산술 연산자 → 연결 연산자(||) → 비교 연산자 → IS NULL·LIKE·IN 등 → BETWEEN → NOT → AND → OR 순이다. 보기의 네 가지만 놓고 보면 괄호, 비교 연산자, NOT, AND·OR 순이다. 정답은 ④번이다. ① 은 거꾸로 적었다. ② 는 NOT 을 괄호보다 앞에 두었다. ③ 은 AND·OR 를 비교 연산자보다 앞에 두었는데, AND·OR 는 비교 결과(TRUE·FALSE)를 이어 붙이는 연산이라 가장 나중이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "ㄱ. AND, OR\nㄴ. NOT\nㄷ. 괄호 ( )\nㄹ. 비교 연산자 (=, >, <= 등)"
+      }
+    ]
+  },
+  {
+    "id": 9864,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 15,
+    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "options": [
+      "35",
+      "35.1",
+      "35.08",
+      "36"
+    ],
+    "correctIndex": 3,
+    "explanation": "CEIL 은 인수보다 크거나 같은 정수 중 가장 작은 값을 돌려준다. 35.08 을 올리면 36 이다. 정답은 ④번이다. ① 35 는 소수점 아래를 버리는 TRUNC(35.08) 이나 내림 FLOOR(35.08) 의 결과다. ② 35.1 은 소수 첫째 자리까지 반올림한 ROUND(35.08, 1) 의 결과다. ③ 은 값을 그대로 둔 것으로, CEIL 은 자릿수 인수 없이 늘 정수를 돌려준다. 음수에서는 CEIL(-35.08) 이 -35, FLOOR(-35.08) 이 -36 으로 방향이 바뀐다. PostgreSQL 16 에서 실행한 결과도 36 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT CEIL(35.08) FROM DUAL;"
+      }
+    ]
+  },
+  {
+    "id": 9865,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 16,
+    "title": "아래 두 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "options": [
+      "6",
+      "8",
+      "12",
+      "15"
+    ],
+    "correctIndex": 2,
+    "explanation": "CROSS JOIN 은 T1 의 행마다 T2 의 모든 행을 붙여 5 × 3 = 15 행을 만든다. 그중 두 값이 같은 (1, 1), (2, 2), (3, 3) 세 행이 WHERE 에서 빠져 12 다. 정답은 ③번이다. ① 6 은 T1 의 1~3 만 보고, T2 에 짝이 없는 4·5 가 만드는 6 행을 빠뜨렸다. ② 8 은 카티션 곱을 덧셈(5 + 3)으로 계산했다. ④ 15 는 WHERE 를 적용하지 않은 전체 조합 수다. PostgreSQL 16 에서 실행한 결과도 12 다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T1",
+        "headers": [
+          "C1"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "T2",
+        "headers": [
+          "C1"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT COUNT(*)\nFROM   T1 CROSS JOIN T2\nWHERE  T1.C1 <> T2.C1;"
+      }
+    ]
+  },
+  {
+    "id": 9866,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 17,
+    "title": "아래 조건절과 언제나 같은 행을 돌려주는 조건은?",
+    "options": [
+      "WHERE C1 IN (1, 3) AND C2 IN (3, 4)",
+      "WHERE C1 IN (1, 3) OR C2 IN (3, 4)",
+      "WHERE (C1 = 1 OR C2 = 3) AND (C1 = 1 OR C2 = 4)",
+      "WHERE C1 = 1 AND (C2 = 3 OR C2 = 4)"
+    ],
+    "correctIndex": 3,
+    "explanation": "(C1, C2) IN ((1, 3), (1, 4)) 는 (C1 = 1 AND C2 = 3) OR (C1 = 1 AND C2 = 4) 다. C1 = 1 을 묶어 내면 C1 = 1 AND (C2 = 3 OR C2 = 4) 가 된다. 정답은 ④번이다. ① 은 (3, 3) 이나 (3, 4) 처럼 C1 이 3 인 행까지 고른다. ② 는 한쪽만 맞아도 고르므로 훨씬 넓다. ③ 을 풀면 C1 = 1 OR (C2 = 3 AND C2 = 4) 인데 뒤쪽은 늘 거짓이라 C1 = 1 이 되어 (1, 5) 같은 행까지 고른다. 여러 칼럼 IN 은 짝을 맞춰 비교한다는 점이 핵심이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "WHERE (C1, C2) IN ((1, 3), (1, 4))"
+      }
+    ]
+  },
+  {
+    "id": 9867,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 18,
+    "title": "ID 칼럼에서 밑줄(_) 문자가 들어 있는 값(예: CLK_98, BL_22)만 고르려 한다. WHERE 절로 옳은 것은? (Oracle 기준)",
+    "options": [
+      "WHERE ID LIKE '%_%'",
+      "WHERE ID LIKE '%\\_%'",
+      "WHERE ID LIKE '%@_%' ESCAPE '@'",
+      "WHERE ID LIKE '%_%' ESCAPE '_'"
+    ],
+    "correctIndex": 2,
+    "explanation": "LIKE 에서 _ 는 '아무 글자 하나' 라는 뜻이라, 진짜 밑줄을 찾으려면 ESCAPE 로 지정한 문자를 앞에 붙여 특별한 뜻을 없애야 한다. ③ 은 @ 를 이스케이프 문자로 정하고 @_ 로 밑줄 자체를 찾는다. 정답은 ③번이다. ① 은 한 글자 이상인 모든 값을 고른다. ② 는 Oracle 에서 ESCAPE 를 지정하지 않으면 \\ 도 그냥 문자일 뿐이라, '\\ 다음에 아무 글자' 를 찾게 된다. ④ 처럼 와일드카드 _ 자체를 이스케이프 문자로 정하면 패턴을 의도대로 해석할 수 없다. 이스케이프 문자는 데이터에 잘 나오지 않는 문자(@, \\, # 등)로 고른다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9868,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 19,
+    "title": "이메일 형식을 검사하려고 아래 정규 표현식을 썼다. 이 패턴과 일치하지 않는 값은?",
+    "options": [
+      "hong2026@naver.com",
+      "ab_cd@google.ac.kr",
+      "abs@abs",
+      "admin34@df.co.kr"
+    ],
+    "correctIndex": 2,
+    "explanation": "\\w 는 영문자·숫자·밑줄 한 글자, + 는 앞의 것이 한 번 이상이라는 뜻이다. 패턴은 '단어 @ 단어' 뒤에 '. 단어' 묶음이 한 번 이상 와야 한다. abs@abs 는 @ 뒤에 점으로 시작하는 묶음이 하나도 없어 일치하지 않는다. 정답은 ③번이다. ① 은 .com 한 묶음이 있다. ② 는 밑줄도 \\w 에 들어가고 .ac.kr 두 묶음이 있다. ④ 는 .co.kr 두 묶음이 있다. 괄호 뒤의 + 가 묶음 전체의 반복이라는 점이 핵심이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "\\w+@\\w+(\\.\\w+)+"
+      }
+    ]
+  },
+  {
+    "id": 9869,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 20,
+    "title": "아래 SQL 의 NVL(MAX(C1), 0) + 1 과 언제나 같은 값을 돌려주는 식은? (Oracle 기준)",
+    "options": [
+      "COALESCE(MAX(C1) + 1, 1)",
+      "NULLIF(MAX(C1) + 1, NULL)",
+      "NULLIF(MAX(C1), NULL) + 1",
+      "CASE WHEN MAX(C1) = NULL THEN 1 ELSE MAX(C1) + 1 END"
+    ],
+    "correctIndex": 0,
+    "explanation": "T 가 비어 있거나 C1 이 모두 NULL 이면 MAX(C1) 은 NULL 이고, 원래 식은 NVL 로 0 을 만든 뒤 1 을 더해 1 이 된다. 값이 있으면 MAX + 1 이다. ① 은 MAX(C1) + 1 이 NULL 이면 1, 아니면 그 값이라 언제나 같다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. MAX 가 NULL 이면 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T;"
+      }
+    ]
+  },
+  {
+    "id": 9870,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 21,
+    "title": "부양가족이 한 명도 없는 직원을 조회하려 한다. 빈칸 (ㄱ), (ㄴ) 에 들어갈 내용으로 옳은 것은?",
+    "options": [
+      "(ㄱ) EXISTS, (ㄴ) A.사원번호 = B.사원번호",
+      "(ㄱ) EXISTS, (ㄴ) A.사원번호 <> B.사원번호",
+      "(ㄱ) NOT EXISTS, (ㄴ) A.사원번호 = B.사원번호",
+      "(ㄱ) NOT EXISTS, (ㄴ) A.사원번호 <> B.사원번호"
+    ],
+    "correctIndex": 2,
+    "explanation": "직원마다 '그 사원번호로 등록된 부양가족이 있는가' 를 확인해, 하나도 없을 때만 고르면 된다. 서브쿼리에서 A.사원번호 = B.사원번호 로 자기 가족을 찾고, NOT EXISTS 로 '없으면 참' 을 만든다. 정답은 ③번이다. ① 은 부양가족이 있는 직원을 고른다. ② 는 다른 직원의 가족이 한 명만 있어도 참이 되어 거의 모든 직원이 나온다. ④ 는 다른 사원번호의 가족이 하나라도 있으면 거짓이 되어, 가족 테이블에 두 명 이상의 가족이 있는 한 아무도 나오지 않는다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "테이블 구조",
+        "headers": [
+          "테이블",
+          "칼럼"
+        ],
+        "rows": [
+          [
+            "직원",
+            "사원번호(PK), 이름, 부서"
+          ],
+          [
+            "부양가족",
+            "사원번호(FK), 가족명, 관계"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT A.사원번호, A.이름\nFROM   직원 A\nWHERE  (ㄱ) (SELECT 1\n              FROM   부양가족 B\n              WHERE  (ㄴ));"
+      }
+    ]
+  },
+  {
+    "id": 9871,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 22,
+    "title": "아래 T 테이블을 조회해 [결과] 를 얻는 SQL 로 옳은 것은? (Oracle 기준)",
+    "options": [
+      "SELECT * FROM (SELECT 그룹, MONTH, AMT FROM T) PIVOT (SUM(AMT) FOR MONTH IN ('JAN' AS JAN, 'FEB' AS FEB, 'MAR' AS MAR));",
+      "SELECT * FROM T UNPIVOT (AMT FOR MONTH IN (JAN, FEB, MAR));",
+      "SELECT * FROM (SELECT 그룹, AMT FROM T) UNPIVOT (AMT FOR MONTH IN (JAN, FEB, MAR));",
+      "SELECT * FROM (SELECT MONTH, AMT FROM T) PIVOT (SUM(AMT) FOR MONTH IN ('JAN' AS JAN, 'FEB' AS FEB, 'MAR' AS MAR));"
+    ],
+    "correctIndex": 0,
+    "explanation": "행으로 늘어선 MONTH 값을 칼럼(JAN, FEB, MAR)으로 돌리는 것이 PIVOT 이다. PIVOT 은 FOR 칼럼(MONTH)과 집계 대상(AMT)을 뺀 나머지 칼럼(여기서는 그룹)으로 행을 묶는다. ① 은 인라인 뷰에 그룹·MONTH·AMT 를 모두 두어 그룹별로 한 행씩 a, b 두 행이 나온다. 정답은 ①번이다. ②·③ 의 UNPIVOT 은 반대로 칼럼을 행으로 내리는 연산이고, T 에는 JAN·FEB·MAR 칼럼이 없어 실행되지 않는다. ④ 는 인라인 뷰에 그룹이 없어 묶을 기준이 사라지므로, 전체가 한 행(JAN 250, FEB 350, MAR 450)으로 합쳐진다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "그룹",
+          "MONTH",
+          "AMT"
+        ],
+        "rows": [
+          [
+            "a",
+            "JAN",
+            "100"
+          ],
+          [
+            "a",
+            "FEB",
+            "150"
+          ],
+          [
+            "a",
+            "MAR",
+            "200"
+          ],
+          [
+            "b",
+            "JAN",
+            "150"
+          ],
+          [
+            "b",
+            "FEB",
+            "200"
+          ],
+          [
+            "b",
+            "MAR",
+            "250"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "[결과]",
+        "headers": [
+          "그룹",
+          "JAN",
+          "FEB",
+          "MAR"
+        ],
+        "rows": [
+          [
+            "a",
+            "100",
+            "150",
+            "200"
+          ],
+          [
+            "b",
+            "150",
+            "200",
+            "250"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9872,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 23,
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과를 출력 순서대로 나열한 것은?",
+    "options": [
+      "100, 999",
+      "999, 100",
+      "100, 200, 999",
+      "999, 200, 100"
+    ],
+    "correctIndex": 1,
+    "explanation": "GROUP BY 로 묶으면 100 이 2건, 200 이 3건, 999 가 2건이다. HAVING COUNT(*) = 2 로 100 과 999 만 남는다. 정렬 키는 999 면 0, 아니면 ID 그대로라 999 의 키 0 이 100 의 키 100 보다 작다. 그래서 999, 100 순이다. 정답은 ②번이다. ① 은 CASE 식을 무시하고 ID 로 정렬했다. ③·④ 는 3건인 200 까지 넣었다. ORDER BY 에는 SELECT 에 없는 식도 쓸 수 있고, 그 식의 값으로 정렬된다. PostgreSQL 16 에서 실행한 결과도 999, 100 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "100"
+          ],
+          [
+            "100"
+          ],
+          [
+            "200"
+          ],
+          [
+            "200"
+          ],
+          [
+            "200"
+          ],
+          [
+            "999"
+          ],
+          [
+            "999"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT ID\nFROM   T\nGROUP  BY ID\nHAVING COUNT(*) = 2\nORDER  BY (CASE WHEN ID = 999 THEN 0\n                ELSE ID END);"
+      }
+    ]
+  },
+  {
+    "id": 9873,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 24,
+    "title": "아래 EMP 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "options": [
+      "8425",
+      "11425",
+      "2975",
+      "6000"
+    ],
+    "correctIndex": 0,
+    "explanation": "인라인 뷰의 위쪽은 직무별 최고 급여(MANAGER 2975, ANALYST 3000), 아래쪽은 직무별 최저 급여(MANAGER 2450, ANALYST 3000)다. UNION 은 중복을 지워 2975, 3000, 2450 세 값이 남는다. 합은 8425 다. 정답은 ①번이다. ② 11425 는 3000 을 두 번 더한 UNION ALL 의 결과다. ③ 2975 는 MANAGER 의 최고 급여 하나만 본 값이다. ④ 6000 은 ANALYST 두 사람의 급여 합이다. PostgreSQL 16 에서 실행한 결과도 8425 다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "JOB",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "MANAGER",
+            "2975"
+          ],
+          [
+            "MANAGER",
+            "2850"
+          ],
+          [
+            "MANAGER",
+            "2450"
+          ],
+          [
+            "ANALYST",
+            "3000"
+          ],
+          [
+            "ANALYST",
+            "3000"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT SUM(SAL)\nFROM  (SELECT MAX(SAL) AS SAL\n         FROM EMP GROUP BY JOB\n       UNION\n       SELECT MIN(SAL) AS SAL\n         FROM EMP GROUP BY JOB) A;"
+      }
+    ]
+  },
+  {
+    "id": 9874,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 25,
+    "title": "아래 주문·등급 테이블에 SQL 을 실행했을 때 결과의 등급을 고객ID 순서대로 나열한 것은?",
+    "options": [
+      "VVIP, VIP",
+      "VIP, GOLD",
+      "결과 없음(공집합)",
+      "VVIP, VIP, GOLD, SILVER"
+    ],
+    "correctIndex": 0,
+    "explanation": "인라인 뷰가 고객별 주문금액 합계를 먼저 구한다. 고객 1 은 1,500,000 + 600,000 = 2,100,000, 고객 2 는 450,000 + 150,000 = 600,000 이다. 이 합계를 등급의 최소~최대 구간에 BETWEEN 으로 맞추면(비등가 조인) 2,100,000 은 VVIP, 600,000 은 VIP 다. 정답은 ①번이다. ② 는 주문 한 건씩의 금액으로 등급을 매긴 것처럼 계산했다. ③ 은 합계가 구간에 들어가지 않는다고 보았다. ④ 는 조인 결과가 등급 수만큼 나온다고 착각했다. PostgreSQL 16 에서 실행한 결과도 VVIP, VIP 다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "주문",
+        "headers": [
+          "주문번호",
+          "고객ID",
+          "주문금액"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "1500000"
+          ],
+          [
+            "2",
+            "1",
+            "600000"
+          ],
+          [
+            "3",
+            "2",
+            "450000"
+          ],
+          [
+            "4",
+            "2",
+            "150000"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "등급",
+        "headers": [
+          "등급",
+          "최소금액",
+          "최대금액"
+        ],
+        "rows": [
+          [
+            "VVIP",
+            "1000001",
+            "10000000"
+          ],
+          [
+            "VIP",
+            "100001",
+            "1000000"
+          ],
+          [
+            "GOLD",
+            "10001",
+            "100000"
+          ],
+          [
+            "SILVER",
+            "0",
+            "10000"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT A.고객ID, B.등급\nFROM  (SELECT 고객ID,\n               SUM(주문금액) AS 합계\n         FROM  주문\n        GROUP  BY 고객ID) A\nJOIN   등급 B\n  ON   A.합계 BETWEEN B.최소금액\n                  AND B.최대금액\nORDER  BY A.고객ID;"
+      }
+    ]
+  },
+  {
+    "id": 9875,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 26,
+    "title": "아래 주문 테이블에 SQL 의 ㉠ 자리에 보기를 각각 넣어 실행했을 때, 결과의 행 순서가 나머지 셋과 다른 것은? (Oracle 기준)",
+    "options": [
+      "주문번호, 최고금액",
+      "주문번호, NVL(최고금액, 0)",
+      "주문번호, 최고금액 NULLS LAST",
+      "주문번호, 3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oracle 의 오름차순 정렬은 NULL 을 맨 뒤에 둔다. ① 은 주문번호 1 안에서 300, 500, NULL, 주문번호 2 안에서 700, NULL 순이다. ③ 의 NULLS LAST 는 기본값과 같아 순서가 같다. ④ 의 3 은 SELECT 목록의 세 번째 칼럼(최고금액)이라 ① 과 같다. ② 는 NULL 을 0 으로 바꿔 정렬하므로 NULL 인 행이 각 주문번호의 맨 앞으로 온다. 정답은 ②번이다. 정렬에 NVL 을 쓰면 NULL 의 위치가 바뀐다는 점, 그리고 ORDER BY 의 숫자는 칼럼 위치라는 점이 함께 나온 문제다. PostgreSQL 16 도 오름차순 기본값이 NULLS LAST 라 같은 순서가 나온다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "주문",
+        "headers": [
+          "주문번호",
+          "상품코드",
+          "최고금액"
+        ],
+        "rows": [
+          [
+            "1",
+            "P1",
+            "500"
+          ],
+          [
+            "1",
+            "P2",
+            "NULL"
+          ],
+          [
+            "1",
+            "P3",
+            "300"
+          ],
+          [
+            "2",
+            "P4",
+            "NULL"
+          ],
+          [
+            "2",
+            "P5",
+            "700"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 주문번호, 상품코드, 최고금액\nFROM   주문\nORDER  BY ㉠;"
+      }
+    ]
+  },
+  {
+    "id": 9876,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 27,
+    "title": "아래 EMP 테이블에서 급여가 가장 큰 사원 한 명의 급여를 ROWNUM 으로 구해 5000 을 얻으려 한다. 옳은 SQL 은? (ORDER BY 없이 읽으면 표의 순서대로 나온다)",
+    "options": [
+      "SELECT SUM(SAL) FROM (SELECT SAL FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 1;",
+      "SELECT SAL FROM EMP WHERE ROWNUM <= 1 ORDER BY SAL DESC;",
+      "SELECT SUM(SAL) FROM EMP WHERE ROWNUM <= 1;",
+      "SELECT SUM(SAL) FROM (SELECT SAL FROM EMP WHERE ROWNUM <= 1 ORDER BY SAL DESC);"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROWNUM 은 행을 읽는 순간 매겨지고, ORDER BY 는 그 뒤에 처리된다. 그래서 '정렬한 뒤 첫 행' 을 원하면 인라인 뷰에서 먼저 정렬하고 바깥에서 ROWNUM 으로 잘라야 한다. ① 은 급여 내림차순으로 정렬한 뒤 첫 행 5000 을 고른다. 정답은 ①번이다. ② 는 표 순서대로 첫 행(SMITH 800)을 먼저 고르고 나서 정렬해 800 이 나온다. ③ 도 첫 행 800 이다. ④ 는 인라인 뷰 안에서 이미 첫 행 800 만 남긴 뒤 정렬해 800 이다. Top-N 은 '안에서 정렬, 밖에서 ROWNUM' 으로 기억한다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "ENAME",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "7369",
+            "SMITH",
+            "800"
+          ],
+          [
+            "7839",
+            "KING",
+            "5000"
+          ],
+          [
+            "7566",
+            "JONES",
+            "2975"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9877,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 28,
+    "title": "아래 세 테이블에 [SQL 1] 과 [SQL 2] 를 실행한 결과를 차례로 나열한 것은?",
+    "options": [
+      "4, 4",
+      "4, 6",
+      "6, 4",
+      "6, 6"
+    ],
+    "correctIndex": 3,
+    "explanation": "두 SQL 모두 마지막에 TAB3 를 RIGHT OUTER JOIN 하므로, TAB3 의 1, 2, 3 세 행은 짝이 있든 없든 모두 남는다. SUM(C.COL) 은 TAB3 쪽 값만 더하니 짝 여부와 상관없이 1 + 2 + 3 = 6 이다. [SQL 1] 에서 B.COL <> 2 때문에 2 의 짝이 없어지고, [SQL 2] 에서 RIGHT JOIN 의 ON 에 B.COL <> 2 가 있어 C 2 가 짝을 잃지만, 어느 경우든 C 의 행은 지워지지 않는다. 정답은 ④번이다. ①·②·③ 은 ON 의 조건이 WHERE 처럼 행을 지운다고 보았다. 바깥 조인의 ON 조건은 짝을 고르는 데만 쓰이고, 기준 쪽 행을 없애지 않는다. PostgreSQL 16 에서 실행한 결과도 6, 6 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "TAB1",
+        "headers": [
+          "COL"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "TAB2",
+        "headers": [
+          "COL"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "TAB3",
+        "headers": [
+          "COL"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "-- [SQL 1]\nSELECT SUM(C.COL)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\n AND   B.COL <> 2\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL;\n-- [SQL 2]\nSELECT SUM(C.COL)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL\n AND   B.COL <> 2;"
+      }
+    ]
+  },
+  {
+    "id": 9878,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 29,
+    "title": "아래 성적 테이블에 SQL 을 실행한 결과가 [결과] 와 같을 때, (가) 에 들어갈 함수로 옳은 것은?",
+    "options": [
+      "RANK()",
+      "DENSE_RANK()",
+      "ROW_NUMBER()",
+      "ROWNUM"
+    ],
+    "correctIndex": 1,
+    "explanation": "[결과] 를 보면 95점 두 명이 같은 1위이고, 다음 90점이 3위가 아니라 2위다. 같은 값에 같은 순위를 주면서 다음 순위를 건너뛰지 않는 함수가 DENSE_RANK 다. 정답은 ②번이다. ① RANK 는 1, 1, 3, 4, 4, 6 처럼 동점자 수만큼 건너뛴다. ③ ROW_NUMBER 는 동점이어도 1~6 을 하나씩 매긴다. ④ ROWNUM 은 윈도우 함수가 아니라 OVER 절과 함께 쓸 수 없다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "성적",
+        "headers": [
+          "이름",
+          "점수"
+        ],
+        "rows": [
+          [
+            "이순신",
+            "95"
+          ],
+          [
+            "신사임당",
+            "95"
+          ],
+          [
+            "강감찬",
+            "90"
+          ],
+          [
+            "유관순",
+            "85"
+          ],
+          [
+            "장영실",
+            "85"
+          ],
+          [
+            "김유신",
+            "80"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 이름, 점수,\n       (가) OVER (\n         ORDER BY 점수 DESC) AS 순위\nFROM   성적;"
+      },
+      {
+        "type": "table",
+        "caption": "[결과]",
+        "headers": [
+          "이름",
+          "점수",
+          "순위"
+        ],
+        "rows": [
+          [
+            "이순신",
+            "95",
+            "1"
+          ],
+          [
+            "신사임당",
+            "95",
+            "1"
+          ],
+          [
+            "강감찬",
+            "90",
+            "2"
+          ],
+          [
+            "유관순",
+            "85",
+            "3"
+          ],
+          [
+            "장영실",
+            "85",
+            "3"
+          ],
+          [
+            "김유신",
+            "80",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9879,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 30,
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "options": [
+      "NULL",
+      "1",
+      "6",
+      "14"
+    ],
+    "correctIndex": 2,
+    "explanation": "COALESCE 는 인수 중 처음으로 NULL 이 아닌 값을 돌려준다. 첫 행은 COL1 = 1, 둘째 행은 COL1 이 NULL 이라 COL2 = 2, 셋째 행은 COL1·COL2 가 NULL 이라 COL3 = 3 이다. 합은 1 + 2 + 3 = 6 이다. 정답은 ③번이다. ① 은 NULL 이 섞이면 합도 NULL 이 된다고 보았다. ② 는 COL1 만 더했다. ④ 14 는 NULL 을 빼고 모든 칸을 더한 값(1 + 2 + 3 + 2 + 3 + 3)이다. PostgreSQL 16 에서 실행한 결과도 6 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "COL1",
+          "COL2",
+          "COL3"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "NULL",
+            "2",
+            "3"
+          ],
+          [
+            "NULL",
+            "NULL",
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT SUM(COALESCE(COL1, COL2,\n                    COL3))\nFROM   T;"
+      }
+    ]
+  },
+  {
+    "id": 9880,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 31,
+    "title": "아래 두 테이블을 조인해 회원번호별 CNT, TOT 를 구하는 SQL 에 대한 설명으로 옳은 것은?",
+    "options": [
+      "회원번호 1003 의 CNT 는 2 다.",
+      "회원번호 1005 의 TOT 는 10 이다.",
+      "(ㄱ) 조건을 지우면 결과는 25 행이다.",
+      "(ㄱ) 을 B.TYPEB BETWEEN A.COL1 AND A.COL2 로 바꿔도 결과가 같다."
+    ],
+    "correctIndex": 1,
+    "explanation": "CASE 식은 COL1 과 COL2 중 작은 값을 고른다. 회원별로 1001 은 1, 1002 는 1, 1003 은 3, 1004 는 2, 1005 는 4 다. 그 값 이하인 TYPEB 와 짝을 지으므로 1005 는 1~4 의 4행, TOT = 1 + 2 + 3 + 4 = 10 이다. 정답은 ②번이다. ① 1003 은 1~3 의 3행이라 CNT 가 3 이다. ③ (ㄱ) 을 지우면 조인은 25 행이 되지만, GROUP BY 회원번호로 묶여 결과는 5행이다. ④ BETWEEN COL1 AND COL2 는 COL1 이 COL2 보다 큰 1003·1004 에서 범위가 거꾸로라 0행이 되고, 1002 는 1~2 의 2행이 되어 결과가 달라진다. PostgreSQL 16 에서 실행하면 1005 는 CNT 4, TOT 10 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "A 테이블",
+        "headers": [
+          "회원번호",
+          "COL1",
+          "COL2"
+        ],
+        "rows": [
+          [
+            "1001",
+            "1",
+            "1"
+          ],
+          [
+            "1002",
+            "1",
+            "2"
+          ],
+          [
+            "1003",
+            "4",
+            "3"
+          ],
+          [
+            "1004",
+            "3",
+            "2"
+          ],
+          [
+            "1005",
+            "4",
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B 테이블",
+        "headers": [
+          "TYPEB"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT A.회원번호,\n       COUNT(*)     AS CNT,\n       SUM(B.TYPEB) AS TOT\nFROM   A, B\nWHERE  CASE WHEN A.COL1 > A.COL2\n            THEN A.COL2\n            ELSE A.COL1 END\n       >= B.TYPEB          -- (ㄱ)\nGROUP  BY A.회원번호;"
+      }
+    ]
+  },
+  {
+    "id": 9881,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 32,
+    "title": "A, B 의 ID 가 각 테이블의 기본키일 때 아래 SQL 과 결과가 같은 것은? (Oracle 기준)",
+    "options": [
+      "SELECT ID FROM A MINUS SELECT ID FROM B;",
+      "SELECT ID FROM A INTERSECT SELECT ID FROM B;",
+      "SELECT ID FROM A UNION SELECT ID FROM B;",
+      "SELECT ID FROM B MINUS SELECT ID FROM A;"
+    ],
+    "correctIndex": 0,
+    "explanation": "NOT IN 서브쿼리는 A 의 ID 중 B 에 없는 것, 즉 1, 2 를 고른다. A 에서 B 를 빼는 MINUS 도 1, 2 다. 정답은 ①번이다. ② INTERSECT 는 양쪽에 다 있는 3, 4 다. ③ UNION 은 1~5 전부다. ④ 는 B 에서 A 를 빼 5 만 남는다. 두 SQL 이 같으려면 B.ID 에 NULL 이 없어야 하는데, 기본키라 NULL 이 들어갈 수 없어 늘 같다(서브쿼리에 NULL 이 있으면 NOT IN 은 아무 행도 돌려주지 않는다). PostgreSQL 16 에서는 MINUS 대신 EXCEPT 로 실행해 1, 2 를 확인했다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "A 테이블",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B 테이블",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "3"
+          ],
+          [
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT A.ID\nFROM   A\nWHERE  A.ID NOT IN (SELECT B.ID\n                     FROM   B);"
+      }
+    ]
+  },
+  {
+    "id": 9882,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 33,
+    "title": "DELETE 와 TRUNCATE 에 대한 설명으로 가장 적절하지 않은 것은? (Oracle 기준)",
+    "options": [
+      "DELETE 는 WHERE 절로 일부 행만 지울 수 있다.",
+      "TRUNCATE 는 실행한 뒤 ROLLBACK 으로 되돌릴 수 없다.",
+      "TRUNCATE 가 DELETE 보다 시스템 부하가 더 크다.",
+      "TRUNCATE 는 DDL 이고, DELETE 는 DML 이다."
+    ],
+    "correctIndex": 2,
+    "explanation": "DELETE 는 행을 하나씩 지우며 되돌리기 위한 기록(UNDO)을 남겨 느리고 부하가 크다. TRUNCATE 는 테이블의 저장 공간을 통째로 비우고 행마다 기록을 남기지 않아 훨씬 가볍다. 그래서 TRUNCATE 의 부하가 더 크다는 설명이 틀렸다. 정답은 ③번이다. ① DELETE 만 WHERE 로 일부를 지울 수 있다. ② TRUNCATE 는 DDL 이라 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다. ④ 분류도 맞다. 구조까지 없애는 것은 DROP 이고, TRUNCATE 는 구조를 남긴다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9883,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 34,
+    "title": "아래 성적 테이블에 SQL 을 실행했을 때 결과를 출력 순서대로 나열한 것은?",
+    "options": [
+      "B, A, A, S",
+      "A, A, A, S",
+      "A, A, S, A",
+      "S, A, A, S"
+    ],
+    "correctIndex": 1,
+    "explanation": "점수 순으로 정렬하면 50, 150, 300, 450 이다. CASE 는 위에서부터 처음 맞는 WHEN 하나만 쓴다. 50 은 첫 조건 300 이하에 먼저 걸려 A 가 되고, 두 번째 조건(100 이하)까지 내려가지 않는다. 150·300 도 A, 450 은 어느 조건에도 맞지 않아 S 다. 정답은 ②번이다. ① 은 50 이 B 로 간다고 보았는데, 그러려면 100 이하 조건이 먼저 와야 한다. ③ 은 정렬 기준을 학번으로 보았다. ④ 는 ELSE 를 잘못 적용했다. 범위가 겹치는 조건은 좁은 범위부터 적어야 의도대로 나뉜다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "성적",
+        "headers": [
+          "학번",
+          "점수"
+        ],
+        "rows": [
+          [
+            "1",
+            "300"
+          ],
+          [
+            "2",
+            "50"
+          ],
+          [
+            "3",
+            "450"
+          ],
+          [
+            "4",
+            "150"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT CASE WHEN 점수 <= 300 THEN 'A'\n            WHEN 점수 <= 100 THEN 'B'\n            ELSE 'S' END AS 등급\nFROM   성적\nORDER  BY 점수;"
+      }
+    ]
+  },
+  {
+    "id": 9884,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 35,
+    "title": "아래 EMP 테이블에서 실행할 때 오류가 나는 SQL 은?",
+    "options": [
+      "SELECT EMP_NAME FROM EMP WHERE SAL > (SELECT SAL FROM EMP WHERE EMP_ID = 1170);",
+      "SELECT EMP_NAME FROM EMP WHERE SAL > (SELECT AVG(SAL) FROM EMP);",
+      "SELECT EMP_NAME FROM EMP WHERE SAL > ALL (SELECT SAL FROM EMP WHERE DEPT_ID = 10);",
+      "SELECT EMP_NAME FROM EMP WHERE SAL > (SELECT SAL FROM EMP WHERE DEPT_ID = 10);"
+    ],
+    "correctIndex": 3,
+    "explanation": "> 처럼 단일 행 비교 연산자 뒤의 서브쿼리는 한 행만 돌려줘야 한다. ④ 의 서브쿼리는 10번 부서의 3000, 2500 두 행을 돌려줘 ORA-01427(단일 행 서브쿼리가 둘 이상의 행을 반환) 오류가 난다. 정답은 ④번이다. ① 은 기본키로 한 사람을 찾아 한 행이다. ② 는 집계 함수라 늘 한 행이다. ③ 은 여러 행이 나와도 되는 ALL 을 써서, 3000 과 2500 보다 모두 큰 최유진이 나온다. 여러 행이 나올 수 있으면 IN, ANY, ALL 같은 다중 행 연산자를 쓴다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP (기본키: EMP_ID)",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "DEPT_ID",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "1150",
+            "김민수",
+            "10",
+            "3000"
+          ],
+          [
+            "1160",
+            "이서연",
+            "10",
+            "2500"
+          ],
+          [
+            "1170",
+            "박지훈",
+            "20",
+            "2800"
+          ],
+          [
+            "1180",
+            "최유진",
+            "20",
+            "3500"
+          ],
+          [
+            "1190",
+            "정하늘",
+            "30",
+            "2000"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9885,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 36,
+    "title": "아래 학생 테이블에서 성적이 높은 순서로 [결과] 와 같이 순위를 구하려 한다. 빈칸 (ㄱ), (ㄴ) 에 알맞은 것은?",
+    "options": [
+      "(ㄱ) COUNT(*) - 1, (ㄴ) T1.성적 > T2.성적",
+      "(ㄱ) COUNT(*) - 1, (ㄴ) T1.성적 < T2.성적",
+      "(ㄱ) COUNT(*) + 1, (ㄴ) T1.성적 > T2.성적",
+      "(ㄱ) COUNT(*) + 1, (ㄴ) T1.성적 < T2.성적"
+    ],
+    "correctIndex": 3,
+    "explanation": "[결과] 는 80점 둘이 같은 3위이고 다음 70점이 4위라, 동점이 있어도 순위를 건너뛰지 않는다(DENSE_RANK 와 같은 모양). T2 는 서로 다른 성적만 모은 집합이다. 내 성적보다 높은 서로 다른 성적이 몇 개인지 세고(T1.성적 < T2.성적) 1 을 더하면 순위가 된다. 100점은 더 높은 성적이 0개라 1위, 80점은 100·90 두 개라 3위, 70점은 세 개라 4위다. 정답은 ④번이다. ① 과 ③ 은 나보다 낮은 성적을 세어 순서가 거꾸로 된다. ② 는 1 을 빼서 0 위부터 시작한다. DISTINCT 를 빼고 원래 테이블을 세면 동점자 수만큼 건너뛰는 RANK 모양(80점 다음 70점이 5위)이 된다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "학생",
+        "headers": [
+          "이름",
+          "성적"
+        ],
+        "rows": [
+          [
+            "가",
+            "100"
+          ],
+          [
+            "나",
+            "90"
+          ],
+          [
+            "다",
+            "80"
+          ],
+          [
+            "라",
+            "80"
+          ],
+          [
+            "마",
+            "70"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT T1.이름, T1.성적,\n       (SELECT (ㄱ)\n          FROM (SELECT DISTINCT 성적\n                  FROM 학생) T2\n         WHERE (ㄴ)) AS 순위\nFROM   학생 T1\nORDER  BY 순위, T1.이름;"
+      },
+      {
+        "type": "table",
+        "caption": "[결과]",
+        "headers": [
+          "이름",
+          "성적",
+          "순위"
+        ],
+        "rows": [
+          [
+            "가",
+            "100",
+            "1"
+          ],
+          [
+            "나",
+            "90",
+            "2"
+          ],
+          [
+            "다",
+            "80",
+            "3"
+          ],
+          [
+            "라",
+            "80",
+            "3"
+          ],
+          [
+            "마",
+            "70",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9886,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 37,
+    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 의 ID 1 은 B 의 ID 1 과 맞고, 그 B 의 1 은 C 의 1 과 맞아 (1, 1, 1) 한 행이 된다. LEFT OUTER JOIN 은 행을 늘리지 않고 왼쪽 행을 남길 뿐이며, 짝이 하나뿐이라 결과는 1 행이다. 정답은 ②번이다. ① 은 조인할 짝이 없다고 보았다. ③·④ 는 조인할 때마다 행이 더해진다고 착각했다. 행이 늘어나는 것은 짝이 여러 개일 때(1:M)뿐이다. PostgreSQL 16 에서 실행한 결과도 1 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "A",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "C",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT COUNT(*)\nFROM   A\nLEFT OUTER JOIN B ON (A.ID = B.ID)\nLEFT OUTER JOIN C ON (B.ID = C.ID);"
+      }
+    ]
+  },
+  {
+    "id": 9887,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 38,
+    "title": "아래 테이블 정의에 대한 설명으로 옳지 않은 것은? (Oracle 기준)",
+    "options": [
+      "기본키 제약을 만들면 A 칼럼에 고유 인덱스가 자동으로 만들어진다.",
+      "UNIQUE 칼럼인 B 에는 NULL 이 들어갈 수 있다.",
+      "기본키인 A 에는 중복 값은 들어갈 수 있지만 NULL 은 들어갈 수 없다.",
+      "COMMISSION 에 들어갈 수 있는 값은 NULL 과 CHECK 에 적힌 세 값뿐이다."
+    ],
+    "correctIndex": 2,
+    "explanation": "기본키는 UNIQUE 와 NOT NULL 을 합친 제약이라 중복도 NULL 도 허용하지 않는다. 그래서 '중복은 된다' 는 ③ 이 틀렸다. 정답은 ③번이다. ① Oracle 은 기본키·UNIQUE 제약을 만들 때 고유 인덱스를 자동으로 만든다. ② UNIQUE 는 NULL 을 허용하고, NULL 은 여러 행에 들어가도 중복으로 보지 않는다. ④ CHECK 조건이 NULL 이면 결과가 UNKNOWN 인데, CHECK 는 FALSE 일 때만 막으므로 NULL 은 들어간다. NUMBER(3, 1) 은 12.5 를 담을 수 있다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "CREATE TABLE EMP_T (\n  A          NUMBER(4),\n  B          VARCHAR2(10) UNIQUE,\n  COMMISSION NUMBER(3, 1),\n  CONSTRAINT EMP_T_PK\n    PRIMARY KEY (A),\n  CONSTRAINT EMP_T_CK\n    CHECK (COMMISSION\n           IN (12, 12.5, 15))\n);"
+      }
+    ]
+  },
+  {
+    "id": 9888,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 39,
+    "title": "아래 EMP 테이블에서 급여가 3000 이상인 사원의 급여만 10% 올리려 한다. 옳은 SQL 을 (가)~(다) 에서 모두 고른 것은? (NAME 은 중복되지 않는다)",
+    "options": [
+      "(가)",
+      "(가), (나)",
+      "(가), (다)",
+      "(가), (나), (다)"
+    ],
+    "correctIndex": 2,
+    "explanation": "(가) 는 SAL >= 3000 인 101·102 만 1.1배로 바꾼다. (다) 는 바꿀 행을 바깥 WHERE SAL >= 3000 으로 고르고, 새 값은 같은 이름의 자기 행에서 SAL × 1.1 을 가져오므로 (가) 와 같다. (나) 의 서브쿼리는 급여가 NULL 이 아닌 모든 사원의 이름을 돌려줘 네 명 모두의 급여가 올라간다. 정답은 ③번이다. ①·④ 는 (다) 와 (나) 를 잘못 판단했다. ② 는 (나) 의 서브쿼리가 3000 이상만 고른다고 착각했다. UPDATE 에서 '어느 행을 바꿀지' 는 바깥 WHERE 가 정한다는 점이 핵심이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMP_ID",
+          "NAME",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "101",
+            "김하늘",
+            "4000"
+          ],
+          [
+            "102",
+            "이도윤",
+            "3000"
+          ],
+          [
+            "103",
+            "박서준",
+            "2500"
+          ],
+          [
+            "104",
+            "최지아",
+            "1800"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "-- (가)\nUPDATE EMP\n   SET SAL = SAL * 1.1\n WHERE SAL >= 3000;\n-- (나)\nUPDATE EMP\n   SET SAL = SAL * 1.1\n WHERE NAME IN (\n       SELECT NAME\n         FROM EMP\n        WHERE SAL IS NOT NULL);\n-- (다)\nUPDATE EMP E1\n   SET SAL = (SELECT E2.SAL * 1.1\n                FROM EMP E2\n               WHERE E1.NAME = E2.NAME)\n WHERE SAL >= 3000;"
+      }
+    ]
+  },
+  {
+    "id": 9889,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 40,
+    "title": "주문한 적이 있는 고객ID 를 한 번씩만 조회하려 한다. 결과에서 중복을 없애지 못하는 SQL 은?",
+    "options": [
+      "SELECT O.고객ID FROM 주문 O WHERE EXISTS (SELECT 1 FROM 고객 C WHERE C.고객ID = O.고객ID);",
+      "SELECT DISTINCT 고객ID FROM 주문;",
+      "SELECT 고객ID FROM 주문 GROUP BY 고객ID;",
+      "SELECT 고객ID FROM 주문 UNION SELECT 고객ID FROM 주문;"
+    ],
+    "correctIndex": 0,
+    "explanation": "① 은 주문 테이블을 바깥에서 읽고, 고객 테이블에 있는지만 EXISTS 로 확인한다. 주문 행마다 하나씩 나오므로 C1, C1, C2, C3, C3 처럼 중복이 남는다. 정답은 ①번이다. ② DISTINCT, ③ GROUP BY, ④ UNION 은 모두 중복을 지워 C1, C2, C3 이 나온다. EXISTS 로 중복 없이 고르려면 바깥을 고객 테이블로 두고 서브쿼리에서 주문을 확인해야 한다(SELECT C.고객ID FROM 고객 C WHERE EXISTS (… 주문 O …)).",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "고객",
+        "headers": [
+          "고객ID",
+          "이름"
+        ],
+        "rows": [
+          [
+            "C1",
+            "김철수"
+          ],
+          [
+            "C2",
+            "이영희"
+          ],
+          [
+            "C3",
+            "박민준"
+          ],
+          [
+            "C4",
+            "최수아"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "주문",
+        "headers": [
+          "주문번호",
+          "고객ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "C1"
+          ],
+          [
+            "2",
+            "C1"
+          ],
+          [
+            "3",
+            "C2"
+          ],
+          [
+            "4",
+            "C3"
+          ],
+          [
+            "5",
+            "C3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9890,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 41,
+    "title": "아래 두 테이블에 SQL 을 실행했을 때 결과로 옳은 것은? (Oracle 기준)",
+    "options": [
+      "오류가 발생한다.",
+      "60",
+      "90",
+      "225"
+    ],
+    "correctIndex": 0,
+    "explanation": "NATURAL JOIN 은 이름이 같은 칼럼(SAL)으로 저절로 잇는데, 그 칼럼에는 테이블 이름이나 별칭을 붙일 수 없다. T2.SAL 처럼 쓰면 ORA-25155(NATURAL 조인에 사용된 열은 식별자를 가질 수 없음) 오류가 난다. 정답은 ①번이다. 접두어 없이 SUM(SAL) 로 쓰면 T1 의 10·20·30 이 T2 의 같은 값과 맞아 10 두 번, 20 두 번, 30 한 번으로 90 이 된다(③ 은 이 경우의 값). ② 60 은 T1 만 더한 값, ④ 225 는 카티션 곱 전체를 더한 값이다. USING 절로 이을 때도 같은 규칙이 적용된다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T1",
+        "headers": [
+          "SAL"
+        ],
+        "rows": [
+          [
+            "10"
+          ],
+          [
+            "20"
+          ],
+          [
+            "30"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "T2",
+        "headers": [
+          "SAL"
+        ],
+        "rows": [
+          [
+            "10"
+          ],
+          [
+            "20"
+          ],
+          [
+            "30"
+          ],
+          [
+            "10"
+          ],
+          [
+            "20"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT SUM(T2.SAL)\nFROM   T1 NATURAL JOIN T2;"
+      }
+    ]
+  },
+  {
+    "id": 9891,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 42,
+    "title": "아래는 DEPT 별로 PARTITION BY 를 지정한 윈도우 함수로 R 열을 구한 결과다. R 열을 만든 함수로 옳은 것은?",
+    "options": [
+      "PERCENT_RANK",
+      "CUME_DIST",
+      "RATIO_TO_REPORT",
+      "NTILE(10)"
+    ],
+    "correctIndex": 2,
+    "explanation": "10번 부서의 합은 200 + 300 + 500 = 1000 이고, R 은 0.2, 0.3, 0.5 로 자기 SAL 을 부서 합으로 나눈 값이다. 20번 부서는 합 400 에 0.25, 0.75, 30번 부서는 합 1000 에 0.4, 0.6 이다. 파티션 합에 대한 비율을 돌려주는 함수는 RATIO_TO_REPORT 다. 정답은 ③번이다. ① PERCENT_RANK 는 (순위 - 1) / (행 수 - 1) 이라 각 부서 첫 행이 0 이다. ② CUME_DIST 는 자기 값 이하인 행의 비율이라 부서의 마지막 행이 1 이다. ④ NTILE(10) 은 1~10 의 정수 묶음 번호를 돌려준다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "결과",
+        "headers": [
+          "DEPT",
+          "SAL",
+          "R"
+        ],
+        "rows": [
+          [
+            "10",
+            "200",
+            "0.2"
+          ],
+          [
+            "10",
+            "300",
+            "0.3"
+          ],
+          [
+            "10",
+            "500",
+            "0.5"
+          ],
+          [
+            "20",
+            "100",
+            "0.25"
+          ],
+          [
+            "20",
+            "300",
+            "0.75"
+          ],
+          [
+            "30",
+            "400",
+            "0.4"
+          ],
+          [
+            "30",
+            "600",
+            "0.6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9892,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 43,
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 S 열의 결과(위 행부터)로 옳은 것은?",
+    "options": [
+      "16, 16, 16, 16, 6, 6",
+      "1, 4, 9, 16, 2, 6",
+      "4, 9, 15, 12, 6, 6",
+      "6, 10, 15, 12, 6, 6"
+    ],
+    "correctIndex": 2,
+    "explanation": "RANGE 는 행 개수가 아니라 정렬 값의 범위로 창을 잡는다. 2 PRECEDING AND 2 FOLLOWING 은 '지금 C2 - 2 이상, C2 + 2 이하' 인 행을 C1 안에서 더한다. A 의 1 은 -1~3 이라 1 + 3 = 4, 3 은 1~5 라 1 + 3 + 5 = 9, 5 는 3~7 이라 15, 7 은 5~9 라 5 + 7 = 12 다. B 의 2 는 0~4 라 2 + 4 = 6, 4 도 2~6 이라 6 이다. 정답은 ③번이다. ① 은 파티션 전체 합이다. ② 는 처음부터 지금 행까지의 누적 합이다. ④ 는 ROWS 처럼 앞뒤 두 행을 더한 결과로, 값의 간격이 2 라서 RANGE 와 다르게 나온다. PostgreSQL 16 에서 실행한 결과도 4, 9, 15, 12, 6, 6 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "C1",
+          "C2"
+        ],
+        "rows": [
+          [
+            "A",
+            "1"
+          ],
+          [
+            "A",
+            "3"
+          ],
+          [
+            "A",
+            "5"
+          ],
+          [
+            "A",
+            "7"
+          ],
+          [
+            "B",
+            "2"
+          ],
+          [
+            "B",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT C1, C2,\n       SUM(C2) OVER (\n         PARTITION BY C1\n         ORDER BY C2\n         RANGE BETWEEN 2 PRECEDING\n               AND 2 FOLLOWING) AS S\nFROM   T\nORDER  BY C1, C2;"
+      }
+    ]
+  },
+  {
+    "id": 9893,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 44,
+    "title": "아래 SQL 의 결과로 옳은 것은? (Oracle 기준, YYYY-MM-DD 로 표시)",
+    "options": [
+      "1998-01-01",
+      "1998-04-31",
+      "1998-06-01",
+      "1998-05-01"
+    ],
+    "correctIndex": 2,
+    "explanation": "날짜에 ROUND(날짜, 'MONTH') 를 쓰면 일자가 16일 이상일 때 다음 달 1일로 올리고, 15일 이하이면 그달 1일로 내린다. 1998년 5월 25일은 16일 이상이라 1998-06-01 이다. 정답은 ③번이다. ① 은 연 단위('YEAR') 로 반올림한 값이다(7월 1일 전이라 연초로 내려간다). ② 는 4월에 31일이 없어 존재하지 않는 날짜다. ④ 는 TRUNC(날짜, 'MONTH') 의 결과다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT ROUND(\n         TO_DATE('25-05-1998',\n                 'DD-MM-YYYY'),\n         'MONTH')\nFROM   DUAL;"
+      }
+    ]
+  },
+  {
+    "id": 9894,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 45,
+    "title": "아래 T 테이블에 실행한 SQL 가운데 결과가 나머지 셋과 다른 것은? (Oracle 기준)",
+    "options": [
+      "SELECT SUM(COL3) FROM T START WITH COL2 IS NULL CONNECT BY PRIOR COL1 = COL2 AND COL3 <> 3;",
+      "SELECT SUM(COL3) FROM T WHERE COL3 <> 2 START WITH COL3 = 4 CONNECT BY COL1 = PRIOR COL2;",
+      "SELECT SUM(COL3) FROM T START WITH COL3 = 4 CONNECT BY COL1 = PRIOR COL2 AND COL3 <> 4;",
+      "SELECT SUM(COL3) FROM T START WITH COL3 = 4 CONNECT BY COL1 = PRIOR COL2;"
+    ],
+    "correctIndex": 1,
+    "explanation": "④ 는 D(4) 에서 시작해 부모 쪽으로 올라가며 D → B → A 를 찾아 4 + 2 + 1 = 7 이다. ③ 의 COL3 <> 4 는 연결할 행에만 걸리는데, 4 는 시작 행이라 영향이 없어 7 이다. ① 은 루트 A 에서 아래로 내려가되 COL3 = 3 인 C 는 잇지 않아 A, B, D 로 7 이다. ② 는 ④ 와 같이 D, B, A 를 전개한 뒤 WHERE 로 COL3 = 2 인 B 를 결과에서만 빼 4 + 1 = 5 다. 정답은 ②번이다. CONNECT BY 의 조건은 전개 자체를 막고, WHERE 는 전개가 끝난 뒤 행만 거른다는 차이를 묻는 문제다. PostgreSQL 16 에서 재귀 CTE 로 바꿔 실행하면 7, 5, 7, 7 이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "COL1",
+          "COL2",
+          "COL3"
+        ],
+        "rows": [
+          [
+            "A",
+            "NULL",
+            "1"
+          ],
+          [
+            "B",
+            "A",
+            "2"
+          ],
+          [
+            "C",
+            "A",
+            "3"
+          ],
+          [
+            "D",
+            "B",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9895,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 46,
+    "title": "키에 대한 설명 (가)~(다) 가운데 옳은 것을 모두 고른 것은?",
+    "options": [
+      "(가)",
+      "(나)",
+      "(가), (다)",
+      "(가), (나), (다)"
+    ],
+    "correctIndex": 2,
+    "explanation": "(가) 기본키는 행을 하나씩 구별하는 유일성과, 그 구별에 꼭 필요한 칼럼만 쓰는 최소성을 함께 가진다. (다) A, B 가 복합 기본키라면 B 가 동시에 외래키여도 기본키의 일부이므로 NULL 일 수 없다. (나) 는 값이 겹치지 않는다는 것만으로는 후보키가 되지 않는다. 최소성까지 갖춰야 하고, 겹치지 않기만 한 칼럼 조합은 슈퍼키다. 정답은 ③번이다. ①·② 는 (다) 를, ④ 는 (나) 를 잘못 판단했다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "(가) 기본키는 유일성과 최소성을 가진다.\n(나) 어떤 칼럼 조합의 값이 다른 행과 겹치지 않으면 후보키가 된다.\n(다) A, B 가 복합 기본키이고 B 가 다른 테이블을 참조하는 외래키일 때, B 는 NULL 일 수 없다."
+      }
+    ]
+  },
+  {
+    "id": 9896,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 47,
+    "title": "아래 두 테이블 A, B 에 실행한 SQL 가운데 결과 행 수가 가장 많은 것은?",
+    "options": [
+      "SELECT * FROM A UNION ALL SELECT * FROM B;",
+      "SELECT * FROM A * B;",
+      "SELECT * FROM A, B WHERE A.색상 IN ('빨강', '파랑', '노랑') AND B.크기 IN ('소', '중', '대');",
+      "SELECT * FROM A FULL OUTER JOIN B ON A.ID = B.ID;"
+    ],
+    "correctIndex": 2,
+    "explanation": "③ 은 조인 조건 없이 두 테이블을 나열해 카티션 곱이 되고, 각 테이블에서 조건에 맞는 3행끼리 짝을 지어 3 × 3 = 9 행이다. ① UNION ALL 은 4 + 4 = 8 행(칼럼 수가 같아 실행된다). ④ FULL OUTER JOIN 은 ID 1~3 이 맞는 3행에 A 에만 있는 4, B 에만 있는 5 가 더해져 5 행이다. ② 의 A * B 는 SQL 문법이 아니라 오류가 난다. 정답은 ③번이다. 조인 조건을 빠뜨리면 행이 곱으로 늘어난다는 점을 확인하는 문제다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "A",
+        "headers": [
+          "ID",
+          "색상"
+        ],
+        "rows": [
+          [
+            "1",
+            "빨강"
+          ],
+          [
+            "2",
+            "파랑"
+          ],
+          [
+            "3",
+            "노랑"
+          ],
+          [
+            "4",
+            "초록"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B",
+        "headers": [
+          "ID",
+          "크기"
+        ],
+        "rows": [
+          [
+            "1",
+            "소"
+          ],
+          [
+            "2",
+            "중"
+          ],
+          [
+            "3",
+            "대"
+          ],
+          [
+            "5",
+            "특대"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9897,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 48,
+    "title": "C1(NUMBER) 칼럼 하나로 된 빈 테이블 T1 에 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과로 옳은 것은?",
+    "options": [
+      "1",
+      "1.5",
+      "2",
+      "3.5"
+    ],
+    "correctIndex": 2,
+    "explanation": "1, 2 를 넣고 S1 을 만든다. 1 을 4 로 바꾸고 2 를 지우면 (4) 만 남지만, ROLLBACK TO S1 으로 S1 시점인 (1, 2) 로 돌아간다. 3 을 넣으면 (1, 2, 3) 이라 평균은 2 다. 정답은 ③번이다. ① 은 ROLLBACK TO 가 UPDATE 만 되돌린다고 보고, 지운 2 와 마지막에 넣은 3 을 놓쳐 (1) 만 남는다고 본 값이다. ② 1.5 는 3 을 넣기 전의 (1, 2) 평균이다. ④ 3.5 는 ROLLBACK TO 가 효과 없다고 보고 (4, 3) 의 평균을 낸 값이다. PostgreSQL 16 에서 한 트랜잭션으로 실행한 결과도 2 다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "INSERT INTO T1 VALUES (1);\nINSERT INTO T1 VALUES (2);\nSAVEPOINT S1;\nUPDATE T1 SET C1 = 4 WHERE C1 = 1;\nDELETE FROM T1 WHERE C1 = 2;\nROLLBACK TO S1;\nINSERT INTO T1 VALUES (3);\nSELECT AVG(C1) FROM T1;"
+      }
+    ]
+  },
+  {
+    "id": 9898,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 49,
+    "title": "계층형 질의에 대한 설명으로 옳지 않은 것은? (Oracle 기준)",
+    "options": [
+      "START WITH 는 계층 전개를 시작할 행을 지정한다.",
+      "PRIOR 는 계층을 전개하는 방향을 정한다.",
+      "NOCYCLE 은 순환 구조가 있어도 무한히 반복하지 않게 한다.",
+      "ORDER SIBLINGS BY 는 계층 구조와 상관없이 전체 결과를 정렬한다."
+    ],
+    "correctIndex": 3,
+    "explanation": "ORDER SIBLINGS BY 는 계층 모양(부모 아래 자식)을 그대로 두고, 같은 부모 아래 형제끼리만 정렬한다. 전체 결과를 계층과 상관없이 정렬하는 것은 일반 ORDER BY 다. 그래서 ④ 가 틀렸다. 정답은 ④번이다. ① START WITH 는 루트(시작 행)를 정한다. ② PRIOR 를 어느 칼럼에 붙이느냐에 따라 부모 → 자식(순방향) 또는 자식 → 부모(역방향)로 전개된다. ③ NOCYCLE 은 이미 지나온 행으로 돌아가는 순환을 만나면 거기서 멈춰 ORA-01436 오류를 막는다.",
+    "_source": "authored"
+  },
+  {
+    "id": 9899,
+    "examSetId": "round-63",
+    "examLabel": "제63회 (2026년 11월)",
+    "round": 63,
+    "subject": "2과목",
+    "number": 50,
+    "title": "아래와 같이 테이블을 만들고 한 행을 넣었다. 다음 비교 가운데 결과가 나머지 셋과 다른 것은? (Oracle 기준)",
+    "options": [
+      "A = B",
+      "A = C",
+      "B = C",
+      "B = D"
+    ],
+    "correctIndex": 0,
+    "explanation": "CHAR 는 고정 길이라 남는 자리를 공백으로 채운다. A 는 '1 '(2자), B 는 '1  '(3자)로 저장되고, VARCHAR2 인 C, D 는 '1' 그대로다. CHAR 끼리 비교할 때는 짧은 쪽에 공백을 채워 길이를 맞춘 뒤 비교하므로 A = B 는 참이다. CHAR 와 VARCHAR2 를 비교할 때는 공백을 채우지 않고 그대로 비교해, '1 ' 과 '1' 이 달라 거짓이다. A = C, B = C, B = D 는 모두 거짓이고 A = B 만 참이다. 정답은 ①번이다. 같은 '1' 을 넣어도 타입에 따라 비교 결과가 달라진다는 점이 핵심이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "CREATE TABLE T (\n  A CHAR(2),\n  B CHAR(3),\n  C VARCHAR2(2),\n  D VARCHAR2(3)\n);\nINSERT INTO T\nVALUES ('1', '1', '1', '1');"
+      }
+    ]
+  }
+];
