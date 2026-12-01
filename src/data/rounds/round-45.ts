@@ -1829,15 +1829,15 @@ export const ROUND_45: QuizQuestion[] = [
     "round": 45,
     "subject": "2과목",
     "number": 39,
-    "title": "아래 사원 테이블에 대한 SQL 의 결과로 옳은 것은?",
+    "title": "아래 사원 테이블에 SQL 을 실행했을 때 출력되는 이름으로 옳은 것은?",
     "options": [
-      "B, C, E",
-      "B, C, E, F",
-      "E",
+      "A, B, E",
+      "B, E, G",
+      "B, E, F",
       "B, E"
     ],
     "correctIndex": 3,
-    "explanation": "서브쿼리가 바깥 행의 E.부서 를 참조하는 상관 서브쿼리라, 행마다 그 사원 부서의 평균 급여와 비교한다. 영업 평균은 (300 + 500 + 400) / 3 = 400 이라 B 만 넘고, 개발 평균은 400 이라 E 만 넘는다. 인사는 F 혼자라 평균이 350 이고 '같은 값' 은 '보다 큰' 에 들지 않아 빠진다. 정답은 ④번이다. ① 은 부서 조건 없이 전체 평균(약 391.7)과 비교한 결과, ② 는 > 를 >= 로 본 결과, ③ 은 가장 높은 급여만 고른다고 본 것이다.",
+    "explanation": "서브쿼리가 바깥 행의 E.부서 를 참조하는 상관 서브쿼리라, 행마다 그 사원 부서의 평균 급여와 비교한다. AVG 는 NULL 을 빼고 평균을 낸다. 영업은 C 의 NULL 을 빼고 (300 + 500) / 2 = 400 이라 B 만 넘는다. 개발 평균도 400 이라 E 만 넘는다. 인사는 F 의 급여가 NULL 뿐이라 평균도 NULL 이고, NULL 과의 비교는 UNKNOWN 이라 빠진다. 총무는 G 혼자라 평균이 450 이고, 같은 값은 '보다 크다' 에 들지 않는다. B, E 다. 정답은 ④번이다. ① 은 영업의 NULL 을 0 으로 쳐서 평균을 약 266.7 로 낮춰 A 까지 넣었다. ② 는 > 를 >= 로 보아 G 를 넣었다(부서 조건 없이 전체 평균 410 과 비교해도 같은 답이 나온다). ③ 은 급여가 NULL 인 F 도 평균과 같아 통과한다고 착각했다. PostgreSQL 16 에서 실행한 결과도 B, E 다.",
     "_source": "authored",
     "references": [
       {
@@ -1862,7 +1862,7 @@ export const ROUND_45: QuizQuestion[] = [
           [
             "영업",
             "C",
-            "400"
+            "NULL"
           ],
           [
             "개발",
@@ -1877,7 +1877,12 @@ export const ROUND_45: QuizQuestion[] = [
           [
             "인사",
             "F",
-            "350"
+            "NULL"
+          ],
+          [
+            "총무",
+            "G",
+            "450"
           ]
         ]
       },
@@ -2502,15 +2507,15 @@ export const ROUND_45: QuizQuestion[] = [
     "round": 45,
     "subject": "2과목",
     "number": 50,
-    "title": "아래 SQL의 결과 행 수로 옳은 것은?",
+    "title": "아래 SQLD50 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 COUNT(*) 결과로 옳은 것은?",
     "options": [
-      "3",
-      "2",
-      "4",
-      "1"
+      "4, 3, 6",
+      "4, 3, 3",
+      "4, 3, 7",
+      "4, 6, 6"
     ],
     "correctIndex": 0,
-    "explanation": "'_L%'은 두 번째 문자가 L인 문자열을 의미한다. ALX(두 번째 L), CLARE(두 번째 L), BLX(두 번째 L) 세 건이 해당된다. SMITH·JOHN 은 두 번째 글자가 M·O 라 빠지므로 ② 2·③ 4·④ 1 은 맞지 않는다.",
+    "explanation": "LIKE 에서 _ 는 아무 글자 하나, % 는 0글자 이상을 뜻한다. ㉠ 은 두 번째 글자가 L 인 값이다. ALX, CL_ARE, BL%X 에 더해 첫 글자가 실제 밑줄인 _LEE 도 두 번째 글자가 L 이라 4건이다. A_LX 는 두 번째 글자가 밑줄이라 빠진다. ㉡ 은 ESCAPE '\\' 로 \\_ 를 '진짜 밑줄 문자' 로 바꿨다. 밑줄이 들어 있는 A_LX, CL_ARE, _LEE 의 3건이다. ㉢ 의 _ 는 이스케이프하지 않았으니 '아무 글자 하나' 라서, 한 글자 이상인 값은 모두 맞는다. NULL 은 LIKE 비교가 UNKNOWN 이라 빠지고 6건이다. 정답은 ①번이다. ② 는 ㉢ 의 _ 도 진짜 밑줄로 보았다. ③ 은 NULL 행도 % 에 맞는다고 착각했다. ④ 는 ㉡ 에서 ESCAPE 가 효과가 없다고 보았다. PostgreSQL 16 에서 실행한 결과도 4, 3, 6 이다.",
     "_source": "authored",
     "references": [
       {
@@ -2527,7 +2532,7 @@ export const ROUND_45: QuizQuestion[] = [
           ],
           [
             "2",
-            "JOHN"
+            "A_LX"
           ],
           [
             "3",
@@ -2535,17 +2540,25 @@ export const ROUND_45: QuizQuestion[] = [
           ],
           [
             "4",
-            "CLARE"
+            "CL_ARE"
           ],
           [
             "5",
-            "BLX"
+            "BL%X"
+          ],
+          [
+            "6",
+            "_LEE"
+          ],
+          [
+            "7",
+            "NULL"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM   SQLD50\nWHERE  V1 LIKE '_L%';"
+        "code": "-- ㉠\nSELECT COUNT(*) FROM SQLD50\nWHERE  V1 LIKE '_L%';\n-- ㉡\nSELECT COUNT(*) FROM SQLD50\nWHERE  V1 LIKE '%\\_%' ESCAPE '\\';\n-- ㉢\nSELECT COUNT(*) FROM SQLD50\nWHERE  V1 LIKE '%_%';"
       }
     ]
   }
