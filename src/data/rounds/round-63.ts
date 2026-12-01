@@ -381,16 +381,22 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 12,
-    "title": "사용자 U1 이 자기 소유의 테이블 T1(칼럼 C1)에 U1 으로 접속해 아래 SQL 을 실행할 때 오류가 나는 것은? (Oracle 기준)",
+    "title": "사용자 U1 이 자기 소유의 테이블 T1(칼럼 C1, C2)에 U1 으로 접속해 [보기] 의 SQL 을 각각 실행했다. 오류가 발생하는 것을 모두 고른 것은? (Oracle 기준)",
     "options": [
-      "SELECT C1 FROM T1 A;",
-      "SELECT T1.C1 FROM U1.T1;",
-      "SELECT T1.C1 FROM U1.T1 A;",
-      "SELECT U1.T1.C1 FROM U1.T1;"
+      "ㄷ",
+      "ㄷ, ㅁ",
+      "ㄷ, ㅁ, ㅂ",
+      "ㄱ, ㄷ, ㅁ, ㅂ"
     ],
     "correctIndex": 2,
-    "explanation": "FROM 절에서 테이블에 별칭(A)을 붙이면, 그 문장 안에서는 테이블을 별칭으로만 불러야 한다. ③ 은 별칭 A 를 붙여 놓고 SELECT 에서 T1.C1 으로 불러 ORA-00904(부적합한 식별자) 오류가 난다. 정답은 ③번이다. ① 은 별칭을 붙였지만 칼럼을 테이블 이름 없이 C1 으로만 불러 문제없다. ② 는 별칭이 없으니 T1.C1 으로 부를 수 있다. ④ 는 스키마.테이블.칼럼 으로 끝까지 적은 형태라 맞다. 별칭을 쓰면 A.C1 처럼 별칭으로 통일하는 습관을 들이면 이런 실수가 없다.",
-    "_source": "authored"
+    "explanation": "FROM 절에서 테이블에 별칭을 붙이면, 그 문장 안에서는 SELECT·WHERE 어디서든 테이블을 별칭으로만 불러야 한다. ㄷ 은 별칭 A 를 붙여 놓고 SELECT 에서 T1.C1 으로 불러 ORA-00904(부적합한 식별자) 오류가 난다. ㅁ 도 같은 이유로 WHERE 의 T1.C2 에서 오류가 난다. ㅂ 은 Oracle 이 테이블 별칭 앞에 AS 를 허용하지 않아 ORA-00933(SQL 명령어가 올바르게 종료되지 않음) 오류가 난다. 칼럼 별칭에는 AS 를 써도 된다. ㄱ 은 별칭을 붙였지만 칼럼을 테이블 이름 없이 C1 으로만 불러 문제없다. ㄴ 은 별칭이 없으니 T1.C1 으로 부를 수 있고, ㄹ 은 스키마.테이블.칼럼 으로 끝까지 적은 형태라 맞다. 오류가 나는 것은 ㄷ, ㅁ, ㅂ 이다. 정답은 ③번이다. ① 과 ② 는 WHERE 의 테이블 이름과 AS 별칭을 놓쳤다. ④ 는 별칭을 붙이면 칼럼도 꼭 별칭으로 불러야 한다고 보아 ㄱ 까지 넣었다. 별칭을 쓰면 A.C1 처럼 별칭으로 통일하는 습관을 들이면 이런 실수가 없다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "ㄱ. SELECT C1 FROM T1 A;\n\nㄴ. SELECT T1.C1 FROM U1.T1;\n\nㄷ. SELECT T1.C1 FROM U1.T1 A;\n\nㄹ. SELECT U1.T1.C1 FROM U1.T1;\n\nㅁ. SELECT A.C1 FROM T1 A\n     WHERE T1.C2 = 1;\n\nㅂ. SELECT A.C1 FROM T1 AS A;"
+      }
+    ]
   },
   {
     "id": 9862,
