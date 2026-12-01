@@ -45,3 +45,8 @@
 - 17번: 발문을 '바꿔 써도 결과가 달라지지 않는 WHERE 절' 로 다듬고 예시 테이블 T 를 더함. PostgreSQL 16 → 원래 SQL·④ 는 ID 1, 2, ① 1·2·4·5, ② 전부, ③ 1·2·3.
 - 18번: 예시 테이블 T(CLK_98, BL_22, AB12, X%5, K\Q7, MN_) 를 주고 보기를 전체 SELECT 문으로. 오답이 실제로 다른 행을 내게 % · \ 가 든 값을 넣음. Oracle 은 기본 이스케이프가 없으므로 PostgreSQL 16 에서 ESCAPE '' 로 맞춰 실행 → ① 6행, ② K\Q7, ③ CLK_98·BL_22·MN_(정답), ④ 0행(_% 가 '진짜 %' 가 되어 끝이 % 인 값만 찾음).
 - 20번: 표 없이도 풀리는 개념 문항이지만, C1 에 값이 있는 T1 과 전부 NULL 인 T2 를 주어 '언제나 같은 값' 을 눈으로 확인하게 함. PostgreSQL 16 → T1 은 다섯 식 모두 8, T2 는 원래 식·① 만 1.
+- 33번: DELETE·TRUNCATE 개념 고르기 → 5행 T 에 DELETE·ROLLBACK·DELETE·TRUNCATE·ROLLBACK 을 차례로 실행한 COUNT. TRUNCATE 의 자동 COMMIT 으로 앞의 DELETE 까지 확정 → 0. PostgreSQL 16 은 TRUNCATE 앞뒤 COMMIT 으로 맞춰 0 확인.
+- 37번: 1행짜리 A·B·C → 중복·NULL 이 섞인 4행 세 테이블, 연속 LEFT JOIN 의 COUNT(*)·COUNT(C.ID). PostgreSQL 16 → 6, 4 (두 번째를 INNER 로 바꾸면 4, 4).
+- 38번: 테이블 정의 설명 고르기 → 같은 정의에 INSERT 가~마 를 실행해 들어가는 것 고르기(UNIQUE 중복·PK NULL·CHECK 밖 값·UNIQUE NULL). PostgreSQL 16 → 가·라 만 성공.
+- 44번: ROUND(날짜, 'MONTH') 하나 → ROUND MONTH·TRUNC MONTH·ROUND YEAR·LAST_DAY 네 식. PostgreSQL 16 → 98-06-01, 98-05-01, 98-01-01, 98-05-31.
+- 49번: 계층형 질의 설명 고르기 → EMP 계층에 ORDER SIBLINGS BY NAME 결과 순서 고르기(전체 ORDER BY·너비 우선·형제 미정렬 함정). PostgreSQL 16 재귀 CTE → KING, ADAMS, CLARK, BLAKE, ALLEN, WARD.

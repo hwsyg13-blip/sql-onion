@@ -1511,16 +1511,22 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 33,
-    "title": "Oracle 의 일반 테이블에서 DELETE 와 TRUNCATE 를 설명한 내용 중 옳지 않은 것은?",
+    "title": "ID 가 1~5 인 5 행이 COMMIT 되어 있는 T 테이블에 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과로 옳은 것은? (Oracle 기준)",
     "options": [
-      "DELETE 는 WHERE 절로 일부 행만 지울 수 있다.",
-      "TRUNCATE 는 실행한 뒤 ROLLBACK 으로 되돌릴 수 없다.",
-      "TRUNCATE 가 DELETE 보다 시스템 부하가 더 크다.",
-      "TRUNCATE 는 DDL 이고, DELETE 는 DML 이다."
+      "5",
+      "4",
+      "3",
+      "0"
     ],
-    "correctIndex": 2,
-    "explanation": "DELETE 는 행을 하나씩 지우며 되돌리기 위한 기록(UNDO)을 남겨 느리고 부하가 크다. TRUNCATE 는 테이블의 저장 공간을 통째로 비우고 행마다 기록을 남기지 않아 훨씬 가볍다. 그래서 TRUNCATE 의 부하가 더 크다는 설명이 틀렸다. 정답은 ③번이다. ① DELETE 만 WHERE 로 일부를 지울 수 있다. ② TRUNCATE 는 DDL 이라 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다. ④ 분류도 맞다. 구조까지 없애는 것은 DROP 이고, TRUNCATE 는 구조를 남긴다.",
-    "_source": "authored"
+    "correctIndex": 3,
+    "explanation": "DELETE 는 DML 이라 COMMIT 전이면 ROLLBACK 으로 되돌릴 수 있고, TRUNCATE 는 DDL 이라 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다. 첫 DELETE 로 1·2 가 지워졌다가 ROLLBACK 으로 다시 5 행이 된다. 두 번째 DELETE 로 5 가 지워져 4 행이 된 상태에서 TRUNCATE 를 실행하면, 그 앞의 DELETE 까지 자동으로 COMMIT 되고 테이블이 비워진다. 마지막 ROLLBACK 은 되돌릴 것이 없어 0 이다. 정답은 ④번이다. ① 은 TRUNCATE 도 ROLLBACK 으로 처음 상태까지 되돌린다고 보았다. ② 는 TRUNCATE 만 되돌아가고 앞의 DELETE 는 남는다고 보았다. ③ 은 첫 DELETE 의 ROLLBACK 을 놓쳤다. TRUNCATE 는 행을 하나씩 지우며 기록을 남기는 DELETE 보다 훨씬 가볍지만, 대신 되돌릴 수 없다. PostgreSQL 은 TRUNCATE 도 트랜잭션 안에서 되돌릴 수 있어서, TRUNCATE 앞뒤에 COMMIT 을 넣어 Oracle 과 같게 맞춰 실행했고 0 이 나왔다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "DELETE FROM T WHERE ID <= 2;\nROLLBACK;\nDELETE FROM T WHERE ID = 5;\nTRUNCATE TABLE T;\nROLLBACK;\nSELECT COUNT(*) FROM T;"
+      }
+    ]
   },
   {
     "id": 9883,
@@ -1731,15 +1737,15 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 37,
-    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과(A, B)로 옳은 것은?",
     "options": [
-      "0",
-      "1",
-      "2",
-      "3"
+      "4, 4",
+      "6, 4",
+      "6, 6",
+      "4, 2"
     ],
     "correctIndex": 1,
-    "explanation": "A 의 ID 1 은 B 의 ID 1 과 맞고, 그 B 의 1 은 C 의 1 과 맞아 (1, 1, 1) 한 행이 된다. LEFT OUTER JOIN 은 행을 늘리지 않고 왼쪽 행을 남길 뿐이며, 짝이 하나뿐이라 결과는 1 행이다. 정답은 ②번이다. ① 은 조인할 짝이 없다고 보았다. ③·④ 는 조인할 때마다 행이 더해진다고 착각했다. 행이 늘어나는 것은 짝이 여러 개일 때(1:M)뿐이다. PostgreSQL 16 에서 실행한 결과도 1 이다.",
+    "explanation": "조인은 위에서부터 차례로 처리한다. 먼저 A LEFT JOIN B 는 A 의 1 이 B 의 1 두 행과 맞아 두 행, 2 는 한 행, 짝이 없는 3·4 는 B 칸이 NULL 인 채 한 행씩 남아 5 행이다. 여기에 C 를 B.ID 로 LEFT JOIN 한다. B.ID 가 1 인 두 행은 C 의 1 과 하나씩 맞아 그대로 2 행, B.ID 가 2 인 행은 C 의 2 두 행과 맞아 2 행으로 늘어난다. B.ID 가 NULL 인 두 행(A 3·4)은 = 비교가 UNKNOWN 이라 짝이 없지만 LEFT JOIN 이라 C 칸이 NULL 인 채 남는다. 그래서 A = 2 + 2 + 1 + 1 = 6, C.ID 가 NULL 이 아닌 행은 4 개라 B = 4 다. 정답은 ②번이다. ① 은 LEFT JOIN 이 왼쪽 행 수(4)를 넘지 않는다고 보았다. 짝이 여러 개면 행이 늘어난다. ③ 은 COUNT(C.ID) 도 NULL 을 센다고 보았다. ④ 는 B 에 중복된 1 과 C 에 중복된 2 를 한 번씩만 센 결과다. 두 번째 조인을 INNER JOIN 으로 바꾸면 C 와 짝이 없는 행이 빠져 4, 4 가 된다. PostgreSQL 16 에서 실행한 결과도 6, 4 다.",
     "_source": "authored",
     "references": [
       {
@@ -1751,6 +1757,15 @@ export const ROUND_63: QuizQuestion[] = [
         "rows": [
           [
             "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
           ]
         ]
       },
@@ -1763,6 +1778,15 @@ export const ROUND_63: QuizQuestion[] = [
         "rows": [
           [
             "1"
+          ],
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
@@ -1775,12 +1799,21 @@ export const ROUND_63: QuizQuestion[] = [
         "rows": [
           [
             "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "2"
+          ],
+          [
+            "5"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM   A\nLEFT OUTER JOIN B ON (A.ID = B.ID)\nLEFT OUTER JOIN C ON (B.ID = C.ID);"
+        "code": "SELECT COUNT(*)    AS A,\n       COUNT(C.ID) AS B\nFROM   A\nLEFT OUTER JOIN B ON (A.ID = B.ID)\nLEFT OUTER JOIN C ON (B.ID = C.ID);"
       }
     ]
   },
@@ -1791,20 +1824,24 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 38,
-    "title": "아래 테이블 정의에 대한 설명으로 옳지 않은 것은? (Oracle 기준)",
+    "title": "아래와 같이 테이블을 만든 뒤 INSERT 문 가~마 를 차례로 하나씩 실행했다. 오류 없이 들어간 것을 모두 고른 것은? (Oracle 기준)",
     "options": [
-      "기본키 제약을 만들면 A 칼럼에 고유 인덱스가 자동으로 만들어진다.",
-      "UNIQUE 칼럼인 B 에는 NULL 이 들어갈 수 있다.",
-      "기본키인 A 에는 중복 값은 들어갈 수 있지만 NULL 은 들어갈 수 없다.",
-      "COMMISSION 에 들어갈 수 있는 값은 NULL 과 CHECK 에 적힌 세 값뿐이다."
+      "가, 나, 라",
+      "가, 라, 마",
+      "가, 라",
+      "가, 다, 라"
     ],
     "correctIndex": 2,
-    "explanation": "기본키는 UNIQUE 와 NOT NULL 을 합친 제약이라 중복도 NULL 도 허용하지 않는다. 그래서 '중복은 된다' 는 ③ 이 틀렸다. 정답은 ③번이다. ① Oracle 은 기본키·UNIQUE 제약을 만들 때 고유 인덱스를 자동으로 만든다. ② UNIQUE 는 NULL 을 허용하고, NULL 은 여러 행에 들어가도 중복으로 보지 않는다. ④ CHECK 조건이 NULL 이면 결과가 UNKNOWN 인데, CHECK 는 FALSE 일 때만 막으므로 NULL 은 들어간다. NUMBER(3, 1) 은 12.5 를 담을 수 있다.",
+    "explanation": "가 는 모든 제약을 지켜 들어간다(NUMBER(3, 1) 은 12.5 를 담을 수 있다). 나 는 B 의 'X' 가 가 와 겹쳐 UNIQUE 제약 위반이다. 다 는 기본키 A 에 NULL 을 넣으려 해 오류다. 기본키는 UNIQUE 에 NOT NULL 이 더해진 제약이다. 라 는 UNIQUE 칼럼 B 에 NULL 을 넣었는데, NULL 은 중복으로 보지 않아 허용된다. COMMISSION 의 NULL 도 CHECK 결과가 UNKNOWN 인데, CHECK 는 FALSE 일 때만 막으므로 들어간다. 마 는 COMMISSION 13 이 목록(12, 12.5, 15)에 없어 CHECK 위반이다. 들어간 것은 가, 라 다. 정답은 ③번이다. ① 은 UNIQUE 중복을, ② 는 CHECK 목록을, ④ 는 기본키의 NOT NULL 을 놓쳤다. Oracle 은 기본키·UNIQUE 제약을 만들 때 고유 인덱스를 자동으로 만든다는 점도 함께 기억해 둔다. PostgreSQL 16 에서 같은 순서로 실행하면 가·라 만 들어가고 나·다·마 는 각각 UNIQUE·NOT NULL·CHECK 위반이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
         "code": "CREATE TABLE EMP_T (\n  A          NUMBER(4),\n  B          VARCHAR2(10) UNIQUE,\n  COMMISSION NUMBER(3, 1),\n  CONSTRAINT EMP_T_PK\n    PRIMARY KEY (A),\n  CONSTRAINT EMP_T_CK\n    CHECK (COMMISSION\n           IN (12, 12.5, 15))\n);"
+      },
+      {
+        "type": "sql",
+        "code": "가. INSERT INTO EMP_T\n    VALUES (1, 'X', 12.5);\n나. INSERT INTO EMP_T\n    VALUES (2, 'X', 15);\n다. INSERT INTO EMP_T\n    VALUES (NULL, 'Y', 12);\n라. INSERT INTO EMP_T\n    VALUES (3, NULL, NULL);\n마. INSERT INTO EMP_T\n    VALUES (4, NULL, 13);"
       }
     ]
   },
@@ -2136,20 +2173,20 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 44,
-    "title": "아래 SQL 의 결과로 옳은 것은? (Oracle 기준, YYYY-MM-DD 로 표시)",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준, YY-MM-DD 로 표시)",
     "options": [
-      "1998-01-01",
-      "1998-04-31",
-      "1998-06-01",
-      "1998-05-01"
+      "98-05-01, 98-05-01, 98-01-01, 98-05-31",
+      "98-06-01, 98-05-01, 99-01-01, 98-05-31",
+      "98-06-01, 98-06-01, 98-01-01, 98-05-31",
+      "98-06-01, 98-05-01, 98-01-01, 98-05-31"
     ],
-    "correctIndex": 2,
-    "explanation": "날짜에 ROUND(날짜, 'MONTH') 를 쓰면 일자가 16일 이상일 때 다음 달 1일로 올리고, 15일 이하이면 그달 1일로 내린다. 1998년 5월 25일은 16일 이상이라 1998-06-01 이다. 정답은 ③번이다. ① 은 연 단위('YEAR') 로 반올림한 값이다(7월 1일 전이라 연초로 내려간다). ② 는 4월에 31일이 없어 존재하지 않는 날짜다. ④ 는 TRUNC(날짜, 'MONTH') 의 결과다.",
+    "correctIndex": 3,
+    "explanation": "날짜를 기준 단위로 ROUND 하면 그 단위의 가운데를 넘었는지로 올림·내림을 정하고, TRUNC 는 언제나 그 단위의 처음으로 내린다. A 의 ROUND(…, 'MONTH') 는 16일부터 다음 달 1일로 올린다. 25일이라 1998-06-01 이다. B 의 TRUNC(…, 'MONTH') 는 그달 1일인 1998-05-01 이다. C 의 ROUND(…, 'YEAR') 는 7월 1일부터 다음 해로 올린다. 5월이라 내려서 1998-01-01 이다. D 의 LAST_DAY 는 그달의 마지막 날 1998-05-31 이다. 정답은 ④번이다. ① 은 ROUND(…, 'MONTH') 를 TRUNC 처럼 내렸다. ② 는 ROUND(…, 'YEAR') 가 반년 기준이라는 점을 놓치고 올렸다. ③ 은 TRUNC(…, 'MONTH') 까지 올렸다. PostgreSQL 16 에서 같은 날짜로 날짜 함수를 계산한 결과도 1998-06-01, 1998-05-01, 1998-01-01, 1998-05-31 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT ROUND(\n         TO_DATE('25-05-1998',\n                 'DD-MM-YYYY'),\n         'MONTH')\nFROM   DUAL;"
+        "code": "SELECT ROUND(D, 'MONTH') AS A,\n       TRUNC(D, 'MONTH') AS B,\n       ROUND(D, 'YEAR')  AS C,\n       LAST_DAY(D)       AS D\nFROM  (SELECT TO_DATE(\n                '25-05-1998',\n                'DD-MM-YYYY') AS D\n         FROM DUAL);"
       }
     ]
   },
@@ -2336,16 +2373,63 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 49,
-    "title": "계층형 질의에 대한 설명으로 옳지 않은 것은? (Oracle 기준)",
+    "title": "아래 EMP 테이블에 SQL 을 실행했을 때 출력되는 NAME 의 순서로 옳은 것은? (Oracle 기준)",
     "options": [
-      "START WITH 는 계층 전개를 시작할 행을 지정한다.",
-      "PRIOR 는 계층을 전개하는 방향을 정한다.",
-      "NOCYCLE 은 순환 구조가 있어도 무한히 반복하지 않게 한다.",
-      "ORDER SIBLINGS BY 는 계층 구조와 상관없이 전체 결과를 정렬한다."
+      "ADAMS, ALLEN, BLAKE, CLARK, KING, WARD",
+      "KING, ADAMS, BLAKE, ALLEN, CLARK, WARD",
+      "KING, ADAMS, CLARK, BLAKE, ALLEN, WARD",
+      "KING, BLAKE, ALLEN, WARD, ADAMS, CLARK"
     ],
-    "correctIndex": 3,
-    "explanation": "ORDER SIBLINGS BY 는 계층 모양(부모 아래 자식)을 그대로 두고, 같은 부모 아래 형제끼리만 정렬한다. 전체 결과를 계층과 상관없이 정렬하는 것은 일반 ORDER BY 다. 그래서 ④ 가 틀렸다. 정답은 ④번이다. ① START WITH 는 루트(시작 행)를 정한다. ② PRIOR 를 어느 칼럼에 붙이느냐에 따라 부모 → 자식(순방향) 또는 자식 → 부모(역방향)로 전개된다. ③ NOCYCLE 은 이미 지나온 행으로 돌아가는 순환을 만나면 거기서 멈춰 ORA-01436 오류를 막는다.",
-    "_source": "authored"
+    "correctIndex": 2,
+    "explanation": "START WITH 는 시작 행(MGR 이 NULL 인 KING), CONNECT BY PRIOR ID = MGR 는 부모 → 자식 방향 전개다. 계층형 질의는 부모 바로 아래에 그 자식들을 차례로 펼친다(깊이 우선). ORDER SIBLINGS BY NAME 은 이 모양을 그대로 두고 같은 부모 아래 형제끼리만 이름순으로 정렬한다. KING 의 자식 ADAMS·BLAKE 중 ADAMS 가 먼저 오고, ADAMS 의 자식 CLARK 이 바로 따라온다. 다음 BLAKE 와 그 자식 ALLEN·WARD(이름순)다. KING, ADAMS, CLARK, BLAKE, ALLEN, WARD 다. 정답은 ③번이다. ① 은 일반 ORDER BY NAME 처럼 계층과 상관없이 전체를 정렬했다. ② 는 같은 단계(레벨)끼리 모아 펼쳐(너비 우선) ADAMS 의 자식보다 BLAKE 를 먼저 놓았다. ④ 는 형제를 이름순으로 정렬하지 않고 BLAKE 를 먼저 펼쳤다. PostgreSQL 16 에서 재귀 CTE 로 경로를 이름순으로 정렬해 실행한 결과도 KING, ADAMS, CLARK, BLAKE, ALLEN, WARD 다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "ID",
+          "MGR",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "NULL",
+            "KING"
+          ],
+          [
+            "2",
+            "1",
+            "BLAKE"
+          ],
+          [
+            "3",
+            "1",
+            "ADAMS"
+          ],
+          [
+            "4",
+            "2",
+            "WARD"
+          ],
+          [
+            "5",
+            "3",
+            "CLARK"
+          ],
+          [
+            "6",
+            "2",
+            "ALLEN"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT NAME\nFROM   EMP\nSTART  WITH MGR IS NULL\nCONNECT BY PRIOR ID = MGR\nORDER  SIBLINGS BY NAME;"
+      }
+    ]
   },
   {
     "id": 9899,
