@@ -47,7 +47,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "1과목",
     "number": 3,
-    "title": "업무에 처음부터 있는 데이터로, 다른 엔터티에 기대지 않고 스스로 생기며 다른 엔터티의 부모 역할을 하는 엔터티는?",
+    "title": "업무에 원래 존재하는 정보로서, 다른 엔터티로부터 주식별자를 상속받지 않고 독립적으로 생성되며 다른 엔터티의 부모 역할을 하는 엔터티로 가장 적절한 것은?",
     "options": [
       "유형 엔터티",
       "개념 엔터티",
@@ -377,10 +377,10 @@ export const ROUND_63: QuizQuestion[] = [
       "ㄱ → ㄴ → ㄷ → ㄹ",
       "ㄴ → ㄷ → ㄹ → ㄱ",
       "ㄷ → ㄱ → ㄹ → ㄴ",
-      "ㄷ → ㄴ → ㄹ → ㄱ"
+      "ㄷ → ㄹ → ㄴ → ㄱ"
     ],
     "correctIndex": 3,
-    "explanation": "WHERE 절의 연산 순서는 괄호 → 산술 연산자 → 연결 연산자(||) → 비교 연산자 → IS NULL·LIKE·IN 등 → BETWEEN → NOT → AND → OR 순이다. 보기의 네 가지만 놓고 보면 괄호, 비교 연산자, NOT, AND·OR 순이다. 정답은 ④번이다. ① 은 거꾸로 적었다. ② 는 NOT 을 괄호보다 앞에 두었다. ③ 은 AND·OR 를 비교 연산자보다 앞에 두었는데, AND·OR 는 비교 결과(TRUE·FALSE)를 이어 붙이는 연산이라 가장 나중이다.",
+    "explanation": "WHERE 절의 연산 순서는 괄호 → 산술 연산자 → 연결 연산자(||) → 비교 연산자 → IS NULL·LIKE·IN 등 → BETWEEN → NOT → AND → OR 순이다. 보기의 네 가지만 놓고 보면 괄호(ㄷ), 비교 연산자(ㄹ), NOT(ㄴ), AND·OR(ㄱ) 순이다. 정답은 ④번이다. NOT 이 비교 연산자보다 늦어서 NOT A = 1 은 NOT (A = 1) 로 계산된다. ① 은 거꾸로 적었다. ② 는 NOT 을 괄호보다 앞에 두었다. ③ 은 AND·OR 를 비교 연산자보다 앞에 두었는데, AND·OR 는 비교 결과(TRUE·FALSE)를 이어 붙이는 연산이라 가장 나중이다.",
     "_source": "authored",
     "references": [
       {
@@ -1302,7 +1302,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 33,
-    "title": "DELETE 와 TRUNCATE 에 대한 설명으로 가장 적절하지 않은 것은? (Oracle 기준)",
+    "title": "Oracle 의 일반 테이블에서 DELETE 와 TRUNCATE 를 설명한 내용 중 옳지 않은 것은?",
     "options": [
       "DELETE 는 WHERE 절로 일부 행만 지울 수 있다.",
       "TRUNCATE 는 실행한 뒤 ROLLBACK 으로 되돌릴 수 없다.",
@@ -1992,6 +1992,12 @@ export const ROUND_63: QuizQuestion[] = [
             "4"
           ]
         ]
+      },
+      {
+        "type": "image",
+        "src": "/exam-figures/r63/q45-tree.svg",
+        "alt": "계층 구조: A(1) 아래 B(2)와 C(3), B(2) 아래 D(4)",
+        "caption": "T 의 계층 구조 (COL2 가 상위 COL1)"
       }
     ]
   },
