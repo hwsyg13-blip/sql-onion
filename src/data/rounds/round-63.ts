@@ -492,20 +492,20 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 15,
-    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과(A, B, C, D, E)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "35",
-      "35.1",
-      "35.08",
-      "36"
+      "36, -35, 35.1, -35, 40",
+      "36, -36, 35.1, -36, 40",
+      "36, -36, 35.1, -35, 30",
+      "36, -36, 35.1, -35, 40"
     ],
     "correctIndex": 3,
-    "explanation": "CEIL 은 인수보다 크거나 같은 정수 중 가장 작은 값을 돌려준다. 35.08 을 올리면 36 이다. 정답은 ④번이다. ① 35 는 소수점 아래를 버리는 TRUNC(35.08) 이나 내림 FLOOR(35.08) 의 결과다. ② 35.1 은 소수 첫째 자리까지 반올림한 ROUND(35.08, 1) 의 결과다. ③ 은 값을 그대로 둔 것으로, CEIL 은 자릿수 인수 없이 늘 정수를 돌려준다. 음수에서는 CEIL(-35.08) 이 -35, FLOOR(-35.08) 이 -36 으로 방향이 바뀐다. PostgreSQL 16 에서 실행한 결과도 36 이다.",
+    "explanation": "A 의 CEIL 은 인수보다 크거나 같은 가장 작은 정수라 35.08 을 올려 36 이다. B 의 FLOOR 는 인수보다 작거나 같은 가장 큰 정수다. 음수에서는 더 작은 쪽으로 내려가 -35.08 → -36 이다. C 의 ROUND(35.08, 1) 은 소수 둘째 자리에서 반올림해 35.1 이다. D 의 TRUNC 는 부호와 상관없이 소수점 아래를 잘라 버려 -35 다(0 쪽으로 다가감). E 의 ROUND(35.08, -1) 은 자릿수가 음수라 일의 자리에서 반올림해 십의 자리로 맞추므로 40 이다. 36, -36, 35.1, -35, 40 이다. 정답은 ④번이다. ① 은 FLOOR(-35.08) 을 소수점만 버리는 것으로 보아 -35 로 적었다. ② 는 TRUNC(-35.08) 을 FLOOR 처럼 아래로 내려 -36 으로 적었다. ③ 은 ROUND(35.08, -1) 을 반올림 대신 버림으로 계산해 30 으로 적었다. 양수에서는 TRUNC 와 FLOOR 가 같지만 음수에서는 갈린다는 점이 핵심이다. PostgreSQL 16 에서 같은 식을 실행한 결과도 36, -36, 35.1, -35, 40 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT CEIL(35.08) FROM DUAL;"
+        "code": "SELECT CEIL(35.08)       AS A,\n       FLOOR(-35.08)     AS B,\n       ROUND(35.08, 1)   AS C,\n       TRUNC(-35.08)     AS D,\n       ROUND(35.08, -1)  AS E\nFROM   DUAL;"
       }
     ]
   },
@@ -516,38 +516,44 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 16,
-    "title": "아래 두 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "title": "아래 두 테이블에 SQL 을 실행했을 때 결과(A, B)로 옳은 것은?",
     "options": [
-      "6",
-      "8",
-      "12",
-      "15"
+      "12, 8",
+      "13, 13",
+      "13, 9",
+      "15, 10"
     ],
     "correctIndex": 2,
-    "explanation": "CROSS JOIN 은 T1 의 행마다 T2 의 모든 행을 붙여 5 × 3 = 15 행을 만든다. 그중 두 값이 같은 (1, 1), (2, 2), (3, 3) 세 행이 WHERE 에서 빠져 12 다. 정답은 ③번이다. ① 6 은 T1 의 1~3 만 보고, T2 에 짝이 없는 4·5 가 만드는 6 행을 빠뜨렸다. ② 8 은 카티션 곱을 덧셈(5 + 3)으로 계산했다. ④ 15 는 WHERE 를 적용하지 않은 전체 조합 수다. PostgreSQL 16 에서 실행한 결과도 12 다.",
+    "explanation": "CROSS JOIN 은 T1 의 행마다 T2 의 모든 행을 붙여 5 × 3 = 15 행을 만든 뒤 WHERE 로 거른다. C1 이 서로 다른 조합은 C1 이 같은 (1, 1), (2, 2), (3, 3) 세 조합을 뺀 12 행이다. C1 이 같은 세 조합은 OR 뒤의 C2 비교로 다시 살아날 수 있다. (1, 1) 은 C2 가 A 와 A 로 같아 남는다. (2, 2) 는 A 와 B 로 달라 빠진다. (3, 3) 은 B 와 NULL 이라 비교가 UNKNOWN 이 되어 빠진다. 그래서 A = 12 + 1 = 13 이다. B 는 그중 T2.C2 가 NULL 이 아닌 행만 센다. T2 의 C1 = 3 행(C2 가 NULL)은 T1 의 1·2·4·5 와 짝지어진 4 행이 남아 있으므로 13 - 4 = 9 다. 정답은 ③번이다. ① 은 OR 뒤 조건을 놓쳐 C1 이 다른 12 행만 셌다(B 는 그중 NULL 4 행을 뺀 8). ② 는 COUNT(T2.C2) 도 NULL 을 센다고 보았다. ④ 는 WHERE 를 적용하지 않은 전체 조합(15 행, T2.C2 가 NULL 이 아닌 10 행)이다. PostgreSQL 16 에서 실행한 결과도 13, 9 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
         "caption": "T1",
         "headers": [
-          "C1"
+          "C1",
+          "C2"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "A"
           ],
           [
-            "2"
+            "2",
+            "A"
           ],
           [
-            "3"
+            "3",
+            "B"
           ],
           [
-            "4"
+            "4",
+            "NULL"
           ],
           [
-            "5"
+            "5",
+            "B"
           ]
         ]
       },
@@ -555,23 +561,27 @@ export const ROUND_63: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "C1"
+          "C1",
+          "C2"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "A"
           ],
           [
-            "2"
+            "2",
+            "B"
           ],
           [
-            "3"
+            "3",
+            "NULL"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM   T1 CROSS JOIN T2\nWHERE  T1.C1 <> T2.C1;"
+        "code": "SELECT COUNT(*)     AS A,\n       COUNT(T2.C2) AS B\nFROM   T1 CROSS JOIN T2\nWHERE  T1.C1 <> T2.C1\n   OR  T1.C2 = T2.C2;"
       }
     ]
   },
@@ -582,7 +592,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 17,
-    "title": "아래 조건절과 언제나 같은 행을 돌려주는 조건은?",
+    "title": "아래 SQL 의 WHERE 절을 다른 조건으로 바꿔 쓰려 한다. 결과가 달라지지 않는 것은? (T 의 데이터뿐 아니라 어떤 데이터에서도 결과가 같아야 한다)",
     "options": [
       "WHERE C1 IN (1, 3) AND C2 IN (3, 4)",
       "WHERE C1 IN (1, 3) OR C2 IN (3, 4)",
@@ -590,12 +600,53 @@ export const ROUND_63: QuizQuestion[] = [
       "WHERE C1 = 1 AND (C2 = 3 OR C2 = 4)"
     ],
     "correctIndex": 3,
-    "explanation": "(C1, C2) IN ((1, 3), (1, 4)) 는 (C1 = 1 AND C2 = 3) OR (C1 = 1 AND C2 = 4) 다. C1 = 1 을 묶어 내면 C1 = 1 AND (C2 = 3 OR C2 = 4) 가 된다. 정답은 ④번이다. ① 은 (3, 3) 이나 (3, 4) 처럼 C1 이 3 인 행까지 고른다. ② 는 한쪽만 맞아도 고르므로 훨씬 넓다. ③ 을 풀면 C1 = 1 OR (C2 = 3 AND C2 = 4) 인데 뒤쪽은 늘 거짓이라 C1 = 1 이 되어 (1, 5) 같은 행까지 고른다. 여러 칼럼 IN 은 짝을 맞춰 비교한다는 점이 핵심이다.",
+    "explanation": "(C1, C2) IN ((1, 3), (1, 4)) 는 칼럼 두 개를 짝으로 비교해 (C1 = 1 AND C2 = 3) OR (C1 = 1 AND C2 = 4) 와 같다. T 에서는 ID 1, 2 가 나온다. C1 = 1 을 묶어 내면 C1 = 1 AND (C2 = 3 OR C2 = 4) 가 되므로 ④ 는 어떤 데이터에서도 결과가 같다. 정답은 ④번이다. ① 은 C1 과 C2 를 따로따로 IN 으로 비교해 (3, 3), (3, 4) 처럼 짝이 맞지 않는 ID 4, 5 까지 고른다. ② 는 둘 중 하나만 맞아도 고르므로 T 의 모든 행이 나온다. ③ 을 풀면 C1 = 1 OR (C2 = 3 AND C2 = 4) 인데 뒤쪽은 늘 거짓이라 결국 C1 = 1 이 되어 ID 3 (1, 5) 까지 고른다. 여러 칼럼 IN 은 값을 짝으로 맞춰 비교한다는 점이 핵심이다. PostgreSQL 16 에서 T 에 실행하면 원래 SQL 과 ④ 는 ID 1, 2, ① 은 1·2·4·5, ② 는 전부, ③ 은 1·2·3 이다.",
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID",
+          "C1",
+          "C2"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "1",
+            "4"
+          ],
+          [
+            "3",
+            "1",
+            "5"
+          ],
+          [
+            "4",
+            "3",
+            "3"
+          ],
+          [
+            "5",
+            "3",
+            "4"
+          ],
+          [
+            "6",
+            "2",
+            "4"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "WHERE (C1, C2) IN ((1, 3), (1, 4))"
+        "code": "SELECT ID\nFROM   T\nWHERE  (C1, C2) IN ((1, 3), (1, 4));"
       }
     ]
   },
