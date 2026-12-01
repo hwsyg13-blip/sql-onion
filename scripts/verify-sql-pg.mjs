@@ -159,6 +159,10 @@ for (const f of fs.readdirSync(DIR).filter(f => /\.json$/.test(f)).sort()) {
     const id = `${f.replace('.json', '')} ${q.subject || ''} ${q.number ?? '#' + qi}`;
     const raw = sqls[0].code || '';
     if (SKIP.test(raw) || /\(\s*\?\s*\)|\(\s{3,}\)|\[\s*\?\s*\]|_{3,}|[ㄱ-ㅎ]\s*[).]|\(\s*[ㄱ-ㅎ]\s*\)|[ⓐ-ⓩ①-④㉠-㉣]/.test(raw)) { report.skipped++; return; }
+    // Oracle 만 오류를 내는 구문: NATURAL JOIN(또는 USING)으로 잇는 칼럼에 테이블 이름·별칭을 붙이면 ORA-25155.
+    // PostgreSQL 은 허용해 값이 나오므로, 정답이 '오류' 보기인 문항은 기대한 오류로 센다.
+    if (/\bNATURAL\s+JOIN\b|\bUSING\s*\(/i.test(raw) && /\b[A-Za-z_]\w*\.[A-Za-z_]\w*/.test(raw)
+        && q.options.findIndex(o => /오류|에러|ERROR/i.test(String(o))) === q.correctIndex) { report.ran++; report.ok++; report.expectedErr = (report.expectedErr || 0) + 1; return; }
     let parts = toPg(raw).split(';').map(x => x.trim()).filter(Boolean);
     try { parts = parts.map(p => convertRownum(convertHier(p, tables))); }
     catch (e) { if (e instanceof Skip) { report.skipped++; return; } throw e; }
