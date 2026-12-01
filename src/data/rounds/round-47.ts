@@ -1092,15 +1092,15 @@ export const ROUND_47: QuizQuestion[] = [
     "round": 47,
     "subject": "2과목",
     "number": 27,
-    "title": "아래 SQL 의 결과 등급은?",
+    "title": "아래 두 테이블에 SQL 을 실행했을 때 결과(등급별 COUNT)로 옳은 것은?",
     "options": [
-      "GOLD",
-      "SILVER",
-      "BRONZE",
-      "공집합"
+      "BRONZE 2, SILVER 1, GOLD 1",
+      "BRONZE 2, SILVER 0, GOLD 1",
+      "BRONZE 2, GOLD 1",
+      "BRONZE 2, SILVER 0, GOLD 2"
     ],
     "correctIndex": 1,
-    "explanation": "인라인 뷰 B는 PLAYER 테이블에서 가장 큰 점수를 MAX_SCORE로 만들어 한 행만 반환한다. PLAYER의 SCORE 최대값은 75 이고, 이 값이 GRADE_TABLE 의 LOWER ≤ 75 ≤ UPPER 구간에 들어가는 행을 찾으면 SILVER(50~79) 구간이 매칭된다. 따라서 정답은 ②번이다. ① GOLD 는 80 이상이어야 하고, ③ BRONZE 는 최고 점수가 아니라 최저 점수 30 에 해당하는 등급이며, ④ 75 가 들어가는 구간이 있으므로 공집합이 아니다.",
+    "explanation": "등호가 아닌 BETWEEN 으로 잇는 비등가 조인이다. BETWEEN 은 양 끝을 포함한다. 30·49 는 BRONZE(0~49), 80 은 GOLD(80~100) 구간에 들어간다. 105 는 어느 구간에도 없고, SCORE 가 NULL 인 P04 는 비교가 UNKNOWN 이라 짝이 없다. 등급 쪽을 남기는 LEFT OUTER JOIN 이라 짝이 없는 SILVER 도 PLAYER 칸이 NULL 인 한 행으로 남는다. COUNT(B.PLAYER_ID) 는 NULL 을 세지 않아 SILVER 는 0 이다. BRONZE 2, SILVER 0, GOLD 1 이다. 정답은 ②번이다. ① 은 COUNT(*) 처럼 SILVER 의 NULL 행까지 센 결과다. ③ 은 짝 없는 등급이 사라지는 INNER JOIN 으로 보았다. ④ 는 GOLD 의 아래 끝만 보고 105 도 GOLD 로 세었다. PostgreSQL 16 에서 실행하면 COUNT(B.PLAYER_ID) 는 2, 0, 1, COUNT(*) 는 2, 1, 1 이다.",
     "_source": "authored",
     "references": [
       {
@@ -1143,17 +1143,25 @@ export const ROUND_47: QuizQuestion[] = [
           ],
           [
             "P02",
-            "60"
+            "49"
           ],
           [
             "P03",
-            "75"
+            "80"
+          ],
+          [
+            "P04",
+            "NULL"
+          ],
+          [
+            "P05",
+            "105"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT GRADE FROM GRADE_TABLE A,\n  (SELECT MAX(SCORE) AS MAX_SCORE\n     FROM PLAYER) B\nWHERE A.LOWER <= B.MAX_SCORE\n  AND A.UPPER >= B.MAX_SCORE;"
+        "code": "SELECT A.GRADE,\n       COUNT(B.PLAYER_ID) AS CNT\nFROM   GRADE_TABLE A\nLEFT OUTER JOIN PLAYER B\n  ON   B.SCORE BETWEEN A.LOWER\n                   AND A.UPPER\nGROUP  BY A.GRADE\nORDER  BY MIN(A.LOWER);"
       }
     ]
   },
@@ -1894,20 +1902,20 @@ export const ROUND_47: QuizQuestion[] = [
     "round": 47,
     "subject": "2과목",
     "number": 42,
-    "title": "아래 고객·주문 테이블에 대해 외래키 참조 무결성 오류가 발생하는 구문은?",
+    "title": "아래와 같이 외래키를 만든 뒤 세 문장을 차례로 실행했다(각 문장은 따로 처리되고, 오류가 난 문장만 취소된다). 주문 행 수, 고객ID 가 NULL 인 주문 수, 배송 행 수로 옳은 것은?",
     "options": [
-      "INSERT INTO 주문 (주문ID, 고객ID) VALUES (503, 'C001');",
-      "INSERT INTO 고객 VALUES ('C004', '신규'); INSERT INTO 주문 (주문ID, 고객ID) VALUES (504, 'C004');",
-      "UPDATE 주문 SET 주문일 = SYSDATE WHERE 주문ID = 501;",
-      "UPDATE 주문 SET 고객ID = 'C999' WHERE 주문ID = 501;"
+      "0, 0, 0",
+      "3, 2, 2",
+      "2, 2, 3",
+      "2, 2, 2"
     ],
     "correctIndex": 3,
-    "explanation": "외래키는 자식 테이블(주문)의 고객ID 값이 부모 테이블(고객)의 고객ID 에 반드시 있어야 한다는 제약이다. ① C001 은 고객 테이블에 있으므로 정상 입력된다. ② 새 고객 C004 를 먼저 넣은 뒤 그 ID 로 주문을 넣으므로 정상이다. ③ 은 고객ID 를 건드리지 않고 주문일만 바꿔 외래키와 관계가 없다. ④ C999 는 고객 테이블에 없는 값이라 ORA-02291(부모 키 없음) 오류가 난다.",
+    "explanation": "주문의 외래키는 ON DELETE SET NULL 이라 고객이 지워지면 그 고객의 주문은 남고 고객ID 만 NULL 이 된다. 배송의 외래키는 ON DELETE CASCADE 라 주문이 지워지면 그 주문의 배송도 함께 지워진다. 첫 문장으로 C002 가 지워지면 주문 502·503 의 고객ID 가 NULL 이 된다. 두 번째 문장으로 주문 501 이 지워지고 배송 9001 도 함께 지워진다. 세 번째 문장은 고객에 없는 C999 를 넣으려 해 참조 무결성 오류(ORA-02291)로 취소된다. 주문 502·503 의 2행, 고객ID 가 NULL 인 주문 2행, 배송 9002·9003 의 2행이 남는다. 정답은 ④번이다. ① 은 SET NULL 을 CASCADE 처럼 보아 주문과 배송이 모두 지워진다고 계산했다. ② 는 C999 입력이 성공한다고 보았다. ③ 은 주문을 지워도 배송이 남는다고 본 결과다. PostgreSQL 16 에서 같은 외래키로 실행한 결과도 2, 2, 2 이고, 세 번째 문장은 외래키 위반 오류가 난다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "고객 테이블 (PK: 고객ID)",
+        "caption": "고객 (PK 고객ID)",
         "headers": [
           "고객ID",
           "이름"
@@ -1929,24 +1937,51 @@ export const ROUND_47: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "주문 테이블 (PK: 주문ID, FK: 고객ID → 고객.고객ID)",
+        "caption": "주문 (PK 주문ID)",
         "headers": [
           "주문ID",
-          "고객ID",
-          "주문일"
+          "고객ID"
         ],
         "rows": [
           [
             "501",
-            "C001",
-            "2026-04-10"
+            "C001"
           ],
           [
             "502",
-            "C002",
-            "2026-04-12"
+            "C002"
+          ],
+          [
+            "503",
+            "C002"
           ]
         ]
+      },
+      {
+        "type": "table",
+        "caption": "배송 (PK 배송ID)",
+        "headers": [
+          "배송ID",
+          "주문ID"
+        ],
+        "rows": [
+          [
+            "9001",
+            "501"
+          ],
+          [
+            "9002",
+            "502"
+          ],
+          [
+            "9003",
+            "503"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "ALTER TABLE 주문 ADD FOREIGN KEY\n  (고객ID) REFERENCES 고객\n  ON DELETE SET NULL;\nALTER TABLE 배송 ADD FOREIGN KEY\n  (주문ID) REFERENCES 주문\n  ON DELETE CASCADE;\n\nDELETE FROM 고객\n WHERE 고객ID = 'C002';\nDELETE FROM 주문\n WHERE 주문ID = 501;\nINSERT INTO 주문\n VALUES (504, 'C999');"
       }
     ]
   },
