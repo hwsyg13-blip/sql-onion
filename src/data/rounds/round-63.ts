@@ -137,7 +137,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "1과목",
     "number": 6,
-    "title": "고객과 서비스의 M:N 관계를 해소해 표현한 ERD 로 옳은 것은? (업무 규칙: 고객 한 명은 같은 서비스를 중복해서 신청할 수 없다. 실선은 식별 관계, 점선은 비식별 관계)",
+    "title": "고객과 서비스의 M:N 관계를 해소해 표현한 ERD 로 옳은 것은? (업무 규칙: 고객 한 명은 같은 서비스를 중복해서 신청할 수 없다)",
     "options": [
       "",
       "",
@@ -150,7 +150,6 @@ export const ROUND_63: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "해소 전: 고객과 서비스의 M:N 관계",
         "mermaid": "erDiagram\n    고객 }o..o{ 서비스 : \"신청\"\n    고객 {\n        string 고객명 PK\n    }\n    서비스 {\n        string 서비스명 PK\n    }"
       }
     ],
@@ -158,29 +157,25 @@ export const ROUND_63: QuizQuestion[] = [
       [
         {
           "type": "erd",
-          "mermaid": "erDiagram\n    고객 ||..o{ 서비스계약 : \"\"\n    서비스 ||..o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 서비스계약번호 PK\n        string 고객명 FK\n        string 서비스명 FK\n    }",
-          "caption": "보기 ①"
+          "mermaid": "erDiagram\n    고객 ||..o{ 서비스계약 : \"\"\n    서비스 ||..o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 서비스계약번호 PK\n        string 고객명 FK\n        string 서비스명 FK\n    }"
         }
       ],
       [
         {
           "type": "erd",
-          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||..o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 서비스계약번호 PK\n        string 고객명 PK, FK\n        string 서비스명 FK\n    }",
-          "caption": "보기 ②"
+          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||..o{ 서비스계약 : \"\"\n    서비스계약 {\n        int 서비스계약번호 PK\n        string 고객명 PK, FK\n        string 서비스명 FK\n    }"
         }
       ],
       [
         {
           "type": "erd",
-          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        string 고객명 PK, FK\n        string 서비스명 PK, FK\n        datetime 신청일시 PK\n    }",
-          "caption": "보기 ③"
+          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        string 고객명 PK, FK\n        string 서비스명 PK, FK\n        datetime 신청일시 PK\n    }"
         }
       ],
       [
         {
           "type": "erd",
-          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        string 고객명 PK, FK\n        string 서비스명 PK, FK\n        datetime 신청일시\n    }",
-          "caption": "보기 ④"
+          "mermaid": "erDiagram\n    고객 ||--o{ 서비스계약 : \"\"\n    서비스 ||--o{ 서비스계약 : \"\"\n    서비스계약 {\n        string 고객명 PK, FK\n        string 서비스명 PK, FK\n        datetime 신청일시\n    }"
         }
       ]
     ]
@@ -228,7 +223,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "1과목",
     "number": 9,
-    "title": "주식별자가 (주문번호, 상품코드) 인 [주문상세] 테이블을 아래처럼 [주문상세] 와 [상품] 으로 나눴다. 이 분리에 해당하는 정규화 단계로 가장 적절한 것은?",
+    "title": "주식별자가 (주문번호, 상품코드) 인 첫 번째 [주문상세] 테이블을 아래 [주문상세] 와 [상품] 으로 나눴다. 이 분리에 해당하는 정규화 단계로 가장 적절한 것은?",
     "options": [
       "제1정규화",
       "제2정규화",
@@ -236,12 +231,12 @@ export const ROUND_63: QuizQuestion[] = [
       "BCNF 정규화"
     ],
     "correctIndex": 1,
-    "explanation": "분리 전 표에서 주문수량은 (주문번호, 상품코드) 둘이 다 있어야 정해지지만, 상품명과 단가는 상품코드만 알면 정해진다. 주식별자의 일부(상품코드)에만 기대는 이런 관계가 부분 함수 종속이다. 그래서 볼펜·500 이 주문마다 되풀이되고, 볼펜 값이 바뀌면 여러 행을 고쳐야 한다. 상품코드와 상품명·단가를 [상품] 으로 떼어 내면 남은 [주문상세] 의 주문수량은 주식별자 전체에 종속(완전 함수 종속)된다. 이것이 제2정규화다. 정답은 ②번이다. ① 분리 전 표도 칸마다 값이 하나씩이라 이미 제1정규형이고, 이 분리는 반복 속성과 상관없다. ③ 제3정규화는 '주문번호 → 고객번호 → 고객명' 처럼 일반 속성이 다른 일반 속성을 거쳐 종속되는(이행 종속) 경우를 떼어 낸다. 상품명은 일반 속성이 아니라 주식별자의 일부인 상품코드에 종속되어 있다. ④ BCNF 는 주식별자가 아닌 결정자가 주식별자의 일부를 정할 때 다루는 단계다. 부분 종속은 주식별자가 여러 속성으로 된 경우에만 생긴다는 점도 함께 기억해 둔다.",
+    "explanation": "첫 번째 표에서 주문수량은 (주문번호, 상품코드) 둘이 다 있어야 정해지지만, 상품명과 단가는 상품코드만 알면 정해진다. P01 이면 언제나 볼펜·500 이다. 주식별자의 일부(상품코드)에만 기대는 이런 관계가 부분 함수 종속이다. 그래서 볼펜·500 이 주문마다 되풀이되고, 볼펜 값이 바뀌면 여러 행을 고쳐야 한다. 상품코드와 상품명·단가를 [상품] 으로 떼어 내면 남은 [주문상세] 의 주문수량은 주식별자 전체에 종속(완전 함수 종속)된다. 이것이 제2정규화다. 정답은 ②번이다. ① 첫 번째 표도 칸마다 값이 하나씩이라 이미 제1정규형이고, 이 분리는 반복 속성과 상관없다. ③ 제3정규화는 '주문번호 → 고객번호 → 고객명' 처럼 일반 속성이 다른 일반 속성을 거쳐 종속되는(이행 종속) 경우를 떼어 낸다. 상품명은 일반 속성이 아니라 주식별자의 일부인 상품코드에 종속되어 있다. ④ BCNF 는 주식별자가 아닌 결정자가 주식별자의 일부를 정할 때 다루는 단계다. 부분 종속은 주식별자가 여러 속성으로 된 경우에만 생긴다는 점도 함께 기억해 둔다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "분리 전: 주문상세 (주식별자: 주문번호 + 상품코드)",
+        "caption": "주문상세",
         "headers": [
           "주문번호",
           "상품코드",
@@ -281,12 +276,8 @@ export const ROUND_63: QuizQuestion[] = [
         ]
       },
       {
-        "type": "text",
-        "content": "함수 종속\n(주문번호, 상품코드) → 주문수량\n상품코드 → 상품명, 단가"
-      },
-      {
         "type": "table",
-        "caption": "분리 후: 주문상세 (주식별자: 주문번호 + 상품코드)",
+        "caption": "주문상세",
         "headers": [
           "주문번호",
           "상품코드",
@@ -317,7 +308,7 @@ export const ROUND_63: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "분리 후: 상품 (주식별자: 상품코드)",
+        "caption": "상품",
         "headers": [
           "상품코드",
           "상품명",
@@ -477,20 +468,20 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 14,
-    "title": "아래 연산자를 먼저 계산되는 것부터 차례로 나열한 것은?",
+    "title": "아래 WHERE 절을 Oracle 이 실제로 계산하는 순서대로 괄호를 친 것은?",
     "options": [
-      "ㄱ → ㄴ → ㄷ → ㄹ",
-      "ㄴ → ㄷ → ㄹ → ㄱ",
-      "ㄷ → ㄱ → ㄹ → ㄴ",
-      "ㄷ → ㄹ → ㄴ → ㄱ"
+      "WHERE NOT (C1 = 1 OR C2 > 2) AND (C3 = 'A' OR C3 = 'B')",
+      "WHERE (NOT (C1 = 1) OR C2 > 2) AND (C3 = 'A' OR C3 = 'B')",
+      "WHERE NOT (C1 = 1 OR C2 > 2 AND (C3 = 'A' OR C3 = 'B'))",
+      "WHERE (NOT (C1 = 1)) OR (C2 > 2 AND (C3 = 'A' OR C3 = 'B'))"
     ],
     "correctIndex": 3,
-    "explanation": "WHERE 절의 연산 순서는 괄호 → 산술 연산자 → 연결 연산자(||) → 비교 연산자 → IS NULL·LIKE·IN 등 → BETWEEN → NOT → AND → OR 순이다. 보기의 네 가지만 놓고 보면 괄호(ㄷ), 비교 연산자(ㄹ), NOT(ㄴ), AND·OR(ㄱ) 순이다. 정답은 ④번이다. NOT 이 비교 연산자보다 늦어서 NOT A = 1 은 NOT (A = 1) 로 계산된다. ① 은 거꾸로 적었다. ② 는 NOT 을 괄호보다 앞에 두었다. ③ 은 AND·OR 를 비교 연산자보다 앞에 두었는데, AND·OR 는 비교 결과(TRUE·FALSE)를 이어 붙이는 연산이라 가장 나중이다.",
+    "explanation": "WHERE 절의 연산 순서는 괄호 → 비교 연산자 → NOT → AND → OR 이다. 먼저 괄호 안의 C3 = 'A' OR C3 = 'B' 가 한 덩어리가 된다. 다음으로 C1 = 1, C2 > 2 같은 비교가 계산된다. NOT 은 비교보다 늦으므로 바로 뒤의 C1 = 1 결과에만 붙는다. 그다음 AND 가 C2 > 2 와 괄호 덩어리를 묶고, 마지막에 OR 가 두 쪽을 잇는다. 그래서 (NOT (C1 = 1)) OR (C2 > 2 AND (C3 = 'A' OR C3 = 'B')) 다. 정답은 ④번이다. ① 은 OR 를 NOT 과 AND 보다 먼저 묶었다. ② 는 OR 를 AND 보다 먼저 계산했다. 예를 들어 C1 = 2, C2 = 1, C3 = 'C' 인 행은 원래 조건에서 NOT C1 = 1 이 참이라 나오지만, ② 에서는 AND 뒤쪽이 거짓이라 빠진다. ③ 은 NOT 을 가장 나중에 전체에 적용했다. NOT 은 AND·OR 보다 먼저 계산된다. PostgreSQL 16 에서 C1·C2·C3 에 NULL 을 포함한 36가지 조합을 넣어 비교하면 ④ 만 원래 조건과 모든 행의 결과가 같다(①·②·③ 은 각각 14·6·10 행이 다르다).",
     "_source": "authored",
     "references": [
       {
-        "type": "text",
-        "content": "ㄱ. AND, OR\nㄴ. NOT\nㄷ. 괄호 ( )\nㄹ. 비교 연산자 (=, >, <= 등)"
+        "type": "sql",
+        "code": "WHERE NOT C1 = 1\n   OR C2 > 2\n  AND (C3 = 'A' OR C3 = 'B')"
       }
     ]
   },
@@ -2101,8 +2092,7 @@ export const ROUND_63: QuizQuestion[] = [
       {
         "type": "image",
         "src": "/exam-figures/r63/q45-tree.svg",
-        "alt": "계층 구조: A(1) 아래 B(2)와 C(3), B(2) 아래 D(4)",
-        "caption": "T 의 계층 구조 (COL2 가 상위 COL1)"
+        "alt": "계층 구조: A(1) 아래 B(2)와 C(3), B(2) 아래 D(4)"
       }
     ]
   },
