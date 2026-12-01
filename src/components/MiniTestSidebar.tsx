@@ -15,7 +15,7 @@ import { MOCK_CHAPTERS_FOR } from '../data/miniTest/mockMapping';
 import { QUIZ_BANK } from '../data/quizBank';
 import { AI_MOCK } from '../data/rounds/ai-mock';
 import { Ic, Tag } from './Atoms';
-import { renderInlineMd, QuestionReferences } from './QuestionReferences';
+import { renderInlineMd, QuestionReferences, OptionReferences } from './QuestionReferences';
 import { BugReportModal } from './BugReportModal';
 
 // 랜덤 셔플 — Fisher-Yates
@@ -190,7 +190,10 @@ const QuizBlock = ({ kind, items, chapterLabel, chapterId, blockId }: any) => {
             <li key={i}>
               <button className="mt-mc" onClick={() => pickMc(i)}>
                 <span className="mt-mc-num">{i + 1}</span>
-                <span className="mt-mc-text">{renderInlineMd(opt)}</span>
+                <span className="mt-mc-text">
+                  {renderInlineMd(opt)}
+                  {cur.optionReferences?.[i] && <OptionReferences refs={cur.optionReferences[i]}/>}
+                </span>
               </button>
             </li>
           ))}
@@ -207,7 +210,7 @@ const QuizBlock = ({ kind, items, chapterLabel, chapterId, blockId }: any) => {
           ) : (
             <>
               <div className="mt-result-correct-info">
-                정답: <strong>{cur.correctIndex + 1}번</strong> · {renderInlineMd(cur.options[cur.correctIndex])}
+                정답: <strong>{cur.correctIndex + 1}번</strong>{String(cur.options[cur.correctIndex] ?? '').trim() ? <> · {renderInlineMd(cur.options[cur.correctIndex])}</> : null}
               </div>
               <div className="mt-result-explain">{renderInlineMd(cur.explanation)}</div>
             </>
