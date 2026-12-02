@@ -250,3 +250,11 @@
 - (12-01) 다시 만든 chk.sh 가 validate 출력에서 앞 4줄만 grep 해, 뒤 회차의 [ERROR]/[WARN] 이 안 보였다. 확인해 보니 main(#336 전)에도 ERROR 1(51-2-29: NTILE 보기 칸에 RANK 값 6·4 가 있어 오탐)·WARN 3(48-2-43·54-2-36 ROWNUM 함정, 49-2-49 표 없는 개념형)이 있었고 모두 의도된 문항이다. 이제 chk.sh 첫 줄이 ERROR·WARN 개수를 찍는다. 기준(1·3)보다 늘면 내 변경을 의심한다.
 - (12-01) sqldpass 회차 정리본은 화면 글에 SQL·표가 빠져 있고, 페이지 속 데이터(self.__next_f.push 문자열)에 마크다운으로 들어 있다. 문자열을 JSON 으로 풀어 이어 붙인 뒤 '문제 N' 블록마다 content 를 뽑으면 발문·보기·정답·해설이 나온다. 유튜브는 WebFetch 가 Header overflow 로 실패하고 yt-dlp 설치는 권한 검사에서 거부된다 — oEmbed 로 제목만 확인 가능.
 - (12-01) 새 회차 추가 시 손볼 곳: scripts/authored/round-NN.json, build-quiz-bank.mjs ROUND_DATES, build-static-pages.mjs ROUND_DATES(빠뜨리면 소개 페이지가 안 생김), round-topics.json(빠뜨리면 소개 페이지 단원 표가 빈다). round-topics.json 은 indent=1 형식이라 그대로 맞춰 써야 diff 가 작다.
+
+## 12-02 1칼럼 스윕·2차 패스에서 배운 것
+- 칼럼을 늘리면 결과가 바뀌는 문항: SELECT *·SELECT * MINUS/UNION·NATURAL JOIN·'결과 칼럼 수' 문항. SELECT 목록을 명시하거나 공통 칼럼 이름이 늘지 않게 고른다.
+- INSERT … VALUES 와 CREATE TABLE 이 함께 있는 문항은 칼럼을 늘리면 VALUES 개수와 DDL 도 같이 고쳐야 한다(58-2-43, 51-2-45).
+- 빈 테이블 표시는 한 칸짜리 '(빈 테이블)' 행이어야 검증기가 빈 테이블로 읽는다.
+- 주석 처리된 SQL(55-2-42, 58-2-12, 50-2-11)이 아직 남아 있을 수 있다. 'SQL 이 -- 로만 이루어진 문항' 검사 후보.
+- ship.sh 의 set -e 와 timeout(124) 충돌로 대기 루프에서 스크립트가 끊겼다 — 대기 명령엔 || true.
+
