@@ -332,7 +332,7 @@ export const ROUND_48: QuizQuestion[] = [
     "round": 48,
     "subject": "2과목",
     "number": 12,
-    "title": "아래 SQL 의 ㉠~㉣ 자리에 각각 해당 절을 넣었을 때, 별칭 연봉 을 써도 오류 없이 실행되는 것만 모두 고른 것은? (Oracle 19c 기준)",
+    "title": "아래 SQL ㉠~㉣ 중 별칭 연봉 을 써도 오류 없이 실행되는 것만 모두 고른 것은? (Oracle 19c 기준)",
     "options": [
       "㉠, ㉡",
       "㉡, ㉢",
@@ -345,7 +345,7 @@ export const ROUND_48: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "SELECT 부서, 급여 * 12 AS 연봉\nFROM   사원\n-- ㉠ WHERE  연봉 > 3000\n-- ㉡ ORDER BY 연봉 DESC\n-- ㉢ GROUP BY 부서, 연봉\n-- ㉣ HAVING 연봉 > 0"
+        "code": "-- ㉠\nSELECT 부서, 급여 * 12 AS 연봉\nFROM   사원\nWHERE  연봉 > 3000;\n-- ㉡\nSELECT 부서, 급여 * 12 AS 연봉\nFROM   사원\nORDER  BY 연봉 DESC;\n-- ㉢\nSELECT 부서, 급여 * 12 AS 연봉\nFROM   사원\nGROUP  BY 부서, 연봉;\n-- ㉣\nSELECT 부서, 급여 * 12 AS 연봉\nFROM   사원\nHAVING 연봉 > 0;"
       }
     ]
   },

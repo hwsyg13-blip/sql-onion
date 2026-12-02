@@ -699,7 +699,7 @@ export const ROUND_51: QuizQuestion[] = [
     "round": 51,
     "subject": "2과목",
     "number": 18,
-    "title": "아래 데이터에 대한 두 SQL 의 결과로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과로 옳은 것은?",
     "options": [
       "㉠ = 130, ㉡ = 130 (두 SQL 의 결과가 동일하다)",
       "㉠ = 30, ㉡ = 130",
@@ -748,7 +748,7 @@ export const ROUND_51: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- ㉠ SELECT SUM(A + B + C + D)\n--    FROM T;\n-- ㉡ SELECT SUM(A) + SUM(B)\n--         + SUM(C) + SUM(D)\n--    FROM T;"
+        "code": "-- ㉠\nSELECT SUM(A + B + C + D)\nFROM   T;\n-- ㉡\nSELECT SUM(A) + SUM(B)\n     + SUM(C) + SUM(D)\nFROM   T;"
       }
     ]
   },

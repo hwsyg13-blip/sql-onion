@@ -1143,7 +1143,7 @@ export const ROUND_50: QuizQuestion[] = [
     "round": 50,
     "subject": "2과목",
     "number": 27,
-    "title": "아래 SQL 의 ( ? ) 자리에 ㉠~㉣ 을 각각 넣었을 때 오류가 발생하는 것만 모두 고른 것은?",
+    "title": "아래 SQL ㉠~㉣ 중 실행하면 오류가 나는 것만 모두 고른 것은?",
     "options": [
       "㉡, ㉢",
       "㉡",
@@ -1156,7 +1156,7 @@ export const ROUND_50: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "SELECT 부서, MAX(연봉)\nFROM   EMP\n( ? );\n-- ㉠ GROUP BY 부서\n-- ㉡ HAVING MAX(연봉) > 0\n-- ㉢ ORDER BY 부서\n-- ㉣ GROUP BY 부서\n--    ORDER BY MAX(연봉) DESC"
+        "code": "-- ㉠\nSELECT 부서, MAX(연봉)\nFROM   EMP\nGROUP  BY 부서;\n-- ㉡\nSELECT 부서, MAX(연봉)\nFROM   EMP\nHAVING MAX(연봉) > 0;\n-- ㉢\nSELECT 부서, MAX(연봉)\nFROM   EMP\nORDER  BY 부서;\n-- ㉣\nSELECT 부서, MAX(연봉)\nFROM   EMP\nGROUP  BY 부서\nORDER  BY MAX(연봉) DESC;"
       }
     ]
   },

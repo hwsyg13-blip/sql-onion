@@ -1567,7 +1567,7 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 32,
-    "title": "아래 두 SELECT 중 결과가 같은 쌍은?",
+    "title": "아래 SQL ㉠~㉣ 중 결과가 같은 쌍은?",
     "options": [
       "㉠과 ㉡",
       "㉠과 ㉢",
@@ -1580,7 +1580,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- ㉠ SELECT NVL(NULL, 'X')\n-- ㉡ SELECT COALESCE(NULL, 'X')\n-- ㉢ SELECT NULLIF('X', 'X')\n-- ㉣ SELECT NVL('Y', 'X')"
+        "code": "-- ㉠\nSELECT NVL(NULL, 'X') FROM DUAL;\n-- ㉡\nSELECT COALESCE(NULL, 'X') FROM DUAL;\n-- ㉢\nSELECT NULLIF('X', 'X') FROM DUAL;\n-- ㉣\nSELECT NVL('Y', 'X') FROM DUAL;"
       }
     ]
   },

@@ -360,7 +360,7 @@ export const ROUND_45: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- ① CEIL(-22.5)\n-- ② FLOOR(-22.5)\n-- ③ ROUND(-22.5)\n-- ④ TRUNC(-23.9)"
+        "code": "-- ①\nSELECT CEIL(-22.5) FROM DUAL;\n-- ②\nSELECT FLOOR(-22.5) FROM DUAL;\n-- ③\nSELECT ROUND(-22.5) FROM DUAL;\n-- ④\nSELECT TRUNC(-23.9) FROM DUAL;"
       }
     ]
   },
