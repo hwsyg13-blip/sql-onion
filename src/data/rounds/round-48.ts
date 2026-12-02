@@ -964,21 +964,31 @@ export const ROUND_48: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "사원 테이블 (SAL)",
+        "caption": "사원",
         "headers": [
+          "EMPNO",
+          "ENAME",
           "SAL"
         ],
         "rows": [
           [
+            "7001",
+            "김",
             "2000"
           ],
           [
+            "7002",
+            "이",
             "1500"
           ],
           [
+            "7003",
+            "박",
             "1500"
           ],
           [
+            "7004",
+            "최",
             "1500"
           ]
         ]
@@ -1443,23 +1453,35 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "T",
         "headers": [
-          "C1"
+          "ID",
+          "C1",
+          "C2"
         ],
         "rows": [
           [
-            "가"
+            "1",
+            "가",
+            "10"
           ],
           [
-            "가"
+            "2",
+            "가",
+            "20"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "30"
           ],
           [
-            "나"
+            "4",
+            "나",
+            "40"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "50"
           ]
         ]
       },
@@ -1496,14 +1518,20 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "부서",
         "headers": [
-          "부서코드"
+          "부서코드",
+          "부서명",
+          "위치"
         ],
         "rows": [
           [
-            "D1"
+            "D1",
+            "영업",
+            "서울"
           ],
           [
-            "D2"
+            "D2",
+            "인사",
+            "부산"
           ]
         ]
       },
@@ -1681,26 +1709,40 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "C1"
+          "ID",
+          "C1",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "1"
+            "2",
+            "1",
+            "나"
           ],
           [
-            "2"
+            "3",
+            "2",
+            "다"
           ],
           [
-            "3"
+            "4",
+            "3",
+            "라"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "마"
           ],
           [
-            "NULL"
+            "6",
+            "NULL",
+            "바"
           ]
         ]
       },
@@ -1708,23 +1750,35 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "B",
         "headers": [
-          "C1"
+          "ID",
+          "C1",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "갑"
           ],
           [
-            "3"
+            "2",
+            "3",
+            "을"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "병"
           ],
           [
-            "4"
+            "4",
+            "4",
+            "정"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "무"
           ]
         ]
       },
@@ -1780,29 +1834,45 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "T",
         "headers": [
-          "COL"
+          "ID",
+          "COL",
+          "비고"
         ],
         "rows": [
           [
-            "A_B"
+            "1",
+            "A_B",
+            "a"
           ],
           [
-            "AXB"
+            "2",
+            "AXB",
+            "b"
           ],
           [
-            "A%B"
+            "3",
+            "A%B",
+            "c"
           ],
           [
-            "AB_"
+            "4",
+            "AB_",
+            "d"
           ],
           [
-            "_AB"
+            "5",
+            "_AB",
+            "e"
           ],
           [
-            "A__B"
+            "6",
+            "A__B",
+            "f"
           ],
           [
-            "a_b"
+            "7",
+            "a_b",
+            "g"
           ]
         ]
       },
@@ -1839,17 +1909,25 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "사원",
         "headers": [
-          "이름"
+          "이름",
+          "부서",
+          "직급"
         ],
         "rows": [
           [
-            "김"
+            "김",
+            "영업",
+            "대리"
           ],
           [
-            "이"
+            "이",
+            "인사",
+            "사원"
           ],
           [
-            "박"
+            "박",
+            "기획",
+            "과장"
           ]
         ]
       },
@@ -1857,14 +1935,20 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "과정",
         "headers": [
-          "과정명"
+          "과정명",
+          "시간",
+          "강사"
         ],
         "rows": [
           [
-            "SQL"
+            "SQL",
+            "16",
+            "정"
           ],
           [
-            "DB"
+            "DB",
+            "24",
+            "한"
           ]
         ]
       },
@@ -2182,17 +2266,25 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "부서",
         "headers": [
-          "부서코드"
+          "부서코드",
+          "부서명",
+          "위치"
         ],
         "rows": [
           [
-            "D1"
+            "D1",
+            "영업",
+            "서울"
           ],
           [
-            "D2"
+            "D2",
+            "인사",
+            "부산"
           ],
           [
-            "D3"
+            "D3",
+            "기획",
+            "대전"
           ]
         ]
       },
@@ -2315,25 +2407,39 @@ export const ROUND_48: QuizQuestion[] = [
         "type": "table",
         "caption": "TAB1 테이블",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
+            "3",
+            "다",
             "3"
           ],
           [
+            "4",
+            "라",
             "4"
           ],
           [
-            "NULL"
+            "NULL",
+            "마",
+            "5"
           ],
           [
+            "6",
+            "바",
             "6"
           ]
         ]
