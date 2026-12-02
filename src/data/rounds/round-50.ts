@@ -328,7 +328,7 @@ export const ROUND_50: QuizQuestion[] = [
     "round": 50,
     "subject": "2과목",
     "number": 11,
-    "title": "아래 STUDENT, ENROLL 테이블에 대한 ㉠~㉣ 의 결과 행 수를 차례로 나열한 것은?",
+    "title": "아래 STUDENT, ENROLL 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수를 차례로 나열한 것은?",
     "options": [
       "2, 2, 1, 1",
       "3, 1, 1, 1",
@@ -343,20 +343,30 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "STUDENT",
         "headers": [
-          "학번"
+          "학번",
+          "이름",
+          "학과"
         ],
         "rows": [
           [
-            "S1"
+            "S1",
+            "김",
+            "전산"
           ],
           [
-            "S2"
+            "S2",
+            "이",
+            "통계"
           ],
           [
-            "S3"
+            "S3",
+            "박",
+            "전산"
           ],
           [
-            "S4"
+            "S4",
+            "최",
+            "경영"
           ]
         ]
       },
@@ -398,7 +408,7 @@ export const ROUND_50: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- 공통\nSELECT S.학번\nFROM   STUDENT S JOIN ENROLL E\n       ON S.학번 = E.학번\nGROUP BY S.학번\n-- ㉠ HAVING AVG(E.학점) >= 3.0\n-- ㉡ HAVING AVG(NVL(E.학점, 0)) >= 3.0\n-- ㉢ HAVING SUM(E.학점) / COUNT(*)\n--             >= 3.0\n-- ㉣ (JOIN 을 LEFT JOIN 으로 바꾸고)\n--    HAVING COUNT(E.강좌) = 0"
+        "code": "-- ㉠\nSELECT S.학번\nFROM   STUDENT S JOIN ENROLL E\n       ON S.학번 = E.학번\nGROUP  BY S.학번\nHAVING AVG(E.학점) >= 3.0;\n-- ㉡\nSELECT S.학번\nFROM   STUDENT S JOIN ENROLL E\n       ON S.학번 = E.학번\nGROUP  BY S.학번\nHAVING AVG(NVL(E.학점, 0)) >= 3.0;\n-- ㉢\nSELECT S.학번\nFROM   STUDENT S JOIN ENROLL E\n       ON S.학번 = E.학번\nGROUP  BY S.학번\nHAVING SUM(E.학점) / COUNT(*)\n       >= 3.0;\n-- ㉣\nSELECT S.학번\nFROM   STUDENT S LEFT JOIN ENROLL E\n       ON S.학번 = E.학번\nGROUP  BY S.학번\nHAVING COUNT(E.강좌) = 0;"
       }
     ]
   },
@@ -1004,23 +1014,35 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "T1 테이블",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "NAME"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "가"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "나"
           ],
           [
-            "B"
+            "3",
+            "B",
+            "다"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "라"
           ],
           [
-            "C"
+            "5",
+            "C",
+            "마"
           ]
         ]
       },
@@ -1028,23 +1050,35 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "T2 테이블",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "NAME"
         ],
         "rows": [
           [
-            "B"
+            "1",
+            "B",
+            "갑"
           ],
           [
-            "C"
+            "2",
+            "C",
+            "을"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "병"
           ],
           [
-            "D"
+            "4",
+            "D",
+            "정"
           ],
           [
-            "D"
+            "5",
+            "D",
+            "무"
           ]
         ]
       },
@@ -1147,19 +1181,29 @@ export const ROUND_50: QuizQuestion[] = [
       {
         "type": "table",
         "headers": [
+          "사번",
+          "이름",
           "급여"
         ],
         "rows": [
           [
+            "101",
+            "김",
             "4000"
           ],
           [
+            "102",
+            "이",
             "NULL"
           ],
           [
+            "103",
+            "박",
             "4000"
           ],
           [
+            "104",
+            "최",
             "4000"
           ]
         ],
@@ -1395,23 +1439,35 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
-            "2"
-          ],
-          [
+            "2",
+            "다",
             "3"
           ],
           [
-            "NULL"
+            "3",
+            "라",
+            "4"
+          ],
+          [
+            "NULL",
+            "마",
+            "5"
           ]
         ]
       },
@@ -1419,23 +1475,35 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "B",
         "headers": [
-          "ID"
+          "ID",
+          "CODE",
+          "AMT"
         ],
         "rows": [
           [
-            "2"
+            "2",
+            "V",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "W",
+            "20"
           ],
           [
-            "3"
+            "3",
+            "X",
+            "30"
           ],
           [
-            "4"
+            "4",
+            "Y",
+            "40"
           ],
           [
-            "NULL"
+            "NULL",
+            "Z",
+            "50"
           ]
         ]
       },
@@ -1737,26 +1805,40 @@ export const ROUND_50: QuizQuestion[] = [
         "type": "table",
         "caption": "T",
         "headers": [
-          "코드"
+          "ID",
+          "코드",
+          "이름"
         ],
         "rows": [
           [
-            "ASQL"
+            "1",
+            "ASQL",
+            "가"
           ],
           [
-            "S_AB"
+            "2",
+            "S_AB",
+            "나"
           ],
           [
-            "XS_1"
+            "3",
+            "XS_1",
+            "다"
           ],
           [
-            "AS"
+            "4",
+            "AS",
+            "라"
           ],
           [
-            "B_S_"
+            "5",
+            "B_S_",
+            "마"
           ],
           [
-            "ES%"
+            "6",
+            "ES%",
+            "바"
           ]
         ]
       },
