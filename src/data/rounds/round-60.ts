@@ -989,15 +989,15 @@ export const ROUND_60: QuizQuestion[] = [
     "round": 60,
     "subject": "2과목",
     "number": 23,
-    "title": "아래 네 개의 SQL 중 결과가 나머지와 다른 하나는? (A, B 테이블은 동일하며 B.FLG 값은 일부 행에만 'Y'이다.)",
+    "title": "아래 A, B 테이블에 대한 네 SQL 중 결과가 나머지와 다른 하나는?",
     "options": [
-      "SELECT * FROM A, B WHERE A.ID = B.ID(+) AND B.FLG(+) = 'Y';",
-      "SELECT * FROM A LEFT OUTER JOIN B ON (A.ID = B.ID) WHERE B.FLG = 'Y';",
-      "SELECT * FROM A LEFT OUTER JOIN B ON (A.ID = B.ID AND B.FLG = 'Y');",
-      "SELECT * FROM A LEFT OUTER JOIN (SELECT * FROM B WHERE FLG = 'Y') B ON A.ID = B.ID;"
+      "SELECT *\nFROM   A, B\nWHERE  A.ID = B.ID(+)\nAND    B.FLG(+) = 'Y';",
+      "SELECT *\nFROM   A LEFT OUTER JOIN B\n       ON (A.ID = B.ID)\nWHERE  B.FLG = 'Y';",
+      "SELECT *\nFROM   A LEFT OUTER JOIN B\n       ON (A.ID = B.ID\n           AND B.FLG = 'Y');",
+      "SELECT *\nFROM   A LEFT OUTER JOIN\n       (SELECT * FROM B\n        WHERE  FLG = 'Y') B\n       ON A.ID = B.ID;"
     ],
     "correctIndex": 1,
-    "explanation": "①·③·④는 B에 대한 FLG 조건이 조인 단계(아우터 조인의 ON 절 또는 인라인 뷰 내부)에서 처리되어 매칭되지 않은 A의 행이 NULL로 보존된다. 반면 ②는 조인 후 WHERE 절에서 B.FLG = 'Y'를 적용하므로 NULL 값이 제거되어 내부 조인과 같은 결과가 된다. 따라서 ②만 결과가 다르다.",
+    "explanation": "①·③·④ 는 B 의 FLG 조건이 조인 단계(외부 조인의 ON 절, (+) 조건, 인라인 뷰 안)에서 처리된다. FLG 가 'Y' 인 B 행만 짝이 되고, 짝이 없는 A 행도 B 칼럼이 NULL 인 채 남아 A 의 5 행이 모두 나온다(2, 4 만 B 값이 붙는다). ② 는 먼저 외부 조인한 뒤 WHERE 에서 B.FLG = 'Y' 를 거른다. 짝이 없어 B.FLG 가 NULL 인 행과 FLG 가 N·NULL 인 행이 모두 빠져 2, 4 의 2 행만 남는다. 내부 조인과 같은 결과다. 따라서 ② 만 결과가 다르다. PostgreSQL 16 에서 ③·④ 는 5 행, ② 는 2 행이다.",
     "_source": "authored",
     "references": [
       {
@@ -1005,20 +1005,34 @@ export const ROUND_60: QuizQuestion[] = [
         "caption": "A",
         "headers": [
           "ID",
-          "NAME"
+          "NAME",
+          "DEPT"
         ],
         "rows": [
           [
             "1",
-            "가"
+            "김",
+            "영업"
           ],
           [
             "2",
-            "나"
+            "이",
+            "인사"
           ],
           [
             "3",
-            "다"
+            "박",
+            "영업"
+          ],
+          [
+            "4",
+            "최",
+            "기획"
+          ],
+          [
+            "5",
+            "정",
+            "인사"
           ]
         ]
       },
@@ -1040,6 +1054,21 @@ export const ROUND_60: QuizQuestion[] = [
             "3",
             "y",
             "N"
+          ],
+          [
+            "4",
+            "z",
+            "Y"
+          ],
+          [
+            "6",
+            "w",
+            "Y"
+          ],
+          [
+            "5",
+            "v",
+            "NULL"
           ]
         ]
       }
@@ -1297,32 +1326,40 @@ export const ROUND_60: QuizQuestion[] = [
     "round": 60,
     "subject": "2과목",
     "number": 28,
-    "title": "아래 T, SRC 테이블에서 ㉠, ㉡ 을 차례로 실행했을 때(문장마다 자동 커밋) (㉠ 직후 T 행 수, ㉡ 직후 T 행 수) 로 옳은 것은?",
+    "title": "아래 T(ID 는 기본키), SRC 테이블에서 ㉠, ㉡ 을 차례로 실행했을 때(문장마다 자동 커밋) ㉠ 직후와 ㉡ 직후 T 의 행 수로 옳은 것은?",
     "options": [
-      "(3, 4)",
-      "(2, 4)",
-      "(4, 4)",
-      "(2, 2)"
+      "(6, 6)",
+      "(3, 6)",
+      "(8, 8)",
+      "(3, 3)"
     ],
     "correctIndex": 1,
-    "explanation": "㉠ 은 SRC 의 세 행을 한 문장으로 넣는데, 그중 ID 2 가 T 의 기본키와 겹쳐 오류가 난다. 오류가 나면 그 문장이 넣으려던 행 전체가 취소되므로(문장 단위 원자성) 3, 4 도 들어가지 않고 T 는 2행 그대로다. ㉡ 은 T 에 없는 ID 만 골라 3, 4 를 넣으므로 4행이 된다. 정답은 ②번이다. (3, 4) 는 오류가 나기 전에 들어간 3 은 남는다고 본 값이다. (4, 4) 는 겹치는 행만 건너뛰고 나머지는 들어간다고 생각하면 나오는 값이다. (2, 2) 는 ㉡ 도 실패한다고 착각한 결과다.",
+    "explanation": "㉠ 은 SRC 의 다섯 행을 한 문장으로 넣는데, ID 2 와 5 가 T 의 기본키와 겹쳐 오류가 난다. 오류가 나면 그 문장이 넣으려던 행 전체가 취소되므로(문장 단위 원자성) 3, 4, 6 도 들어가지 않고 T 는 3 행 그대로다. ㉡ 은 T 에 없는 ID 만 골라 3, 4, 6 을 넣으므로 6 행이 된다. 정답은 ②번이다. ① 은 겹치는 행만 건너뛰고 나머지는 ㉠ 에서 들어간다고 보았다. ③ 은 기본키를 무시해 모두 들어간다고 보았다. ④ 는 ㉡ 도 실패한다고 보았다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T (ID 는 PK)",
+        "caption": "T",
         "headers": [
           "ID",
-          "NAME"
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
             "1",
-            "A"
+            "A",
+            "10"
           ],
           [
             "2",
-            "B"
+            "B",
+            "20"
+          ],
+          [
+            "5",
+            "E",
+            "50"
           ]
         ]
       },
@@ -1331,26 +1368,40 @@ export const ROUND_60: QuizQuestion[] = [
         "caption": "SRC",
         "headers": [
           "ID",
-          "NAME"
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
             "3",
-            "C"
+            "C",
+            "30"
           ],
           [
             "2",
-            "X"
+            "X",
+            "15"
           ],
           [
             "4",
-            "D"
+            "D",
+            "40"
+          ],
+          [
+            "6",
+            "F",
+            "60"
+          ],
+          [
+            "5",
+            "Y",
+            "55"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nINSERT INTO T\nSELECT ID, NAME FROM SRC;\n-- ㉡\nINSERT INTO T\nSELECT ID, NAME FROM SRC\nWHERE  ID NOT IN (SELECT ID FROM T);"
+        "code": "-- ㉠\nINSERT INTO T\nSELECT ID, NAME, QTY FROM SRC;\n-- ㉡\nINSERT INTO T\nSELECT ID, NAME, QTY FROM SRC\nWHERE  ID NOT IN (SELECT ID FROM T);"
       }
     ]
   },
@@ -1705,7 +1756,7 @@ export const ROUND_60: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "EMP_HIST 테이블 (퇴사 이력)",
+        "caption": "EMP_HIST 테이블",
         "headers": [
           "EMPNO",
           "ENAME",
@@ -2236,15 +2287,15 @@ export const ROUND_60: QuizQuestion[] = [
     "round": 60,
     "subject": "2과목",
     "number": 47,
-    "title": "어느 부서에도 속하지 않는 직원을 조회하는 SQL로 가장 적절한 것은?",
+    "title": "아래 EMP, DEPT 테이블에서 어느 부서에도 속하지 않는 직원을 모두 조회하는 SQL 로 가장 적절한 것은?",
     "options": [
-      "SELECT * FROM EMP E, DEPT D WHERE E.DEPTNO = D.DEPTNO;",
-      "SELECT * FROM EMP WHERE DEPTNO IS NULL OR DEPTNO NOT IN (SELECT DEPTNO FROM DEPT);",
-      "SELECT * FROM EMP E LEFT JOIN DEPT D ON E.DEPTNO = D.DEPTNO WHERE D.DEPTNO IS NOT NULL;",
-      "SELECT * FROM EMP WHERE DEPTNO NOT IN (SELECT DEPTNO FROM DEPT);"
+      "SELECT *\nFROM   EMP E, DEPT D\nWHERE  E.DEPTNO = D.DEPTNO;",
+      "SELECT *\nFROM   EMP\nWHERE  DEPTNO IS NULL\n   OR  DEPTNO NOT IN\n       (SELECT DEPTNO FROM DEPT);",
+      "SELECT *\nFROM   EMP E LEFT JOIN DEPT D\n       ON E.DEPTNO = D.DEPTNO\nWHERE  D.DEPTNO IS NOT NULL;",
+      "SELECT *\nFROM   EMP\nWHERE  DEPTNO NOT IN\n       (SELECT DEPTNO FROM DEPT);"
     ],
     "correctIndex": 1,
-    "explanation": "\"어떤 부서에도 속하지 않는다\"는 두 가지 경우를 모두 포함한다. (a) DEPTNO 자체가 NULL인 경우, (b) DEPTNO 값이 있지만 DEPT 테이블에 등록되지 않은 경우(예: 99번). ②는 OR로 두 경우를 모두 잡으므로 가장 적절하다. ① 일반 조인은 부서가 매칭된 직원만 조회한다. ③ LEFT JOIN + IS NOT NULL은 매칭된 직원만 남기므로 정답과 정반대다. ④ NOT IN 단독은 DEPTNO 값이 있는 행 중 DEPT에 없는 외래값(예: 99)은 잡지만, DEPTNO가 NULL인 행은 NULL 비교가 UNKNOWN이라 결과에서 누락된다. (a) NULL 케이스를 함께 잡으려면 ②의 OR 조합이 필요하다.",
+    "explanation": "어느 부서에도 속하지 않는 직원은 두 경우다. (a) DEPTNO 가 NULL 인 B, F, (b) DEPTNO 는 있지만 DEPT 에 없는 C(99), E(30). 모두 4 명이다. ② 는 OR 로 두 경우를 함께 잡아 B, C, E, F 를 돌려준다. 정답은 ②번이다. ① 일반 조인은 부서가 맞는 A, D 만 남긴다. ③ LEFT JOIN 후 IS NOT NULL 도 매칭된 A, D 만 남겨 정반대다. ④ NOT IN 만 쓰면 C, E 는 잡지만 DEPTNO 가 NULL 인 B, F 는 NULL 비교가 UNKNOWN 이라 빠진다. PostgreSQL 16 에서 ② 는 B, C, E, F, ④ 는 C, E 다.",
     "_source": "authored",
     "references": [
       {
@@ -2270,6 +2321,21 @@ export const ROUND_60: QuizQuestion[] = [
             "3",
             "C",
             "99"
+          ],
+          [
+            "4",
+            "D",
+            "20"
+          ],
+          [
+            "5",
+            "E",
+            "30"
+          ],
+          [
+            "6",
+            "F",
+            "NULL"
           ]
         ]
       },
@@ -2278,16 +2344,24 @@ export const ROUND_60: QuizQuestion[] = [
         "caption": "DEPT",
         "headers": [
           "DEPTNO",
-          "DNAME"
+          "DNAME",
+          "LOC"
         ],
         "rows": [
           [
             "10",
-            "영업"
+            "영업",
+            "서울"
           ],
           [
             "20",
-            "인사"
+            "인사",
+            "부산"
+          ],
+          [
+            "40",
+            "기획",
+            "대전"
           ]
         ]
       }
