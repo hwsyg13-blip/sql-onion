@@ -451,23 +451,35 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "연구소",
         "headers": [
-          "명"
+          "ID",
+          "명",
+          "지역"
         ],
         "rows": [
           [
-            "연구소"
+            "1",
+            "연구소",
+            "서울"
           ],
           [
-            "A연구소"
+            "2",
+            "A연구소",
+            "대전"
           ],
           [
-            "화학연구소"
+            "3",
+            "화학연구소",
+            "울산"
           ],
           [
-            "연구소장"
+            "4",
+            "연구소장",
+            "서울"
           ],
           [
-            "연 구소"
+            "5",
+            "연 구소",
+            "부산"
           ]
         ]
       },
@@ -593,17 +605,25 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "A 테이블",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "DEPT"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "김",
+            "영업"
           ],
           [
-            "2"
+            "2",
+            "이",
+            "인사"
           ],
           [
-            "3"
+            "3",
+            "박",
+            "기획"
           ]
         ]
       },
@@ -628,11 +648,11 @@ export const ROUND_59: QuizQuestion[] = [
       {
         "type": "sql",
         "caption": "Oracle 표기를 어떤 ANSI 조인으로 바꿔야 할까?",
-        "code": "-- Oracle 표기\nSELECT * FROM A, B\nWHERE A.ID = B.ID(+);\n\n-- ANSI 표준 SQL\nSELECT * FROM A ( ? ) B ON A.ID = B.ID;"
+        "code": "-- Oracle 표기\nSELECT A.ID, B.ID, B.V\nFROM   A, B\nWHERE  A.ID = B.ID(+);\n\n-- ANSI 표준 SQL\nSELECT A.ID, B.ID, B.V\nFROM   A ( ? ) B ON A.ID = B.ID;"
       },
       {
         "type": "table",
-        "caption": "기대 결과",
+        "caption": "결과",
         "headers": [
           "A.ID",
           "B.ID",
@@ -651,8 +671,8 @@ export const ROUND_59: QuizQuestion[] = [
           ],
           [
             "3",
-            "(NULL)",
-            "(NULL)"
+            "NULL",
+            "NULL"
           ]
         ]
       }
@@ -970,22 +990,34 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "PHONE 테이블",
         "headers": [
+          "ID",
+          "이름",
           "PHONE"
         ],
         "rows": [
           [
+            "1",
+            "김",
             "010-1234-5678"
           ],
           [
+            "2",
+            "이",
             "02-345-6789"
           ],
           [
+            "3",
+            "박",
             "010-9999-0000"
           ],
           [
+            "4",
+            "최",
             "+82-010-1111-2222"
           ],
           [
+            "5",
+            "정",
             "0101-0000"
           ]
         ]
@@ -1289,23 +1321,35 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "a"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "b"
           ],
           [
-            "B"
+            "3",
+            "B",
+            "c"
           ],
           [
-            "C"
+            "4",
+            "C",
+            "d"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "e"
           ]
         ]
       },
@@ -1313,17 +1357,25 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "B"
+            "1",
+            "B",
+            "a"
           ],
           [
-            "C"
+            "2",
+            "C",
+            "b"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "c"
           ]
         ]
       },
@@ -1331,17 +1383,25 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T3",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "C"
+            "1",
+            "C",
+            "a"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "b"
           ],
           [
-            "D"
+            "3",
+            "D",
+            "c"
           ]
         ]
       },
@@ -1586,26 +1646,40 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "a"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "b"
           ],
           [
-            "C"
+            "3",
+            "C",
+            "c"
           ],
           [
-            "B"
+            "4",
+            "B",
+            "d"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "e"
           ],
           [
-            "D"
+            "6",
+            "D",
+            "f"
           ]
         ]
       },
@@ -1613,17 +1687,25 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "B"
+            "1",
+            "B",
+            "a"
           ],
           [
-            "D"
+            "2",
+            "D",
+            "b"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "c"
           ]
         ]
       },
@@ -1631,17 +1713,25 @@ export const ROUND_59: QuizQuestion[] = [
         "type": "table",
         "caption": "T3",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "C"
+            "1",
+            "C",
+            "a"
           ],
           [
-            "D"
+            "2",
+            "D",
+            "b"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "c"
           ]
         ]
       },
