@@ -18,24 +18,24 @@
     {
       "subject": "1과목",
       "number": 2,
-      "title": "아래 학생·학과 ERD 와 ON DELETE CASCADE 정책에서 `DELETE FROM 학과 WHERE 학과코드 = 'CS';` 실행 결과로 옳은 것은?",
+      "title": "아래 학과·학생 테이블에서 SQL 을 실행한 뒤 학과와 학생 테이블의 행 수로 옳은 것은?",
       "options": [
-        "학과 한 행이 삭제되고, 해당 학과를 참조하던 학생 행도 함께 삭제된다.",
-        "학과 행은 그대로 남고 학생 행만 삭제된다.",
-        "학과 한 행이 삭제되고 학생.학과코드 가 모두 NULL 로 갱신된다.",
-        "학생이 학과를 참조하고 있어 참조 무결성 오류로 삭제가 중단된다."
+        "학과 2행, 학생 2행",
+        "학과 2행, 학생 5행 (CS 학생의 학과코드는 NULL)",
+        "학과 3행, 학생 5행 (참조 무결성 오류로 삭제 실패)",
+        "학과 2행, 학생 1행"
       ],
       "correctIndex": 0,
-      "explanation": "FK 에 `ON DELETE CASCADE` 가 설정되면 부모(학과) 행 삭제 시 그 행을 참조하던 자식(학생) 행이 자동으로 함께 삭제된다. ② 는 ON DELETE 가 자식 행만 단독으로 지우는 정책이 아니라는 점에서 오답, ③ 은 `ON DELETE SET NULL` 의 동작이고, ④ 는 `ON DELETE RESTRICT/NO ACTION` 의 동작이다. 그래서 CS 학과 한 행과 CS 학생 두 명(1001, 1002)이 지워지고 EE 학과와 1003 박민수만 남는다.",
+      "explanation": "외래키가 ON DELETE CASCADE 라 부모(학과) 행을 지우면 그 행을 참조하던 자식(학생) 행도 함께 지워진다. 학과 CS 가 지워져 학과는 EE, ME 의 2 행이 남는다. 학생은 CS 를 참조하던 1001, 1002, 1005 가 함께 지워져 1003(EE)과 1004(NULL)의 2 행이 남는다. 정답은 ①번이다. ② 는 ON DELETE SET NULL 일 때의 결과다. ③ 은 삭제 옵션이 없을 때처럼 오류가 난다고 보았다. ④ 는 학과코드가 NULL 인 1004 도 지워진다고 보았다. NULL 인 행은 어떤 부모도 참조하지 않으므로 영향을 받지 않는다. PostgreSQL 16 에서 같은 구조로 실행한 결과도 학과 2 행, 학생 2 행이다.",
       "references": [
         {
           "type": "erd",
-          "caption": "학생·학과 ERD — 학과 1, 학생 0..N (FK: 학생.학과코드 → 학과.학과코드, ON DELETE CASCADE)",
+          "caption": "학과·학생",
           "mermaid": "erDiagram\n    학과 ||..o{ 학생 : \"소속\"\n    학과 {\n        string 학과코드 PK\n        string 학과명\n    }\n    학생 {\n        string 학번 PK\n        string 이름\n        string 학과코드 FK\n    }"
         },
         {
           "type": "table",
-          "caption": "학과 (실행 전)",
+          "caption": "학과",
           "headers": [
             "학과코드",
             "학과명"
@@ -43,17 +43,21 @@
           "rows": [
             [
               "CS",
-              "컴퓨터공학과"
+              "컴퓨터공학"
             ],
             [
               "EE",
-              "전자공학과"
+              "전자공학"
+            ],
+            [
+              "ME",
+              "기계공학"
             ]
           ]
         },
         {
           "type": "table",
-          "caption": "학생 (실행 전)",
+          "caption": "학생",
           "headers": [
             "학번",
             "이름",
@@ -74,12 +78,22 @@
               "1003",
               "박민수",
               "EE"
+            ],
+            [
+              "1004",
+              "최지우",
+              "NULL"
+            ],
+            [
+              "1005",
+              "정하늘",
+              "CS"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "-- FK 정의 (학생 테이블 생성 시)\nCREATE TABLE 학생 (\n  학번      VARCHAR2(10) PRIMARY KEY,\n  이름      VARCHAR2(20),\n  학과코드  VARCHAR2(4),\n  CONSTRAINT FK_학생_학과\n    FOREIGN KEY (학과코드)\n    REFERENCES 학과(학과코드)\n    ON DELETE CASCADE\n);\n\n-- 부모 행 삭제\nDELETE FROM 학과 WHERE 학과코드 = 'CS';"
+          "code": "CREATE TABLE 학생 (\n  학번     VARCHAR2(10) PRIMARY KEY,\n  이름     VARCHAR2(20),\n  학과코드 VARCHAR2(4),\n  CONSTRAINT FK_학생_학과\n    FOREIGN KEY (학과코드)\n    REFERENCES 학과(학과코드)\n    ON DELETE CASCADE);\n\nDELETE FROM 학과\nWHERE  학과코드 = 'CS';"
         }
       ]
     },
@@ -815,7 +829,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "제품·생산제품·생산라인 ERD — [생산제품] 이 M:N 교차 엔터티",
+          "caption": "제품·생산제품·생산라인",
           "mermaid": "erDiagram\n    제품 ||--o{ 생산제품 : \"생산\"\n    생산라인 ||--o{ 생산제품 : \"운영\"\n    제품 {\n        string 제품번호 PK\n        string 제품명\n    }\n    생산제품 {\n        string 제품번호 PK,FK\n        string 라인번호 PK,FK\n        date 생산일자\n    }\n    생산라인 {\n        string 라인번호 PK\n        string 라인명\n    }"
         }
       ]
@@ -964,7 +978,7 @@
     {
       "subject": "2과목",
       "number": 32,
-      "title": "아래 네 개의 SQL 중 결과가 나머지와 다른 것은?",
+      "title": "아래 T 테이블에 대한 SQL 중 결과가 나머지와 다른 것은?",
       "options": [
         "SELECT SUM(COL1) FROM T;",
         "SELECT SUM(NVL(COL1, 0)) FROM T;",
@@ -972,11 +986,11 @@
         "SELECT AVG(COL1) * COUNT(*) FROM T;"
       ],
       "correctIndex": 3,
-      "explanation": "집계 함수는 NULL 을 제외하고 계산한다. ① SUM(COL1) 은 10 + 20 = 30. ② NVL 로 NULL 을 0 으로 바꿔도 합은 30 으로 같다. ③ AVG(COL1) 은 NULL 을 뺀 두 건의 평균이라 15, COUNT(COL1) 도 NULL 을 뺀 2 이므로 15 × 2 = 30. ④ 는 COUNT(*) 가 NULL 행까지 포함한 3 이므로 15 × 3 = 45 가 되어 나머지와 다르다.",
+      "explanation": "집계 함수는 NULL 을 빼고 계산한다. ① SUM(COL1) 은 10 + 20 + 30 = 60 이다. ② 는 NULL 을 0 으로 바꿔 더해도 60 이다. ③ AVG(COL1) 은 60 / 3 = 20 이고 COUNT(COL1) 은 NULL 을 뺀 3 이라 20 × 3 = 60 이다. ④ COUNT(*) 는 NULL 행까지 센 5 라 20 × 5 = 100 으로 홀로 다르다. 정답은 ④번이다. PostgreSQL 16 에서 실행한 결과도 60, 60, 60, 100 이다.",
       "references": [
         {
           "type": "table",
-          "caption": "T 테이블",
+          "caption": "T",
           "headers": [
             "COL1"
           ],
@@ -985,10 +999,16 @@
               "10"
             ],
             [
-              "(NULL)"
+              "NULL"
             ],
             [
               "20"
+            ],
+            [
+              "NULL"
+            ],
+            [
+              "30"
             ]
           ]
         }
@@ -1176,7 +1196,7 @@
     {
       "subject": "2과목",
       "number": 37,
-      "title": "아래 세 테이블에 대한 SQL ㉠, ㉡, ㉢ 의 결과로 옳은 것은? ('㉠ 행 수, ㉡ 행 수, ㉢ 결과' 순서, Oracle 기준)",
+      "title": "아래 세 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 ㉠ 의 행 수, ㉡ 의 행 수, ㉢ 의 결과를 차례로 나열한 것은? (Oracle 기준)",
       "options": [
         "0, 2, 오류",
         "6, 2, 오류",
@@ -1257,15 +1277,15 @@
     {
       "subject": "2과목",
       "number": 38,
-      "title": "아래 ERD 와 제약 조건에서 SQL ㉠, ㉡ 을 차례로 실행한 뒤 '부서 테이블의 행 수, 사원 1 의 부서코드, 과제 P1 의 부서코드' 로 옳은 것은? (각 문장은 실행 후 바로 COMMIT 한다)",
+      "title": "아래 부서·사원·과제 테이블에서 SQL ㉠, ㉡ 을 차례로 실행했을 때 부서 테이블의 행 수, 사원 1 의 부서코드, 부서코드가 NULL 인 과제 수로 옳은 것은? (실패한 문장은 그 문장만 취소된다)",
       "options": [
-        "0, NULL, NULL",
-        "1, D1, D2",
-        "0, D1, NULL",
-        "1, D1, NULL"
+        "1, NULL, 2",
+        "3, D1, 0",
+        "2, D1, 0",
+        "2, D1, 2"
       ],
       "correctIndex": 3,
-      "explanation": "ON DELETE SET NULL 은 부모 행을 지울 때 자식의 외래키 칼럼을 NULL 로 바꾸는 동작이다. ㉠ 에서 D1 을 지우려면 사원 1 의 부서코드를 NULL 로 바꿔야 하는데, 이 칼럼은 NOT NULL 이다. 두 제약이 충돌해 ㉠ 은 오류가 나고 D1 삭제도 취소된다. ERD 에서 사원과의 관계는 부서 쪽 끝이 || (반드시 하나)라서 이 NOT NULL 과 맞고, 과제와의 관계는 |o (없을 수 있음)이다. ㉡ 에서 D2 를 지우면 과제 P1 의 부서코드는 NULL 을 허용하므로 NULL 로 바뀌고 삭제가 성공한다. 그래서 부서는 D1 한 행이 남고, 사원 1 의 부서코드는 D1 그대로, P1 의 부서코드는 NULL 이다. 정답은 ④번이다. ① 은 NOT NULL 과의 충돌을 놓쳐 ㉠ 이 성공한다고 본 것이고, ③ 은 ㉠ 에서 부서만 지워지고 사원은 그대로 남는다고 본 것이다. ② 는 ON DELETE SET NULL 이 없는 것처럼 ㉡ 도 거부된다고 본 것이다. 필수 관계(NOT NULL 외래키)에는 SET NULL 대신 CASCADE 나 삭제 제한을 쓴다.",
+      "explanation": "ON DELETE SET NULL 은 부모 행을 지울 때 자식의 외래키를 NULL 로 바꾼다. 그런데 사원.부서코드 는 NOT NULL 이다. ㉠ 으로 D1 을 지우면 사원 1 의 부서코드를 NULL 로 바꿔야 하는데 NOT NULL 에 걸려 문장 전체가 실패한다. D1 도 지워지지 않고 사원 1 은 D1 그대로다. ㉡ 으로 D2 를 지우면 D2 를 참조하는 것은 과제 P1, P2 뿐이고, 과제.부서코드 는 NULL 을 허용하므로 둘 다 NULL 로 바뀌며 삭제가 성공한다. 부서는 D1, D3 의 2 행, 사원 1 의 부서코드는 D1, 부서코드가 NULL 인 과제는 2 개다. 정답은 ④번이다. ① 은 ㉠ 도 성공한다고 보았다. ② 는 ㉡ 도 실패한다고 보았다. ③ 은 SET NULL 을 CASCADE 처럼 자식 행을 지우는 것으로 보았다. PostgreSQL 16 에서 같은 구조로 실행하면 ㉠ 은 not-null 제약 오류, 결과는 2, D1, 2 다.",
       "references": [
         {
           "type": "erd",
@@ -1273,12 +1293,66 @@
           "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    부서 |o..o{ 과제 : \"담당\"\n    부서 {\n        string 부서코드 PK\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n    }\n    과제 {\n        string 과제코드 PK\n        string 부서코드 FK\n    }"
         },
         {
-          "type": "text",
-          "content": "사원.부서코드: NOT NULL, 외래키 ON DELETE SET NULL\n과제.부서코드: NULL 허용, 외래키 ON DELETE SET NULL\n\n부서: D1, D2\n사원: (1, D1)\n과제: (P1, D2)"
+          "type": "table",
+          "caption": "부서",
+          "headers": [
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "D1"
+            ],
+            [
+              "D2"
+            ],
+            [
+              "D3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "1",
+              "D1"
+            ],
+            [
+              "2",
+              "D3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "과제",
+          "headers": [
+            "과제코드",
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "P1",
+              "D2"
+            ],
+            [
+              "P2",
+              "D2"
+            ],
+            [
+              "P3",
+              "D3"
+            ]
+          ]
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nDELETE FROM 부서\n WHERE 부서코드 = 'D1';\n-- ㉡\nDELETE FROM 부서\n WHERE 부서코드 = 'D2';"
+          "code": "CREATE TABLE 사원 (\n  사번     NUMBER PRIMARY KEY,\n  부서코드 VARCHAR2(5) NOT NULL\n    REFERENCES 부서(부서코드)\n    ON DELETE SET NULL);\nCREATE TABLE 과제 (\n  과제코드 VARCHAR2(5) PRIMARY KEY,\n  부서코드 VARCHAR2(5)\n    REFERENCES 부서(부서코드)\n    ON DELETE SET NULL);\n-- ㉠\nDELETE FROM 부서\nWHERE  부서코드 = 'D1';\n-- ㉡\nDELETE FROM 부서\nWHERE  부서코드 = 'D2';"
         }
       ]
     },
@@ -1301,8 +1375,56 @@
           "mermaid": "erDiagram\n    매장 ||..o{ 매출 : \"발생\"\n    매장 {\n        string 매장코드 PK\n        string 지역\n    }\n    매출 {\n        int 매출번호 PK\n        string 매장코드 FK\n        int 금액\n    }"
         },
         {
-          "type": "text",
-          "content": "매장: (S1, 서울), (S2, 서울), (B1, 부산), (B2, 부산)\n매출(매장코드, 금액): (S1, 100), (S1, 50), (S2, 70), (B1, 40)"
+          "type": "table",
+          "caption": "매장",
+          "headers": [
+            "매장코드",
+            "지역"
+          ],
+          "rows": [
+            [
+              "S1",
+              "서울"
+            ],
+            [
+              "S2",
+              "서울"
+            ],
+            [
+              "B1",
+              "부산"
+            ],
+            [
+              "B2",
+              "부산"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "매출",
+          "headers": [
+            "매장코드",
+            "금액"
+          ],
+          "rows": [
+            [
+              "S1",
+              "100"
+            ],
+            [
+              "S1",
+              "50"
+            ],
+            [
+              "S2",
+              "70"
+            ],
+            [
+              "B1",
+              "40"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1666,15 +1788,15 @@
     {
       "subject": "2과목",
       "number": 46,
-      "title": "아래 MERGE 구문 실행 후 결과로 옳은 것은?",
+      "title": "아래 TGT, SRC 테이블에 MERGE 를 실행한 뒤 TGT 의 내용(ID 순)으로 옳은 것은? (Oracle 기준, 'ID.V' 형식)",
       "options": [
-        "1.a 2.a",
-        "1.a 2.a 3.c",
-        "1.b 2.a 3.c",
-        "1.b 3.c"
+        "1.b 2.a 4.c",
+        "1.b 2.a 3.a 4.c 5.NULL",
+        "1.b 2.a 3.NULL 4.c",
+        "1.b 2.a 3.a 4.c"
       ],
-      "correctIndex": 2,
-      "explanation": "ON (T.ID = S.ID) 로 비교하면 ID 1 은 양쪽에 있어 MATCHED → V 가 b 로 UPDATE 되고, SRC 의 ID 3 은 TGT 에 없어 NOT MATCHED → (3, c) 가 INSERT 된다. TGT 에만 있는 ID 2 는 그대로 a 다. 결과는 1.b 2.a 3.c 다(③). MERGE 는 SRC 에 없는 TGT 행을 지우지 않으므로 ④ 는 틀리다. ① 은 UPDATE·INSERT 가 모두 안 된다고, ② 는 UPDATE 가 안 된다고 본 결과다.",
+      "correctIndex": 3,
+      "explanation": "ID 1, 2 가 일치한다. UPDATE 의 WHERE T.V <> S.V 에 따라 값이 다른 1 만 b 로 바뀌고, 2 는 값이 같아 갱신 대상에서 빠진다(값은 a 그대로). SRC 에만 있는 4, 5 중 INSERT 의 WHERE S.V IS NOT NULL 을 만족하는 4 만 들어간다. TGT 에만 있는 3 은 MERGE 대상이 아니라 그대로 남는다. 1.b 2.a 3.a 4.c 다. 정답은 ④번이다. ① 은 SRC 에 없는 3 이 지워진다고 보았다. ② 는 INSERT 의 WHERE 를 무시했다. ③ 은 SRC 에 없는 행이 NULL 로 바뀐다고 보았다. PostgreSQL 16 에서 WHEN MATCHED AND … / WHEN NOT MATCHED AND … 로 실행한 결과도 1.b 2.a 3.a 4.c 다.",
       "references": [
         {
           "type": "table",
@@ -1690,6 +1812,10 @@
             ],
             [
               "2",
+              "a"
+            ],
+            [
+              "3",
               "a"
             ]
           ]
@@ -1707,14 +1833,22 @@
               "b"
             ],
             [
-              "3",
+              "2",
+              "a"
+            ],
+            [
+              "4",
               "c"
+            ],
+            [
+              "5",
+              "NULL"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "MERGE INTO TGT T USING SRC S\n  ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.V = S.V\nWHEN NOT MATCHED THEN\n  INSERT (ID, V) VALUES (S.ID, S.V);"
+          "code": "MERGE INTO TGT T USING SRC S\n  ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.V = S.V\n  WHERE  T.V <> S.V\nWHEN NOT MATCHED THEN\n  INSERT (ID, V) VALUES (S.ID, S.V)\n  WHERE  S.V IS NOT NULL;"
         }
       ]
     },
