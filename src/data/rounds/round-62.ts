@@ -681,26 +681,40 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "테이블1",
         "headers": [
-          "ID"
+          "ID",
+          "작품",
+          "연도"
         ],
         "rows": [
           [
-            "100"
+            "100",
+            "레미제라블",
+            "1862"
           ],
           [
-            "200"
+            "200",
+            "햄릿",
+            "1603"
           ],
           [
-            "100"
+            "100",
+            "노트르담",
+            "1831"
           ],
           [
-            "300"
+            "300",
+            "파우스트",
+            "1808"
           ],
           [
+            "NULL",
+            "무제",
             "NULL"
           ],
           [
-            "400"
+            "400",
+            "미상",
+            "1900"
           ]
         ]
       },
@@ -792,25 +806,39 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL",
         "headers": [
+          "ID",
+          "품명",
           "값"
         ],
         "rows": [
           [
+            "1",
+            "볼펜",
             "100"
           ],
           [
+            "2",
+            "노트",
             "110"
           ],
           [
+            "3",
+            "풀",
             "NULL"
           ],
           [
+            "4",
+            "자",
             "50"
           ],
           [
+            "5",
+            "가방",
             "350"
           ],
           [
+            "6",
+            "필통",
             "200"
           ]
         ]
@@ -1069,20 +1097,30 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "1"
+            "1",
+            "b",
+            "20"
           ],
           [
-            "2"
+            "2",
+            "c",
+            "30"
           ],
           [
-            "NULL"
+            "NULL",
+            "d",
+            "40"
           ]
         ]
       },
@@ -1090,20 +1128,30 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "ID"
+          "ID",
+          "CODE",
+          "AMT"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "X",
+            "100"
           ],
           [
-            "2"
+            "2",
+            "Y",
+            "200"
           ],
           [
-            "2"
+            "2",
+            "Z",
+            "300"
           ],
           [
-            "NULL"
+            "NULL",
+            "W",
+            "400"
           ]
         ]
       },
@@ -1252,32 +1300,50 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "EMP",
         "headers": [
-          "ENAME"
+          "EMPNO",
+          "ENAME",
+          "JOB"
         ],
         "rows": [
           [
-            "SMITH"
+            "7369",
+            "SMITH",
+            "CLERK"
           ],
           [
-            "ALLEN"
+            "7499",
+            "ALLEN",
+            "SALESMAN"
           ],
           [
-            "JONES"
+            "7566",
+            "JONES",
+            "MANAGER"
           ],
           [
-            "MARTIN"
+            "7654",
+            "MARTIN",
+            "SALESMAN"
           ],
           [
-            "KING"
+            "7839",
+            "KING",
+            "PRESIDENT"
           ],
           [
-            "BLAKE"
+            "7698",
+            "BLAKE",
+            "MANAGER"
           ],
           [
-            "NULL"
+            "7900",
+            "NULL",
+            "CLERK"
           ],
           [
-            "Ann"
+            "7934",
+            "Ann",
+            "CLERK"
           ]
         ]
       },
@@ -1441,7 +1507,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 32,
-    "title": "아래 A, B, C 테이블에 ㉠ (A INTERSECT B) UNION ALL C 와 ㉡ (A INTERSECT B) UNION C 를 실행했을 때 결과 행 수로 옳은 것은?",
+    "title": "아래 A, B, C 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
       "㉠ 8, ㉡ 4",
       "㉠ 6, ㉡ 4",
@@ -1456,23 +1522,35 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "a"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "b"
           ],
           [
-            "2"
+            "3",
+            "2",
+            "c"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "d"
           ],
           [
-            "5"
+            "5",
+            "5",
+            "e"
           ]
         ]
       },
@@ -1480,23 +1558,35 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "B",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "2"
+            "1",
+            "2",
+            "p"
           ],
           [
-            "3"
+            "2",
+            "3",
+            "q"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "r"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "s"
           ],
           [
-            "5"
+            "5",
+            "5",
+            "t"
           ]
         ]
       },
@@ -1504,22 +1594,36 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "C",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "NULL"
+            "1",
+            "NULL",
+            "x"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "y"
           ],
           [
-            "4"
+            "3",
+            "4",
+            "z"
           ],
           [
-            "5"
+            "4",
+            "5",
+            "w"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\n(SELECT V FROM A\n INTERSECT\n SELECT V FROM B)\nUNION ALL\nSELECT V FROM C;\n-- ㉡\n(SELECT V FROM A\n INTERSECT\n SELECT V FROM B)\nUNION\nSELECT V FROM C;"
       }
     ]
   },
@@ -1600,20 +1704,30 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL",
         "headers": [
-          "컬럼1"
+          "ID",
+          "컬럼1",
+          "비고"
         ],
         "rows": [
           [
-            "100"
+            "1",
+            "100",
+            "a"
           ],
           [
-            "200"
+            "2",
+            "200",
+            "b"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "c"
           ],
           [
-            "300"
+            "4",
+            "300",
+            "d"
           ]
         ]
       },
@@ -1645,20 +1759,30 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL",
         "headers": [
-          "COL"
+          "NO",
+          "COL",
+          "VAL"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "10"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "20"
           ],
           [
-            "C"
+            "3",
+            "C",
+            "30"
           ],
           [
-            "D"
+            "4",
+            "D",
+            "40"
           ]
         ]
       },
@@ -1749,7 +1873,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 38,
-    "title": "다음 두 테이블에 각각 COUNT(DISTINCT 칼럼)을 적용한 결과는? (테이블1, 테이블2 순서)",
+    "title": "다음 두 테이블에 SQL 을 각각 실행한 결과를 차례로 나열한 것은?",
     "options": [
       "2, 3",
       "3, 4",
@@ -1764,29 +1888,45 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "테이블1",
         "headers": [
-          "칼럼"
+          "ID",
+          "칼럼",
+          "비고"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "가"
           ],
           [
-            "A"
+            "2",
+            "A",
+            "나"
           ],
           [
-            "A"
+            "3",
+            "A",
+            "다"
           ],
           [
-            "B"
+            "4",
+            "B",
+            "라"
           ],
           [
-            "B"
+            "5",
+            "B",
+            "마"
           ],
           [
-            "NULL"
+            "6",
+            "NULL",
+            "바"
           ],
           [
-            "NULL"
+            "7",
+            "NULL",
+            "사"
           ]
         ]
       },
@@ -1794,31 +1934,51 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "테이블2",
         "headers": [
-          "칼럼"
+          "ID",
+          "칼럼",
+          "비고"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "1"
+            "2",
+            "1",
+            "나"
           ],
           [
-            "2"
+            "3",
+            "2",
+            "다"
           ],
           [
-            "2"
+            "4",
+            "2",
+            "라"
           ],
           [
-            "2"
+            "5",
+            "2",
+            "마"
           ],
           [
-            "3"
+            "6",
+            "3",
+            "바"
           ],
           [
-            "NULL"
+            "7",
+            "NULL",
+            "사"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT COUNT(DISTINCT 칼럼)\nFROM   테이블1;\n\nSELECT COUNT(DISTINCT 칼럼)\nFROM   테이블2;"
       }
     ]
   },
@@ -1988,29 +2148,41 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "ts",
         "headers": [
-          "c1"
+          "id",
+          "c1",
+          "name"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "a"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "b"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "c"
           ],
           [
-            "5"
+            "4",
+            "5",
+            "d"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "e"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nINSERT ALL\n  WHEN c1 >= 2 THEN INTO t1\n  WHEN c1 >= 3 THEN INTO t2\n  ELSE INTO t3\nSELECT c1 FROM ts;\n-- ㉡ (㉠ 에서 ALL 만 FIRST 로)\nINSERT FIRST\n  WHEN c1 >= 2 THEN INTO t1\n  WHEN c1 >= 3 THEN INTO t2\n  ELSE INTO t3\nSELECT c1 FROM ts;"
+        "code": "-- ㉠\nINSERT ALL\n  WHEN c1 >= 2 THEN INTO t1\n  WHEN c1 >= 3 THEN INTO t2\n  ELSE INTO t3\nSELECT c1 FROM ts;\n-- ㉡\nINSERT FIRST\n  WHEN c1 >= 2 THEN INTO t1\n  WHEN c1 >= 3 THEN INTO t2\n  ELSE INTO t3\nSELECT c1 FROM ts;"
       }
     ]
   },
@@ -2258,23 +2430,35 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "TAB",
         "headers": [
-          "COL1"
+          "ID",
+          "COL1",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "2"
+            "3",
+            "2",
+            "다"
           ],
           [
-            "3"
+            "4",
+            "3",
+            "라"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "마"
           ]
         ]
       },
