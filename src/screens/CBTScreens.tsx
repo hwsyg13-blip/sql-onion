@@ -344,6 +344,7 @@ export const CBTExam = ({examId = "round-60", onFinish, onNavigate, onExit, mock
                   bg="var(--wrong-bg)"; br="2px solid var(--wrong-fg)"; badgeBg="var(--wrong-fg)"; badgeFg="#fff"; optFg="var(--wrong-fg)";
                 }
                 const optRefs = q.optionReferences?.[i];
+                const imageOnly = !!optRefs?.length && !String(opt ?? '').trim();
                 return (
                   <li key={i}>
                     <div
@@ -352,7 +353,7 @@ export const CBTExam = ({examId = "round-60", onFinish, onNavigate, onExit, mock
                       role="radio"
                       tabIndex={0}
                       aria-checked={sel}
-                      aria-label={`${i+1}번 선택. ${typeof opt === 'string' ? opt : ''}`}
+                      aria-label={`${i+1}번 선택. ${typeof opt === 'string' && opt.trim() ? opt : (optRefs || []).map((r: any) => r?.alt || '').join(' ')}`}
                       style={{
                         width:"100%",textAlign:"left",display:"flex",flexDirection:"column",gap:10,padding:"14px 16px",
                         background:bg,border:br,borderRadius:12,
@@ -364,9 +365,12 @@ export const CBTExam = ({examId = "round-60", onFinish, onNavigate, onExit, mock
                           fontSize:16,fontWeight:700,fontFamily:"var(--font-mono)",
                           display:"inline-flex",alignItems:"center",justifyContent:"center",marginTop:1,
                         }}>{i+1}</span>
-                        <span style={{fontSize:14.5,color:optFg,fontWeight: sel ? 600 : 400,lineHeight:1.65,flex:1,whiteSpace:"pre-line"}}>{renderInlineMd(opt)}</span>
+                        {/* 보기가 그림뿐인 문항(글 없이 optionReferences 만)은 번호 옆에 그림을 바로 둔다 */}
+                        {imageOnly
+                          ? <div style={{flex:1,minWidth:0}}><OptionReferences refs={optRefs}/></div>
+                          : <span style={{fontSize:14.5,color:optFg,fontWeight: sel ? 600 : 400,lineHeight:1.65,flex:1,whiteSpace:"pre-line"}}>{renderInlineMd(opt)}</span>}
                       </div>
-                      {optRefs && <OptionReferences refs={optRefs}/>}
+                      {optRefs && !imageOnly && <OptionReferences refs={optRefs}/>}
                     </div>
                   </li>
                 );

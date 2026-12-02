@@ -33,3 +33,24 @@
 - Oracle 전용 동작은 Oracle 규칙으로 판정: 41 NATURAL JOIN 칼럼 접두어(ORA-25155, PG 는 허용 → verify-sql-pg 규칙 추가), 50 CHAR 공백 채움 비교, 44 ROUND(날짜, 'MONTH'), 27 ROWNUM.
 - 도식: 5번 SVG 4장(public/exam-figures/r63), 6번 보기별 ERD. 390px 캡처, 표 넘침 0, SQL 한 줄 39칸 이내.
 - 검사기: validate --strict(기존 오탐 1·3 그대로), 품질·정답 노출·verify-sql-results·verify-sql-pg(mismatch 0)·audit(후보 없음)·말투 검사·build ok.
+
+## 복원 뒤 다듬은 것 (12-02, 사용자 요청)
+- 5·6번: 보기 글을 빼고 그림(SVG)·ERD 만 남김. 글 설명이 정답을 드러내지 않게.
+- 9번: 원 문항(세 채널 모두 '부분 함수 종속을 제거한 정규형은?' 정의형)을 예시형으로 발전. [주문상세] 표와 나눈 뒤의 [주문상세]·[상품] 표만 주고(분리 전·후, 함수 종속 같은 설명 글은 실제 시험처럼 빼고) '어느 정규화 단계인가' 를 묻는다. 정답은 원 문항과 같은 제2정규화. '분리 후 만족하는 정규형' 으로 물으면 3NF·BCNF 도 만족해 정답이 여럿이 되므로 '단계' 로 물음.
+- 12번: 원 문항(SQL 4개 중 오류 하나 고르기)을 [보기] 6개 중 '오류가 나는 것을 모두' 고르는 형태로 발전. 원 문항의 4개(별칭 뒤 테이블명 참조가 오류)에 WHERE 의 테이블명 참조(ㅁ)와 Oracle 테이블 별칭 AS(ㅂ, ORA-00933)를 더함. 정답 ㄷ, ㅁ, ㅂ. PostgreSQL 16 으로 ㄷ·ㅁ 오류, ㄱ·ㄴ·ㄹ 정상 확인(ㅂ 은 PG 가 AS 를 허용해 Oracle 규칙으로 판정).
+- 그림·표를 말로 풀어 쓴 글 제거: 6번 발문의 실선/점선 범례와 ERD 캡션('해소 전', '보기 ①'), 45번 그림 캡션. 문제 풀이에 필요한 제시문(4·46번 (ㄱ)(가) 문장, 21번 테이블 구조, 22·36·42번 [결과], 35번 기본키 안내)은 그대로 둠.
+- 14번: '연산자 우선순위 순서 고르기' 를 실제 WHERE 절(NOT C1 = 1 OR C2 > 2 AND (C3 = 'A' OR C3 = 'B'))에 서로 다른 계산 순서로 괄호를 친 네 SQL 중 실제 순서를 고르는 형태로. 정답 ④ (NOT (C1 = 1)) OR (C2 > 2 AND (…)). PostgreSQL 16 에서 NULL 포함 36가지 조합 비교 — ④ 만 모든 행 일치(①·②·③ 은 14·6·10 행 다름).
+- 15번: CEIL(35.08) 하나를 CEIL·FLOOR(음수)·ROUND(자릿수 1)·TRUNC(음수)·ROUND(자릿수 -1) 다섯 식으로. 오답은 각각 한 함수만 착각한 값. PostgreSQL 16 → 36, -36, 35.1, -35, 40.
+- 16번: T1(5행)·T2(3행) 에 C2(NULL 포함)를 더하고 WHERE T1.C1 <> T2.C1 OR T1.C2 = T2.C2, COUNT(*)·COUNT(T2.C2) 를 묻게 함. PostgreSQL 16 → 13, 9 (OR 없으면 12, 8 / WHERE 없으면 15, 10).
+- 17번: 발문을 '바꿔 써도 결과가 달라지지 않는 WHERE 절' 로 다듬고 예시 테이블 T 를 더함. PostgreSQL 16 → 원래 SQL·④ 는 ID 1, 2, ① 1·2·4·5, ② 전부, ③ 1·2·3.
+- 18번: 예시 테이블 T(CLK_98, BL_22, AB12, X%5, K\Q7, MN_) 를 주고 보기를 전체 SELECT 문으로. 오답이 실제로 다른 행을 내게 % · \ 가 든 값을 넣음. Oracle 은 기본 이스케이프가 없으므로 PostgreSQL 16 에서 ESCAPE '' 로 맞춰 실행 → ① 6행, ② K\Q7, ③ CLK_98·BL_22·MN_(정답), ④ 0행(_% 가 '진짜 %' 가 되어 끝이 % 인 값만 찾음).
+- 20번: 표 없이도 풀리는 개념 문항이지만, C1 에 값이 있는 T1 과 전부 NULL 인 T2 를 주어 '언제나 같은 값' 을 눈으로 확인하게 함. PostgreSQL 16 → T1 은 다섯 식 모두 8, T2 는 원래 식·① 만 1.
+- 33번: DELETE·TRUNCATE 개념 고르기 → 5행 T 에 DELETE·ROLLBACK·DELETE·TRUNCATE·ROLLBACK 을 차례로 실행한 COUNT. TRUNCATE 의 자동 COMMIT 으로 앞의 DELETE 까지 확정 → 0. PostgreSQL 16 은 TRUNCATE 앞뒤 COMMIT 으로 맞춰 0 확인.
+- 37번: 1행짜리 A·B·C → 중복·NULL 이 섞인 4행 세 테이블, 연속 LEFT JOIN 의 COUNT(*)·COUNT(C.ID). PostgreSQL 16 → 6, 4 (두 번째를 INNER 로 바꾸면 4, 4).
+- 38번: 테이블 정의 설명 고르기 → 같은 정의에 INSERT 가~마 를 실행해 들어가는 것 고르기(UNIQUE 중복·PK NULL·CHECK 밖 값·UNIQUE NULL). PostgreSQL 16 → 가·라 만 성공.
+- 44번: ROUND(날짜, 'MONTH') 하나 → ROUND MONTH·TRUNC MONTH·ROUND YEAR·LAST_DAY 네 식. PostgreSQL 16 → 98-06-01, 98-05-01, 98-01-01, 98-05-31.
+- 49번: 계층형 질의 설명 고르기 → EMP 계층에 ORDER SIBLINGS BY NAME 결과 순서 고르기(전체 ORDER BY·너비 우선·형제 미정렬 함정). PostgreSQL 16 재귀 CTE → KING, ADAMS, CLARK, BLAKE, ALLEN, WARD.
+- 29번: SUBSTR(+10분) 하나 → +10분(SUBSTR)·+1시간·+1일 세 식, 보기는 A·B·C 한 줄씩. PostgreSQL 16 → 02-01 00:05, 02-01 00:55, 02-01 23:55.
+- 30번: 3행 COALESCE 합 → 5행(전부 NULL·0 포함)에 SUM·COUNT(COALESCE)·인수 순서를 바꾼 SUM. PostgreSQL 16 → 6, 4, 14.
+- 21번: 테이블 구조만 → 직원 5명·부양가족 4행 실제 데이터. PostgreSQL 16 → ① 김민수·박지훈·정하늘, ② 5명, ③ 이서연·최유진(정답), ④ 0행.
+- 23번: 7행 ID 하나 → ID·AMT 11행(중복 3건 그룹, NULL 그룹 포함). PostgreSQL 16 → 999, 100, 300, NULL.
