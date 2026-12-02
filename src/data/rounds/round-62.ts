@@ -1066,6 +1066,14 @@ export const ROUND_62: QuizQuestion[] = [
           [
             "B",
             "3"
+          ],
+          [
+            "B",
+            "4"
+          ],
+          [
+            "C",
+            "NULL"
           ]
         ]
       },

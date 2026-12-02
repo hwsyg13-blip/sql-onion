@@ -1151,10 +1151,10 @@
       "number": 27,
       "title": "아래 EMP 테이블에서 급여가 가장 큰 사원 한 명의 급여를 ROWNUM 으로 구해 5000 을 얻으려 한다. 옳은 SQL 은? (ORDER BY 없이 읽으면 표의 순서대로 나온다)",
       "options": [
-        "SELECT SUM(SAL) FROM (SELECT SAL FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 1;",
-        "SELECT SAL FROM EMP WHERE ROWNUM <= 1 ORDER BY SAL DESC;",
-        "SELECT SUM(SAL) FROM EMP WHERE ROWNUM <= 1;",
-        "SELECT SUM(SAL) FROM (SELECT SAL FROM EMP WHERE ROWNUM <= 1 ORDER BY SAL DESC);"
+        "SELECT SUM(SAL)\nFROM   (SELECT SAL FROM EMP\n        ORDER  BY SAL DESC)\nWHERE  ROWNUM <= 1;",
+        "SELECT SAL\nFROM   EMP\nWHERE  ROWNUM <= 1\nORDER  BY SAL DESC;",
+        "SELECT SUM(SAL)\nFROM   EMP\nWHERE  ROWNUM <= 1;",
+        "SELECT SUM(SAL)\nFROM   (SELECT SAL FROM EMP\n        WHERE  ROWNUM <= 1\n        ORDER  BY SAL DESC);"
       ],
       "correctIndex": 0,
       "explanation": "ROWNUM 은 행을 읽는 순간 매겨지고, ORDER BY 는 그 뒤에 처리된다. 그래서 '정렬한 뒤 첫 행' 을 원하면 인라인 뷰에서 먼저 정렬하고 바깥에서 ROWNUM 으로 잘라야 한다. ① 은 급여 내림차순으로 정렬한 뒤 첫 행 5000 을 고른다. 정답은 ①번이다. ② 는 표 순서대로 첫 행(SMITH 800)을 먼저 고르고 나서 정렬해 800 이 나온다. ③ 도 첫 행 800 이다. ④ 는 인라인 뷰 안에서 이미 첫 행 800 만 남긴 뒤 정렬해 800 이다. Top-N 은 '안에서 정렬, 밖에서 ROWNUM' 으로 기억한다.",
@@ -1174,14 +1174,29 @@
               "800"
             ],
             [
-              "7839",
-              "KING",
-              "5000"
+              "7499",
+              "ALLEN",
+              "1600"
             ],
             [
               "7566",
               "JONES",
               "2975"
+            ],
+            [
+              "7839",
+              "KING",
+              "5000"
+            ],
+            [
+              "7698",
+              "BLAKE",
+              "2850"
+            ],
+            [
+              "7902",
+              "FORD",
+              "3000"
             ]
           ]
         }
