@@ -113,7 +113,7 @@
     {
       "subject": "1과목",
       "number": 5,
-      "title": "아래 ERD 에서 주문상세의 주식별자를 인조 식별자(주문상세번호)로 둔 것에 대한 설명으로 옳지 않은 것은? (점선은 비식별자 관계)",
+      "title": "아래 ERD 에서 주문상세의 주식별자를 인조 식별자(주문상세번호)로 둔 것에 대한 설명으로 옳지 않은 것은?",
       "options": [
         "주문상세번호를 주식별자로 두면 주문번호와 상품번호는 더 이상 주문·상품을 참조하는 외래키가 될 수 없다.",
         "주문상세번호처럼 업무와 무관하게 시스템이 부여한 일련번호를 인조 식별자라 한다.",
@@ -194,7 +194,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "차량·소유자 ERD (두 소유 관계는 상호 배타적)",
+          "caption": "차량·소유자",
           "mermaid": "erDiagram\n    법인소유자 |o..o{ 차량 : \"소유\"\n    개인소유자 |o..o{ 차량 : \"소유\"\n    법인소유자 {\n        string 법인번호 PK\n    }\n    개인소유자 {\n        string 주민번호 PK\n    }\n    차량 {\n        string 차량번호 PK\n        string 법인번호 FK\n        string 주민번호 FK\n    }"
         }
       ]
@@ -255,7 +255,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "현재 ERD (주문상세 쪽 끝이 0개 이상)",
+          "caption": "주문·주문상세",
           "mermaid": "erDiagram\n    주문 ||--o{ 주문상세 : \"포함\"\n    주문 {\n        string 주문번호 PK\n    }\n    주문상세 {\n        string 주문번호 PK, FK\n        int 순번 PK\n    }"
         }
       ]
@@ -650,18 +650,19 @@
     {
       "subject": "2과목",
       "number": 20,
-      "title": "아래 SQL 의 결과로 옳은 것은?",
+      "title": "아래 주문 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과로 옳은 것은?",
       "options": [
-        "전체 회원",
-        "1건",
-        "NULL",
-        "공집합"
+        "공집합, 0, 공집합",
+        "NULL, 0, 없음",
+        "공집합, NULL, NULL",
+        "공집합, 0, 없음"
       ],
       "correctIndex": 3,
-      "explanation": "주문 테이블의 주문월은 '201001' 한 건뿐이라 주문월 = '201010' 을 만족하는 행이 없다. 조건을 만족하는 행이 없으면 결과는 0건, 즉 공집합이다. NULL 이 담긴 한 행이 나오는 것과는 다르다. 정답은 ④ 이다. ① 전체 회원은 조건을 무시한 결과, ② 1건은 '201001' 과 '201010' 을 같게 본 결과, ③ NULL 이 담긴 한 행은 GROUP BY 없는 집계 함수일 때나 나온다.",
+      "explanation": "주문월이 '201010' 인 행은 없다. 주문월이 NULL 인 이영희 행도 = 비교가 UNKNOWN 이라 걸리지 않는다. ㉠ 일반 SELECT 는 행이 없으니 결과도 0 행(공집합)이다. ㉡ GROUP BY 없는 COUNT(*) 는 입력이 비어도 한 행을 돌려주고 값은 0 이다. ㉢ MAX 도 한 행을 돌려주는데 값이 NULL 이고, NVL 이 이를 '없음' 으로 바꾼다. 공집합, 0, 없음 이다. 정답은 ④번이다. ① 은 집계 함수도 행이 없으면 공집합이라고 보았다. ② 는 행이 없는 SELECT 가 NULL 한 행을 돌려준다고 보았다. ③ 은 COUNT 도 NULL 이 된다고 보았다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행한 결과도 같다.",
       "references": [
         {
           "type": "table",
+          "caption": "주문",
           "headers": [
             "회원번호",
             "회원명",
@@ -672,20 +673,39 @@
               "1",
               "홍길동",
               "201001"
+            ],
+            [
+              "2",
+              "김철수",
+              "201009"
+            ],
+            [
+              "1",
+              "홍길동",
+              "201011"
+            ],
+            [
+              "3",
+              "이영희",
+              "NULL"
+            ],
+            [
+              "2",
+              "김철수",
+              "201012"
             ]
-          ],
-          "caption": "주문 테이블"
+          ]
         },
         {
           "type": "sql",
-          "code": "SELECT * FROM 주문\nWHERE 주문월 = '201010';"
+          "code": "-- ㉠\nSELECT * FROM 주문\nWHERE  주문월 = '201010';\n-- ㉡\nSELECT COUNT(*) FROM 주문\nWHERE  주문월 = '201010';\n-- ㉢\nSELECT NVL(MAX(회원명), '없음')\nFROM   주문\nWHERE  주문월 = '201010';"
         }
       ]
     },
     {
       "subject": "2과목",
       "number": 21,
-      "title": "아래 셀프 조인 SQL 의 빈칸에 들어갈 함수로 옳은 것은?",
+      "title": "아래 사원 테이블에서 사원마다 매니저 이름을 조회하되 매니저가 없으면 '사장' 을 표시해 결과 표를 얻으려 한다. ( ? ) 에 들어갈 식으로 옳은 것은?",
       "options": [
         "NVL(M.이름)",
         "DECODE(M.이름)",
@@ -697,7 +717,7 @@
       "references": [
         {
           "type": "table",
-          "caption": "사원 테이블",
+          "caption": "사원",
           "headers": [
             "사원ID",
             "이름",
@@ -707,7 +727,7 @@
             [
               "1",
               "김사장",
-              "(NULL)"
+              "NULL"
             ],
             [
               "2",
@@ -718,16 +738,26 @@
               "3",
               "박과장",
               "2"
+            ],
+            [
+              "4",
+              "최대리",
+              "2"
+            ],
+            [
+              "5",
+              "정사원",
+              "3"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "-- 사원의 매니저 이름을 조회하되\n-- 매니저가 없는 경우\n-- '사장' 을 반환한다.\nSELECT E.이름, (  ?  ) AS 상사명\nFROM   사원 E LEFT JOIN 사원 M\n       ON E.매니저ID = M.사원ID;"
+          "code": "SELECT E.이름, (  ?  ) AS 상사명\nFROM   사원 E LEFT JOIN 사원 M\n       ON E.매니저ID = M.사원ID\nORDER  BY E.사원ID;"
         },
         {
           "type": "table",
-          "caption": "기대 결과",
+          "caption": "결과",
           "headers": [
             "이름",
             "상사명"
@@ -744,6 +774,14 @@
             [
               "박과장",
               "이부장"
+            ],
+            [
+              "최대리",
+              "이부장"
+            ],
+            [
+              "정사원",
+              "박과장"
             ]
           ]
         }
@@ -892,15 +930,15 @@
     {
       "subject": "2과목",
       "number": 28,
-      "title": "아래 NATURAL JOIN SQL 의 결과로 옳은 것은?",
+      "title": "아래 A, B 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과 행 수를 차례로 나열한 것은?",
       "options": [
-        "공집합 (0건)",
-        "1건",
-        "2건",
-        "오류가 발생한다"
+        "2, 3, 3",
+        "1, 3, 2",
+        "0, 3, 3",
+        "1, 3, 3"
       ],
-      "correctIndex": 0,
-      "explanation": "NATURAL JOIN 은 두 테이블에서 이름이 같은 모든 컬럼을 조인 조건으로 사용한다. A 와 B 는 ID 와 COL1 이 모두 같은 이름이므로 두 컬럼이 동시에 일치해야 한다. ID 는 1 로 같지만 COL1 은 X 와 Y 로 다르므로 매칭되는 행이 없어 결과는 공집합이다. ② 는 ID 만 조인 조건이라고 본 경우, ③ 은 카티션 곱으로 본 경우, ④ 는 동일 이름 컬럼이 여러 개면 오류가 난다고 본 경우이다.",
+      "correctIndex": 3,
+      "explanation": "㉠ NATURAL JOIN 은 이름이 같은 ID, COL1 이 모두 같아야 잇는다. (2, Y) 하나뿐이다. (3, NULL) 은 NULL = NULL 이 참이 아니라 빠진다. 1 행이다. ㉡ USING (ID) 는 ID 만 비교해 1, 2, 3 이 이어져 3 행이다. ㉢ USING (COL1) 은 COL1 만 비교한다. A 의 Y(2) 가 B 의 Y 두 행(1, 2)과 이어져 2 행, Z 가 1 행으로 3 행이다. X 는 B 에 없고 NULL 은 이어지지 않는다. 1, 3, 3 이다. 정답은 ④번이다. ① 은 NULL 끼리도 이어진다고 보았다. ② 는 ㉢ 에서 Y 를 한 번만 셌다. ③ 은 NATURAL JOIN 이 같은 이름 칼럼이 둘 이상이면 아무 행도 잇지 못한다고 보았다. PostgreSQL 16 에서 실행한 결과도 1, 3, 3 이다.",
       "references": [
         {
           "type": "table",
@@ -913,6 +951,18 @@
             [
               "1",
               "X"
+            ],
+            [
+              "2",
+              "Y"
+            ],
+            [
+              "3",
+              "NULL"
+            ],
+            [
+              "4",
+              "Z"
             ]
           ]
         },
@@ -927,12 +977,24 @@
             [
               "1",
               "Y"
+            ],
+            [
+              "2",
+              "Y"
+            ],
+            [
+              "3",
+              "NULL"
+            ],
+            [
+              "5",
+              "Z"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT * FROM A NATURAL JOIN B;"
+          "code": "-- ㉠\nSELECT * FROM A NATURAL JOIN B;\n-- ㉡\nSELECT * FROM A JOIN B USING (ID);\n-- ㉢\nSELECT * FROM A JOIN B USING (COL1);"
         }
       ]
     },
@@ -1055,16 +1117,64 @@
         "2, 0, 2"
       ],
       "correctIndex": 3,
-      "explanation": "ERD 의 고객 쪽 |o 는 주문에 고객이 없을 수 있다는 뜻이라 주문.고객번호 에 NULL 이 들어갈 수 있다. ㉠ MINUS 는 첫 번째 결과 {1, 2, 3} 에서 두 번째 결과 {1, NULL} 에 있는 값을 빼므로 {2, 3} 의 2행이다. ㉡ 의 NOT IN 은 '고객번호 <> 1 AND 고객번호 <> NULL' 로 풀린다. NULL 과의 비교는 참이 될 수 없어 모든 행이 걸러지고 0행이 된다. ㉢ NOT EXISTS 는 같은 고객번호의 주문이 있는지만 확인한다. NULL 주문은 어느 고객과도 같지 않으므로 2, 3 이 남아 2행이다. 정답은 ④번이다. ① 은 NOT IN 의 NULL 문제를 놓친 것이고, ② 는 MINUS 가 NULL 때문에 아무것도 빼지 못한다고 본 것, ③ 은 NOT EXISTS 도 NULL 때문에 0행이 된다고 본 것이다. 외래키가 NULL 을 허용하면 NOT IN 서브쿼리에 WHERE 고객번호 IS NOT NULL 을 붙이거나 NOT EXISTS 를 쓴다.",
+      "explanation": "주문한 적이 없는 고객은 2, 4 의 두 명이다. ㉠ MINUS 는 고객의 {1, 2, 3, 4} 에서 주문의 {1, NULL, 3} 을 뺀다. 집합 연산은 NULL 을 하나의 값으로 다룰 뿐 다른 값을 지우지 않아 2, 4 가 남는다. 2 행이다. ㉡ NOT IN 목록에 비회원 주문의 NULL 이 들어 있어 고객번호 <> NULL 이 UNKNOWN 이 되고, 어떤 행도 참이 되지 않는다. 0 행이다. ㉢ NOT EXISTS 는 고객마다 같은 고객번호의 주문이 있는지만 본다. NULL 주문은 어느 고객과도 = 가 참이 아니어서 영향이 없고 2, 4 가 남는다. 2 행이다. 2, 0, 2 다. 정답은 ④번이다. NOT IN 을 쓰려면 서브쿼리에 WHERE 고객번호 IS NOT NULL 을 붙여야 한다. PostgreSQL 16 에서 ㉠(EXCEPT)·㉡·㉢ 은 2, 0, 2 행이다.",
       "references": [
         {
           "type": "erd",
-          "caption": "고객·주문 ERD (비회원 주문 허용)",
+          "caption": "고객·주문",
           "mermaid": "erDiagram\n    고객 |o..o{ 주문 : \"주문함\"\n    고객 {\n        int 고객번호 PK\n    }\n    주문 {\n        string 주문번호 PK\n        int 고객번호 FK\n    }"
         },
         {
-          "type": "text",
-          "content": "고객: 1, 2, 3\n주문: (O1, 1), (O2, 1), (O3, NULL)"
+          "type": "table",
+          "caption": "고객",
+          "headers": [
+            "고객번호",
+            "고객명"
+          ],
+          "rows": [
+            [
+              "1",
+              "김"
+            ],
+            [
+              "2",
+              "이"
+            ],
+            [
+              "3",
+              "박"
+            ],
+            [
+              "4",
+              "최"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "주문",
+          "headers": [
+            "주문번호",
+            "고객번호"
+          ],
+          "rows": [
+            [
+              "O1",
+              "1"
+            ],
+            [
+              "O2",
+              "1"
+            ],
+            [
+              "O3",
+              "NULL"
+            ],
+            [
+              "O4",
+              "3"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1263,12 +1373,12 @@
       "title": "아래 실적 테이블에 대한 두 SQL 의 결과 행 수(㉠, ㉡)로 옳은 것은? (Oracle 기준)",
       "options": [
         "3, 6",
-        "6, 6",
-        "3, 3",
-        "2, 6"
+        "9, 9",
+        "4, 9",
+        "3, 9"
       ],
-      "correctIndex": 0,
-      "explanation": "UNPIVOT 은 열(Q1, Q2, Q3)을 행으로 펼쳐 한 사람당 최대 3행을 만든다. 기본값은 EXCLUDE NULLS 라 값이 NULL 인 칸은 행으로 만들지 않는다. 김은 Q1·Q3, 이는 Q3 만 남아 ㉠ 은 3행이다. INCLUDE NULLS 를 쓰면 NULL 칸도 행으로 만들어 2명 × 3분기 = 6행이 된다. 정답은 ①번이다. ② 는 기본값도 NULL 을 포함한다고 본 것, ③ 은 INCLUDE NULLS 의 효과를 놓친 것, ④ 는 NULL 이 하나라도 있는 사람을 통째로 뺀 것이다.",
+      "correctIndex": 3,
+      "explanation": "UNPIVOT 은 Q1~Q3 세 칼럼을 (분기, 값) 행으로 펼친다. 세 사원이라 펼치면 모두 9 칸이다. ㉠ 기본값은 EXCLUDE NULLS 라 값이 NULL 인 칸은 행으로 만들지 않는다. 김 2 행(Q1, Q3), 이 1 행(Q3), 박 0 행으로 3 행이다. ㉡ INCLUDE NULLS 는 NULL 칸도 행으로 남겨 3 × 3 = 9 행이다. 3, 9 다. 정답은 ④번이다. ① 은 값이 모두 NULL 인 박을 ㉡ 에서도 뺐다. ② 는 기본값이 NULL 을 포함한다고 보았다. ③ 은 값이 모두 NULL 인 사원도 ㉠ 에서 한 행은 남는다고 보았다. PostgreSQL 16 에서 LATERAL VALUES 로 같은 펼치기를 하면 NULL 을 뺀 3 행, 포함한 9 행이다.",
       "references": [
         {
           "type": "table",
@@ -1291,6 +1401,12 @@
               "NULL",
               "NULL",
               "20"
+            ],
+            [
+              "박",
+              "NULL",
+              "NULL",
+              "NULL"
             ]
           ]
         },
@@ -1727,18 +1843,19 @@
     {
       "subject": "2과목",
       "number": 48,
-      "title": "아래 SQL 의 결과로 옳은 것은?",
+      "title": "아래 T 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
       "options": [
-        "5 (5+0+0)",
-        "15 (5+10+0)",
-        "20",
-        "50"
+        "27",
+        "30",
+        "NULL",
+        "37"
       ],
       "correctIndex": 1,
-      "explanation": "MIN(COLB) = 5, MAX(COLC) 는 NULL 을 제외하고 10, SUM(NVL(SCORE, 0)) 은 두 행 모두 0 으로 바뀌어 0 이다. 바깥 NVL 은 각 값이 NULL 이 아니라 그대로 쓰이므로 5 + 10 + 0 = 15 다(②). ① 은 MAX(COLC) 를 NULL→0 으로 잘못 본 결과다.",
+      "explanation": "집계 함수는 NULL 을 빼고 계산한다. MIN(COLB) 는 5, 10, 3 중 3, MAX(COLC) 는 10, 20 중 20 이다. SUM(NVL(SCORE, 0)) 은 NULL 을 0 으로 바꿔 0 + 0 + 7 + 0 = 7 이다. 3 + 20 + 7 = 30 이다. 정답은 ②번이다. ① 은 MIN 이 NULL 을 0 으로 보아 가장 작다고 계산했다. ③ 은 칼럼에 NULL 이 있으면 집계 결과가 NULL 이 된다고 보았다. ④ 는 MIN(COLB) 자리에 가장 큰 값 10 을 넣었다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행한 결과도 30 이다.",
       "references": [
         {
           "type": "table",
+          "caption": "T",
           "headers": [
             "COLB",
             "COLC",
@@ -1754,9 +1871,18 @@
               "10",
               "NULL",
               "NULL"
+            ],
+            [
+              "NULL",
+              "20",
+              "7"
+            ],
+            [
+              "3",
+              "NULL",
+              "NULL"
             ]
-          ],
-          "caption": "T 테이블"
+          ]
         },
         {
           "type": "sql",
