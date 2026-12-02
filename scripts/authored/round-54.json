@@ -1960,7 +1960,7 @@
     {
       "subject": "2과목",
       "number": 45,
-      "title": "아래 T 테이블에 대한 조건 ㉠~㉣ 의 결과 행 수로 옳은 것은? (문자 비교는 대소문자를 구분)",
+      "title": "아래 T 테이블에 대한 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은? (문자 비교는 대소문자를 구분)",
       "options": [
         "2, 3, 3, 1",
         "3, 3, 4, 1",
@@ -2008,7 +2008,7 @@
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nWHERE COL1 LIKE 'A%'\n-- ㉡\nWHERE UPPER(COL1) LIKE 'A%'\n-- ㉢\nWHERE COL1 LIKE '%A%'\n-- ㉣\nWHERE COL1 LIKE '_A%'"
+          "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  COL1 LIKE 'A%';\n-- ㉡\nSELECT *\nFROM   T\nWHERE  UPPER(COL1) LIKE 'A%';\n-- ㉢\nSELECT *\nFROM   T\nWHERE  COL1 LIKE '%A%';\n-- ㉣\nSELECT *\nFROM   T\nWHERE  COL1 LIKE '_A%';"
         }
       ]
     },

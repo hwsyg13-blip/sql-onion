@@ -834,7 +834,7 @@
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nWHERE HIRE_DT BETWEEN DATE '2025-10-21'\n                  AND DATE '2025-10-22'\n-- ㉡\nWHERE TRUNC(HIRE_DT)\n    = DATE '2025-10-21'\n-- ㉢\nWHERE HIRE_DT >= DATE '2025-10-01'\nAND   HIRE_DT <= LAST_DAY(\n                   DATE '2025-10-01')\n-- ㉣\nWHERE HIRE_DT >= DATE '2025-10-01'\nAND   HIRE_DT < ADD_MONTHS(\n                  DATE '2025-10-01', 1)"
+          "code": "-- ㉠\nSELECT *\nFROM   EMP\nWHERE  HIRE_DT\n       BETWEEN DATE '2025-10-21'\n           AND DATE '2025-10-22';\n-- ㉡\nSELECT *\nFROM   EMP\nWHERE  TRUNC(HIRE_DT)\n       = DATE '2025-10-21';\n-- ㉢\nSELECT *\nFROM   EMP\nWHERE  HIRE_DT >= DATE '2025-10-01'\nAND    HIRE_DT <= LAST_DAY(\n         DATE '2025-10-01');\n-- ㉣\nSELECT *\nFROM   EMP\nWHERE  HIRE_DT >= DATE '2025-10-01'\nAND    HIRE_DT < ADD_MONTHS(\n         DATE '2025-10-01', 1);"
         }
       ]
     },

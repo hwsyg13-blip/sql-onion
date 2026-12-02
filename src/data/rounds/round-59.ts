@@ -436,7 +436,7 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 13,
-    "title": "아래 연구소 테이블에 LIKE 조건 ㉠~㉣ 을 각각 적용했을 때 조회되는 행 수를 차례대로 나열한 것은?",
+    "title": "아래 연구소 테이블에 SQL ㉠~㉣ 을 각각 실행했을 때 조회되는 행 수를 차례대로 나열한 것은?",
     "options": [
       "3, 1, 3, 1",
       "2, 1, 4, 1",
@@ -485,7 +485,7 @@ export const ROUND_59: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "㉠ 명 LIKE '%연구소'\n㉡ 명 LIKE '_연구소'\n㉢ 명 LIKE '%연구소%'\n㉣ 명 LIKE '__연구소%'"
+        "code": "-- ㉠\nSELECT *\nFROM   연구소\nWHERE  명 LIKE '%연구소';\n-- ㉡\nSELECT *\nFROM   연구소\nWHERE  명 LIKE '_연구소';\n-- ㉢\nSELECT *\nFROM   연구소\nWHERE  명 LIKE '%연구소%';\n-- ㉣\nSELECT *\nFROM   연구소\nWHERE  명 LIKE '__연구소%';"
       }
     ]
   },
@@ -1237,7 +1237,7 @@ export const ROUND_59: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nWHERE 입사일시 >= DATE '2025-10-20'\n  AND 입사일시 <  DATE '2025-10-21'\n-- ㉡\nWHERE TRUNC(입사일시)\n      = DATE '2025-10-20'\n-- ㉢\nWHERE 입사일시\n      BETWEEN DATE '2025-10-20'\n          AND DATE '2025-10-21'\n-- ㉣\nWHERE 입사일시 = DATE '2025-10-20'"
+        "code": "-- ㉠\nSELECT *\nFROM   사원\nWHERE  입사일시 >= DATE '2025-10-20'\nAND    입사일시 <  DATE '2025-10-21';\n-- ㉡\nSELECT *\nFROM   사원\nWHERE  TRUNC(입사일시)\n       = DATE '2025-10-20';\n-- ㉢\nSELECT *\nFROM   사원\nWHERE  입사일시\n       BETWEEN DATE '2025-10-20'\n           AND DATE '2025-10-21';\n-- ㉣\nSELECT *\nFROM   사원\nWHERE  입사일시 = DATE '2025-10-20';"
       }
     ]
   },

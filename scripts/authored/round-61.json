@@ -771,7 +771,7 @@
     {
       "subject": "2과목",
       "number": 18,
-      "title": "아래 TBL 테이블에 조건 ㉠, ㉡, ㉢ 을 각각 적용했을 때 조회되는 행 수를 차례대로 나열한 것은?",
+      "title": "아래 TBL 테이블에 SQL ㉠, ㉡, ㉢ 을 각각 실행했을 때 조회되는 행 수를 차례대로 나열한 것은?",
       "options": [
         "4, 2, 2",
         "3, 1, 2",
@@ -824,7 +824,7 @@
         },
         {
           "type": "sql",
-          "code": "㉠ COL LIKE '%A_C%'\n㉡ COL LIKE '%A\\_C%' ESCAPE '\\'\n㉢ COL NOT LIKE '%A_C%'"
+          "code": "-- ㉠\nSELECT *\nFROM   TBL\nWHERE  COL LIKE '%A_C%';\n-- ㉡\nSELECT *\nFROM   TBL\nWHERE  COL LIKE '%A\\_C%' ESCAPE '\\';\n-- ㉢\nSELECT *\nFROM   TBL\nWHERE  COL NOT LIKE '%A_C%';"
         }
       ]
     },

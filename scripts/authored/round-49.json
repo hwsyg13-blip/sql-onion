@@ -1722,7 +1722,7 @@
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nWHERE 등급 = 'F' OR 등급 = 'G'\n  AND 금액 BETWEEN 2000 AND 50000\n-- ㉡\nWHERE (등급 = 'F' OR 등급 = 'G')\n  AND 금액 BETWEEN 2000 AND 50000\n-- ㉢\nWHERE 등급 IN ('F', 'G')\n  AND 금액 >= 2000 AND 금액 <= 50000"
+          "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  등급 = 'F' OR 등급 = 'G'\nAND    금액 BETWEEN 2000 AND 50000;\n-- ㉡\nSELECT *\nFROM   T\nWHERE  (등급 = 'F' OR 등급 = 'G')\nAND    금액 BETWEEN 2000 AND 50000;\n-- ㉢\nSELECT *\nFROM   T\nWHERE  등급 IN ('F', 'G')\nAND    금액 >= 2000 AND 금액 <= 50000;"
         }
       ]
     },

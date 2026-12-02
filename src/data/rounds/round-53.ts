@@ -973,7 +973,7 @@ export const ROUND_53: QuizQuestion[] = [
     "round": 53,
     "subject": "2과목",
     "number": 24,
-    "title": "아래 T 테이블에 대한 WHERE 조건 ㉠~㉣ 의 결과 행 수로 옳은 것은?",
+    "title": "아래 T 테이블에 대한 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은?",
     "options": [
       "2, 2, 2, 2",
       "2, 3, 4, 2",
@@ -1012,7 +1012,7 @@ export const ROUND_53: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nWHERE (COL1, COL2) IN ((1, 3), (1, 4))\n-- ㉡\nWHERE COL1 IN (1) AND COL2 IN (3, 4)\n-- ㉢\nWHERE COL1 IN (1, 1) OR COL2 IN (3, 4)\n-- ㉣\nWHERE (COL1 = 1 AND COL2 = 3)\n   OR (COL1 = 1 AND COL2 = 4)"
+        "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  (COL1, COL2) IN\n       ((1, 3), (1, 4));\n-- ㉡\nSELECT *\nFROM   T\nWHERE  COL1 IN (1) AND COL2 IN (3, 4);\n-- ㉢\nSELECT *\nFROM   T\nWHERE  COL1 IN (1, 1)\nOR     COL2 IN (3, 4);\n-- ㉣\nSELECT *\nFROM   T\nWHERE  (COL1 = 1 AND COL2 = 3)\nOR     (COL1 = 1 AND COL2 = 4);"
       }
     ]
   },

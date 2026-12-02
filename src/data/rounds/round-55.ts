@@ -2423,7 +2423,7 @@ export const ROUND_55: QuizQuestion[] = [
     "round": 55,
     "subject": "2과목",
     "number": 49,
-    "title": "아래 T 테이블(문자 칼럼 V)에서 조건 ㉠, ㉡, ㉢ 으로 조회되는 행 수를 차례대로 나열한 것은? (Oracle 기본 정렬, 문자는 코드값으로 비교)",
+    "title": "아래 T 테이블(문자 칼럼 V)에서 SQL ㉠, ㉡, ㉢ 으로 조회되는 행 수를 차례대로 나열한 것은? (Oracle 기본 정렬, 문자는 코드값으로 비교)",
     "options": [
       "4, 0, 3",
       "5, 0, 2",
@@ -2487,7 +2487,7 @@ export const ROUND_55: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "㉠ WHERE V BETWEEN 'B' AND 'D'\n㉡ WHERE V BETWEEN 'D' AND 'B'\n㉢ WHERE V NOT BETWEEN 'B' AND 'D'"
+        "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  V BETWEEN 'B' AND 'D';\n-- ㉡\nSELECT *\nFROM   T\nWHERE  V BETWEEN 'D' AND 'B';\n-- ㉢\nSELECT *\nFROM   T\nWHERE  V NOT BETWEEN 'B' AND 'D';"
       }
     ]
   },
