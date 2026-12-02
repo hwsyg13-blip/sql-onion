@@ -193,7 +193,7 @@ export const ROUND_60: QuizQuestion[] = [
     "round": 60,
     "subject": "1과목",
     "number": 6,
-    "title": "아래 ERD(실선 = 식별 관계, 점선 = 비식별 관계)에 대한 설명으로 옳은 것은? ('주문상세의 기본키 / 주문.고객번호 의 NULL 허용' 순서)",
+    "title": "아래 ERD 에서 주문상세의 기본키와 주문.고객번호 의 NULL 허용 여부를 차례로 나열한 것은?",
     "options": [
       "상세번호 / NULL 불가",
       "주문번호 + 상세번호 / NULL 불가",
