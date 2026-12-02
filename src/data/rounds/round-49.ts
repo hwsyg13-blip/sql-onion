@@ -487,35 +487,55 @@ export const ROUND_49: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL 테이블",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "100"
+            "100",
+            "가",
+            "1"
           ],
           [
-            "100"
+            "100",
+            "나",
+            "2"
           ],
           [
-            "200"
+            "200",
+            "다",
+            "3"
           ],
           [
-            "200"
+            "200",
+            "라",
+            "4"
           ],
           [
-            "200"
+            "200",
+            "마",
+            "5"
           ],
           [
-            "999"
+            "999",
+            "바",
+            "6"
           ],
           [
-            "999"
+            "999",
+            "사",
+            "7"
           ],
           [
-            "NULL"
+            "NULL",
+            "아",
+            "8"
           ],
           [
-            "NULL"
+            "NULL",
+            "자",
+            "9"
           ]
         ]
       },
@@ -894,26 +914,40 @@ export const ROUND_49: QuizQuestion[] = [
         "type": "table",
         "caption": "T 테이블",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "A"
+            "A",
+            "가",
+            "1"
           ],
           [
-            "A"
+            "A",
+            "나",
+            "2"
           ],
           [
-            "B"
+            "B",
+            "다",
+            "3"
           ],
           [
-            "B"
+            "B",
+            "라",
+            "4"
           ],
           [
-            "C"
+            "C",
+            "마",
+            "5"
           ],
           [
-            "NULL"
+            "NULL",
+            "바",
+            "6"
           ]
         ]
       },
@@ -1657,20 +1691,30 @@ export const ROUND_49: QuizQuestion[] = [
       {
         "type": "table",
         "headers": [
-          "C2"
+          "C1",
+          "C2",
+          "C3"
         ],
         "rows": [
           [
-            "10"
+            "A",
+            "10",
+            "x"
           ],
           [
-            "NULL"
+            "B",
+            "NULL",
+            "y"
           ],
           [
-            "20"
+            "C",
+            "20",
+            "z"
           ],
           [
-            "30"
+            "D",
+            "30",
+            "w"
           ]
         ],
         "caption": "T 테이블"
@@ -1965,23 +2009,35 @@ export const ROUND_49: QuizQuestion[] = [
         "type": "table",
         "caption": "T1 테이블",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "a"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "b"
           ],
           [
-            "B"
+            "3",
+            "B",
+            "c"
           ],
           [
-            "C"
+            "4",
+            "C",
+            "d"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "e"
           ]
         ]
       },
@@ -1989,20 +2045,30 @@ export const ROUND_49: QuizQuestion[] = [
         "type": "table",
         "caption": "T2 테이블",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "B"
+            "1",
+            "B",
+            "a"
           ],
           [
-            "C"
+            "2",
+            "C",
+            "b"
           ],
           [
-            "D"
+            "3",
+            "D",
+            "c"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "d"
           ]
         ]
       },
@@ -2010,14 +2076,20 @@ export const ROUND_49: QuizQuestion[] = [
         "type": "table",
         "caption": "T3 테이블",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "W"
         ],
         "rows": [
           [
-            "C"
+            "1",
+            "C",
+            "a"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "b"
           ]
         ]
       },
@@ -2383,31 +2455,47 @@ export const ROUND_49: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "원본 T 테이블 (총 7건)",
+        "caption": "T",
         "headers": [
-          "VAL"
+          "ID",
+          "VAL",
+          "NAME"
         ],
         "rows": [
           [
-            "10"
+            "1",
+            "10",
+            "가"
           ],
           [
-            "20"
+            "2",
+            "20",
+            "나"
           ],
           [
-            "30"
+            "3",
+            "30",
+            "다"
           ],
           [
-            "40"
+            "4",
+            "40",
+            "라"
           ],
           [
-            "50"
+            "5",
+            "50",
+            "마"
           ],
           [
-            "60"
+            "6",
+            "60",
+            "바"
           ],
           [
-            "70"
+            "7",
+            "70",
+            "사"
           ]
         ]
       },
@@ -2417,7 +2505,7 @@ export const ROUND_49: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "NTILE 그룹별 건수 결과",
+        "caption": "결과",
         "headers": [
           "GRP",
           "CNT"
