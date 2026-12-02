@@ -100,7 +100,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "부서·사원 ERD (사원-사원 관리 관계, 부서-사원 소속·부서장 관계)",
+          "caption": "부서·사원",
           "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    사원 |o..o| 부서 : \"부서장\"\n    사원 |o--o{ 사원 : \"관리\"\n    부서 {\n        string 부서번호 PK\n        string 부서명\n        string 부서장사번 FK\n    }\n    사원 {\n        string 사번 PK\n        string 이름\n        string 부서번호 FK\n        string 관리자사번 FK\n    }"
         }
       ]
@@ -157,7 +157,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "고객·주문·주문상세 ERD (속성 옆 설명 포함)",
+          "caption": "고객·주문·주문상세",
           "mermaid": "erDiagram\n    고객 ||..o{ 주문 : \"한다\"\n    주문 ||--|{ 주문상세 : \"포함\"\n    고객 {\n        string 고객번호 PK \"시스템이 부여한 일련번호\"\n        string 고객명\n        string 고객등급코드 \"G1~G4 코드\"\n        date 최초주문일자 \"그 고객 주문일자 중 가장 이른 날\"\n    }\n    주문 {\n        string 주문번호 PK \"시스템이 부여한 일련번호\"\n        string 고객번호 FK\n        date 주문일자\n        int 총주문금액 \"주문상세 금액의 합\"\n    }\n    주문상세 {\n        string 주문번호 PK,FK\n        int 상세순번 PK\n        int 수량\n        int 단가 \"주문 시점 판매가(입력값)\"\n        int 금액 \"수량 x 단가\"\n    }"
         }
       ]
@@ -635,7 +635,7 @@
     {
       "subject": "2과목",
       "number": 21,
-      "title": "아래 판매 테이블에 대한 SQL 결과에서 ㉠·㉡·㉢ 행의 G 값으로 옳은 것은?",
+      "title": "아래 판매 테이블에 SQL 을 실행했을 때 (서울, NULL) 소계 행, (NULL, P1) 소계 행, (NULL, NULL) 합계 행의 G 값을 차례로 나열한 것은?",
       "options": [
         "1, 2, 2",
         "2, 1, 3",
@@ -673,7 +673,7 @@
         },
         {
           "type": "sql",
-          "code": "SELECT 지역, 상품, SUM(수량),\n       GROUPING_ID(지역, 상품) AS G\nFROM   판매\nGROUP  BY CUBE(지역, 상품);\n\n-- ㉠ 지역 서울, 상품 NULL 인 소계 행\n-- ㉡ 지역 NULL, 상품 P1 인 소계 행\n-- ㉢ 지역 NULL, 상품 NULL 인 합계 행"
+          "code": "SELECT 지역, 상품, SUM(수량),\n       GROUPING_ID(지역, 상품) AS G\nFROM   판매\nGROUP  BY CUBE(지역, 상품);"
         }
       ]
     },
@@ -983,7 +983,7 @@
     {
       "subject": "2과목",
       "number": 26,
-      "title": "아래 두 테이블에 대한 ㉠~㉣ 의 결과 행 수를 차례로 나열한 것은? (A 에는 똑같은 행이 두 번 들어 있다)",
+      "title": "아래 A, B 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수를 차례로 나열한 것은?",
       "options": [
         "4, 4, 6, 4",
         "4, 3, 6, 3",
@@ -1035,7 +1035,7 @@
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nSELECT * FROM A FULL OUTER JOIN B\n    ON A.KEY = B.KEY;\n-- ㉡\nSELECT * FROM A LEFT JOIN B\n    ON A.KEY = B.KEY\nUNION\nSELECT * FROM A RIGHT JOIN B\n    ON A.KEY = B.KEY;\n-- ㉢ ㉡ 의 UNION 을 UNION ALL 로\n-- ㉣\nSELECT * FROM A LEFT JOIN B\n    ON A.KEY = B.KEY\nUNION ALL\nSELECT * FROM A RIGHT JOIN B\n    ON A.KEY = B.KEY\nWHERE  A.KEY IS NULL;"
+          "code": "-- ㉠\nSELECT * FROM A FULL OUTER JOIN B\n    ON A.KEY = B.KEY;\n-- ㉡\nSELECT * FROM A LEFT JOIN B\n    ON A.KEY = B.KEY\nUNION\nSELECT * FROM A RIGHT JOIN B\n    ON A.KEY = B.KEY;\n-- ㉢\nSELECT * FROM A LEFT JOIN B\n    ON A.KEY = B.KEY\nUNION ALL\nSELECT * FROM A RIGHT JOIN B\n    ON A.KEY = B.KEY;\n-- ㉣\nSELECT * FROM A LEFT JOIN B\n    ON A.KEY = B.KEY\nUNION ALL\nSELECT * FROM A RIGHT JOIN B\n    ON A.KEY = B.KEY\nWHERE  A.KEY IS NULL;"
         }
       ]
     },
@@ -1812,15 +1812,15 @@
     {
       "subject": "2과목",
       "number": 42,
-      "title": "아래 EMP 테이블에 SQL 을 실행했을 때 '결과 행 수, 직급이 사원인 소계 행의 AVG(급여), 전체 합계 행의 AVG(급여)' 로 옳은 것은?",
+      "title": "아래 EMP 테이블에 SQL 을 실행했을 때 결과 행 수, 직급이 사원인 소계 행의 AVG(급여), 전체 합계 행의 AVG(급여)를 차례로 나열한 것은?",
       "options": [
-        "6, 350, 400",
-        "8, 350, 400",
-        "8, 300, 400",
-        "8, 350, 1200"
+        "9, 350, 450",
+        "10, 233.3, 450",
+        "10, 350, 360",
+        "10, 350, 450"
       ],
-      "correctIndex": 1,
-      "explanation": "CUBE(부서, 직급) 은 (부서, 직급), (부서), (직급), () 네 묶음을 모두 집계한다. (부서, 직급) 은 영업-사원, 영업-대리, 인사-사원 의 3행, (부서) 는 영업·인사 2행, (직급) 은 사원·대리 2행, () 는 1행이라 모두 8행이다. 직급이 사원인 소계 행은 부서를 가리지 않고 사원 두 명(300, 400)의 평균이라 350 이다. 전체 합계 행은 세 명의 평균 (300 + 500 + 400) / 3 = 400 이다. 정답은 ②번이다. ① 은 ROLLUP 처럼 (직급) 소계를 빼고 센 것이고, ③ 은 사원 소계를 영업 부서 사원만으로 계산한 것, ④ 는 AVG 대신 합계를 쓴 것이다.",
+      "correctIndex": 3,
+      "explanation": "CUBE(부서, 직급) 은 (부서, 직급), (부서), (직급), () 네 묶음을 모두 만든다. 실제 (부서, 직급) 조합은 영업·사원, 영업·대리, 인사·사원, 인사·과장 의 4 개, 부서는 2 개, 직급은 사원·대리·과장 3 개라 4 + 2 + 3 + 1 = 10 행이다. 직급이 사원인 소계는 300, 400, NULL 의 평균인데, AVG 는 NULL 을 빼고 (300 + 400) / 2 = 350 이다. 전체 합계 행도 NULL 을 빼고 (300 + 500 + 400 + 600) / 4 = 450 이다. 10, 350, 450 이다. 정답은 ④번이다. ① 은 영업·사원 두 행을 서로 다른 조합으로 셌거나 CUBE 의 묶음을 하나 빠뜨렸다. ② 는 사원 소계에서 NULL 을 0 으로 보아 3 으로 나눴다. ③ 은 전체 평균에서 NULL 을 0 으로 보아 5 로 나눴다. PostgreSQL 16 에서 실행한 결과도 10 행, 350, 450 이다.",
       "references": [
         {
           "type": "table",
@@ -1845,6 +1845,16 @@
               "인사",
               "사원",
               "400"
+            ],
+            [
+              "인사",
+              "과장",
+              "600"
+            ],
+            [
+              "영업",
+              "사원",
+              "NULL"
             ]
           ]
         },
