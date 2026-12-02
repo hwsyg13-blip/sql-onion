@@ -157,7 +157,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "병원·의사·수술 ERD — ㄱ(병원-의사), ㄴ(의사-수술), ㄷ(병원-수술)",
+          "caption": "병원·의사·수술",
           "mermaid": "erDiagram\n    병원 ||--o{ 의사 : \"ㄱ\"\n    의사 |o--o{ 수술 : \"ㄴ\"\n    병원 ||--o{ 수술 : \"ㄷ\""
         }
       ]
@@ -206,7 +206,7 @@
     {
       "subject": "1과목",
       "number": 9,
-      "title": "아래 주문 테이블(기본키: 주문번호)이 만족하는 가장 높은 정규형으로 옳은 것은?",
+      "title": "기본키가 주문번호인 아래 주문 테이블이 만족하는 가장 높은 정규형으로 옳은 것은?",
       "options": [
         "제1정규형",
         "제2정규형",
@@ -214,7 +214,7 @@
         "보이스-코드 정규형"
       ],
       "correctIndex": 1,
-      "explanation": "칸마다 값이 하나라 제1정규형이다. 기본키가 주문번호 하나라 '기본키 일부에만 종속' 되는 부분 함수 종속이 생길 수 없어, 모든 일반 속성이 기본키에 완전 함수 종속하는 제2정규형도 만족한다. 그러나 주문번호 → 고객번호 → 고객명 처럼 키가 아닌 고객번호를 거쳐 고객명이 정해지는 이행 종속이 있어 제3정규형은 만족하지 못한다. 정답은 ②번이다. ① 은 단일 기본키여도 부분 종속이 생긴다고 본 것, ③·④ 는 고객번호 → 고객명 을 놓친 것이다.",
+      "explanation": "모든 칼럼이 값 하나씩이라 제1정규형이다. 기본키가 주문번호 칼럼 하나라 부분 종속이 생길 수 없어 제2정규형도 만족한다. 그런데 고객명은 주문번호가 아니라 고객번호에 따라 정해진다(C1 은 언제나 김, C2 는 언제나 이). 주문번호 → 고객번호 → 고객명 의 이행 종속이 있어 제3정규형은 아니다. 가장 높은 정규형은 제2정규형이다. 정답은 ②번이다. 제3정규형이 되려면 고객(고객번호, 고객명)을 떼어 내고 주문에는 고객번호만 남겨야 한다. 보이스-코드 정규형은 제3정규형을 만족한 다음 단계라 해당하지 않는다.",
       "references": [
         {
           "type": "table",
@@ -243,24 +243,18 @@
               "C2",
               "이",
               "11-03"
-            ]
-          ]
-        },
-        {
-          "type": "table",
-          "caption": "함수 종속",
-          "headers": [
-            "결정자",
-            "종속 속성"
-          ],
-          "rows": [
-            [
-              "주문번호",
-              "고객번호, 고객명, 주문일"
             ],
             [
-              "고객번호",
-              "고객명"
+              "O4",
+              "C3",
+              "박",
+              "11-05"
+            ],
+            [
+              "O5",
+              "C2",
+              "이",
+              "11-07"
             ]
           ]
         }
@@ -400,19 +394,19 @@
     {
       "subject": "2과목",
       "number": 13,
-      "title": "아래 두 테이블에 대해 네 가지 조인을 각각 수행할 때 결과 행 수가 가장 많은 것은?",
+      "title": "아래 TAB1, TAB2 를 V 칼럼으로 INNER, LEFT OUTER, RIGHT OUTER, FULL OUTER JOIN 했을 때 결과 행 수를 차례로 나열한 것은?",
       "options": [
-        "INNER JOIN",
-        "LEFT OUTER JOIN",
-        "RIGHT OUTER JOIN",
-        "FULL OUTER JOIN"
+        "4, 5, 5, 6",
+        "3, 4, 4, 5",
+        "3, 5, 5, 8",
+        "3, 5, 5, 7"
       ],
       "correctIndex": 3,
-      "explanation": "① INNER JOIN 은 양쪽에 모두 있는 B·C 두 건만 반환한다. ② LEFT OUTER JOIN 은 여기에 TAB1 에만 있는 A 를 더해 3 건, ③ RIGHT OUTER JOIN 은 TAB2 에만 있는 D 를 더해 3 건이다. FULL OUTER JOIN 은 매칭 2 건에 양쪽 미매칭 A·D 를 모두 더해 4 건이므로 결과 행 수가 가장 많다.",
+      "explanation": "INNER JOIN 은 값이 같은 행만 잇는다. B 1 행, C 는 TAB1 의 두 행이 TAB2 의 한 행과 이어져 2 행으로 모두 3 행이다. NULL = NULL 은 참이 아니라 NULL 끼리는 이어지지 않는다. LEFT OUTER JOIN 은 여기에 TAB1 에서 짝이 없는 A, NULL 을 더해 5 행, RIGHT OUTER JOIN 은 TAB2 의 D, NULL 을 더해 5 행이다. FULL OUTER JOIN 은 INNER 3 행에 양쪽의 짝 없는 행 4 개를 더해 7 행이다. 3, 5, 5, 7 이다. 정답은 ④번이다. ① 은 NULL 끼리 이어진다고 보았다. ② 는 외부 조인에서 NULL 행이 빠진다고 보았다. ③ 은 FULL 을 LEFT 와 RIGHT 의 행 수를 더한 것으로 보아 INNER 부분을 두 번 셌다. PostgreSQL 16 에서 실행한 결과도 3, 5, 5, 7 이다.",
       "references": [
         {
           "type": "table",
-          "caption": "TAB1 테이블",
+          "caption": "TAB1",
           "headers": [
             "V"
           ],
@@ -425,12 +419,18 @@
             ],
             [
               "C"
+            ],
+            [
+              "C"
+            ],
+            [
+              "NULL"
             ]
           ]
         },
         {
           "type": "table",
-          "caption": "TAB2 테이블",
+          "caption": "TAB2",
           "headers": [
             "V"
           ],
@@ -443,6 +443,9 @@
             ],
             [
               "D"
+            ],
+            [
+              "NULL"
             ]
           ]
         }
@@ -552,45 +555,61 @@
     {
       "subject": "2과목",
       "number": 16,
-      "title": "아래 T 테이블에 대한 SQL 의 결과로 옳은 것은? ('COALESCE(A, B, C) 의 세 값 / SUM 결과' 순서)",
+      "title": "아래 T 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과로 옳은 것은?",
       "options": [
-        "2, NULL, 1 / 3",
-        "2, NULL, 1 / NULL",
-        "3, NULL, 9 / 12",
-        "2, 0, 1 / 3"
+        "㉠ 2, NULL, 1, 5, 4\n㉡ 12",
+        "㉠ 2, 0, 1, 0, 4\n㉡ 7",
+        "㉠ 2, NULL, 1, 0, 4\n㉡ NULL",
+        "㉠ 2, NULL, 1, 0, 4\n㉡ 7"
       ],
-      "correctIndex": 0,
-      "explanation": "COALESCE 는 인자를 왼쪽부터 보며 처음 나오는 NULL 이 아닌 값을 돌려준다. 첫 행은 B 의 2, 둘째 행은 모두 NULL 이라 NULL, 셋째 행은 A 의 1 이다. 마지막 인자에 0 을 주면 모두 NULL 인 행도 0 이 되어 SUM 은 2 + 0 + 1 = 3 이다. 정답은 ①번이다. ② 는 NULL 이 섞이면 SUM 이 NULL 이 된다고 본 것, ③ 은 마지막 NULL 이 아닌 값을 고른 것, ④ 는 0 을 주지 않아도 NULL 이 0 이 된다고 본 것이다.",
+      "correctIndex": 3,
+      "explanation": "COALESCE 는 앞에서부터 처음으로 NULL 이 아닌 값을 돌려준다. ㉠ ID 1 은 B 의 2, ID 2 는 세 값이 모두 NULL 이라 NULL, ID 3 은 A 의 1, ID 4 는 A 의 0(0 은 NULL 이 아니다), ID 5 는 C 의 4 다. ㉡ 은 마지막 인수 0 때문에 ID 2 도 0 이 되어 2 + 0 + 1 + 0 + 4 = 7 이다. 정답은 ④번이다. ① 은 0 을 NULL 처럼 건너뛰어 ID 4 를 5 로 보았다. ② 는 ㉠ 에서도 NULL 이 0 이 된다고 보았다. ③ 은 NULL 이 섞이면 SUM 이 NULL 이 된다고 보았다(SUM 은 NULL 을 빼고 더하고, ㉡ 에는 NULL 도 없다). PostgreSQL 16 에서 실행한 결과도 2, NULL, 1, 0, 4 와 7 이다.",
       "references": [
         {
           "type": "table",
           "caption": "T",
           "headers": [
+            "ID",
             "A",
             "B",
             "C"
           ],
           "rows": [
             [
+              "1",
               "NULL",
               "2",
               "3"
             ],
             [
+              "2",
               "NULL",
               "NULL",
               "NULL"
             ],
             [
+              "3",
               "1",
               "NULL",
               "9"
+            ],
+            [
+              "4",
+              "0",
+              "5",
+              "NULL"
+            ],
+            [
+              "5",
+              "NULL",
+              "NULL",
+              "4"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT COALESCE(A, B, C) FROM T;\n\nSELECT SUM(COALESCE(A, B, C, 0))\nFROM   T;"
+          "code": "-- ㉠\nSELECT COALESCE(A, B, C)\nFROM   T\nORDER  BY ID;\n-- ㉡\nSELECT SUM(COALESCE(A, B, C, 0))\nFROM   T;"
         }
       ]
     },
@@ -616,56 +635,72 @@
     {
       "subject": "2과목",
       "number": 18,
-      "title": "아래 업체 테이블에 대한 두 쿼리의 결과로 옳은 것은?",
+      "title": "아래 업체 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과를 차례로 나열한 것은?",
       "options": [
-        "3, 0",
-        "3, 30",
-        "3, 오류가 발생한다.",
-        "3, NULL"
+        "4, 3, 0",
+        "3, 4, 0",
+        "3, 3, 3",
+        "3, 3, 0"
       ],
-      "correctIndex": 1,
-      "explanation": "(1) `COUNT(DISTINCT 물품)` 은 서로 다른 물품 종류의 수. p, q, r 3 종이라 3 반환. (2) `IN ('p', NULL)` 에서 NULL 비교는 UNKNOWN 으로 평가되어 무시되고 `물품 = 'p'` 만 매칭되어 30 건 반환. ① 은 IN 목록에 NULL 이 있으면 아무 행도 안 나온다고 본 값(NOT IN 과 헷갈린 것), ③ IN 목록의 NULL 은 오류가 아니며, ④ COUNT 는 NULL 을 돌려주지 않는다.",
+      "correctIndex": 3,
+      "explanation": "㉠ COUNT(DISTINCT 물품) 은 NULL 을 빼고 서로 다른 값 p, q, r 을 세어 3 이다. ㉡ IN ('p', NULL) 은 물품 = 'p' OR 물품 = NULL 이다. 뒤쪽은 늘 UNKNOWN 이라 p 인 3 행만 참이 된다. 물품이 NULL 인 4 번도 = NULL 비교라 걸리지 않는다. ㉢ NOT IN ('p', NULL) 은 물품 <> 'p' AND 물품 <> NULL 이다. 뒤쪽이 늘 UNKNOWN 이라 어떤 행도 참이 되지 않아 0 이다. 3, 3, 0 이다. 정답은 ④번이다. ① 은 DISTINCT 가 NULL 도 하나로 센다고 보았다. ② 는 IN 목록의 NULL 이 NULL 행을 찾는다고 보았다. ③ 은 NOT IN 목록의 NULL 을 무시해 q, q, r 을 셌다. PostgreSQL 16 에서 실행한 결과도 3, 3, 0 이다.",
       "references": [
         {
           "type": "table",
+          "caption": "업체",
           "headers": [
-            "물품",
-            "행 수"
+            "번호",
+            "물품"
           ],
           "rows": [
             [
-              "p",
-              "30"
+              "1",
+              "p"
             ],
             [
-              "q",
-              "40"
+              "2",
+              "q"
             ],
             [
-              "r",
-              "50"
+              "3",
+              "p"
+            ],
+            [
+              "4",
+              "NULL"
+            ],
+            [
+              "5",
+              "r"
+            ],
+            [
+              "6",
+              "p"
+            ],
+            [
+              "7",
+              "q"
             ]
-          ],
-          "caption": "업체 테이블 (물품별 행 개수)"
+          ]
         },
         {
           "type": "sql",
-          "code": "SELECT COUNT(DISTINCT 물품) FROM 업체;\nSELECT COUNT(*) FROM 업체\nWHERE 물품 IN ('p', NULL);"
+          "code": "-- ㉠\nSELECT COUNT(DISTINCT 물품) FROM 업체;\n-- ㉡\nSELECT COUNT(*) FROM 업체\nWHERE  물품 IN ('p', NULL);\n-- ㉢\nSELECT COUNT(*) FROM 업체\nWHERE  물품 NOT IN ('p', NULL);"
         }
       ]
     },
     {
       "subject": "2과목",
       "number": 19,
-      "title": "아래 ERD 와 데이터에서 'DB 와 OS 를 모두 신청한 학생' 을 구하려고 SQL ㉠, ㉡, ㉢ 을 작성했다. 각 SQL 의 결과 행 수를 차례대로 나열한 것은?",
+      "title": "아래 학생·수강 테이블에서 DB 와 OS 를 모두 신청한 학생을 구하려고 SQL ㉠, ㉡, ㉢ 을 작성했다. 각 SQL 의 결과 행 수를 차례로 나열한 것은?",
       "options": [
         "1, 1, 1",
         "2, 1, 1",
-        "2, 2, 1",
-        "2, 1, 3"
+        "2, 2, 2",
+        "2, 1, 2"
       ],
-      "correctIndex": 1,
-      "explanation": "INTERSECT 는 두 결과에 모두 있는 행을 중복 없이 돌려준다. 무엇을 기준으로 비교하는지가 중요하다. ㉠ 은 이름으로 비교했다. DB 신청자의 이름은 {김, 이}, OS 신청자의 이름도 {김, 이} 라서 2행이 나온다. 그런데 DB 를 신청한 김은 학번 1, OS 를 신청한 김은 학번 2 로 서로 다른 학생이다. ERD 에서 학생을 구별하는 식별자는 학번이고 이름은 겹칠 수 있다. ㉡ 은 학번으로 비교해 {1, 3} 과 {2, 3} 의 교집합인 3 한 행이다. ㉢ 은 학번별로 두 과목 중 몇 개를 신청했는지 세어 2개인 학번 3 만 남긴다. 수강의 기본키가 (학번, 과목) 이라 같은 과목이 두 번 세어질 일이 없다. 정답은 ②번이다. ① 은 이름이 겹친다는 점을 놓친 것이고, ③ 은 ㉡ 도 이름처럼 겹친다고 본 것이다. ④ 는 ㉢ 에서 HAVING 을 빼고 WHERE 만 적용해 DB·OS 신청 학번 1, 2, 3 을 모두 센 것이다.",
+      "correctIndex": 3,
+      "explanation": "실제로 DB 와 OS 를 모두 신청한 학생은 학번 3(이) 한 명이다. ㉠ 은 이름으로 INTERSECT 한다. DB 쪽 이름은 김(1), 이, 박이고 OS 쪽은 김(2), 이다. 동명이인인 1 번과 2 번의 '김' 이 같은 값으로 겹쳐 김, 이 의 2 행이 나온다. ㉡ 은 학번으로 INTERSECT 해 3 하나만 남아 1 행이다. ㉢ 은 학번별 행 수가 2 인 학생을 고른다. 3 은 DB·OS 로 2 행이지만, 4 는 DB 를 두 번 신청해 역시 2 행이라 함께 걸린다. 2 행이다. 2, 1, 2 다. 정답은 ④번이다. ② 는 ㉢ 의 중복 신청을 놓쳤다. ㉢ 을 바르게 고치려면 HAVING COUNT(DISTINCT 과목) = 2 로 써야 한다. PostgreSQL 16 에서 실행한 결과도 2, 1, 2 다.",
       "references": [
         {
           "type": "erd",
@@ -673,8 +708,64 @@
           "mermaid": "erDiagram\n    학생 ||--o{ 수강 : \"신청\"\n    학생 {\n        int 학번 PK\n        string 이름\n    }\n    수강 {\n        int 학번 PK, FK\n        string 과목 PK\n    }"
         },
         {
-          "type": "text",
-          "content": "학생: (1, 김), (2, 김), (3, 이)\n수강: (1, DB), (2, OS), (3, DB), (3, OS)"
+          "type": "table",
+          "caption": "학생",
+          "headers": [
+            "학번",
+            "이름"
+          ],
+          "rows": [
+            [
+              "1",
+              "김"
+            ],
+            [
+              "2",
+              "김"
+            ],
+            [
+              "3",
+              "이"
+            ],
+            [
+              "4",
+              "박"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "수강",
+          "headers": [
+            "학번",
+            "과목"
+          ],
+          "rows": [
+            [
+              "1",
+              "DB"
+            ],
+            [
+              "2",
+              "OS"
+            ],
+            [
+              "3",
+              "DB"
+            ],
+            [
+              "3",
+              "OS"
+            ],
+            [
+              "4",
+              "DB"
+            ],
+            [
+              "4",
+              "DB"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -704,19 +795,19 @@
     {
       "subject": "2과목",
       "number": 21,
-      "title": "아래 EMP 테이블에서 결과(COUNT(*) = 4)를 얻기 위한 쿼리로 가장 적절한 것은?",
+      "title": "아래 EMP 테이블에 SQL 을 실행했을 때 결과가 4 인 것은?",
       "options": [
-        "SELECT COUNT(*) FROM EMP WHERE COL2 LIKE '%_%';",
-        "SELECT COUNT(*) FROM EMP;",
-        "SELECT COUNT(*) FROM EMP WHERE COL2 LIKE '%_';",
-        "SELECT COUNT(*) FROM EMP WHERE COL2 LIKE '_%';"
+        "SELECT COUNT(*) FROM EMP\nWHERE  COL2 LIKE '%_%';",
+        "SELECT COUNT(*) FROM EMP\nWHERE  COL2 NOT LIKE '%_%';",
+        "SELECT COUNT(*) FROM EMP\nWHERE  COL2 NOT LIKE '%\\_%'\n       ESCAPE '\\';",
+        "SELECT COUNT(*) FROM EMP\nWHERE  COL2 LIKE '%\\_%'\n       ESCAPE '\\';"
       ],
-      "correctIndex": 1,
-      "explanation": "`COUNT(*)` 는 NULL 을 포함한 모든 행을 세므로 조건 없이 전체를 조회해야 4 가 반환된다. ① `LIKE '%_%'` 는 \"한 글자 이상\" 의미로 NULL 행 1 개를 제외한 3 행, ③ `LIKE '%_'` 와 ④ `LIKE '_%'` 도 마찬가지로 NULL 제외 3 행이라 4 를 반환하지 못한다.",
+      "correctIndex": 2,
+      "explanation": "LIKE 에서 _ 는 '아무 문자 하나' 를 뜻한다. 밑줄 문자 자체를 찾으려면 ESCAPE 로 지정한 문자(여기서는 \\)를 앞에 붙여야 한다. ③ 은 밑줄이 들어 있지 않은 값을 센다. S_COTT, KING_ 과 NULL 이 빠지고 SMITH, ALLEN, WARD, JONES 의 4 다. NULL 은 NOT LIKE 비교도 UNKNOWN 이라 세지 않는다. 정답은 ③번이다. ① '%_%' 는 한 글자 이상인 모든 값이라 NULL 을 뺀 6 이다. ② 는 그 반대라 0 이다. ④ 는 밑줄이 있는 S_COTT, KING_ 의 2 다. PostgreSQL 16 에서 실행한 결과도 ① 6, ② 0, ③ 4, ④ 2 다.",
       "references": [
         {
           "type": "table",
-          "caption": "EMP 테이블",
+          "caption": "EMP",
           "headers": [
             "COL1",
             "COL2"
@@ -724,31 +815,31 @@
           "rows": [
             [
               "1",
-              "Smith"
+              "SMITH"
             ],
             [
               "2",
-              "Charlie"
+              "S_COTT"
             ],
             [
               "3",
-              "Alice"
+              "ALLEN"
             ],
             [
               "4",
               "NULL"
-            ]
-          ]
-        },
-        {
-          "type": "table",
-          "caption": "기대 결과 (COUNT(*) = 4)",
-          "headers": [
-            "COUNT(*)"
-          ],
-          "rows": [
+            ],
             [
-              "4"
+              "5",
+              "KING_"
+            ],
+            [
+              "6",
+              "WARD"
+            ],
+            [
+              "7",
+              "JONES"
             ]
           ]
         }
@@ -831,18 +922,19 @@
     {
       "subject": "2과목",
       "number": 24,
-      "title": "아래 두 쿼리의 결과로 옳은 것은?",
+      "title": "아래 TAB1 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과를 차례로 나열한 것은?",
       "options": [
-        "NULL, NULL",
-        "NULL, 공집합",
-        "공집합, NULL",
-        "공집합, 공집합"
+        "공집합, NULL, 0, NULL",
+        "공집합, 공집합, 0, 공집합",
+        "NULL, NULL, NULL, NULL",
+        "공집합, NULL, 0, 공집합"
       ],
-      "correctIndex": 2,
-      "explanation": "첫 번째 쿼리는 조건을 만족하는 행이 없어 공집합을 반환한다. 두 번째 쿼리는 집계 함수이므로 조건에 맞는 행이 없더라도 한 건(NULL)을 반환한다. ① 과 ② 는 일반 SELECT 도 행이 없으면 NULL 한 행이 나온다고 본 결과, ④ 는 집계 함수도 행이 없으면 공집합이라고 본 결과다.",
+      "correctIndex": 3,
+      "explanation": "조건을 만족하는 행이 하나도 없다. ㉠ 일반 SELECT 는 행이 없으니 결과도 0 행(공집합)이다. ㉡ GROUP BY 없이 집계 함수만 쓰면 입력이 비어도 결과는 한 행이고, MAX 의 값은 NULL 이다. ㉢ COUNT(*) 도 한 행을 돌려주고 값은 0 이다. ㉣ GROUP BY 가 있으면 그룹이 하나도 만들어지지 않아 결과가 공집합이다. 공집합, NULL, 0, 공집합 이다. 정답은 ④번이다. ① 은 GROUP BY 가 있어도 한 행이 나온다고 보았다. ② 는 집계 함수도 행이 없으면 공집합이라고 보았다. ③ 은 조건에 맞는 행이 없으면 모두 NULL 이라고 보았다. PostgreSQL 16 에서 ㉡ 은 NULL 한 행, ㉢ 은 0, ㉣ 은 0 행이다.",
       "references": [
         {
           "type": "table",
+          "caption": "TAB1",
           "headers": [
             "COL1"
           ],
@@ -855,13 +947,18 @@
             ],
             [
               "c"
+            ],
+            [
+              "NULL"
+            ],
+            [
+              "b"
             ]
-          ],
-          "caption": "TAB1 테이블"
+          ]
         },
         {
           "type": "sql",
-          "code": "SELECT COL1 FROM TAB1\nWHERE COL1 = 'z';\nSELECT MAX(COL1) FROM TAB1\nWHERE COL1 = 'z';"
+          "code": "-- ㉠\nSELECT COL1 FROM TAB1\nWHERE  COL1 = 'z';\n-- ㉡\nSELECT MAX(COL1) FROM TAB1\nWHERE  COL1 = 'z';\n-- ㉢\nSELECT COUNT(*) FROM TAB1\nWHERE  COL1 = 'z';\n-- ㉣\nSELECT MAX(COL1) FROM TAB1\nWHERE  COL1 = 'z'\nGROUP  BY COL1;"
         }
       ]
     },
@@ -1088,15 +1185,15 @@
     {
       "subject": "2과목",
       "number": 32,
-      "title": "아래 쿼리 결과 행의 COL2 값은?",
+      "title": "아래 TAB1, TAB2 에 SQL 을 실행했을 때 결과로 옳은 것은? ('COL1 COL2' 형식)",
       "options": [
-        "10",
-        "20",
-        "30",
-        "결과가 없다 (공집합)"
+        "A 10, C 30, D 40",
+        "A 10, C 30",
+        "결과가 없다 (0 행)",
+        "A 10"
       ],
-      "correctIndex": 0,
-      "explanation": "(A, 10) 은 TAB2 의 어느 행과 비교해도 COL1 또는 COL2 가 확정적으로 다르므로 NOT IN 이 참이 되어 반환된다. (B, 20) 은 TAB2 의 (B, 20) 과 일치하여 제외된다. (C, 30) 은 (C, NULL) 과의 비교에서 COL1 은 같고 COL2 비교가 UNKNOWN 이 되어 NOT IN 이 UNKNOWN 이므로 제외된다. 따라서 결과는 (A, 10) 한 행이고 COL2 는 10 이다. 서브쿼리에 NULL 이 있다고 해서 항상 공집합이 되는 것은 아니며, 비교 대상 중 하나라도 확정적으로 다르면 NOT IN 은 참이 된다. ② 20 인 (B, 20) 은 일치해서, ③ 30 인 (C, 30) 은 NULL 비교가 UNKNOWN 이라 빠지고, (A, 10) 이 남으므로 ④ 공집합이 아니다.",
+      "correctIndex": 3,
+      "explanation": "다중 칼럼 NOT IN 은 TAB2 의 모든 행과 '다르다' 가 확실해야 참이다. 한 칼럼이라도 확실히 다르면 그 행과는 다르다고 판단하고, 비교에 NULL 이 섞여 확정이 안 되면 UNKNOWN 이다. (A, 10) 은 (A, 20)·(B, 20) 과 COL2 또는 COL1 이 다르고, (C, NULL) 과는 COL1 이, (NULL, 40) 과는 COL2 가 확실히 달라 결과에 남는다. (B, 20) 은 TAB2 에 같은 행이 있어 빠진다. (C, 30) 은 (C, NULL) 과 COL1 이 같고 COL2 는 30 과 NULL 비교라 UNKNOWN 이므로 빠진다. (D, 40) 도 (NULL, 40) 과 COL2 가 같고 COL1 이 UNKNOWN 이라 빠진다. 결과는 A 10 한 행이다. 정답은 ④번이다. ①·② 는 NULL 이 섞인 비교를 '다르다' 로 보았다. ③ 은 TAB2 에 NULL 이 하나라도 있으면 0 행이 된다고 보았다(단일 칼럼 NOT IN 과 달리 다른 칼럼이 확실히 다르면 남는다). PostgreSQL 16 에서 실행한 결과도 A 10 이다.",
       "references": [
         {
           "type": "table",
@@ -1117,6 +1214,10 @@
             [
               "C",
               "30"
+            ],
+            [
+              "D",
+              "40"
             ]
           ]
         },
@@ -1139,12 +1240,16 @@
             [
               "C",
               "NULL"
+            ],
+            [
+              "NULL",
+              "40"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT *\nFROM   TAB1\nWHERE  (COL1, COL2) NOT IN\n       (SELECT COL1, COL2 FROM TAB2);"
+          "code": "SELECT *\nFROM   TAB1\nWHERE  (COL1, COL2) NOT IN\n       (SELECT COL1, COL2\n        FROM   TAB2);"
         }
       ]
     },
@@ -1321,12 +1426,12 @@
     {
       "subject": "2과목",
       "number": 36,
-      "title": "아래 두 테이블에 대한 (㉠ 행 수, ㉡ 행 수, ㉡ 결과 칼럼 수) 로 옳은 것은?",
+      "title": "아래 TAB1, TAB2 에 SQL ㉠, ㉡ 을 실행했을 때 ㉠ 의 행 수, ㉡ 의 행 수, ㉡ 결과의 칼럼 수를 차례로 나열한 것은?",
       "options": [
-        "(1, 2, 5)",
-        "(2, 2, 5)",
-        "(1, 2, 4)",
-        "(1, 2, 6)"
+        "1, 2, 5",
+        "2, 2, 5",
+        "1, 2, 4",
+        "1, 2, 6"
       ],
       "correctIndex": 0,
       "explanation": "NATURAL JOIN 은 이름이 같은 칼럼 전부(ID, NAME)를 = 로 비교한다. ID 와 NAME 이 둘 다 같은 행은 (1, A) 뿐이라 ㉠ 은 1행이다. USING (ID) 는 ID 만 비교하므로 ID 1, 2 가 맞아 ㉡ 은 2행이다. ㉡ 의 칼럼은 USING 에 쓴 ID 가 한 번만 나오고, 비교하지 않은 NAME 은 양쪽 것이 따로 나와 ID, TAB1 의 NAME, CITY, TAB2 의 NAME, PHONE 5칼럼이다. 정답은 ①번이다. ② 는 NATURAL JOIN 도 ID 하나만 비교한다고 본 값이다. ③ 은 USING 에서도 NAME 이 하나로 합쳐진다고 본 칼럼 수다. ④ 는 USING 을 ON 처럼 보고 ID 가 두 번 나온다고 본 칼럼 수다.",
@@ -1475,18 +1580,19 @@
     {
       "subject": "2과목",
       "number": 40,
-      "title": "아래 테이블에서 조건을 만족하는 행은?",
+      "title": "아래 MEMBER 테이블에 SQL 을 실행했을 때 결과로 옳은 것은? (표의 행 순서)",
       "options": [
-        "PARK",
         "PARK, KIM",
-        "PARK, LEE",
-        "PARK, KIM, LEE"
+        "PARK, KIM, HAN",
+        "PARK, KIM, CHOI, HAN",
+        "PARK, KIM, CHOI, HAN, YOON"
       ],
-      "correctIndex": 1,
-      "explanation": "AGE < 35 이고 DEPT 가 A 또는 B 인 행을 찾는다. PARK(30, A)과 KIM(25, B)은 두 조건을 모두 만족하고, LEE(40, A)는 나이 조건에서 빠진다. 따라서 PARK, KIM 이다(②). ① 은 KIM 을 놓친 결과, ③ 은 나이 조건 대신 DEPT A 만 본 결과, ④ 는 나이 조건을 무시한 결과다.",
+      "correctIndex": 2,
+      "explanation": "AND 가 OR 보다 먼저 계산되므로 조건은 (AGE < 35 AND DEPT = 'A') OR DEPT = 'B' 다. 앞쪽을 만족하는 행은 PARK 뿐이다(LEE 는 40). 뒤쪽 DEPT = 'B' 는 나이와 상관없이 KIM, CHOI, HAN 을 고른다. CHOI 는 AGE 가 NULL 이라 앞쪽은 UNKNOWN 이지만, OR 의 한쪽이 참이면 전체가 참이다. PARK, KIM, CHOI, HAN 이다. 정답은 ③번이다. ① 은 AGE < 35 AND (DEPT = 'A' OR DEPT = 'B') 처럼 괄호가 있다고 보았다. ② 는 AGE 가 NULL 인 CHOI 가 빠진다고 보았다. ④ 는 DEPT 가 C 인 YOON 까지 넣었다. PostgreSQL 16 에서 실행한 결과도 PARK, KIM, CHOI, HAN 이다.",
       "references": [
         {
           "type": "table",
+          "caption": "MEMBER",
           "headers": [
             "NAME",
             "AGE",
@@ -1507,13 +1613,32 @@
               "LEE",
               "40",
               "A"
+            ],
+            [
+              "CHOI",
+              "NULL",
+              "B"
+            ],
+            [
+              "JUNG",
+              "28",
+              "NULL"
+            ],
+            [
+              "HAN",
+              "45",
+              "B"
+            ],
+            [
+              "YOON",
+              "33",
+              "C"
             ]
-          ],
-          "caption": "MEMBER 테이블"
+          ]
         },
         {
           "type": "sql",
-          "code": "SELECT NAME\nFROM   MEMBER\nWHERE  AGE < 35 AND DEPT IN ('A', 'B');"
+          "code": "SELECT NAME\nFROM   MEMBER\nWHERE  AGE < 35 AND DEPT = 'A'\n   OR  DEPT = 'B';"
         }
       ]
     },
@@ -1539,19 +1664,19 @@
     {
       "subject": "2과목",
       "number": 42,
-      "title": "아래 부서·사원 테이블에 대한 쿼리 실행 결과에 대한 설명으로 옳은 것은?",
+      "title": "아래 부서·사원 테이블에 SQL 을 실행했을 때 결과의 사원ID 로 옳은 것은?",
       "options": [
-        "등급이 2 이상인 모든 사원이 출력된다.",
-        "부서에 소속되지 않은 사원과 등급이 2 미만인 사원은 결과에서 제외된다.",
-        "부서 정보가 없는 사원도 결과에 포함된다.",
-        "등급이 NULL 인 사원도 결과에 포함된다."
+        "1, 3, 4, 5",
+        "1, 3, 5",
+        "1, 3, 6",
+        "1, 3"
       ],
-      "correctIndex": 1,
-      "explanation": "`FROM 부서 D, 사원 E` 에 `WHERE D.부서ID = E.부서ID` 를 건 형태는 INNER JOIN 과 같아 부서ID 가 일치하는 행만 남는다. 여기에 등급 조건이 더해지므로 부서ID 가 NULL 인 사원은 조인 단계에서, 등급이 2 미만인 사원은 조건 단계에서 각각 걸러진다. ① 은 부서가 없는 사원도 포함된다고 보아 틀리고, ③④ 는 INNER JOIN 에서 매칭되지 않은 행이 남는다고 본 설명이라 옳지 않다.",
+      "correctIndex": 3,
+      "explanation": "등가 조인은 부서에 같은 부서ID 가 있는 사원만 남긴다. 부서ID 가 NULL 인 4 와, 부서 테이블에 없는 30 의 5 는 빠진다. 남은 1, 2, 3, 6 가운데 등급 >= 2 를 만족하는 것은 1(3)과 3(2)이다. 2 는 등급 1, 6 은 등급이 NULL 이라 비교가 UNKNOWN 이다. 결과는 1, 3 이다. 정답은 ④번이다. ① 은 부서 정보가 없는 사원도 남는 외부 조인처럼 보았다. ② 는 부서 테이블에 없는 부서ID 30 도 이어진다고 보았다. ③ 은 등급이 NULL 인 6 이 조건을 통과한다고 보았다. PostgreSQL 16 에서 실행한 결과도 1, 3 이다.",
       "references": [
         {
           "type": "table",
-          "caption": "부서 테이블",
+          "caption": "부서",
           "headers": [
             "부서ID",
             "부서명"
@@ -1569,7 +1694,7 @@
         },
         {
           "type": "table",
-          "caption": "사원 테이블",
+          "caption": "사원",
           "headers": [
             "사원ID",
             "부서ID",
@@ -1593,8 +1718,18 @@
             ],
             [
               "4",
-              "(NULL)",
+              "NULL",
               "5"
+            ],
+            [
+              "5",
+              "30",
+              "4"
+            ],
+            [
+              "6",
+              "20",
+              "NULL"
             ]
           ]
         },
@@ -1804,19 +1939,19 @@
     {
       "subject": "2과목",
       "number": 47,
-      "title": "Oracle 에서 아래 SALES 를 매출이 높은 순으로, 매출이 없는(NULL) 직원은 맨 뒤에 오도록 조회하려 한다. 쿼리를 어떻게 고쳐야 하는가?",
+      "title": "Oracle 에서 아래 SALES 를 매출이 높은 순으로 조회하되 매출이 NULL 인 직원은 맨 뒤에 오게 하는 SQL 로 옳은 것은?",
       "options": [
-        "SELECT 절의 칼럼 순서를 매출, 직원으로 바꾼다.",
-        "ORDER BY 매출 DESC 로 바꾸기만 하면 된다.",
-        "WHERE 매출 IS NOT NULL 을 추가한다.",
-        "ORDER BY 매출 DESC NULLS LAST 로 바꾼다."
+        "SELECT 직원, 매출\nFROM   SALES\nORDER  BY 매출 DESC;",
+        "SELECT 직원, 매출\nFROM   SALES\nORDER  BY 매출 NULLS LAST;",
+        "SELECT 직원, 매출\nFROM   SALES\nORDER  BY NVL(매출, 0);",
+        "SELECT 직원, 매출\nFROM   SALES\nORDER  BY 매출 DESC NULLS LAST;"
       ],
       "correctIndex": 3,
-      "explanation": "Oracle 은 NULL 을 가장 큰 값으로 본다. 그래서 ORDER BY 매출 DESC 만 쓰면 박민수(NULL)가 맨 앞에 온다(②). 높은 순으로 정렬하면서 NULL 을 뒤로 보내려면 NULLS LAST 를 붙인다. 이영희, 김철수, 최지은, 박민수 순이 된다. 정답은 ④번이다. ③ 은 박민수를 결과에서 아예 빼 버리므로 요구와 다르다. ① 칼럼 순서는 정렬과 관계없다.",
+      "explanation": "Oracle 은 정렬할 때 NULL 을 가장 큰 값으로 본다. 오름차순이면 NULL 이 맨 뒤, 내림차순이면 맨 앞에 온다. ④ 는 내림차순(이영희 8000 → 김철수 5000 → 최지은 3000)에 NULLS LAST 를 붙여 박민수를 맨 뒤로 보낸다. 정답은 ④번이다. ① 은 내림차순이라 NULL 인 박민수가 맨 앞에 온다. ② 는 NULL 은 맨 뒤지만 오름차순이라 3000 부터 나온다. ③ 은 NULL 을 0 으로 바꿔 오름차순 정렬하므로 박민수가 맨 앞이다. PostgreSQL 16 도 NULL 을 가장 큰 값으로 보아 같은 결과(④: 이영희, 김철수, 최지은, 박민수)다.",
       "references": [
         {
           "type": "table",
-          "caption": "SALES 테이블",
+          "caption": "SALES",
           "headers": [
             "직원",
             "매출"
@@ -1839,10 +1974,6 @@
               "3000"
             ]
           ]
-        },
-        {
-          "type": "sql",
-          "code": "SELECT 직원, 매출\nFROM   SALES\nORDER  BY 매출;"
         }
       ]
     },
@@ -1923,7 +2054,7 @@
     {
       "subject": "2과목",
       "number": 50,
-      "title": "아래 SQL 수행 후 COUNT(*) 결과로 옳은 것은?",
+      "title": "아래 SQL 을 차례로 수행했을 때 마지막 SELECT 의 결과로 옳은 것은?",
       "options": [
         "1",
         "2",
@@ -1933,28 +2064,6 @@
       "correctIndex": 2,
       "explanation": "UPDATE 로 COL2≤2 인 두 행의 COL1 이 4 로 갱신되고, DELETE 는 SP2 로 되돌려지므로 (4,2),(4,1),(3,4) 가 남는다. 마지막 INSERT (4,1) 가 더해져 COL1=4 인 행은 세 건이다. ① 1 은 ROLLBACK TO SP2 가 UPDATE 까지 되돌린다고 본 값, ② 2 는 마지막 INSERT 를 빠뜨린 값이다.",
       "references": [
-        {
-          "type": "table",
-          "caption": "TAB1 초기 INSERT 직후",
-          "headers": [
-            "COL1",
-            "COL2"
-          ],
-          "rows": [
-            [
-              "1",
-              "2"
-            ],
-            [
-              "2",
-              "1"
-            ],
-            [
-              "3",
-              "4"
-            ]
-          ]
-        },
         {
           "type": "sql",
           "code": "CREATE TABLE TAB1\n  (COL1 NUMBER, COL2 NUMBER);\nINSERT INTO TAB1 VALUES (1, 2);\nINSERT INTO TAB1 VALUES (2, 1);\nINSERT INTO TAB1 VALUES (3, 4);\nSAVEPOINT SP1;\n\nUPDATE TAB1 SET COL1 = 4\nWHERE COL2 <= 2;\nSAVEPOINT SP2;\n\nDELETE FROM TAB1 WHERE COL2 = 2;\nROLLBACK TO SAVEPOINT SP2;\n\nINSERT INTO TAB1 VALUES (4, 1);\nCOMMIT;\n\nSELECT COUNT(*) FROM TAB1\nWHERE COL1 = 4;"
