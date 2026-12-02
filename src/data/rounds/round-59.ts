@@ -122,7 +122,7 @@ export const ROUND_59: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "사원·부서 ERD (IE 표기법)",
+        "caption": "사원·부서",
         "mermaid": "erDiagram\n    사원 }|..|| 부서 : \"소속\""
       }
     ]
@@ -158,7 +158,7 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "1과목",
     "number": 6,
-    "title": "아래 네 개의 테이블이 1:M 관계로 연결된 모델에서 식별자·비식별자 관계에 대한 설명 중 옳지 않은 것은?",
+    "title": "아래 ERD 의 식별자·비식별자 관계에 대한 설명으로 옳지 않은 것은?",
     "options": [
       "1:M으로 연결되어 있다.",
       "비식별자 관계로 바꾸면 부모의 주식별자가 자식의 주식별자에 포함되지 않고 일반 속성(FK)으로 상속된다.",
@@ -171,7 +171,7 @@ export const ROUND_59: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "A·B·C·D 식별자 관계 ERD (모두 1:N — A 의 PK 가 D 까지 순차 전파)",
+        "caption": "A·B·C·D",
         "mermaid": "erDiagram\n    A ||--o{ B : \"갖는다\"\n    B ||--o{ C : \"갖는다\"\n    C ||--o{ D : \"갖는다\""
       }
     ]
@@ -183,20 +183,128 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "1과목",
     "number": 7,
-    "title": "아래 수강 테이블(기본키: 학번 + 과목코드)을 아래처럼 나눴다. 어느 정규화 단계인가?",
+    "title": "기본키가 (학번, 과목코드)인 수강 테이블을 아래 두 테이블로 나눴다. 이 분해는 어느 정규화에 해당하는가?",
     "options": [
-      "1정규화",
-      "2정규화",
-      "3정규화",
-      "BCNF"
+      "제1정규화",
+      "제2정규화",
+      "제3정규화",
+      "BCNF 정규화"
     ],
     "correctIndex": 2,
-    "explanation": "떼어 낸 교수연구실은 기본키의 일부가 아니라 키가 아닌 속성인 담당교수에 종속되어 있었다. 기본키 → 담당교수 → 교수연구실 로 이어지는 이행 종속을 없앤 것이므로 3정규화다. 정답은 ③번이다. 기본키가 두 칼럼이라 2정규화로 보기 쉽지만, 2정규화는 학번이나 과목코드 하나에만 종속된 속성을 떼어 낼 때다. 여기서 담당교수는 두 칼럼 전체로 정해지므로 부분 종속이 없다. ① 은 다중값이 없는데 1정규화로 본 것, ④ BCNF 는 키가 아닌 결정자가 후보키 속성을 정할 때 다루는 단계다.",
+    "explanation": "처음 수강 테이블의 모든 칼럼은 값이 하나씩이라 이미 제1정규형이다. 같은 DB01 이라도 학번 1003 은 박교수, 나머지는 김교수다. 담당교수는 과목코드만으로 정해지지 않고 (학번, 과목코드) 전체에 종속하므로 부분 종속도 없어 제2정규형이다. 그런데 교수연구실은 기본키가 아니라 담당교수에 따라 정해진다(김교수 → 공학관 301). 기본키 → 담당교수 → 교수연구실의 이행 종속이라 같은 연구실 값이 여러 행에 반복된다. 담당교수와 교수연구실을 교수 테이블로 떼어 낸 것은 이행 종속을 없애는 제3정규화다. 정답은 ③번이다. 제2정규화는 기본키 일부에만 종속한 칼럼을 떼어 낼 때다. BCNF 정규화는 기본키가 아닌 결정자가 기본키 칼럼을 정할 때 그 종속을 분리하는 것으로, 여기서는 교수연구실이 기본키 칼럼이 아니라 해당하지 않는다.",
     "_source": "authored",
     "references": [
       {
-        "type": "text",
-        "content": "함수 종속\n· 학번 + 과목코드 → 성적, 담당교수 (같은 과목도 분반마다 교수가 다르다)\n· 담당교수 → 교수연구실\n\n수강(학번, 과목코드, 성적, 담당교수, 교수연구실)\n→ 수강(학번, 과목코드, 성적, 담당교수)\n→ 교수(담당교수, 교수연구실)"
+        "type": "table",
+        "caption": "수강",
+        "headers": [
+          "학번",
+          "과목코드",
+          "성적",
+          "담당교수",
+          "교수연구실"
+        ],
+        "rows": [
+          [
+            "1001",
+            "DB01",
+            "A",
+            "김교수",
+            "공학관 301"
+          ],
+          [
+            "1001",
+            "OS02",
+            "B",
+            "이교수",
+            "공학관 402"
+          ],
+          [
+            "1002",
+            "DB01",
+            "B+",
+            "김교수",
+            "공학관 301"
+          ],
+          [
+            "1003",
+            "DB01",
+            "A",
+            "박교수",
+            "공학관 205"
+          ],
+          [
+            "1003",
+            "OS02",
+            "C",
+            "이교수",
+            "공학관 402"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "수강",
+        "headers": [
+          "학번",
+          "과목코드",
+          "성적",
+          "담당교수"
+        ],
+        "rows": [
+          [
+            "1001",
+            "DB01",
+            "A",
+            "김교수"
+          ],
+          [
+            "1001",
+            "OS02",
+            "B",
+            "이교수"
+          ],
+          [
+            "1002",
+            "DB01",
+            "B+",
+            "김교수"
+          ],
+          [
+            "1003",
+            "DB01",
+            "A",
+            "박교수"
+          ],
+          [
+            "1003",
+            "OS02",
+            "C",
+            "이교수"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "교수",
+        "headers": [
+          "담당교수",
+          "교수연구실"
+        ],
+        "rows": [
+          [
+            "김교수",
+            "공학관 301"
+          ],
+          [
+            "이교수",
+            "공학관 402"
+          ],
+          [
+            "박교수",
+            "공학관 205"
+          ]
+        ]
       }
     ]
   },
@@ -268,7 +376,7 @@ export const ROUND_59: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "학생·수강·과목 ERD — [수강] 교차 엔터티 (학생/과목 측 0..N 선택)",
+        "caption": "학생·수강·과목",
         "mermaid": "erDiagram\n    학생 ||--o{ 수강 : \"수강\"\n    과목 ||--o{ 수강 : \"개설\""
       }
     ]
@@ -557,20 +665,20 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 17,
-    "title": "아래 STUDENT, LECTURE 테이블에서 '수강 내역이 있는 학생'만 조회하려 한다. 빈칸에 들어갈 SQL 유형 조합으로 가장 적절한 것은?",
+    "title": "아래 두 테이블에서 수강 내역이 있는 학생의 SID, NAME 을 한 번씩만 조회하는 SQL 로 옳은 것은?",
     "options": [
-      "IN ~ UNION",
-      "NOT EXISTS ~ EXCEPT",
-      "EXISTS ~ INTERSECT",
-      "NOT EXISTS ~ UNION"
+      "SELECT S.SID, S.NAME FROM STUDENT S, LECTURE L WHERE S.SID = L.SID;",
+      "SELECT * FROM STUDENT S WHERE NOT EXISTS (SELECT 1 FROM LECTURE L WHERE L.SID = S.SID);",
+      "SELECT * FROM STUDENT S WHERE EXISTS (SELECT 1 FROM LECTURE L WHERE L.SID = S.SID);",
+      "SELECT SID FROM STUDENT INTERSECT SELECT SID FROM LECTURE;"
     ],
     "correctIndex": 2,
-    "explanation": "수강 내역이 존재하는 학생을 선택해야 하므로 `EXISTS` 또는 `INTERSECT` 같은 포지티브(존재 확인) 조건이 필요하다. ②④ 의 `NOT EXISTS` 는 정반대 의미(수강 내역 없는 학생). ① `UNION` 은 합집합이라 의미가 다름. 본 데이터에서는 LECTURE 에 SID=1, 3 만 있어 결과는 학생 A, C.",
+    "explanation": "③ 의 EXISTS 는 학생마다 LECTURE 에 같은 SID 가 하나라도 있는지만 확인하고 학생 행을 늘리지 않는다. A(1), C(3), E(5) 가 한 번씩 나온다. 정답은 ③번이다. ① 은 조인이라 수강 과목 수만큼 학생 행이 늘어 A·C 가 두 번씩, 모두 5 행이 나온다. ② 의 NOT EXISTS 는 반대로 수강 내역이 없는 B, D 를 고른다. ④ 의 INTERSECT 는 중복 없이 1, 3, 5 를 돌려주지만 SID 만 나오고 NAME 이 없다. LECTURE 의 SID 가 NULL 인 행은 어느 학생과도 = 비교가 참이 되지 않아 결과에 영향이 없다. PostgreSQL 16 에서 실행하면 ① 5 행, ② B·D, ③ A·C·E 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "STUDENT 테이블",
+        "caption": "STUDENT",
         "headers": [
           "SID",
           "NAME"
@@ -587,12 +695,20 @@ export const ROUND_59: QuizQuestion[] = [
           [
             "3",
             "C"
+          ],
+          [
+            "4",
+            "D"
+          ],
+          [
+            "5",
+            "E"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "LECTURE 테이블",
+        "caption": "LECTURE",
         "headers": [
           "SID",
           "COURSE"
@@ -605,12 +721,24 @@ export const ROUND_59: QuizQuestion[] = [
           [
             "3",
             "OS"
+          ],
+          [
+            "1",
+            "AI"
+          ],
+          [
+            "5",
+            "DB"
+          ],
+          [
+            "NULL",
+            "NW"
+          ],
+          [
+            "3",
+            "DB"
           ]
         ]
-      },
-      {
-        "type": "sql",
-        "code": "SELECT * FROM STUDENT S\nWHERE  ( ? )\n       (SELECT 1 FROM LECTURE L\n         WHERE L.SID = S.SID);\n\n-- 또는\nSELECT SID FROM STUDENT\n( ? )\nSELECT SID FROM LECTURE;"
       }
     ]
   },
@@ -1082,17 +1210,18 @@ export const ROUND_59: QuizQuestion[] = [
     "number": 29,
     "title": "아래 SQL 의 실행 결과로 옳은 것은? (첫 행부터 순서대로 출력)",
     "options": [
-      "30 60 30",
-      "NULL 30 60",
-      "60 60 30",
-      "30 60 60"
+      "30 60 60 NULL 40",
+      "30 60 60 0 0",
+      "30 90 60 NULL 0",
+      "30 60 60 NULL 0"
     ],
     "correctIndex": 3,
-    "explanation": "COALESCE 는 인자를 왼쪽부터 평가해 가장 먼저 NULL 이 아닌 값을 돌려준다. 첫 행은 V1 이 30 이라 30, 둘째 행은 V1 이 NULL 이고 V2 가 60 이라 60, 셋째 행은 V1·V2 가 모두 NULL 이고 V3 가 60 이라 60 이 된다. 따라서 결과는 30, 60, 60 순이다. ② 처럼 NULL 이 나오려면 세 인자가 모두 NULL 이어야 하는데 그런 행은 없고, ③ 은 첫 행에서 V1(30)을 건너뛰고 V3(60)을 고른 결과다.",
+    "explanation": "COALESCE 는 인수를 앞에서부터 보며 처음으로 NULL 이 아닌 값을 돌려준다. ID 1 은 V1 = 30, ID 2 는 V1 이 NULL 이라 V2 = 60, ID 3 은 V1·V2 가 NULL 이라 V3 = 60 이다. ID 4 는 세 칸이 모두 NULL 이라 결과도 NULL 이다. ID 5 의 V1 은 0 인데, 0 은 NULL 이 아니므로 0 이다. 30 60 60 NULL 0 이다. 정답은 ④번이다. ① 은 0 을 NULL 처럼 건너뛰었다. ② 는 모두 NULL 이면 0 을 돌려준다고 보았다. ③ 은 NULL 이 아닌 값 중 마지막 값을 고른다고 보았다. PostgreSQL 16 에서 실행한 결과도 30, 60, 60, NULL, 0 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
+        "caption": "T",
         "headers": [
           "ID",
           "V1",
@@ -1103,27 +1232,38 @@ export const ROUND_59: QuizQuestion[] = [
           [
             "1",
             "30",
-            "(NULL)",
+            "NULL",
             "60"
           ],
           [
             "2",
-            "(NULL)",
+            "NULL",
             "60",
             "90"
           ],
           [
             "3",
-            "(NULL)",
-            "(NULL)",
+            "NULL",
+            "NULL",
             "60"
+          ],
+          [
+            "4",
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "5",
+            "0",
+            "NULL",
+            "40"
           ]
-        ],
-        "caption": "T 테이블"
+        ]
       },
       {
         "type": "sql",
-        "code": "SELECT COALESCE(V1, V2, V3) FROM T\nORDER BY ID;"
+        "code": "SELECT COALESCE(V1, V2, V3)\nFROM   T\nORDER  BY ID;"
       }
     ]
   },
@@ -1134,20 +1274,20 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 30,
-    "title": "아래 세 테이블 T1, T2, T3 에 대한 집합 연산의 결과로 가장 적절한 것은?",
+    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과로 옳은 것은? (순서 무관)",
     "options": [
-      "A B C",
-      "A B",
-      "A B B C",
-      "B B C"
+      "A, B, C, NULL",
+      "C, NULL",
+      "A, B, B, C, NULL",
+      "A, B, C"
     ],
     "correctIndex": 0,
-    "explanation": "괄호로 묶인 `T2 INTERSECT T3` 가 먼저 실행. T2 = {B}, T3 = {C} 라 공통 원소 없음 → 공집합. 이어 `T1 UNION (공집합)` = T1 = {A, B, C}. ② 는 T1 의 C 를 빠뜨렸는데 T1 은 그대로 남는다. ③④ 처럼 B 가 두 번 나오려면 UNION ALL 이어야 하지만, UNION 은 중복을 없앤다.",
+    "explanation": "괄호가 있으면 괄호 안을 먼저 계산한다. T2 INTERSECT T3 는 양쪽에 다 있는 C 와 NULL 이다(집합 연산자는 NULL 끼리를 같은 값으로 본다). T1 과 이 결과를 UNION 하면 중복을 없애 A, B, C, NULL 의 4 행이다. 정답은 ①번이다. ② 는 괄호를 무시하고 위에서부터 (T1 UNION T2) INTERSECT T3 로 계산한 결과다. ③ 은 UNION 이 T1 의 중복 B 를 그대로 둔다고 보았다(그것은 UNION ALL). ④ 는 NULL 이 집합 연산에서 빠진다고 보았다. PostgreSQL 16 에서 실행하면 괄호가 있을 때 A, B, C, NULL, 괄호를 앞쪽에 바꿔 치면 C, NULL 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T1 테이블",
+        "caption": "T1",
         "headers": [
           "V"
         ],
@@ -1159,31 +1299,49 @@ export const ROUND_59: QuizQuestion[] = [
             "B"
           ],
           [
+            "B"
+          ],
+          [
             "C"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T2 테이블",
+        "caption": "T2",
         "headers": [
           "V"
         ],
         "rows": [
           [
             "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T3 테이블",
+        "caption": "T3",
         "headers": [
           "V"
         ],
         "rows": [
           [
             "C"
+          ],
+          [
+            "NULL"
+          ],
+          [
+            "D"
           ]
         ]
       },
@@ -1307,13 +1465,13 @@ export const ROUND_59: QuizQuestion[] = [
     "number": 33,
     "title": "아래 주문 테이블에 대한 SQL ㉠, ㉡, ㉢ 의 결과 행 수로 옳은 것은?",
     "options": [
-      "5, 6, 8",
-      "6, 8, 5",
-      "5, 8, 8",
-      "5, 8, 6"
+      "6, 12, 9",
+      "7, 12, 12",
+      "7, 10, 9",
+      "7, 12, 9"
     ],
     "correctIndex": 3,
-    "explanation": "월은 1·2 의 2가지, 고객은 A·B 의 2가지, 실제로 있는 (월, 고객) 조합은 (1, A)·(1, B)·(2, A) 3가지다. ㉠ 은 월별 2 + 고객별 2 + 합계 1 = 5행으로, 조합별 행은 만들지 않는다. ㉡ CUBE 는 여기에 조합별 3행을 더해 8행, ㉢ ROLLUP 은 조합별 3 + 월별 2 + 합계 1 = 6행(고객별 소계 없음)이다. 정답은 ④번이다. ① 은 CUBE 와 ROLLUP 을 바꿔 본 것, ② 는 GROUPING SETS 에도 조합별 행이 생긴다고 본 것, ③ 은 ROLLUP 도 고객별 소계를 만든다고 본 것이다.",
+    "explanation": "월은 1·2·3 세 가지, 고객은 A·B·C 세 가지이고, 실제로 있는 (월, 고객) 조합은 5 가지다. ㉠ GROUPING SETS((월), (고객), ()) 는 월별 3 행, 고객별 3 행, 전체 합계 1 행으로 7 행이다. ㉡ CUBE(월, 고객) 는 (월, 고객) 5 행, 월별 3 행, 고객별 3 행, 전체 1 행으로 12 행이다. ㉢ ROLLUP(월, 고객) 는 (월, 고객) 5 행, 월별 3 행, 전체 1 행으로 9 행이다. 정답은 ④번이다. ① 은 GROUPING SETS 의 () 가 전체 합계라는 점을 놓쳤다. ② 는 ROLLUP 도 고객별 소계를 만든다고 보았다. ③ 은 CUBE 의 (월, 고객) 조합을 있을 수 있는 9 가지가 아니라 3 가지로 잘못 셌다. PostgreSQL 16 에서 실행한 행 수도 7, 12, 9 다.",
     "_source": "authored",
     "references": [
       {
@@ -1339,6 +1497,16 @@ export const ROUND_59: QuizQuestion[] = [
             "2",
             "A",
             "30"
+          ],
+          [
+            "3",
+            "C",
+            "15"
+          ],
+          [
+            "3",
+            "A",
+            "5"
           ]
         ]
       },
@@ -1403,20 +1571,20 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 36,
-    "title": "아래 세 테이블 T1, T2, T3 에 대한 집합 연산의 결과로 옳은 것은?",
+    "title": "아래 세 테이블에 SQL 을 실행했을 때 결과로 옳은 것은? (순서 무관)",
     "options": [
-      "A",
-      "A B",
-      "A B C B",
-      "B B C"
+      "A, B, B, C, D, NULL, B",
+      "A, B, B, C, D, NULL",
+      "A, B, C, D, NULL",
+      "결과 없음 (0 행)"
     ],
-    "correctIndex": 2,
-    "explanation": "WHERE 절은 바로 앞 SELECT(T2) 에만 붙는다. T2 의 B 는 T3 의 C 와 달라 NOT IN 을 통과해 B 가 남는다. 이를 T1 의 A, B, C 와 UNION ALL 로 중복 없이 이어 붙이면 A, B, C, B 네 행이다(③). UNION ALL 은 정렬하지 않으므로 보통 위 SELECT 결과 다음에 아래 SELECT 결과가 붙는다. ① A 와 ② A B 는 T1 의 일부나 T2 쪽 결과를 빠뜨린 것이고, ④ 는 T1 의 A 를 빠뜨렸다.",
+    "correctIndex": 1,
+    "explanation": "WHERE 절은 바로 앞의 두 번째 SELECT(T2)에만 붙는다. T1 의 6 행은 조건 없이 모두 나온다. T2 쪽은 V NOT IN (C, D, NULL) 인데, 목록에 NULL 이 있으면 V <> NULL 비교가 UNKNOWN 이 되어 어떤 행도 참이 되지 않는다. T2 에서는 한 행도 나오지 않는다. 결과는 T1 그대로 A, B, B, C, D, NULL 의 6 행이다. 정답은 ②번이다. ① 은 NOT IN 목록의 NULL 을 무시하고 T2 의 B 를 더했다. ③ 은 UNION ALL 이 중복을 없앤다고 보았다(그것은 UNION). ④ 는 WHERE 절이 두 SELECT 를 합친 결과 전체에 걸린다고 보았다. PostgreSQL 16 에서 실행하면 6 행이 나오고, T3 에서 NULL 을 빼면 T2 의 B 가 더해져 7 행이 된다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T1 테이블",
+        "caption": "T1",
         "headers": [
           "V"
         ],
@@ -1429,36 +1597,57 @@ export const ROUND_59: QuizQuestion[] = [
           ],
           [
             "C"
+          ],
+          [
+            "B"
+          ],
+          [
+            "NULL"
+          ],
+          [
+            "D"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T2 테이블",
+        "caption": "T2",
         "headers": [
           "V"
         ],
         "rows": [
           [
             "B"
+          ],
+          [
+            "D"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T3 테이블",
+        "caption": "T3",
         "headers": [
           "V"
         ],
         "rows": [
           [
             "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT V FROM T1\nUNION ALL\nSELECT V FROM T2\nWHERE  V NOT IN (SELECT V FROM T3);"
+        "code": "SELECT V FROM T1\nUNION ALL\nSELECT V FROM T2\nWHERE  V NOT IN (SELECT V\n                 FROM   T3);"
       }
     ]
   },
@@ -1838,32 +2027,42 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 44,
-    "title": "아래 PARENT, CHILD 테이블에 대한 DDL/DML 수행 결과에 대한 설명으로 옳은 것은?",
+    "title": "아래 SQL 을 차례로 수행한 뒤 PARENT, CHILD, GCHILD 의 행 수와 GCHILD 에서 CH_ID 가 NULL 인 행 수를 차례로 나열한 것은?",
     "options": [
-      "PARENT만 삭제되고 CHILD는 그대로 남는다.",
-      "CHILD만 삭제되고 PARENT는 그대로 남는다.",
-      "외래키 참조 무결성 오류로 삭제가 실패한다.",
-      "ON DELETE CASCADE 옵션에 의해 PARENT와 CHILD 모두 삭제된다."
+      "1, 2, 2, 0",
+      "1, 1, 2, 1",
+      "1, 2, 3, 1",
+      "3, 4, 3, 0"
     ],
-    "correctIndex": 3,
-    "explanation": "PARENT 의 ID=1 행이 삭제될 때 CHILD 의 `PAR_ID` 컬럼은 `ON DELETE CASCADE` 로 선언되어 있어 부모 행 삭제와 함께 자식 행(ID=10) 도 자동으로 함께 삭제된다. 결과적으로 두 테이블에서 해당 행이 모두 제거되어 빈 테이블이 된다. ① 은 CHILD 행이 남는다고, ② 는 반대로 자식만 지워진다고 본 결과이고, ③ 참조 무결성 오류는 ON DELETE CASCADE 가 없을 때(기본 동작) 나는 결과다.",
+    "correctIndex": 2,
+    "explanation": "PARENT 에서 ID 1, 3 이 지워져 1 행(ID 2)이 남는다. CHILD 는 ON DELETE CASCADE 라 PAR_ID 가 1 인 10, 11 이 함께 지워진다. PAR_ID 가 3 인 행은 없고, 12(PAR_ID 2)와 13(PAR_ID NULL)은 남아 2 행이다. GCHILD 는 ON DELETE SET NULL 이라 지워진 CHILD 10 을 가리키던 100 의 CH_ID 만 NULL 로 바뀌고 행은 지워지지 않는다. 3 행이 남고 그중 CH_ID 가 NULL 인 행은 1 개다. 1, 2, 3, 1 이다. 정답은 ③번이다. ① 은 CASCADE 가 GCHILD 까지 이어져 100 이 지워진다고 보았다. ② 는 PAR_ID 가 NULL 인 13 도 함께 지워진다고 보았다. ④ 는 자식 행이 있어 삭제가 실패한다고 보았다(그것은 ON DELETE 옵션이 없을 때의 동작이다). PostgreSQL 16 에서 같은 구조로 실행한 결과도 1, 2, 3, 1 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "PARENT 테이블 (DELETE 전)",
+        "caption": "PARENT",
         "headers": [
-          "ID"
+          "ID",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "A"
+          ],
+          [
+            "2",
+            "B"
+          ],
+          [
+            "3",
+            "C"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "CHILD 테이블 (DELETE 전, FK ON DELETE CASCADE)",
+        "caption": "CHILD",
         "headers": [
           "ID",
           "PAR_ID"
@@ -1872,12 +2071,46 @@ export const ROUND_59: QuizQuestion[] = [
           [
             "10",
             "1"
+          ],
+          [
+            "11",
+            "1"
+          ],
+          [
+            "12",
+            "2"
+          ],
+          [
+            "13",
+            "NULL"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "GCHILD",
+        "headers": [
+          "ID",
+          "CH_ID"
+        ],
+        "rows": [
+          [
+            "100",
+            "10"
+          ],
+          [
+            "101",
+            "12"
+          ],
+          [
+            "102",
+            "13"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "CREATE TABLE PARENT\n  (ID NUMBER PRIMARY KEY);\nCREATE TABLE CHILD  (\n  ID     NUMBER PRIMARY KEY,\n  PAR_ID NUMBER REFERENCES PARENT(ID)\n         ON DELETE CASCADE\n);\n\nINSERT INTO PARENT VALUES (1);\nINSERT INTO CHILD  VALUES (10, 1);\nDELETE FROM PARENT WHERE ID = 1;"
+        "code": "CREATE TABLE PARENT (\n  ID   NUMBER PRIMARY KEY,\n  NAME VARCHAR2(10));\nCREATE TABLE CHILD (\n  ID     NUMBER PRIMARY KEY,\n  PAR_ID NUMBER\n    REFERENCES PARENT(ID)\n    ON DELETE CASCADE);\nCREATE TABLE GCHILD (\n  ID    NUMBER PRIMARY KEY,\n  CH_ID NUMBER\n    REFERENCES CHILD(ID)\n    ON DELETE SET NULL);\n-- 위 표의 데이터 입력 후\nDELETE FROM PARENT\nWHERE  ID IN (1, 3);"
       }
     ]
   },
@@ -2083,15 +2316,15 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 48,
-    "title": "아래 T 에 대한 SQL 의 결과(ID 순)로 옳은 것은?",
+    "title": "아래 T 에 SQL 을 실행했을 때 GRADE 의 결과(ID 순)로 옳은 것은?",
     "options": [
-      "C, C, NULL",
-      "A, B, NULL",
-      "A, B, C",
-      "C, C, C"
+      "A, B, F, F, B, C",
+      "C, C, F, NULL, C, C",
+      "C, C, NULL, NULL, C, C",
+      "C, C, F, F, C, C"
     ],
-    "correctIndex": 0,
-    "explanation": "CASE 는 위에서부터 조건을 보고 처음 참인 WHEN 의 값을 돌려준 뒤 멈춘다. 95 와 85 는 첫 조건 SCORE >= 60 에서 이미 참이라 둘 다 'C' 다. 55 는 어느 조건도 참이 아니고 ELSE 가 없어 NULL 이다. 정답은 ①번이다. 의도대로 A, B, C 를 주려면 범위가 좁은 조건(>= 90)부터 적어야 한다. ② 는 조건 순서를 거꾸로 읽은 것이고, ③·④ 는 ELSE 가 없을 때 NULL 이 된다는 점을 놓쳤다.",
+    "correctIndex": 3,
+    "explanation": "검색형 CASE 는 WHEN 을 위에서부터 차례로 검사하고, 처음 참이 되는 WHEN 의 값을 돌려준 뒤 멈춘다. 첫 조건이 SCORE >= 60 이라 95, 85, 80, 60 은 모두 첫 줄에서 'C' 가 된다. 아래의 >= 80, >= 90 조건에는 도달하지 못한다. 55 는 어떤 WHEN 도 참이 아니라 ELSE 의 'F' 다. SCORE 가 NULL 인 ID 4 는 비교 결과가 UNKNOWN 이라 역시 ELSE 의 'F' 다. C, C, F, F, C, C 이다. 정답은 ④번이다. ① 은 가장 잘 맞는 조건을 고른다고 보았다(조건을 >= 90, >= 80, >= 60 순으로 써야 그렇게 된다). ② 는 NULL 이 ELSE 로 가지 않는다고 보았다. ③ 은 ELSE 가 없는 것처럼 계산했다. PostgreSQL 16 에서 실행한 결과도 C, C, F, F, C, C 다.",
     "_source": "authored",
     "references": [
       {
@@ -2113,12 +2346,24 @@ export const ROUND_59: QuizQuestion[] = [
           [
             "3",
             "55"
+          ],
+          [
+            "4",
+            "NULL"
+          ],
+          [
+            "5",
+            "80"
+          ],
+          [
+            "6",
+            "60"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT ID,\n       CASE WHEN SCORE >= 60 THEN 'C'\n            WHEN SCORE >= 80 THEN 'B'\n            WHEN SCORE >= 90 THEN 'A'\n       END AS GRADE\nFROM   T;"
+        "code": "SELECT ID,\n       CASE WHEN SCORE >= 60 THEN 'C'\n            WHEN SCORE >= 80 THEN 'B'\n            WHEN SCORE >= 90 THEN 'A'\n            ELSE 'F'\n       END AS GRADE\nFROM   T\nORDER  BY ID;"
       }
     ]
   },
