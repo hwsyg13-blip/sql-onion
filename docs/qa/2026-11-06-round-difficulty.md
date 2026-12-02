@@ -1480,3 +1480,11 @@ sqld-0312·0319(M494·M501, 데이터베이스 파티션 기법)도 성능 데�
 | 61-2-42 | LEFT JOIN ON/WHERE 3·3행 | 4·6행(급여 NULL·부서 NULL·사원 없는 부서) | 5, 3, 4 |
 | 61-2-45 | FULL JOIN 4·3행 | 5·4행(중복 100·NULL) | 8 |
 | 61-2-49 | LAG 3행 | 상품별 PARTITION BY 5행 | NULL, 50, -30, NULL, -20 (PARTITION 없으면 80) |
+| 60-2-14 | FIRST_VALUE 3행 | 부서 파티션·동점 6행, 기본 프레임의 LAST_VALUE | L = 1000, 2000, 3000, 1500, 1500, 4000 |
+| 60-2-17 | FULL JOIN 3·3행 | 5·4행(중복 짝·VAL NULL·ID NULL) | 7행, 1630 |
+| 60-2-19 | REGEXP_REPLACE 3행 | 5행(구분자 다름·한 칸에 두 날짜) | 2026/2/5, 2026-02-25, 31.12.1999~01.01.2000 |
+| 60-2-31 | ORDER BY 없는 FETCH 3행 | 동점 5행, ROWS ONLY·WITH TIES·OFFSET + WITH TIES 행 수 | 2, 4, 3 |
+| 60-2-33 | NOT EXISTS 3·1행 | NULL·중복, NOT EXISTS 와 NOT IN 비교 | 1, 2, 2, NULL / 0행 |
+| 60-2-37 | 조인·EXISTS·LEFT 3·3행 | 회차 많은 주문·배송 없는 주문 | 1300, 600, 1700 |
+| 60-2-39 | MERGE 1·1행 | UPDATE 행·INSERT 행·대상 아닌 행 | ID1 (100,100,NULL), ID3 (100,100,100) |
+| 60-2-48 | CUBE vs ROLLUP 3행 | 빠진 조합이 있는 5행 | CUBE 에만 분기별 소계 3행 |
