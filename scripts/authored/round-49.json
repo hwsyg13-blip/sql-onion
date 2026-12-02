@@ -118,7 +118,7 @@
     {
       "subject": "1과목",
       "number": 6,
-      "title": "아래 ERD 에 대한 설명으로 옳지 않은 것은? (실선은 식별자 관계, 점선은 비식별자 관계)",
+      "title": "아래 ERD 에 대한 설명으로 옳지 않은 것은?",
       "options": [
         "주문상품의 주식별자는 주문과 상품의 주식별자를 모두 물려받은 복합 식별자다.",
         "주문은 고객과 비식별자 관계라 고객번호가 주문의 주식별자에 들어가지 않는다.",
@@ -343,15 +343,15 @@
     {
       "subject": "2과목",
       "number": 15,
-      "title": "아래 T 테이블에 대한 SQL 의 결과(P, Q, R)로 옳은 것은? (Oracle 기준)",
+      "title": "아래 T 테이블에 SQL 을 실행했을 때 P, Q, R 의 결과로 옳은 것은? (Oracle 기준)",
       "options": [
-        "3, 60, 29",
-        "1, 60, 29",
-        "1, 60, 18",
-        "2, 60, 29"
+        "3, 65, 35",
+        "2, 65, 43",
+        "2, 65, 35",
+        "2, 65, 34"
       ],
-      "correctIndex": 1,
-      "explanation": "NULLIF(A, B) 는 두 값이 같으면 NULL, 다르면 A 다. 1행은 10, 2행은 A 가 NULL 이라 NULL, 3행은 30 = 30 이라 NULL 이다. COUNT 는 NULL 을 빼므로 P 는 1 이다. COALESCE(A, B) 는 처음으로 NULL 이 아닌 값이라 10, 20, 30 이고 Q 는 60 이다. NVL2(A, B, -1) 은 A 가 NULL 이 아니면 B, NULL 이면 -1 이다. 1행은 B 인 NULL, 2행은 -1, 3행은 30 이라, NULL 을 뺀 합 R 은 29 다. 정답은 ②번이다. ① 은 COUNT 가 NULL 도 센다고 본 것, ③ 은 NVL2 의 두 번째·세 번째 인자 순서를 거꾸로 본 것, ④ 는 같은 값끼리의 NULLIF 가 A 를 돌려준다고 본 것이다.",
+      "correctIndex": 2,
+      "explanation": "P: NULLIF(A, B) 는 A 와 B 가 같으면 NULL, 다르면 A 를 돌려준다. 행별로 10, NULL(A 가 NULL), NULL(30 = 30), NULL, 5 이고 COUNT 는 NULL 을 빼 2 다. Q: COALESCE(A, B) 는 10, 20, 30, NULL, 5 이고 SUM 은 NULL 을 빼 65 다. R: NVL2(A, B, -1) 은 A 가 NULL 이 아니면 B, NULL 이면 -1 이다. 행별로 NULL(A 는 있고 B 가 NULL), -1, 30, -1, 7 이라 합은 35 다. 2, 65, 35 다. 정답은 ③번이다. ① 은 NULLIF(NULL, 20) 이 20 이 된다고 보았다. ② 는 NVL2 가 A 가 있으면 A 를 돌려준다고 보았다. ④ 는 NVL2 의 결과로 고른 B 가 NULL 이면 -1 로 바뀐다고 보았다. PostgreSQL 16 에서 NVL2 를 CASE 로 바꿔 실행한 결과도 2, 65, 35 다.",
       "references": [
         {
           "type": "table",
@@ -372,6 +372,14 @@
             [
               "30",
               "30"
+            ],
+            [
+              "NULL",
+              "NULL"
+            ],
+            [
+              "5",
+              "7"
             ]
           ]
         },
@@ -573,19 +581,19 @@
     {
       "subject": "2과목",
       "number": 19,
-      "title": "아래 두 테이블 T1, T2 (T2.B 일부 NULL 포함) 에 대한 복수컬럼 IN 비교 결과에 대한 설명으로 옳은 것은?",
+      "title": "아래 T1, T2 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과로 옳은 것은? ('(A, B)' 형식)",
       "options": [
-        "T1 의 모든 행이 그대로 반환된다.",
-        "T2 에서 B 가 NULL 인 행은 IN 비교에서 매칭되지 않아 결과에서 제외된다.",
-        "복수컬럼 IN 비교에서 NULL 이 나타나면 컴파일 단계에서 오류가 발생한다.",
-        "T2 의 행 수만큼 카티션 곱 형태로 반환된다."
+        "㉠ (1, X)\n㉡ (2, Y), (3, Z), (4, NULL), (5, W)",
+        "㉠ (1, X), (4, NULL)\n㉡ (5, W)",
+        "㉠ (1, X)\n㉡ 결과 없음",
+        "㉠ (1, X)\n㉡ (5, W)"
       ],
-      "correctIndex": 1,
-      "explanation": "(A, B) IN (서브쿼리) 는 A 와 B 가 모두 같은 행이 서브쿼리 결과에 있어야 참이다. T1 의 (1, X) 는 T2 의 (1, X) 와 같아 결과에 나온다. T1 의 (2, Y) 는 T2 의 (2, NULL) 과 비교할 때 B = NULL 부분이 UNKNOWN 이라 참이 되지 않고, (3, Z) 는 짝이 없다. 결과는 (1, X) 한 행이다. 이처럼 B 가 NULL 인 T2 행은 어떤 T1 행과도 매칭되지 않으므로 ② 가 옳다. ① T1 의 세 행이 모두 나오지는 않고, ③ NULL 이 있어도 오류는 나지 않으며, ④ IN 은 조건 비교라 카티션 곱이 생기지 않는다.",
+      "correctIndex": 3,
+      "explanation": "다중 칼럼 비교는 모든 칼럼이 같아야 '같다', 한 칼럼이라도 확실히 다르면 '다르다' 이고, NULL 이 섞여 확정이 안 되면 UNKNOWN 이다. ㉠ IN 은 T2 에 확실히 같은 행이 있어야 한다. (1, X) 만 해당한다. (2, Y)·(3, Z)·(4, NULL) 은 NULL 이 섞인 비교가 UNKNOWN 이라 빠진다. ㉡ NOT IN 은 T2 의 모든 행과 확실히 달라야 한다. (2, Y) 는 (2, NULL) 과, (3, Z) 는 (NULL, Z) 와, (4, NULL) 은 (4, W)·(4, NULL) 과의 비교가 UNKNOWN 이라 빠진다. (5, W) 는 모든 행과 A 또는 B 가 확실히 달라 남는다. 정답은 ④번이다. ① 은 UNKNOWN 을 '다르다' 로 보았다. ② 는 NULL 끼리 같다고 보아 (4, NULL) 을 넣었다. ③ 은 T2 에 NULL 이 있으면 NOT IN 이 늘 0 행이라고 보았다(다른 칼럼이 확실히 다르면 남는다). PostgreSQL 16 에서 실행한 결과도 ㉠ (1, X), ㉡ (5, W) 다.",
       "references": [
         {
           "type": "table",
-          "caption": "T1 테이블",
+          "caption": "T1",
           "headers": [
             "A",
             "B"
@@ -602,12 +610,20 @@
             [
               "3",
               "Z"
+            ],
+            [
+              "4",
+              "NULL"
+            ],
+            [
+              "5",
+              "W"
             ]
           ]
         },
         {
           "type": "table",
-          "caption": "T2 테이블",
+          "caption": "T2",
           "headers": [
             "A",
             "B"
@@ -624,12 +640,20 @@
             [
               "4",
               "W"
+            ],
+            [
+              "NULL",
+              "Z"
+            ],
+            [
+              "4",
+              "NULL"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT A, B FROM T1\nWHERE (A, B) IN\n      (SELECT A, B FROM T2);"
+          "code": "-- ㉠\nSELECT A, B FROM T1\nWHERE  (A, B) IN\n       (SELECT A, B FROM T2);\n-- ㉡\nSELECT A, B FROM T1\nWHERE  (A, B) NOT IN\n       (SELECT A, B FROM T2);"
         }
       ]
     },
@@ -1262,7 +1286,7 @@
     {
       "subject": "2과목",
       "number": 31,
-      "title": "아래 SQL 실행 후 AVG 결과로 옳은 것은?",
+      "title": "빈 테이블 T 에 아래 SQL 을 차례로 수행했을 때 마지막 SELECT 의 결과로 옳은 것은?",
       "options": [
         "1",
         "2",
@@ -1272,18 +1296,6 @@
       "correctIndex": 1,
       "explanation": "INSERT 1, 2 뒤에 SAVEPOINT X 를 만들었다. 이후 UPDATE(10, 20)와 DELETE(20 삭제)는 ROLLBACK TO SAVEPOINT X 로 취소되어 VAL 은 다시 (1, 2) 가 된다. 여기에 3 을 넣으면 (1, 2, 3) 이므로 AVG = 2 다(②). ROLLBACK TO SAVEPOINT 는 저장점 이전의 INSERT 까지 취소하지 않는다. ③ 3 은 ROLLBACK 이 1, 2 의 INSERT 까지 취소한다고 본 값이고, ④ 행이 있으므로 NULL 이 아니다.",
       "references": [
-        {
-          "type": "table",
-          "caption": "T 테이블 (초기 상태 — 비어있음)",
-          "headers": [
-            "VAL"
-          ],
-          "rows": [
-            [
-              "(empty)"
-            ]
-          ]
-        },
         {
           "type": "sql",
           "code": "INSERT INTO T VALUES (1);\nINSERT INTO T VALUES (2);\nSAVEPOINT X;\nUPDATE T SET VAL = VAL * 10;\nDELETE FROM T WHERE VAL = 20;\nROLLBACK TO SAVEPOINT X;\nINSERT INTO T VALUES (3);\nSELECT AVG(VAL) FROM T;"
@@ -1826,15 +1838,15 @@
     {
       "subject": "2과목",
       "number": 44,
-      "title": "아래 MERGE 구문 수행 결과로 옳은 것은?",
+      "title": "아래 TBL1, TBL2 에 MERGE 를 실행한 뒤 TBL1 의 내용(ID 순)으로 옳은 것은? (Oracle 기준, 'ID.COL1' 형식)",
       "options": [
-        "ID=1,2 는 UPDATE, ID=3,4 는 INSERT 되어 총 4행이 남는다.",
-        "UPDATE 만 수행되어 2행이 남는다.",
-        "INSERT 만 수행되어 4행이 생성된다.",
-        "오류 발생"
+        "1.C 2.NULL 3.E 4.F 5.Z",
+        "1.C 3.E 4.F",
+        "1.C 2.B 3.E 4.F 5.Z",
+        "1.C 3.E 4.F 5.Z"
       ],
-      "correctIndex": 0,
-      "explanation": "`MERGE` 는 ON 조건 일치 행에 `WHEN MATCHED` 의 `UPDATE`, 미일치 행에 `WHEN NOT MATCHED` 의 `INSERT` 를 적용한다. TBL2 의 ID=1,2 는 TBL1 과 매칭되어 COL1 이 C, D 로 변경되고, ID=3,4 는 신규로 INSERT 되므로 최종 TBL1 은 4행이 된다. ② 는 INSERT 가 안 된다고, ③ 은 UPDATE 가 안 된다고 본 결과이고, ④ 오류는 나지 않는다.",
+      "correctIndex": 3,
+      "explanation": "ID 1, 2 가 일치해 UPDATE 된다. 1 은 C, 2 는 SRC 값이 NULL 이라 NULL 로 바뀐다. DELETE WHERE T.COL1 IS NULL 은 이번에 갱신된 행을 갱신 후 값으로 검사하므로 2 가 삭제된다. TBL2 에만 있는 3, 4 는 INSERT 되고, TBL1 에만 있는 5 는 MERGE 대상이 아니라 그대로 남는다. 1.C 3.E 4.F 5.Z 다. 정답은 ④번이다. ① 은 DELETE WHERE 를 무시했다. ② 는 TBL2 에 없는 5 도 지워진다고 보았다. ③ 은 NULL 값으로는 UPDATE 되지 않는다고 보았다.",
       "references": [
         {
           "type": "table",
@@ -1851,6 +1863,10 @@
             [
               "2",
               "B"
+            ],
+            [
+              "5",
+              "Z"
             ]
           ]
         },
@@ -1868,7 +1884,7 @@
             ],
             [
               "2",
-              "D"
+              "NULL"
             ],
             [
               "3",
@@ -1882,7 +1898,7 @@
         },
         {
           "type": "sql",
-          "code": "MERGE INTO TBL1 T USING TBL2 S\n  ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.COL1 = S.COL2\nWHEN NOT MATCHED THEN\n  INSERT (ID, COL1)\n  VALUES (S.ID, S.COL2);"
+          "code": "MERGE INTO TBL1 T USING TBL2 S\n  ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.COL1 = S.COL2\n  DELETE WHERE T.COL1 IS NULL\nWHEN NOT MATCHED THEN\n  INSERT (ID, COL1)\n  VALUES (S.ID, S.COL2);"
         }
       ]
     },
