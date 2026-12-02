@@ -1642,7 +1642,7 @@ export const ROUND_48: QuizQuestion[] = [
     "round": 48,
     "subject": "2과목",
     "number": 34,
-    "title": "점수가 95, 85, 72, 55 인 4행에 아래 CASE 식을 적용한 결과(점수 순서대로)로 옳은 것은?",
+    "title": "아래 성적 테이블에 SQL 을 실행했을 때 등급의 결과(점수 높은 순)로 옳은 것은?",
     "options": [
       "A, B, C, F",
       "A, B, C, NULL",
@@ -1654,8 +1654,39 @@ export const ROUND_48: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "성적",
+        "headers": [
+          "학번",
+          "이름",
+          "점수"
+        ],
+        "rows": [
+          [
+            "2101",
+            "김",
+            "95"
+          ],
+          [
+            "2102",
+            "이",
+            "85"
+          ],
+          [
+            "2103",
+            "박",
+            "72"
+          ],
+          [
+            "2104",
+            "최",
+            "55"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "CASE WHEN 점수 >= 60 THEN 'C'\n     WHEN 점수 >= 80 THEN 'B'\n     WHEN 점수 >= 90 THEN 'A'\n     ELSE 'F'\nEND"
+        "code": "SELECT 이름,\n       CASE WHEN 점수 >= 60 THEN 'C'\n            WHEN 점수 >= 80 THEN 'B'\n            WHEN 점수 >= 90 THEN 'A'\n            ELSE 'F'\n       END AS 등급\nFROM   성적\nORDER  BY 점수 DESC;"
       }
     ]
   },

@@ -2129,7 +2129,7 @@ export const ROUND_55: QuizQuestion[] = [
     "round": 55,
     "subject": "2과목",
     "number": 41,
-    "title": "A = {1, 2, 3}, B = {2, 3, 4} 일 때 아래 식 ㉠~㉣ 의 결과 행 수로 옳은 것은? (A UNION ALL B 는 6행)",
+    "title": "아래 A, B 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
       "6, 4, 3, 2",
       "6, 8, 3, 2",
@@ -2141,8 +2141,60 @@ export const ROUND_55: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "A",
+        "headers": [
+          "NO",
+          "V",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "가"
+          ],
+          [
+            "2",
+            "2",
+            "나"
+          ],
+          [
+            "3",
+            "3",
+            "다"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B",
+        "headers": [
+          "NO",
+          "V",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "갑"
+          ],
+          [
+            "2",
+            "3",
+            "을"
+          ],
+          [
+            "3",
+            "4",
+            "병"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\n(A UNION B) UNION ALL\n(A INTERSECT B)\n-- ㉡\n(A UNION B) UNION (A UNION B)\n-- ㉢\n(A INTERSECT B) UNION ALL\n(A MINUS B)\n-- ㉣\n(A UNION B) MINUS\n(A INTERSECT B)"
+        "code": "-- ㉠\n(SELECT V FROM A\n UNION\n SELECT V FROM B)\nUNION ALL\n(SELECT V FROM A\n INTERSECT\n SELECT V FROM B);\n-- ㉡\n(SELECT V FROM A\n UNION\n SELECT V FROM B)\nUNION\n(SELECT V FROM A\n UNION\n SELECT V FROM B);\n-- ㉢\n(SELECT V FROM A\n INTERSECT\n SELECT V FROM B)\nUNION ALL\n(SELECT V FROM A\n MINUS\n SELECT V FROM B);\n-- ㉣\n(SELECT V FROM A\n UNION\n SELECT V FROM B)\nMINUS\n(SELECT V FROM A\n INTERSECT\n SELECT V FROM B);"
       }
     ]
   },

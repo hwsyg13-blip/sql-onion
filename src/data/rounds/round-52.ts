@@ -1295,7 +1295,7 @@ export const ROUND_52: QuizQuestion[] = [
     "round": 52,
     "subject": "2과목",
     "number": 35,
-    "title": "아래 T 테이블에 대해 SELECT A, B, C, SUM(V) FROM T 뒤에 ㉠~㉣ 을 각각 붙였을 때 결과 행 수를 차례로 나열한 것은?",
+    "title": "아래 T 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수를 차례로 나열한 것은?",
     "options": [
       "10, 8, 7, 5",
       "10, 10, 10, 5",
@@ -1344,7 +1344,7 @@ export const ROUND_52: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nGROUP BY ROLLUP(A, B, C)\n-- ㉡\nGROUP BY ROLLUP(A, (B, C))\n-- ㉢\nGROUP BY ROLLUP((A, B), C)\n-- ㉣\nGROUP BY GROUPING SETS((A, B, C), ())"
+        "code": "-- ㉠\nSELECT A, B, C, SUM(V)\nFROM   T\nGROUP  BY ROLLUP(A, B, C);\n-- ㉡\nSELECT A, B, C, SUM(V)\nFROM   T\nGROUP  BY ROLLUP(A, (B, C));\n-- ㉢\nSELECT A, B, C, SUM(V)\nFROM   T\nGROUP  BY ROLLUP((A, B), C);\n-- ㉣\nSELECT A, B, C, SUM(V)\nFROM   T\nGROUP  BY GROUPING SETS((A, B, C),\n                        ());"
       }
     ]
   },

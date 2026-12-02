@@ -496,7 +496,7 @@ export const ROUND_59: QuizQuestion[] = [
     "round": 59,
     "subject": "2과목",
     "number": 14,
-    "title": "'COMM 이 NULL 이면 0, 아니면 COMM 의 2배' 를 돌려주려 한다. 아래 식 ㉠~㉤ 중 항상 원하는 결과를 내는 것만 모두 고른 것은? (Oracle 기준)",
+    "title": "아래 EMP 테이블에서 'COMM 이 NULL 이면 0, 아니면 COMM 의 2배' 를 돌려주려 한다. SQL ㉠~㉤ 중 항상 원하는 결과를 내는 것만 모두 고른 것은? (Oracle 기준)",
     "options": [
       "㉠, ㉣",
       "㉠, ㉡, ㉢, ㉣",
@@ -508,8 +508,34 @@ export const ROUND_59: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "ENAME",
+          "COMM"
+        ],
+        "rows": [
+          [
+            "1",
+            "김",
+            "NULL"
+          ],
+          [
+            "2",
+            "이",
+            "0"
+          ],
+          [
+            "3",
+            "박",
+            "300"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\nNVL2(COMM, COMM * 2, 0)\n-- ㉡\nNVL(COMM * 2, 0)\n-- ㉢\nCOALESCE(COMM, 0) * 2\n-- ㉣\nDECODE(COMM, NULL, 0, COMM * 2)\n-- ㉤\nCASE WHEN COMM = NULL THEN 0\n     ELSE COMM * 2 END"
+        "code": "-- ㉠\nSELECT NVL2(COMM, COMM * 2, 0)\nFROM   EMP;\n-- ㉡\nSELECT NVL(COMM * 2, 0)\nFROM   EMP;\n-- ㉢\nSELECT COALESCE(COMM, 0) * 2\nFROM   EMP;\n-- ㉣\nSELECT DECODE(COMM, NULL, 0,\n                    COMM * 2)\nFROM   EMP;\n-- ㉤\nSELECT CASE WHEN COMM = NULL THEN 0\n            ELSE COMM * 2 END\nFROM   EMP;"
       }
     ]
   },

@@ -503,7 +503,7 @@ export const ROUND_53: QuizQuestion[] = [
     "round": 53,
     "subject": "2과목",
     "number": 15,
-    "title": "아래 식 ㉠~㉤ 중 Oracle 에서 NULL 을 반환하는 것만 모두 고른 것은?",
+    "title": "아래 SQL ㉠~㉤ 중 Oracle 에서 NULL 을 반환하는 것만 모두 고른 것은?",
     "options": [
       "㉣",
       "㉠, ㉣",
@@ -516,7 +516,7 @@ export const ROUND_53: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- ㉠\nSUBSTR('ABC', 5)\n-- ㉡\nLENGTH('')\n-- ㉢\nCONCAT('A', NULL)\n-- ㉣\nDECODE('X', 'Y', 1)\n-- ㉤\nINSTR('ABC', 'Z')"
+        "code": "-- ㉠\nSELECT SUBSTR('ABC', 5) FROM DUAL;\n-- ㉡\nSELECT LENGTH('') FROM DUAL;\n-- ㉢\nSELECT CONCAT('A', NULL) FROM DUAL;\n-- ㉣\nSELECT DECODE('X', 'Y', 1) FROM DUAL;\n-- ㉤\nSELECT INSTR('ABC', 'Z') FROM DUAL;"
       }
     ]
   },
@@ -1666,7 +1666,7 @@ export const ROUND_53: QuizQuestion[] = [
     "round": 53,
     "subject": "2과목",
     "number": 38,
-    "title": "다음 REGEXP_SUBSTR 식 ㉠~㉣ 의 결과를 차례대로 나열한 것은? (Oracle 기준)",
+    "title": "다음 SQL ㉠~㉣ 의 결과를 차례대로 나열한 것은? (Oracle 기준)",
     "options": [
       "@mail.co.kr, @nodot, mail.co.kr, co",
       "mail.co.kr, NULL, mail.co.kr, kr",
@@ -1679,7 +1679,7 @@ export const ROUND_53: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- ㉠\nREGEXP_SUBSTR('kim@mail.co.kr',\n              '@[^.]+\\.[a-z.]+')\n-- ㉡\nREGEXP_SUBSTR('lee@nodot',\n              '@[^.]+\\.[a-z.]+')\n-- ㉢\nREGEXP_SUBSTR('kim@mail.co.kr',\n              '[^@]+$')\n-- ㉣\nREGEXP_SUBSTR('kim@mail.co.kr',\n              '[a-z]+', 1, 3)"
+        "code": "-- ㉠\nSELECT REGEXP_SUBSTR(\n         'kim@mail.co.kr',\n         '@[^.]+\\.[a-z.]+')\nFROM   DUAL;\n-- ㉡\nSELECT REGEXP_SUBSTR(\n         'lee@nodot',\n         '@[^.]+\\.[a-z.]+')\nFROM   DUAL;\n-- ㉢\nSELECT REGEXP_SUBSTR(\n         'kim@mail.co.kr',\n         '[^@]+$')\nFROM   DUAL;\n-- ㉣\nSELECT REGEXP_SUBSTR(\n         'kim@mail.co.kr',\n         '[a-z]+', 1, 3)\nFROM   DUAL;"
       }
     ]
   },
