@@ -463,29 +463,41 @@
         "오류, 2, 0, 4"
       ],
       "correctIndex": 3,
-      "explanation": "㉠ 은 = · <> 같은 단일 행 비교 연산자 오른쪽에 3 행을 돌려주는 서브쿼리를 썼다. 실행하면 오류다(ORA-01427). ㉡ MINUS 는 중복을 없앤 뒤 A 에만 있는 값을 남긴다. 집합 연산은 NULL 끼리를 같은 값으로 보므로 NULL 은 B 에도 있어 빠진다. 1, 3 의 2 행이다. ㉢ NOT IN 목록에 NULL 이 있으면 V <> NULL 이 UNKNOWN 이 되어 어떤 행도 참이 되지 않는다. 0 행이다. ㉣ NOT EXISTS 는 행마다 같은 값이 B 에 있는지만 본다. 2 만 빠지고 1, 3, 3, NULL 의 4 행이다. A 의 NULL 은 B.V = NULL 이 참이 아니라 '없음' 으로 남는다. 오류, 2, 0, 4 다. 정답은 ④번이다. ① 은 ㉢ 에서 B 의 NULL 을 무시했다. ② 는 MINUS 에서 NULL 끼리 다르다고 보았다. ③ 은 ㉠ 이 여러 값과 차례로 비교한다고 보았다. PostgreSQL 16 에서 ㉡(EXCEPT)·㉢·㉣ 은 2, 0, 4 행이고 ㉠ 은 오류다.",
+      "explanation": "㉠ 은 = · <> 같은 단일 행 비교 연산자 오른쪽에 3 행을 돌려주는 서브쿼리를 썼다. 실행하면 오류다(ORA-01427). ㉡ MINUS 는 V 값만 비교하며, 중복을 없앤 뒤 A 에만 있는 값을 남긴다. 집합 연산은 NULL 끼리를 같은 값으로 보므로 NULL 은 B 에도 있어 빠진다. 1, 3 의 2 행이다. ㉢ NOT IN 목록에 NULL 이 있으면 V <> NULL 이 UNKNOWN 이 되어 어떤 행도 참이 되지 않는다. 0 행이다. ㉣ NOT EXISTS 는 행마다 같은 값이 B 에 있는지만 본다. 2 만 빠지고 1, 3, 3, NULL 의 4 행이다. A 의 NULL 은 B.V = NULL 이 참이 아니라 '없음' 으로 남는다. 오류, 2, 0, 4 다. 정답은 ④번이다. ① 은 ㉢ 에서 B 의 NULL 을 무시했다. ② 는 MINUS 에서 NULL 끼리 다르다고 보았다. ③ 은 ㉠ 이 여러 값과 차례로 비교한다고 보았다. PostgreSQL 16 에서 ㉡(EXCEPT)·㉢·㉣ 은 2, 0, 4 행이고 ㉠ 은 오류다.",
       "references": [
         {
           "type": "table",
           "caption": "A",
           "headers": [
-            "V"
+            "ID",
+            "V",
+            "NAME"
           ],
           "rows": [
             [
-              "1"
+              "1",
+              "1",
+              "가"
             ],
             [
-              "2"
+              "2",
+              "2",
+              "나"
             ],
             [
-              "3"
+              "3",
+              "3",
+              "다"
             ],
             [
-              "3"
+              "4",
+              "3",
+              "라"
             ],
             [
-              "NULL"
+              "5",
+              "NULL",
+              "마"
             ]
           ]
         },
@@ -493,23 +505,31 @@
           "type": "table",
           "caption": "B",
           "headers": [
-            "V"
+            "ID",
+            "V",
+            "NAME"
           ],
           "rows": [
             [
-              "2"
+              "1",
+              "2",
+              "갑"
             ],
             [
-              "4"
+              "2",
+              "4",
+              "을"
             ],
             [
-              "NULL"
+              "3",
+              "NULL",
+              "병"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nSELECT * FROM A\nWHERE  A.V <> (SELECT V FROM B);\n-- ㉡\nSELECT * FROM A\nMINUS\nSELECT * FROM B;\n-- ㉢\nSELECT * FROM A\nWHERE  A.V NOT IN (SELECT V\n                   FROM   B);\n-- ㉣\nSELECT * FROM A\nWHERE  NOT EXISTS (\n         SELECT 1 FROM B\n         WHERE  B.V = A.V);"
+          "code": "-- ㉠\nSELECT * FROM A\nWHERE  A.V <> (SELECT V FROM B);\n-- ㉡\nSELECT V FROM A\nMINUS\nSELECT V FROM B;\n-- ㉢\nSELECT * FROM A\nWHERE  A.V NOT IN (SELECT V\n                   FROM   B);\n-- ㉣\nSELECT * FROM A\nWHERE  NOT EXISTS (\n         SELECT 1 FROM B\n         WHERE  B.V = A.V);"
         }
       ]
     },
@@ -862,29 +882,45 @@
           "type": "table",
           "caption": "요일테이블",
           "headers": [
-            "요일"
+            "번호",
+            "요일",
+            "영업"
           ],
           "rows": [
             [
-              "Monday"
+              "1",
+              "Monday",
+              "Y"
             ],
             [
-              "Tuesday"
+              "2",
+              "Tuesday",
+              "Y"
             ],
             [
-              "Wednesday"
+              "3",
+              "Wednesday",
+              "Y"
             ],
             [
-              "Thursday"
+              "4",
+              "Thursday",
+              "Y"
             ],
             [
-              "Friday"
+              "5",
+              "Friday",
+              "Y"
             ],
             [
-              "Saturday"
+              "6",
+              "Saturday",
+              "N"
             ],
             [
-              "Sunday"
+              "7",
+              "Sunday",
+              "N"
             ]
           ]
         },
@@ -1047,7 +1083,7 @@
     {
       "subject": "2과목",
       "number": 32,
-      "title": "아래 두 테이블 TAB1, TAB2 로 LEFT·RIGHT·FULL OUTER·INNER JOIN 을 각각 수행했을 때 결과 행 수의 총 합은?",
+      "title": "아래 두 테이블 TAB1, TAB2 를 V 칼럼으로 LEFT·RIGHT·FULL OUTER·INNER JOIN 했을 때 결과 행 수의 총합은?",
       "options": [
         "14",
         "15",
@@ -1061,20 +1097,30 @@
           "type": "table",
           "caption": "TAB1 테이블",
           "headers": [
-            "V"
+            "ID",
+            "V",
+            "NAME"
           ],
           "rows": [
             [
-              "A"
+              "1",
+              "A",
+              "가"
             ],
             [
-              "B"
+              "2",
+              "B",
+              "나"
             ],
             [
-              "C"
+              "3",
+              "C",
+              "다"
             ],
             [
-              "G"
+              "4",
+              "G",
+              "라"
             ]
           ]
         },
@@ -1082,20 +1128,30 @@
           "type": "table",
           "caption": "TAB2 테이블",
           "headers": [
-            "V"
+            "ID",
+            "V",
+            "NAME"
           ],
           "rows": [
             [
-              "E"
+              "1",
+              "E",
+              "갑"
             ],
             [
-              "F"
+              "2",
+              "F",
+              "을"
             ],
             [
-              "D"
+              "3",
+              "D",
+              "병"
             ],
             [
-              "G"
+              "4",
+              "G",
+              "정"
             ]
           ]
         }
@@ -1163,14 +1219,20 @@
           "type": "table",
           "caption": "T",
           "headers": [
-            "X"
+            "ID",
+            "X",
+            "NAME"
           ],
           "rows": [
             [
-              "NULL"
+              "1",
+              "NULL",
+              "가"
             ],
             [
-              "NULL"
+              "2",
+              "NULL",
+              "나"
             ]
           ]
         },
@@ -1312,29 +1374,45 @@
           "type": "table",
           "caption": "NAME",
           "headers": [
-            "name"
+            "id",
+            "name",
+            "dept"
           ],
           "rows": [
             [
-              "Jim"
+              "1",
+              "Jim",
+              "A"
             ],
             [
-              "Kim"
+              "2",
+              "Kim",
+              "B"
             ],
             [
-              "Tim"
+              "3",
+              "Tim",
+              "A"
             ],
             [
-              "kim"
+              "4",
+              "kim",
+              "C"
             ],
             [
-              "Aim"
+              "5",
+              "Aim",
+              "B"
             ],
             [
-              "Jimmy"
+              "6",
+              "Jimmy",
+              "A"
             ],
             [
-              "Lim"
+              "7",
+              "Lim",
+              "C"
             ]
           ]
         },
@@ -1437,17 +1515,25 @@
           "type": "table",
           "caption": "TUTOR 테이블",
           "headers": [
-            "ID"
+            "ID",
+            "이름",
+            "경력"
           ],
           "rows": [
             [
-              "T1"
+              "T1",
+              "김",
+              "3"
             ],
             [
-              "T2"
+              "T2",
+              "이",
+              "5"
             ],
             [
-              "T3"
+              "T3",
+              "박",
+              "1"
             ]
           ]
         },
@@ -1574,29 +1660,45 @@
         {
           "type": "table",
           "headers": [
-            "YM"
+            "YM",
+            "매출",
+            "건수"
           ],
           "rows": [
             [
-              "2022-11"
+              "2022-11",
+              "120",
+              "12"
             ],
             [
-              "2022-12"
+              "2022-12",
+              "150",
+              "14"
             ],
             [
-              "2023-01"
+              "2023-01",
+              "90",
+              "8"
             ],
             [
-              "2023-02"
+              "2023-02",
+              "80",
+              "7"
             ],
             [
-              "2023-03"
+              "2023-03",
+              "130",
+              "11"
             ],
             [
-              "2023-04"
+              "2023-04",
+              "110",
+              "10"
             ],
             [
-              "2023-05"
+              "2023-05",
+              "160",
+              "15"
             ]
           ],
           "caption": "MONTHLY 테이블"
@@ -2026,17 +2128,25 @@
           "type": "table",
           "caption": "탈퇴",
           "headers": [
-            "회원ID"
+            "회원ID",
+            "탈퇴일",
+            "사유"
           ],
           "rows": [
             [
-              "M002"
+              "M002",
+              "2025-03-02",
+              "이사"
             ],
             [
+              "NULL",
+              "2025-04-10",
               "NULL"
             ],
             [
-              "M004"
+              "M004",
+              "2025-05-21",
+              "기타"
             ]
           ]
         },
