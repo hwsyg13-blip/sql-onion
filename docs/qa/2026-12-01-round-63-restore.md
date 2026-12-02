@@ -50,3 +50,5 @@
 - 38번: 테이블 정의 설명 고르기 → 같은 정의에 INSERT 가~마 를 실행해 들어가는 것 고르기(UNIQUE 중복·PK NULL·CHECK 밖 값·UNIQUE NULL). PostgreSQL 16 → 가·라 만 성공.
 - 44번: ROUND(날짜, 'MONTH') 하나 → ROUND MONTH·TRUNC MONTH·ROUND YEAR·LAST_DAY 네 식. PostgreSQL 16 → 98-06-01, 98-05-01, 98-01-01, 98-05-31.
 - 49번: 계층형 질의 설명 고르기 → EMP 계층에 ORDER SIBLINGS BY NAME 결과 순서 고르기(전체 ORDER BY·너비 우선·형제 미정렬 함정). PostgreSQL 16 재귀 CTE → KING, ADAMS, CLARK, BLAKE, ALLEN, WARD.
+- 29번: SUBSTR(+10분) 하나 → +10분(SUBSTR)·+1시간·+1일 세 식, 보기는 A·B·C 한 줄씩. PostgreSQL 16 → 02-01 00:05, 02-01 00:55, 02-01 23:55.
+- 30번: 3행 COALESCE 합 → 5행(전부 NULL·0 포함)에 SUM·COUNT(COALESCE)·인수 순서를 바꾼 SUM. PostgreSQL 16 → 6, 4, 14.

@@ -1290,20 +1290,20 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 29,
-    "title": "아래 SQL 의 결과로 옳은 것은? (Oracle 기준)",
+    "title": "아래 SQL 의 결과(A, B, C)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "01-31 24:05",
-      "02-01 00:05",
-      "01-31 00:05",
-      "05-01 00:02"
+      "A 01-31 24:05\nB 01-31 24:55\nC 02-01 23:55",
+      "A 02-01 00:05\nB 02-01 00:55\nC 02-01 23:55",
+      "A 02-01 00:05\nB 01-31 00:55\nC 02-01 23:55",
+      "A 02-01 00:05\nB 02-01 00:55\nC 01-31 23:56"
     ],
     "correctIndex": 1,
-    "explanation": "Oracle 에서 날짜에 숫자를 더하면 그 숫자를 '일' 로 본다. 10 / (24 × 60) 일은 10분이다. 2026-01-31 23:55 에 10분을 더하면 자정을 넘어 2026-02-01 00:05 가 된다. TO_CHAR 로 'YYYY-MM-DD HH24:MI' 형식의 문자 '2026-02-01 00:05' 를 만든 뒤, SUBSTR(…, 6) 은 6번째 글자부터 끝까지라 '02-01 00:05' 다. 정답은 ②번이다. ① 은 HH24 에 24시가 있다고 본 값인데, HH24 는 00~23 이라 자정은 다음 날 00 시로 넘어간다. ③ 은 시각만 넘기고 날짜를 바꾸지 않았다. ④ 는 월·일과 시·분을 뒤섞어 읽었다. PostgreSQL 16 에서 같은 계산(타임스탬프 + 10분, to_char, substr)을 하면 02-01 00:05 다.",
+    "explanation": "Oracle 에서 날짜에 숫자를 더하면 그 숫자를 '일' 로 본다. 10 / (24 × 60) 일은 10분, 1 / 24 일은 1시간, 1 은 하루다. D 는 2026-01-31 23:55 다. A 는 10분 뒤라 자정을 넘어 2026-02-01 00:05 가 되고, TO_CHAR 로 만든 '2026-02-01 00:05' 에서 SUBSTR(…, 6) 은 6번째 글자부터라 '02-01 00:05' 다. B 는 1시간 뒤라 02-01 00:55, C 는 하루 뒤라 02-01 23:55 다. 정답은 ②번이다. ① 은 HH24 에 24시가 있다고 보았다. HH24 는 00~23 이라 자정을 넘으면 다음 날 00시가 된다. ③ 은 B 에서 시각만 넘기고 날짜를 바꾸지 않았다. ④ 는 + 1 을 1분으로 보았다. 숫자 1 은 하루다. PostgreSQL 16 에서 같은 시각에 10분·1시간·하루를 더해 같은 형식으로 바꾼 결과도 02-01 00:05, 02-01 00:55, 02-01 23:55 다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT SUBSTR(\n  TO_CHAR(\n    TO_DATE('2026-01-31 23:55',\n            'YYYY-MM-DD HH24:MI')\n    + 10 / (24 * 60),\n    'YYYY-MM-DD HH24:MI'),\n  6)\nFROM   DUAL;"
+        "code": "SELECT SUBSTR(\n         TO_CHAR(D + 10 / (24 * 60),\n                 'YYYY-MM-DD HH24:MI'),\n         6) AS A,\n       TO_CHAR(D + 1 / 24,\n               'MM-DD HH24:MI') AS B,\n       TO_CHAR(D + 1,\n               'MM-DD HH24:MI') AS C\nFROM  (SELECT TO_DATE(\n          '2026-01-31 23:55',\n          'YYYY-MM-DD HH24:MI') AS D\n         FROM DUAL);"
       }
     ]
   },
@@ -1314,15 +1314,15 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 30,
-    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과(A, B, C)로 옳은 것은?",
     "options": [
-      "NULL",
-      "1",
-      "6",
-      "14"
+      "NULL, 4, 14",
+      "6, 5, 14",
+      "6, 4, 14",
+      "6, 4, 6"
     ],
     "correctIndex": 2,
-    "explanation": "COALESCE 는 인수 중 처음으로 NULL 이 아닌 값을 돌려준다. 첫 행은 COL1 = 1, 둘째 행은 COL1 이 NULL 이라 COL2 = 2, 셋째 행은 COL1·COL2 가 NULL 이라 COL3 = 3 이다. 합은 1 + 2 + 3 = 6 이다. 정답은 ③번이다. ① 은 NULL 이 섞이면 합도 NULL 이 된다고 보았다. ② 는 COL1 만 더했다. ④ 14 는 NULL 을 빼고 모든 칸을 더한 값(1 + 2 + 3 + 2 + 3 + 3)이다. PostgreSQL 16 에서 실행한 결과도 6 이다.",
+    "explanation": "COALESCE 는 인수 중 처음으로 NULL 이 아닌 값을 돌려준다. 앞에서부터 보므로 인수 순서가 결과를 바꾼다. COALESCE(COL1, COL2, COL3) 는 행마다 1, 2, 3, NULL, 0 이다. 넷째 행은 세 칸 모두 NULL 이라 결과도 NULL 이고, 다섯째 행은 COL1 이 0 이라(0 은 NULL 이 아님) 0 이다. A 는 SUM 이 NULL 을 건너뛰어 1 + 2 + 3 + 0 = 6, B 는 COUNT 가 NULL 이 아닌 값만 세어 4 다. C 는 인수 순서를 거꾸로 해 COL3 부터 본다. 3, 3, 3, NULL, 5 라 합이 14 다. 정답은 ③번이다. ① 은 NULL 이 섞이면 SUM 도 NULL 이 된다고 보았다. ② 는 COUNT 가 NULL 결과까지 센다고 보았다. ④ 는 인수 순서를 바꿔도 결과가 같다고 착각했다. PostgreSQL 16 에서 실행한 결과도 6, 4, 14 다.",
     "_source": "authored",
     "references": [
       {
@@ -1348,12 +1348,22 @@ export const ROUND_63: QuizQuestion[] = [
             "NULL",
             "NULL",
             "3"
+          ],
+          [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "0",
+            "NULL",
+            "5"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT SUM(COALESCE(COL1, COL2,\n                    COL3))\nFROM   T;"
+        "code": "SELECT SUM(COALESCE(COL1, COL2, COL3))\n         AS A,\n       COUNT(COALESCE(COL1, COL2,\n                      COL3)) AS B,\n       SUM(COALESCE(COL3, COL2, COL1))\n         AS C\nFROM   T;"
       }
     ]
   },
