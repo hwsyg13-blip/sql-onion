@@ -411,37 +411,59 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "DEPT",
         "headers": [
+          "EMP_ID",
+          "ENAME",
           "DEPT_ID"
         ],
         "rows": [
           [
+            "101",
+            "김",
             "1"
           ],
           [
+            "102",
+            "이",
             "1"
           ],
           [
+            "103",
+            "박",
             "NULL"
           ],
           [
+            "104",
+            "최",
             "2"
           ],
           [
+            "105",
+            "정",
             "NULL"
           ],
           [
+            "106",
+            "강",
             "2"
           ],
           [
+            "107",
+            "조",
             "3"
           ],
           [
+            "108",
+            "윤",
             "3"
           ],
           [
+            "109",
+            "장",
             "NULL"
           ],
           [
+            "110",
+            "임",
             "3"
           ]
         ]
@@ -567,22 +589,34 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL",
         "headers": [
+          "ID",
+          "품명",
           "COL"
         ],
         "rows": [
           [
+            "1",
+            "볼펜",
             "100"
           ],
           [
+            "2",
+            "노트",
             "200"
           ],
           [
+            "3",
+            "가방",
             "300"
           ],
           [
+            "4",
+            "자",
             "NULL"
           ],
           [
+            "5",
+            "풀",
             "100"
           ]
         ]
@@ -673,29 +707,45 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL1",
         "headers": [
-          "COL1"
+          "ID",
+          "COL1",
+          "NAME"
         ],
         "rows": [
           [
-            "10"
+            "1",
+            "10",
+            "가"
           ],
           [
-            "12"
+            "2",
+            "12",
+            "나"
           ],
           [
-            "15"
+            "3",
+            "15",
+            "다"
           ],
           [
-            "22"
+            "4",
+            "22",
+            "라"
           ],
           [
-            "28"
+            "5",
+            "28",
+            "마"
           ],
           [
-            "30"
+            "6",
+            "30",
+            "바"
           ],
           [
-            "31"
+            "7",
+            "31",
+            "사"
           ]
         ]
       },
@@ -703,17 +753,25 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL2",
         "headers": [
-          "COL2"
+          "ID",
+          "COL2",
+          "NAME"
         ],
         "rows": [
           [
-            "15"
+            "1",
+            "15",
+            "갑"
           ],
           [
-            "30"
+            "2",
+            "30",
+            "을"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "병"
           ]
         ]
       },
@@ -818,26 +876,40 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL",
         "headers": [
-          "COL"
+          "ID",
+          "COL",
+          "비고"
         ],
         "rows": [
           [
-            "A1C"
+            "1",
+            "A1C",
+            "a"
           ],
           [
-            "A-CD"
+            "2",
+            "A-CD",
+            "b"
           ],
           [
-            "A_C"
+            "3",
+            "A_C",
+            "c"
           ],
           [
-            "AB_C"
+            "4",
+            "AB_C",
+            "d"
           ],
           [
-            "ABC"
+            "5",
+            "ABC",
+            "e"
           ],
           [
-            "NULL"
+            "6",
+            "NULL",
+            "f"
           ]
         ]
       },
@@ -1623,20 +1695,30 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL1",
         "headers": [
-          "COL1"
+          "ID",
+          "COL1",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "다"
           ],
           [
-            "4"
+            "4",
+            "4",
+            "라"
           ]
         ]
       },
@@ -1644,14 +1726,20 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL2",
         "headers": [
-          "COL2"
+          "ID",
+          "COL2",
+          "NAME"
         ],
         "rows": [
           [
-            "2"
+            "1",
+            "2",
+            "갑"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "을"
           ]
         ]
       },
@@ -1692,14 +1780,20 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "부서",
         "headers": [
-          "부서코드"
+          "부서코드",
+          "부서명",
+          "위치"
         ],
         "rows": [
           [
-            "D1"
+            "D1",
+            "영업",
+            "서울"
           ],
           [
-            "D2"
+            "D2",
+            "인사",
+            "부산"
           ]
         ]
       },
@@ -1833,20 +1927,30 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL1",
         "headers": [
-          "A"
+          "A",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "100"
+            "100",
+            "가",
+            "3"
           ],
           [
-            "200"
+            "200",
+            "나",
+            "5"
           ],
           [
-            "300"
+            "300",
+            "다",
+            "NULL"
           ],
           [
-            "400"
+            "400",
+            "라",
+            "2"
           ]
         ]
       },
@@ -1904,20 +2008,30 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL1",
         "headers": [
-          "COL1"
+          "ID",
+          "COL1",
+          "NAME"
         ],
         "rows": [
           [
-            "100"
+            "1",
+            "100",
+            "가"
           ],
           [
-            "200"
+            "2",
+            "200",
+            "나"
           ],
           [
-            "300"
+            "3",
+            "300",
+            "다"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "라"
           ]
         ]
       },
@@ -1925,17 +2039,25 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL2",
         "headers": [
-          "COL2"
+          "ID",
+          "COL2",
+          "NAME"
         ],
         "rows": [
           [
-            "100"
+            "1",
+            "100",
+            "갑"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "을"
           ],
           [
-            "400"
+            "3",
+            "400",
+            "병"
           ]
         ]
       },
@@ -2234,23 +2356,35 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL1",
         "headers": [
-          "A"
+          "ID",
+          "A",
+          "X"
         ],
         "rows": [
           [
-            "100"
+            "1",
+            "100",
+            "a"
           ],
           [
-            "200"
+            "2",
+            "200",
+            "b"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "c"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "d"
           ],
           [
-            "100"
+            "5",
+            "100",
+            "e"
           ]
         ]
       },
@@ -2258,20 +2392,30 @@ export const ROUND_61: QuizQuestion[] = [
         "type": "table",
         "caption": "TBL2",
         "headers": [
-          "A"
+          "NO",
+          "A",
+          "Y"
         ],
         "rows": [
           [
-            "100"
+            "1",
+            "100",
+            "p"
           ],
           [
-            "300"
+            "2",
+            "300",
+            "q"
           ],
           [
-            "NULL"
+            "3",
+            "NULL",
+            "r"
           ],
           [
-            "500"
+            "4",
+            "500",
+            "s"
           ]
         ]
       },
