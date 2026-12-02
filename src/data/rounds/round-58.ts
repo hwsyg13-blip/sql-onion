@@ -405,26 +405,36 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "T 테이블",
         "headers": [
-          "COL"
+          "ID",
+          "COL",
+          "비고"
         ],
         "rows": [
           [
-            "a_c"
+            "1",
+            "a_c",
+            "가"
           ],
           [
-            "abc"
+            "2",
+            "abc",
+            "나"
           ],
           [
-            "aXc"
+            "3",
+            "aXc",
+            "다"
           ],
           [
-            "a c"
+            "4",
+            "a c",
+            "라"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㉠ SELECT * FROM T\n--    WHERE COL LIKE '%a_c%';\n-- ㉡ SELECT * FROM T\n--    WHERE COL LIKE '%a\\_c%'\n--    ESCAPE '\\';"
+        "code": "-- ㉠\nSELECT * FROM T\nWHERE  COL LIKE '%a_c%';\n-- ㉡\nSELECT * FROM T\nWHERE  COL LIKE '%a\\_c%'\n       ESCAPE '\\';"
       }
     ]
   },
@@ -711,17 +721,25 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "DEPT"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "김",
+            "영업"
           ],
           [
-            "2"
+            "2",
+            "이",
+            "인사"
           ],
           [
-            "5"
+            "5",
+            "박",
+            "기획"
           ]
         ]
       },
@@ -1007,10 +1025,10 @@ export const ROUND_58: QuizQuestion[] = [
     "number": 23,
     "title": "아래 두 테이블 A, B 로 결과 C 를 얻는 SQL 은?",
     "options": [
-      "SELECT * FROM A LEFT OUTER JOIN B ON A.A + 4 >= B.B;",
-      "SELECT * FROM A CROSS JOIN B WHERE A.A + 4 >= B.B;",
-      "SELECT * FROM A INNER JOIN B ON A.A + 4 = B.B;",
-      "SELECT * FROM A CROSS JOIN B;"
+      "SELECT A.A, B.B FROM A LEFT OUTER JOIN B ON A.A + 4 >= B.B;",
+      "SELECT A.A, B.B FROM A CROSS JOIN B WHERE A.A + 4 >= B.B;",
+      "SELECT A.A, B.B FROM A INNER JOIN B ON A.A + 4 = B.B;",
+      "SELECT A.A, B.B FROM A CROSS JOIN B;"
     ],
     "correctIndex": 1,
     "explanation": "결과 C 는 A + 4 >= B 를 만족하는 조합만 모은 5 행이다. A = 2 는 6 하나, 3 과 4 는 6·7 과 이어진다(4 + 4 = 8 은 9 보다 작다). ② 는 모든 조합(5 × 3 = 15 행)을 만든 뒤 WHERE 로 조건을 걸러 이 5 행을 얻는다. 정답은 ②번이다. ① LEFT OUTER JOIN 은 짝이 없는 A 의 1 과 NULL 도 B 를 NULL 로 채워 남기므로 7 행이 된다. ③ 은 A + 4 = B 인 (2, 6), (3, 7) 의 2 행뿐이다. ④ 는 조건 없이 15 행이다. A 가 NULL 인 행은 NULL + 4 가 NULL 이라 어떤 B 와도 조건이 참이 되지 않는다. PostgreSQL 16 에서 ② 는 결과 C 와 같은 5 행, ① 은 7 행, ③ 은 2 행이다.",
@@ -1020,23 +1038,35 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "A"
+          "ID",
+          "A",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "다"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "라"
           ],
           [
-            "4"
+            "5",
+            "4",
+            "마"
           ]
         ]
       },
@@ -1044,17 +1074,25 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "B",
         "headers": [
-          "B"
+          "B",
+          "CODE",
+          "QTY"
         ],
         "rows": [
           [
-            "6"
+            "6",
+            "X",
+            "1"
           ],
           [
-            "7"
+            "7",
+            "Y",
+            "2"
           ],
           [
-            "9"
+            "9",
+            "Z",
+            "3"
           ]
         ]
       },
@@ -1991,7 +2029,7 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 43,
-    "title": "아래 T1(부모)·T2(자식) 테이블에 ㉠ → ㉣ 을 차례로 실행했을 때 (성공한 문장 수, 마지막 T2 행 수) 로 옳은 것은? (Oracle 기준, T2.T1_ID 는 T1.ID 를 참조하는 외래키, 삭제 옵션 없음)",
+    "title": "아래 T1(부모)·T2(자식) 테이블에 ㉠ → ㉣ 을 차례로 실행했을 때 성공한 문장 수와 마지막 T2 의 행 수로 옳은 것은? (Oracle 기준, T1.ID·T2.ID 는 기본키, T2.T1_ID 는 T1.ID 를 참조하는 외래키이며 삭제 옵션 없음)",
     "options": [
       "3문장 성공, T2 4행",
       "2문장 성공, T2 4행",
@@ -2006,14 +2044,20 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "ID (PK)"
+          "ID",
+          "NAME",
+          "LOC"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "영업",
+            "서울"
           ],
           [
-            "2"
+            "2",
+            "인사",
+            "부산"
           ]
         ]
       },
@@ -2021,27 +2065,31 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "ID (PK)",
-          "T1_ID (FK)"
+          "ID",
+          "T1_ID",
+          "QTY"
         ],
         "rows": [
           [
             "10",
-            "1"
+            "1",
+            "5"
           ],
           [
             "20",
-            "2"
+            "2",
+            "3"
           ],
           [
             "30",
-            "NULL"
+            "NULL",
+            "7"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㉠\nDELETE FROM T1 WHERE ID = 1;\n-- ㉡\nTRUNCATE TABLE T1;\n-- ㉢\nDROP TABLE T1 CASCADE CONSTRAINTS;\n-- ㉣\nINSERT INTO T2 VALUES (40, 99);"
+        "code": "-- ㉠\nDELETE FROM T1 WHERE ID = 1;\n-- ㉡\nTRUNCATE TABLE T1;\n-- ㉢\nDROP TABLE T1 CASCADE CONSTRAINTS;\n-- ㉣\nINSERT INTO T2 VALUES (40, 99, 1);"
       }
     ]
   },
