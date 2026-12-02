@@ -394,15 +394,15 @@
     {
       "subject": "2과목",
       "number": 13,
-      "title": "다음 SQL 실행 결과로 가장 적절한 것은?",
+      "title": "아래 두 테이블에 SQL 을 실행했을 때 출력되는 EMP_NAME 을 모두 고른 것은? (Oracle 기준, 순서 무관)",
       "options": [
-        "ALLEN, JONES, CLARK",
-        "KING, ALLEN, CLARK",
-        "KING, ALLEN",
-        "ALLEN"
+        "ALLEN, BLAKE, CLARK, JONES, SCOTT, WARD",
+        "ALLEN, BLAKE, SCOTT, WARD",
+        "ALLEN, BLAKE, CLARK, JONES, KING, SCOTT, WARD",
+        "ALLEN, BLAKE, WARD"
       ],
       "correctIndex": 3,
-      "explanation": "(+)가 붙지 않은 EMP가 기준 테이블인 아우터 조인이지만, 이후 WHERE 절의 LOCATION <> 'DALLAS' 조건이 적용된다. KING(20번 부서)은 DALLAS라 제외, ALLEN(10번 부서, NEW YORK)만 통과한다. DEPT_ID가 NULL인 JONES·CLARK는 조인에 실패해 LOCATION이 NULL이므로 NULL <> 'DALLAS'는 UNKNOWN이 되어 결과에서 제외된다. ① 은 LOCATION 이 NULL 인 JONES·CLARK 를 남긴 결과이고, ②③ 은 DALLAS 인 KING 을 빼지 않은 결과다(② 는 CLARK 까지 남겼다).",
+      "explanation": "(+) 는 DEPT 쪽에 붙어 있으므로 EMP 를 기준으로 남기는 외부 조인이다. 조인만 하면 짝이 없는 JONES·CLARK(부서 NULL), SCOTT(DEPT 에 없는 40)도 DEPT 칸이 NULL 인 채 남는다. 그런데 D.LOCATION <> 'DALLAS' 에는 (+) 가 없어 조인이 끝난 뒤의 필터가 된다. LOCATION 이 NULL 인 행은 비교가 UNKNOWN 이라 빠지고, KING 은 DALLAS 라 빠진다. 그래서 ALLEN, BLAKE, WARD 만 남는다. 외부 조인이 결과적으로 내부 조인처럼 바뀐 셈이다. 정답은 ④번이다. ① 은 부서가 NULL 인 사원은 외부 조인이라 남는다고 보았다. ② 는 DEPT 에 없는 40 의 SCOTT 은 걸러지지 않는다고 보았다. ③ 은 WHERE 조건을 무시했다. 부서 없는 사원까지 남기려면 D.LOCATION(+) <> 'DALLAS' 처럼 조건에도 (+) 를 붙여 조인 조건으로 만들어야 한다. PostgreSQL 16 에서 LEFT JOIN 으로 바꿔 실행한 결과도 ALLEN, BLAKE, WARD 다(조건을 ON 으로 옮기면 7명 모두).",
       "references": [
         {
           "type": "table",
@@ -427,6 +427,18 @@
             [
               "CLARK",
               "NULL"
+            ],
+            [
+              "BLAKE",
+              "30"
+            ],
+            [
+              "SCOTT",
+              "40"
+            ],
+            [
+              "WARD",
+              "10"
             ]
           ]
         },
@@ -453,6 +465,11 @@
               "30",
               "SALES",
               "CHICAGO"
+            ],
+            [
+              "50",
+              "OPS",
+              "NULL"
             ]
           ]
         },
@@ -467,13 +484,13 @@
       "number": 14,
       "title": "아래 TBL 에 대한 두 SQL 의 결과 건수로 옳은 것은?",
       "options": [
-        "㉠ 3, ㉡ 2",
         "㉠ 2, ㉡ 0",
-        "㉠ 2, ㉡ 2",
-        "㉠ 오류, ㉡ 0"
+        "㉠ 3, ㉡ 0",
+        "㉠ 4, ㉡ 2",
+        "㉠ 3, ㉡ 2"
       ],
       "correctIndex": 1,
-      "explanation": "IN 은 목록의 값 중 하나와 같으면 참이다. 목록에 100 이 두 번 있어도 오류가 아니고 행이 두 번 나오지도 않는다. NULL 과의 비교는 참이 아니지만 다른 값과 같으면 참이므로 ㉠ 은 100, 200 두 건이다. NOT IN (100, NULL) 은 COL <> 100 AND COL <> NULL 과 같다. COL <> NULL 은 늘 UNKNOWN 이라 전체가 참이 될 수 없어 ㉡ 은 0건이다. 정답은 ②번이다. NOT IN 목록이나 서브쿼리에 NULL 이 섞이면 결과가 비는 것에 주의한다.",
+      "explanation": "㉠ 의 IN (100, 200, 100, NULL) 은 COL = 100 OR COL = 200 OR COL = 100 OR COL = NULL 이다. 목록에 같은 값이 두 번 있어도 결과는 같고, COL = NULL 은 늘 UNKNOWN 이라 아무 행도 고르지 않는다. TBL 의 100 두 행과 200 한 행이 나와 3 건이다. COL 이 NULL 인 행은 어떤 비교도 참이 되지 않아 빠진다. ㉡ 의 NOT IN (100, NULL) 은 COL <> 100 AND COL <> NULL 이다. 뒤쪽이 늘 UNKNOWN 이라 전체가 TRUE 가 될 수 없어 0 건이다. 정답은 ②번이다. ① 은 같은 값 100 이 두 행이어도 한 번만 나온다고 보았다. ③ 은 NULL 행이 IN 목록의 NULL 과 맞는다고 보고, NOT IN 에서도 NULL 을 무시했다. ④ 는 NOT IN 의 NULL 을 무시해 200, 300 을 골랐다. PostgreSQL 16 에서 실행한 건수도 3, 0 이다.",
       "references": [
         {
           "type": "table",
@@ -490,6 +507,12 @@
             ],
             [
               "300"
+            ],
+            [
+              "NULL"
+            ],
+            [
+              "100"
             ]
           ]
         },
@@ -555,15 +578,15 @@
     {
       "subject": "2과목",
       "number": 16,
-      "title": "다음 SQL 실행 결과로 가장 적절한 것은?",
+      "title": "아래 두 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 결과로 옳은 것은?",
       "options": [
-        "10, 12, 15",
-        "15, 22, 28, 30",
-        "10, 12, 15, 22, 28, 30",
-        "10, 12, 15, 22, 28, 30, 31"
+        "㉠ 결과 없음\n㉡ 10, 12, 15\n㉢ 22, 28, 30, 31",
+        "㉠ 10, 12, 15\n㉡ 10, 12, 15\n㉢ 22, 28, 30, 31",
+        "㉠ 결과 없음\n㉡ 10, 12, 15\n㉢ 결과 없음",
+        "㉠ 결과 없음\n㉡ 10, 12\n㉢ 22, 28, 31"
       ],
       "correctIndex": 0,
-      "explanation": "<= ALL (15, 30)은 15 이하이면서 30 이하인 값, 즉 두 값의 최솟값인 15 이하를 의미한다. TBL1에서 15 이하인 값은 10, 12, 15이다. ② 는 15 이상 30 이하로, ③ 은 30 이하(<= ANY, 최댓값 기준)로 본 결과이고, ④ 는 조건 없이 전부 고른 결과다.",
+      "explanation": "<= ALL 은 서브쿼리의 모든 값과 비교해 모두 참이어야 참이다. ㉠ 의 서브쿼리에는 15, 30, NULL 이 있어, 어느 COL1 이든 NULL 과의 비교가 UNKNOWN 이 되므로 TRUE 가 될 수 없다. 결과가 없다. ㉡ 은 NULL 을 걸러 15, 30 과만 비교한다. 15 이하인 10, 12, 15 가 나온다. > ANY 는 하나만 참이어도 참이다. ㉢ 은 NULL 과의 비교가 UNKNOWN 이어도 15 보다 큰 값은 15 와의 비교가 참이라 22, 28, 30, 31 이 나온다. 정답은 ①번이다. ② 는 ALL 에서도 NULL 이 무시된다고 보았다. ③ 은 ANY 도 NULL 때문에 결과가 없어진다고 보았다. ④ 는 <= 와 > 를 < 와 >= 처럼 보아 경계값 15, 30 을 잘못 처리했다. PostgreSQL 16 에서 실행한 결과도 ㉠ 0 행, ㉡ 10·12·15, ㉢ 22·28·30·31 이다.",
       "references": [
         {
           "type": "table",
@@ -607,12 +630,15 @@
             ],
             [
               "30"
+            ],
+            [
+              "NULL"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT COL1\nFROM   TBL1\nWHERE  COL1 <= ALL\n       (SELECT COL2 FROM TBL2);"
+          "code": "-- ㉠\nSELECT COL1 FROM TBL1\nWHERE  COL1 <= ALL\n       (SELECT COL2 FROM TBL2);\n-- ㉡\nSELECT COL1 FROM TBL1\nWHERE  COL1 <= ALL\n       (SELECT COL2 FROM TBL2\n         WHERE COL2 IS NOT NULL);\n-- ㉢\nSELECT COL1 FROM TBL1\nWHERE  COL1 > ANY\n       (SELECT COL2 FROM TBL2);"
         }
       ]
     },
@@ -1487,8 +1513,67 @@
           "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    사원 ||--o{ 참여 : \"투입\"\n    부서 {\n        string 부서코드 PK\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n    }\n    참여 {\n        int 사번 PK, FK\n        string 과제 PK\n    }"
         },
         {
-          "type": "text",
-          "content": "부서: D1, D2\n사원: (1, D1), (2, D1), (3, D2)\n참여: (1, P1), (1, P2), (3, P1), (3, P3)"
+          "type": "table",
+          "caption": "부서",
+          "headers": [
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "D1"
+            ],
+            [
+              "D2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "1",
+              "D1"
+            ],
+            [
+              "2",
+              "D1"
+            ],
+            [
+              "3",
+              "D2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "참여",
+          "headers": [
+            "사번",
+            "과제"
+          ],
+          "rows": [
+            [
+              "1",
+              "P1"
+            ],
+            [
+              "1",
+              "P2"
+            ],
+            [
+              "3",
+              "P1"
+            ],
+            [
+              "3",
+              "P3"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1695,15 +1780,15 @@
     {
       "subject": "2과목",
       "number": 40,
-      "title": "다음 SQL의 결과로 가장 적절한 것은 무엇인가?",
+      "title": "아래 MERGE 를 수행한 뒤 EMP 테이블의 EMP_NAME 을 EMP_ID 순으로 나열한 것은?",
       "options": [
-        "EMP_ID, ENAME: (10001, KIM), (10002, PARK)",
-        "EMP_ID, ENAME: (10001, GIM), (10002, LEE)",
-        "EMP_ID, ENAME: (10001, KIM), (10002, PARK), (10001, GIM), (10002, LEE)",
-        "EMP_ID, ENAME: (10001, GIM), (10002, PARK)"
+        "GIM, PARK, CHOI, LEE, HAN",
+        "GIM, NULL, CHOI, LEE, HAN",
+        "GIM, NULL, LEE, HAN",
+        "GIM, NULL, CHOI"
       ],
       "correctIndex": 1,
-      "explanation": "MERGE는 ON 조건(EMP_ID 일치)이 맞으면 UPDATE, 맞지 않으면 INSERT를 수행한다. 두 행 모두 EMP_ID가 일치하므로 INSERT는 수행되지 않고 EMP_NAME이 EMP_TEMP의 값으로 갱신되어 (10001, GIM), (10002, LEE)가 된다. ① 은 갱신이 일어나지 않았다고 본 결과, ③ 은 일치해도 INSERT 한다고 본 결과, ④ 는 10002 행의 갱신을 빠뜨린 결과다.",
+      "explanation": "MERGE 는 ON 조건으로 짝을 찾아, 짝이 있으면 UPDATE, 없으면 INSERT 한다. 10001 은 짝이 있어 GIM 으로 바뀐다. 10002 도 짝이 있어 EMP_NAME 을 EMP_TEMP 의 값으로 바꾸는데, 그 값이 NULL 이라 PARK 이 NULL 로 덮어써진다. 10003 은 EMP_TEMP 에 없어 MERGE 의 대상이 아니므로 CHOI 그대로 남는다. 10004·10005 는 EMP 에 짝이 없어 LEE, HAN 으로 새로 들어간다. GIM, NULL, CHOI, LEE, HAN 이다. 정답은 ②번이다. ① 은 NULL 로는 덮어쓰지 않는다고 보았다. ③ 은 원본에만 있는 10003 이 지워진다고 보았다. MERGE 에 DELETE 절이 없으면 지우지 않는다. ④ 는 짝 없는 행의 INSERT 를 빠뜨렸다. PostgreSQL 16 에서 같은 순서(짝이 있으면 UPDATE, 없으면 INSERT)로 실행한 결과도 GIM, NULL, CHOI, LEE, HAN 이다.",
       "references": [
         {
           "type": "table",
@@ -1720,6 +1805,10 @@
             [
               "10002",
               "PARK"
+            ],
+            [
+              "10003",
+              "CHOI"
             ]
           ]
         },
@@ -1737,7 +1826,15 @@
             ],
             [
               "10002",
+              "NULL"
+            ],
+            [
+              "10004",
               "LEE"
+            ],
+            [
+              "10005",
+              "HAN"
             ]
           ]
         },
@@ -1771,13 +1868,13 @@
       "number": 42,
       "title": "아래 두 테이블에 대한 SQL ㉠, ㉡, ㉢ 의 결과 행 수로 옳은 것은?",
       "options": [
-        "2, 2, 2",
-        "4, 4, 4",
-        "4, 2, 3",
-        "4, 2, 4"
+        "5, 3, 5",
+        "6, 4, 5",
+        "5, 3, 4",
+        "5, 5, 5"
       ],
       "correctIndex": 2,
-      "explanation": "㉠ 은 급여 조건이 ON 에 있어 조인할 사원을 고르는 데만 쓰이고, 부서는 모두 남는다. 영업-김, 영업-이, 그리고 맞는 사원이 없는 개발·인사가 NULL 로 나와 4행이다. ㉡ 은 조인을 먼저 끝낸 뒤 WHERE 로 거르므로, 급여가 NULL 인 인사 행과 200 인 개발-박 행이 빠져 김·이 2행이다. ㉢ 은 사원이 없어 이름이 NULL 인 인사 행만 다시 살아나 3행이다. 개발은 박과 조인되어 이름이 NULL 이 아니므로 빠진다. 정답은 ③번이다. ① 은 ON 과 WHERE 를 같다고 본 것, ② 는 LEFT JOIN 이면 WHERE 와 상관없이 부서가 모두 남는다고 본 것, ④ 는 ㉢ 에서 개발도 남는다고 본 것이다.",
+      "explanation": "세 SQL 모두 부서를 기준으로 남기는 LEFT JOIN 이다. ON 의 조건은 짝을 고를 때, WHERE 의 조건은 조인이 끝난 뒤 행을 거를 때 쓰인다. ㉠ 은 급여 300 이상인 사원만 짝으로 붙인다. 영업은 김·이 2 행, 개발은 박(200)·최(NULL) 이 짝이 못 되어 사원 칸이 NULL 인 1 행, 인사는 사원이 없어 1 행, 총무는 강 1 행으로 5 행이다. 부서번호가 NULL 인 정은 어느 부서와도 짝이 안 된다. ㉡ 은 부서번호로만 조인한 뒤 급여 300 이상만 남겨 김·이·강 의 3 행이다. ㉢ 은 ㉡ 에 E.이름 IS NULL 인 행(짝이 없는 인사)을 더해 4 행이다. 개발은 박·최 와 짝이 있어 이름이 NULL 이 아니므로 다시 살아나지 않는다. 정답은 ③번이다. ① 은 ㉢ 이 ㉠ 과 같다고 보았다. ② 는 급여가 NULL 인 최도 조건을 통과한다고 보았다. ④ 는 WHERE 조건도 ON 처럼 부서 행을 남긴다고 보았다. PostgreSQL 16 에서 실행한 행 수도 5, 3, 4 다.",
       "references": [
         {
           "type": "table",
@@ -1798,6 +1895,10 @@
             [
               "30",
               "인사"
+            ],
+            [
+              "40",
+              "총무"
             ]
           ]
         },
@@ -1824,6 +1925,21 @@
               "박",
               "20",
               "200"
+            ],
+            [
+              "최",
+              "20",
+              "NULL"
+            ],
+            [
+              "정",
+              "NULL",
+              "400"
+            ],
+            [
+              "강",
+              "40",
+              "300"
             ]
           ]
         },
@@ -1878,15 +1994,15 @@
     {
       "subject": "2과목",
       "number": 45,
-      "title": "다음 두 테이블에 대해 FULL OUTER JOIN을 수행했을 때, 결과 행의 개수는?",
+      "title": "아래 두 테이블을 FULL OUTER JOIN 했을 때 결과 행 수로 옳은 것은?",
       "options": [
-        "4개",
-        "5개",
         "6개",
-        "7개"
+        "7개",
+        "8개",
+        "9개"
       ],
       "correctIndex": 2,
-      "explanation": "A가 매칭되는 것은 100 한 건뿐이다. NULL은 UNKNOWN이라 서로 조인되지 않으므로 나머지는 각각 따로 출력된다. 매칭 1건 + TBL1 단독(200, NULL, NULL) 3건 + TBL2 단독(300, NULL) 2건 = 6건이다. ② 5개는 NULL 끼리 조인된다고 본 값이고, ④ 7개는 100 도 짝을 짓지 않고 두 테이블의 행을 모두 따로 센 값이다.",
+      "explanation": "FULL OUTER JOIN 은 짝이 맞는 행을 붙이고, 양쪽에서 짝이 없는 행도 모두 남긴다. NULL 은 = 비교가 UNKNOWN 이라 NULL 끼리도 짝이 되지 않는다. TBL1 의 100 두 행은 TBL2 의 100 과 하나씩 짝이 되어 2 행이다. TBL1 의 200, NULL 두 행은 짝이 없어 3 행으로 남는다. TBL2 의 300, NULL, 500 도 짝이 없어 3 행으로 남는다. 2 + 3 + 3 = 8 행이다. 정답은 ③번이다. ① 은 짝이 맞은 100 을 한 행으로 셌고 TBL1 의 NULL 도 하나로 합쳤다. ② 는 NULL 끼리 짝이 된다고 보았다. ④ 는 짝이 맞은 100 의 원래 행까지 따로 남는다고 보았다. PostgreSQL 16 에서 실행한 행 수도 8 이다.",
       "references": [
         {
           "type": "table",
@@ -1906,6 +2022,9 @@
             ],
             [
               "NULL"
+            ],
+            [
+              "100"
             ]
           ]
         },
@@ -1924,6 +2043,9 @@
             ],
             [
               "NULL"
+            ],
+            [
+              "500"
             ]
           ]
         },
@@ -2060,41 +2182,55 @@
     {
       "subject": "2과목",
       "number": 49,
-      "title": "다음 SQL의 결과로 가장 적절한 것은 무엇인가?",
+      "title": "아래 SALES 테이블에 SQL 을 실행했을 때 DIFF 를 상품·판매일 순으로 나열한 것은?",
       "options": [
-        "NULL, 50, -30",
-        "0, 50, -30",
-        "100, 50, -30",
-        "NULL, -50, 30"
+        "NULL, 50, -30, NULL, -20",
+        "NULL, 50, -30, 80, -20",
+        "0, 50, -30, 0, -20",
+        "NULL, -50, 30, NULL, 20"
       ],
       "correctIndex": 0,
-      "explanation": "LAG(AMT)는 직전 행의 AMT를 반환하므로 NULL, 100, 150이 된다. AMT에서 이를 빼면 100 - NULL = NULL, 150 - 100 = 50, 120 - 150 = -30이다. ② 는 첫 행의 차이를 0 으로, ③ 은 LAG 의 NULL 을 0 으로 보고 100 - 0 을 계산한 결과이며, ④ 는 직전 값에서 현재 값을 뺀(LAG - AMT) 결과다.",
+      "explanation": "LAG(AMT) 는 같은 파티션 안에서 바로 앞 행의 AMT 를 가져오고, 앞 행이 없으면 NULL 을 돌려준다. PARTITION BY 상품 이라 상품마다 따로 센다. A 는 01-01 이 첫 행이라 100 - NULL = NULL, 01-02 는 150 - 100 = 50, 01-03 은 120 - 150 = -30 이다. B 는 01-01 이 첫 행이라 NULL, 01-03 은 180 - 200 = -20 이다. NULL, 50, -30, NULL, -20 이다. 정답은 ①번이다. ② 는 PARTITION BY 를 빼고 전체를 한 줄로 이어 B 의 첫 행이 A 의 마지막 120 과 비교된 결과다. ③ 은 앞 행이 없으면 0 을 돌려준다고 보았다. 그러려면 LAG(AMT, 1, 0) 처럼 기본값을 줘야 한다. ④ 는 앞 행에서 지금 행을 뺐다. PostgreSQL 16 에서 실행한 결과도 NULL, 50, -30, NULL, -20 이다(PARTITION BY 를 빼면 ②).",
       "references": [
         {
           "type": "table",
           "caption": "SALES",
           "headers": [
+            "상품",
             "SALE_DATE",
             "AMT"
           ],
           "rows": [
             [
+              "A",
               "2026-01-01",
               "100"
             ],
             [
+              "A",
               "2026-01-02",
               "150"
             ],
             [
+              "B",
+              "2026-01-01",
+              "200"
+            ],
+            [
+              "A",
               "2026-01-03",
               "120"
+            ],
+            [
+              "B",
+              "2026-01-03",
+              "180"
             ]
           ]
         },
         {
           "type": "sql",
-          "code": "SELECT SALE_DATE, AMT,\n       AMT - LAG(AMT) OVER (\n               ORDER BY SALE_DATE)\n         AS DIFF\nFROM SALES;"
+          "code": "SELECT 상품, SALE_DATE, AMT,\n       AMT - LAG(AMT) OVER (\n               PARTITION BY 상품\n               ORDER BY SALE_DATE)\n         AS DIFF\nFROM   SALES\nORDER  BY 상품, SALE_DATE;"
         }
       ]
     },
