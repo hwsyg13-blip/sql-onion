@@ -1445,7 +1445,7 @@ export const ROUND_58: QuizQuestion[] = [
       "0, 0, NULL"
     ],
     "correctIndex": 2,
-    "explanation": "LEFT JOIN 에서 사원이 없는 인사 부서는 사원 칼럼이 모두 NULL 인 1행으로 남는다. ㉠ 의 COUNT(*) 는 그 1행을 그대로 세어 1 이고, ㉡ 의 COUNT(E.이름) 은 NULL 을 빼고 세어 0 이다. ㉢ 의 스칼라 서브쿼리는 인사 부서 사원을 세는데 해당 행이 없으니 COUNT(*) 가 0 을 돌려준다. 정답은 ③번이다. ① 은 외부 조인으로 생긴 NULL 행을 COUNT(*) 가 세지 않는다고 본 것, ② 는 COUNT(칼럼) 도 NULL 행을 센다고 본 것, ④ 는 행이 없는 COUNT 가 NULL 을 돌려준다고 본 것이다.",
+    "explanation": "LEFT JOIN 에서 사원이 없는 인사 부서는 사원 칼럼이 모두 NULL 인 1행으로 남는다. ㉠ 의 COUNT(*) 는 그 1행을 그대로 세어 1 이고, ㉡ 의 COUNT(E.이름) 은 NULL 을 빼고 세어 0 이다. ㉢ 의 스칼라 서브쿼리는 인사 부서 사원을 세는데 해당 행이 없으니 COUNT(*) 가 0 을 돌려준다. 정답은 ③번이다. ① 은 외부 조인으로 생긴 NULL 행을 COUNT(*) 가 세지 않는다고 본 것, ② 는 COUNT(칼럼) 도 NULL 행을 센다고 본 것, ④ 는 행이 없는 COUNT 가 NULL 을 돌려준다고 본 것이다. 부서번호가 NULL 인 최는 어느 부서와도 이어지지 않아 세 SQL 결과에 영향이 없다.",
     "_source": "authored",
     "references": [
       {
@@ -1475,20 +1475,34 @@ export const ROUND_58: QuizQuestion[] = [
         "caption": "사원",
         "headers": [
           "이름",
-          "부서번호"
+          "부서번호",
+          "직급"
         ],
         "rows": [
           [
             "김",
-            "10"
+            "10",
+            "대리"
           ],
           [
             "이",
-            "10"
+            "10",
+            "사원"
           ],
           [
             "박",
-            "20"
+            "20",
+            "과장"
+          ],
+          [
+            "최",
+            "NULL",
+            "사원"
+          ],
+          [
+            "정",
+            "10",
+            "부장"
           ]
         ]
       },
