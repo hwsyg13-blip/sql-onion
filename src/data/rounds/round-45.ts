@@ -490,23 +490,35 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "A",
         "headers": [
-          "C"
+          "ID",
+          "C",
+          "W"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "a"
           ],
           [
-            "1"
+            "2",
+            "1",
+            "b"
           ],
           [
-            "2"
+            "3",
+            "2",
+            "c"
           ],
           [
-            "3"
+            "4",
+            "3",
+            "d"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "e"
           ]
         ]
       },
@@ -514,17 +526,25 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "B",
         "headers": [
-          "C"
+          "ID",
+          "C",
+          "W"
         ],
         "rows": [
           [
-            "2"
+            "1",
+            "2",
+            "x"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "y"
           ],
           [
-            "4"
+            "3",
+            "4",
+            "z"
           ]
         ]
       },
@@ -1375,17 +1395,25 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "TABLE0",
         "headers": [
-          "N1"
+          "ID",
+          "N1",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "5"
+            "3",
+            "5",
+            "다"
           ]
         ]
       },
@@ -1417,19 +1445,29 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "T1 테이블",
         "headers": [
-          "COL1"
+          "COL1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
+            "3",
+            "다",
             "3"
           ],
           [
+            "4",
+            "라",
             "4"
           ]
         ]
@@ -1438,20 +1476,30 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "T2 테이블",
         "headers": [
-          "COL1"
+          "COL1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
-            "2"
+            "2",
+            "다",
+            "3"
           ],
           [
-            "5"
+            "5",
+            "라",
+            "4"
           ]
         ]
       },
@@ -1459,17 +1507,25 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "T3 테이블",
         "headers": [
-          "COL1"
+          "COL1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
-            "6"
+            "6",
+            "다",
+            "3"
           ]
         ]
       },
@@ -1477,17 +1533,25 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "T4 테이블",
         "headers": [
-          "COL1"
+          "COL1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
-            "1"
-          ],
-          [
+            "1",
+            "나",
             "2"
+          ],
+          [
+            "2",
+            "다",
+            "3"
           ]
         ]
       },
@@ -1528,7 +1592,7 @@ export const ROUND_45: QuizQuestion[] = [
     "round": 45,
     "subject": "2과목",
     "number": 33,
-    "title": "아래 두 테이블에 대해 NOT IN 서브쿼리를 사용한 SQL 의 결과로 옳은 것은? (T3 의 N1 에 NULL 포함)",
+    "title": "아래 두 테이블에 대해 NOT IN 서브쿼리를 사용한 SQL 의 결과로 옳은 것은?",
     "options": [
       "T1의 모든 행",
       "T3에 없는 A.N1에 해당하는 행",
@@ -1543,35 +1607,51 @@ export const ROUND_45: QuizQuestion[] = [
         "type": "table",
         "caption": "T1 테이블",
         "headers": [
-          "N1"
+          "N1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
+            "3",
+            "다",
             "3"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T3 테이블 (N1 에 NULL 포함)",
+        "caption": "T3",
         "headers": [
-          "N1"
+          "N1",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "2"
+            "2",
+            "갑",
+            "4"
           ],
           [
-            "3"
+            "3",
+            "을",
+            "5"
           ],
           [
-            "NULL"
+            "NULL",
+            "병",
+            "6"
           ]
         ]
       },
@@ -1740,7 +1820,7 @@ export const ROUND_45: QuizQuestion[] = [
     "round": 45,
     "subject": "2과목",
     "number": 37,
-    "title": "수강·학생 테이블에서 학점이 4.0 을 넘는 과목이 하나라도 있는 학생의 이름을 학생당 한 번씩 구하는 SQL 로 올바른 것은? (동명이인이 있을 수 있다)",
+    "title": "아래 수강·학생·과목 테이블에서 학점이 4.0 을 넘는 과목이 하나라도 있는 학생의 이름을 학생당 한 번씩 구하는 SQL 로 올바른 것은?",
     "options": [
       "SELECT 이름 FROM 수강, 학생 WHERE 수강.학번 = 학생.학번 GROUP BY 이름 HAVING MAX(학점) > 4;",
       "SELECT 이름 FROM 수강, 학생 WHERE 수강.학번 = 학생.학번 GROUP BY 학생.학번, 이름 HAVING MAX(학점) > 4;",
@@ -1753,46 +1833,89 @@ export const ROUND_45: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "수강 테이블",
+        "caption": "수강",
         "headers": [
-          "컬럼"
+          "학번",
+          "과목",
+          "학점"
         ],
         "rows": [
           [
-            "학번"
+            "1",
+            "DB",
+            "4.5"
           ],
           [
-            "과목"
+            "1",
+            "OS",
+            "3.0"
           ],
           [
-            "학점"
+            "2",
+            "DB",
+            "3.5"
+          ],
+          [
+            "3",
+            "NW",
+            "4.3"
+          ],
+          [
+            "3",
+            "DB",
+            "4.1"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "학생 테이블",
+        "caption": "학생",
         "headers": [
-          "컬럼"
+          "학번",
+          "이름",
+          "학과"
         ],
         "rows": [
           [
-            "이름"
+            "1",
+            "김",
+            "전산"
           ],
           [
-            "학번"
+            "2",
+            "이",
+            "통계"
+          ],
+          [
+            "3",
+            "김",
+            "경영"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "과목 테이블",
+        "caption": "과목",
         "headers": [
-          "컬럼"
+          "과목명",
+          "학점수",
+          "담당"
         ],
         "rows": [
           [
-            "과목명"
+            "DB",
+            "3",
+            "정"
+          ],
+          [
+            "OS",
+            "3",
+            "한"
+          ],
+          [
+            "NW",
+            "2",
+            "윤"
           ]
         ]
       }
@@ -2332,34 +2455,52 @@ export const ROUND_45: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "원본 T 테이블 (총 8행)",
+        "caption": "T",
         "headers": [
-          "VAL"
+          "ID",
+          "VAL",
+          "NAME"
         ],
         "rows": [
           [
-            "10"
+            "1",
+            "10",
+            "가"
           ],
           [
-            "20"
+            "2",
+            "20",
+            "나"
           ],
           [
-            "30"
+            "3",
+            "30",
+            "다"
           ],
           [
-            "40"
+            "4",
+            "40",
+            "라"
           ],
           [
-            "50"
+            "5",
+            "50",
+            "마"
           ],
           [
-            "60"
+            "6",
+            "60",
+            "바"
           ],
           [
-            "70"
+            "7",
+            "70",
+            "사"
           ],
           [
-            "80"
+            "8",
+            "80",
+            "아"
           ]
         ]
       },
@@ -2369,22 +2510,22 @@ export const ROUND_45: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "그룹별 건수 결과",
+        "caption": "결과",
         "headers": [
-          "그룹라벨",
-          "건수"
+          "GRP",
+          "CNT"
         ],
         "rows": [
           [
-            "A (첫 그룹)",
+            "1",
             "(ㄱ)"
           ],
           [
-            "B (두 번째 그룹)",
+            "2",
             "3"
           ],
           [
-            "C (세 번째 그룹)",
+            "3",
             "(ㄴ)"
           ]
         ]
