@@ -889,7 +889,7 @@ export const ROUND_52: QuizQuestion[] = [
     "round": 52,
     "subject": "2과목",
     "number": 24,
-    "title": "아래 SQL 은 WHERE 절에 집계 함수를 써서 오류가 난다. ㉠~㉢ 로 바꿨을 때 오류 없이 실행되는 것만 모두 고른 것은? (Oracle 기준)",
+    "title": "아래 원래 SQL 은 WHERE 절에 집계 함수를 써서 오류가 난다. 고쳐 쓴 ㉠~㉢ 중 오류 없이 실행되는 것만 모두 고른 것은? (Oracle 기준)",
     "options": [
       "㉠, ㉢",
       "㉠",
@@ -902,7 +902,7 @@ export const ROUND_52: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "SELECT DEPTNO, SUM(SAL) AS 합계\nFROM   EMP\nWHERE  SUM(SAL) > 1000\nGROUP  BY DEPTNO;\n-- ㉠ WHERE 를 지우고 GROUP BY 뒤에\n--    HAVING SUM(SAL) > 1000\n-- ㉡ WHERE 를 지우고 GROUP BY 뒤에\n--    HAVING 합계 > 1000\n-- ㉢ WHERE 를 지우고 GROUP BY 뒤에\n--    ORDER BY 합계"
+        "code": "-- 원래 SQL (오류)\nSELECT DEPTNO, SUM(SAL) AS 합계\nFROM   EMP\nWHERE  SUM(SAL) > 1000\nGROUP  BY DEPTNO;\n-- ㉠\nSELECT DEPTNO, SUM(SAL) AS 합계\nFROM   EMP\nGROUP  BY DEPTNO\nHAVING SUM(SAL) > 1000;\n-- ㉡\nSELECT DEPTNO, SUM(SAL) AS 합계\nFROM   EMP\nGROUP  BY DEPTNO\nHAVING 합계 > 1000;\n-- ㉢\nSELECT DEPTNO, SUM(SAL) AS 합계\nFROM   EMP\nGROUP  BY DEPTNO\nORDER  BY 합계;"
       }
     ]
   },
