@@ -742,77 +742,77 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 20,
-    "title": "아래 T1, T2 에 각각 SQL 을 실행했다. 두 SQL 의 식 NVL(MAX(C1), 0) + 1 대신 넣었을 때 T1, T2 모두에서 원래와 같은 값을 돌려주는 식은? (Oracle 기준)",
+    "title": "두 지점의 접수 테이블에서 다음 접수번호를 구하려고 아래 SQL 을 각각 실행했다. 식 NVL(MAX(접수번호), 0) + 1 대신 넣었을 때 두 테이블 모두에서 같은 값을 돌려주는 식은? (Oracle 기준)",
     "options": [
-      "COALESCE(MAX(C1) + 1, 1)",
-      "NULLIF(MAX(C1) + 1, NULL)",
-      "NULLIF(MAX(C1), NULL) + 1",
-      "CASE WHEN MAX(C1) = NULL THEN 1 ELSE MAX(C1) + 1 END"
+      "COALESCE(MAX(접수번호) + 1, 1)",
+      "NULLIF(MAX(접수번호) + 1, NULL)",
+      "NULLIF(MAX(접수번호), NULL) + 1",
+      "CASE WHEN MAX(접수번호) = NULL\n     THEN 1\n     ELSE MAX(접수번호) + 1 END"
     ],
     "correctIndex": 0,
-    "explanation": "원래 식은 T1 에서 MAX(C1) = 7 이라(NULL 은 빼고 3, 7, 5 중 최댓값) 8, T2 에서는 C1 이 모두 NULL 이라 MAX 가 NULL 이고 NVL 로 0 을 만든 뒤 1 을 더해 1 이다. 네 식 모두 T1 에서는 8 이 나오므로, 갈리는 곳은 MAX 가 NULL 인 T2 다. ① COALESCE(MAX(C1) + 1, 1) 은 MAX(C1) + 1 이 NULL 이면 1 을 돌려줘 T2 에서도 1 이다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. T2 에서 x 가 NULL 이라 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행하면 T1 은 다섯 식 모두 8, T2 는 원래 식과 ① 만 1 이고 나머지는 NULL 이다.",
+    "explanation": "원래 식은 서울지점에서 MAX(접수번호) 가 NULL 을 뺀 3, 7, 5 중 7 이라 8 이다. 부산지점은 접수번호가 모두 NULL 이라 MAX 도 NULL 이고, NVL 로 0 을 만든 뒤 1 을 더해 1 이다. 네 식 모두 서울지점에서는 8 이 나오므로, 갈리는 곳은 MAX 가 NULL 인 부산지점이다. ① COALESCE(MAX(접수번호) + 1, 1) 은 MAX(접수번호) + 1 이 NULL 이면 1 을 돌려줘 부산지점에서도 1 이다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. 부산지점에서 x 가 NULL 이라 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(접수번호) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행하면 서울지점은 다섯 식 모두 8, 부산지점은 원래 식과 ① 만 1 이고 나머지는 NULL 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T1",
+        "caption": "서울지점_접수",
         "headers": [
-          "ID",
-          "C1",
-          "C2"
+          "고객명",
+          "접수번호",
+          "상태"
         ],
         "rows": [
           [
-            "1",
+            "김민수",
             "3",
-            "A"
+            "완료"
           ],
           [
-            "2",
+            "이영희",
             "NULL",
-            "B"
+            "대기"
           ],
           [
-            "3",
+            "박철수",
             "7",
-            "C"
+            "완료"
           ],
           [
-            "4",
+            "최지우",
             "5",
-            "NULL"
+            "완료"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T2",
+        "caption": "부산지점_접수",
         "headers": [
-          "ID",
-          "C1",
-          "C2"
+          "고객명",
+          "접수번호",
+          "상태"
         ],
         "rows": [
           [
-            "1",
+            "정하늘",
             "NULL",
-            "A"
+            "대기"
           ],
           [
-            "2",
+            "한지민",
             "NULL",
-            "B"
+            "대기"
           ],
           [
-            "3",
+            "윤서준",
             "NULL",
-            "NULL"
+            "취소"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T1;\n\nSELECT NVL(MAX(C1), 0) + 1\nFROM   T2;"
+        "code": "SELECT NVL(MAX(접수번호), 0) + 1\nFROM   서울지점_접수;\n\nSELECT NVL(MAX(접수번호), 0) + 1\nFROM   부산지점_접수;"
       }
     ]
   },
@@ -1323,113 +1323,128 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 28,
-    "title": "아래 세 테이블에 [SQL 1] 과 [SQL 2] 를 실행했을 때 결과(행 수, 합계)를 차례로 나열한 것은?",
+    "title": "아래 회원, 주문, 포인트 테이블에 [SQL 1] 과 [SQL 2] 를 실행했을 때 결과(행 수, 합계)를 차례로 나열한 것은?",
     "options": [
-      "[SQL 1] 3행, 800\n[SQL 2] 4행, 1000",
-      "[SQL 1] 4행, 1000\n[SQL 2] 5행, 1200",
-      "[SQL 1] 3행, 600\n[SQL 2] 3행, 600",
-      "[SQL 1] 4행, 1000\n[SQL 2] 4행, 1000"
+      "[SQL 1] 5행, 1500\n[SQL 2] 6행, 1700",
+      "[SQL 1] 2행, 600\n[SQL 2] 2행, 600",
+      "[SQL 1] 4행, 1100\n[SQL 2] 4행, 1100",
+      "[SQL 1] 5행, 1500\n[SQL 2] 5행, 1500"
     ],
     "correctIndex": 3,
-    "explanation": "두 SQL 모두 마지막에 TAB3 를 RIGHT OUTER JOIN 하므로 TAB3 의 네 행은 짝이 있든 없든 모두 남는다. 바깥 조인의 ON 조건은 짝을 고를 뿐 기준 쪽 행을 지우지 않는다. [SQL 1] 은 A 와 B 를 이을 때 B.COL <> 2 라 TAB2 의 2 번 두 행(Y, W)이 짝에서 빠진다. 그 결과에서 B.COL 이 있는 것은 1 하나뿐이라 C 의 1 만 짝을 찾고, C 의 2, 3, NULL 은 B 쪽이 NULL 인 채로 남아 4 행이다. [SQL 2] 는 A–B 를 먼저 이어 2 번이 두 행(Y, W)이 되지만, C 와 이을 때 B.COL <> 2 라 C 의 2 는 짝을 찾지 못하고 한 행으로만 남는다. 역시 4 행이다. 두 SQL 모두 SUM(C.AMT) 는 TAB3 네 행의 합 100 + 200 + 300 + 400 = 1000 이다. 정답은 ④번이다. ① 은 [SQL 1] 의 ON 조건이 C 의 2 행을 지운다고 보았다. ② 는 [SQL 2] 의 B.COL <> 2 를 무시해 C 의 2 가 TAB2 의 두 행과 이어진다고 보았다. ③ 은 COL 이 NULL 인 C 행이 빠진다고 보았다. PostgreSQL 16 에서 실행한 결과도 두 SQL 모두 4 행, 1000 이다.",
+    "explanation": "두 SQL 모두 마지막에 포인트를 RIGHT OUTER JOIN 하므로 포인트의 다섯 행은 짝이 있든 없든 모두 남는다. 바깥 조인의 ON 조건은 짝을 고를 뿐 기준 쪽 행을 지우지 않는다. [SQL 1] 은 회원과 주문을 이을 때 B.회원ID <> 2 라 회원 2 의 주문 두 건(O2, O4)이 짝에서 빠진다. 그 결과 B.회원ID 가 있는 것은 1(O1)과 5(O5)뿐이라 포인트의 1, 5 만 짝을 찾고, 포인트의 2, 3, NULL 은 주문 쪽이 NULL 인 채로 남아 5 행이다. [SQL 2] 는 회원–주문을 먼저 이어 회원 2 가 두 행(O2, O4)이 되지만, 포인트와 이을 때 B.회원ID <> 2 라 포인트의 2 는 짝을 찾지 못하고 한 행으로만 남는다. 역시 5 행이다. 두 SQL 모두 SUM(C.포인트) 는 포인트 다섯 행의 합 100 + 200 + 300 + 400 + 500 = 1500 이다. 정답은 ④번이다. ① 은 [SQL 2] 의 B.회원ID <> 2 를 무시해 포인트 2 가 주문 두 건과 이어진다고 보았다(6 행, 1700). ② 는 ON 의 조건이 WHERE 처럼 짝 없는 행을 지운다고 보았다. ③ 은 회원ID 가 NULL 인 포인트 행이 빠진다고 보았다. PostgreSQL 16 에서 실행한 결과도 두 SQL 모두 5 행, 1500 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "TAB1",
+        "caption": "회원",
         "headers": [
-          "COL",
-          "NAME",
-          "QTY"
+          "회원ID",
+          "이름",
+          "지역"
         ],
         "rows": [
           [
             "1",
-            "a",
-            "10"
+            "김",
+            "서울"
           ],
           [
             "2",
-            "b",
-            "20"
+            "이",
+            "부산"
           ],
           [
             "3",
-            "c",
-            "30"
+            "박",
+            "서울"
           ],
           [
             "NULL",
-            "d",
-            "40"
+            "비회원",
+            "대구"
+          ],
+          [
+            "5",
+            "최",
+            "부산"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "TAB2",
+        "caption": "주문",
         "headers": [
-          "COL",
-          "CODE",
-          "QTY"
+          "회원ID",
+          "주문번호",
+          "금액"
         ],
         "rows": [
           [
             "1",
-            "X",
+            "O1",
             "5"
           ],
           [
             "2",
-            "Y",
+            "O2",
             "NULL"
           ],
           [
             "4",
-            "Z",
+            "O3",
             "7"
           ],
           [
             "2",
-            "W",
+            "O4",
             "3"
+          ],
+          [
+            "5",
+            "O5",
+            "8"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "TAB3",
+        "caption": "포인트",
         "headers": [
-          "COL",
-          "GRP",
-          "AMT"
+          "회원ID",
+          "구분",
+          "포인트"
         ],
         "rows": [
           [
             "1",
-            "G1",
+            "적립",
             "100"
           ],
           [
             "2",
-            "G1",
+            "적립",
             "200"
           ],
           [
             "3",
-            "G2",
+            "사용",
             "300"
           ],
           [
             "NULL",
-            "G2",
+            "적립",
             "400"
+          ],
+          [
+            "5",
+            "적립",
+            "500"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- [SQL 1]\nSELECT COUNT(*), SUM(C.AMT)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\n AND   B.COL <> 2\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL;\n-- [SQL 2]\nSELECT COUNT(*), SUM(C.AMT)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL\n AND   B.COL <> 2;"
+        "code": "-- [SQL 1]\nSELECT COUNT(*), SUM(C.포인트)\nFROM   회원 A\nLEFT  OUTER JOIN 주문 B\n  ON   A.회원ID = B.회원ID\n AND   B.회원ID <> 2\nRIGHT OUTER JOIN 포인트 C\n  ON   C.회원ID = B.회원ID;\n-- [SQL 2]\nSELECT COUNT(*), SUM(C.포인트)\nFROM   회원 A\nLEFT  OUTER JOIN 주문 B\n  ON   A.회원ID = B.회원ID\nRIGHT OUTER JOIN 포인트 C\n  ON   C.회원ID = B.회원ID\n AND   B.회원ID <> 2;"
       }
     ]
   },
