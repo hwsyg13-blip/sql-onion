@@ -160,7 +160,7 @@ export const ROUND_54: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "고객-주문 ERD (고객 측 1 필수, 주문 측 0..N — 까마귀발 다)",
+        "caption": "고객·주문",
         "mermaid": "erDiagram\n    고객 ||..o{ 주문 : \"한다\"\n    고객 {\n        string 고객번호 PK\n        string 고객명\n    }\n    주문 {\n        string 주문번호 PK\n        string 고객번호 FK\n        date 주문일자\n    }"
       }
     ]
@@ -312,12 +312,47 @@ export const ROUND_54: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "부서·사원 ERD (사원.부서코드 NOT NULL)",
+        "caption": "부서·사원",
         "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    부서 {\n        string 부서코드 PK\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n        string 이름\n    }"
       },
       {
-        "type": "text",
-        "content": "부서: D1\n사원: (1, D1, 김)"
+        "type": "table",
+        "caption": "부서",
+        "headers": [
+          "부서코드",
+          "부서명"
+        ],
+        "rows": [
+          [
+            "D1",
+            "영업"
+          ],
+          [
+            "D2",
+            "인사"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "부서코드",
+          "이름"
+        ],
+        "rows": [
+          [
+            "1",
+            "D1",
+            "김"
+          ],
+          [
+            "2",
+            "D2",
+            "이"
+          ]
+        ]
       },
       {
         "type": "sql",
@@ -662,42 +697,56 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 20,
-    "title": "아래 SQL 에 대한 설명으로 적절한 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과(ID 순)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "B 가 NULL 이 아니면 항상 B 값을 반환한다.",
-      "A 와 B 가 NULL 일 경우 100 을 반환한다.",
-      "A 가 NULL 일 경우에는 언제나 50*B 를 반환한다.",
-      "A 가 NULL 이 아닐 경우 A 값을 반환한다."
+      "10, 5, 50, 0, 0",
+      "10, 250, NULL, 0, 0",
+      "10, 250, 50, 50, 0",
+      "10, 250, 50, 0, 0"
     ],
     "correctIndex": 3,
-    "explanation": "COALESCE(A, 50*B, '50') 은 왼쪽부터 처음으로 NULL 이 아닌 값을 반환한다. A 가 NULL 이 아니면 A(①행 10)이고(④), A 가 NULL 이고 B 가 있으면 50*B(②행 250), 둘 다 NULL 이면 '50' 이다. ① 은 A 가 있으면 A 가 먼저라 틀리고, ② 는 100 이 아니라 50, ③ 은 B 가 NULL 이면 50*B 가 아니라 '50' 이라 틀리다.",
+    "explanation": "COALESCE 는 앞에서부터 처음으로 NULL 이 아닌 값을 돌려준다. 첫 인수가 숫자라 문자 '50' 은 숫자 50 으로 바뀌어 쓰인다. ID 1 은 A 의 10, ID 2 는 A 가 NULL 이라 50 × 5 = 250, ID 3 은 A 도 50 × NULL 도 NULL 이라 마지막의 50 이다. ID 4 의 A 는 0 이고 0 은 NULL 이 아니므로 0, ID 5 는 50 × 0 = 0 이다. 10, 250, 50, 0, 0 이다. 정답은 ④번이다. ① 은 둘째 인수를 50 × B 가 아닌 B 로 보았다. ② 는 문자 '50' 이 섞여 NULL 이 된다고 보았다. ③ 은 0 을 NULL 처럼 건너뛰었다. PostgreSQL 16 에서 실행한 결과도 10, 250, 50, 0, 0 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T 테이블",
+        "caption": "T",
         "headers": [
+          "ID",
           "A",
           "B"
         ],
         "rows": [
           [
+            "1",
             "10",
             "5"
           ],
           [
+            "2",
             "NULL",
             "5"
           ],
           [
+            "3",
             "NULL",
             "NULL"
+          ],
+          [
+            "4",
+            "0",
+            "NULL"
+          ],
+          [
+            "5",
+            "NULL",
+            "0"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT COALESCE(A, 50*B, '50') FROM T;"
+        "code": "SELECT COALESCE(A, 50 * B, '50')\nFROM   T\nORDER  BY ID;"
       }
     ]
   },
@@ -708,12 +757,12 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 21,
-    "title": "아래 두 테이블에 대한 SQL 의 (결과 행 수, 결과 칼럼 수) 로 옳은 것은?",
+    "title": "아래 T1, T2 에 SQL 을 실행했을 때 결과의 행 수와 칼럼 수로 옳은 것은?",
     "options": [
-      "(3, 4)",
-      "(4, 4)",
-      "(2, 4)",
-      "(3, 6)"
+      "3행, 4칼럼",
+      "4행, 4칼럼",
+      "2행, 4칼럼",
+      "3행, 6칼럼"
     ],
     "correctIndex": 0,
     "explanation": "NATURAL JOIN 은 이름이 같은 칼럼 모두(ID, GRP)를 = 로 비교한다. (1, A) 는 양쪽에 있어 1행, (2, A) 와 (2, B) 는 GRP 가 달라 빠진다. (3, NULL) 은 GRP 가 둘 다 NULL 이지만 NULL = NULL 은 참이 아니라서 빠진다. (5, C) 는 T2 에 두 행이라 2행이 된다. 모두 3행이다. SELECT * 를 하면 공통 칼럼 ID, GRP 는 한 번씩만 나오고 그 뒤에 NAME, PRICE 가 붙어 4칼럼이다. 정답은 ①번이다. ② 는 (3, NULL) 끼리도 맞는다고 본 값이다. ③ 은 (5, C) 가 T2 에 두 번 있어도 한 행만 나온다고 본 값이다. ④ 는 INNER JOIN … ON 처럼 T1, T2 의 ID·GRP 가 각각 따로 나온다고 본 칼럼 수다.",
@@ -799,15 +848,15 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 22,
-    "title": "아래 두 테이블을 EMPNO 로 INNER JOIN 한 결과에 대한 설명으로 옳은 것은?",
+    "title": "아래 EMP, DEPT_EMP 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과를 차례로 나열한 것은?",
     "options": [
-      "KIM 이 두 번 나와 결과는 3행이고, COUNT(DISTINCT EMP.EMPNO) 는 2 다.",
-      "LEE 가 두 번 나와 결과는 3행이다.",
-      "PARK 도 DEPT 가 NULL 로 나와 결과는 4행이다.",
-      "EMPNO 4 의 DEPT 30 도 ENAME 이 NULL 로 나와 결과는 4행이다."
+      "3, 3, 5",
+      "4, 2, 5",
+      "3, 2, 6",
+      "3, 2, 5"
     ],
-    "correctIndex": 0,
-    "explanation": "INNER JOIN 은 양쪽에 짝이 있는 행만 남긴다. EMPNO 1 은 DEPT_EMP 에 두 행(10, 20)이 있어 KIM 이 두 번, EMPNO 2 는 LEE 한 번 나와 3행이다. 서로 다른 사원은 1, 2 두 명이다. 정답은 ①번이다. ③ PARK(3)과 ④ EMPNO 4 는 상대 테이블에 짝이 없어 빠진다. NULL 로 채워 남기려면 OUTER JOIN 을 써야 한다.",
+    "correctIndex": 3,
+    "explanation": "㉠ INNER JOIN 은 EMPNO 가 같은 행만 잇는다. KIM 은 부서가 둘이라 2 행, LEE 1 행으로 3 행이다. DEPT_EMP 의 4 와 NULL 은 EMP 에 짝이 없다. ㉡ 그중 서로 다른 사원은 KIM, LEE 의 2 명이다. ㉢ LEFT JOIN 은 ㉠ 의 3 행에 짝이 없는 PARK, CHOI 를 NULL 로 채워 더해 5 행이다. 3, 2, 5 다. 정답은 ④번이다. ① 은 ㉡ 에서 KIM 을 두 번 셌다. ② 는 EMP 에 없는 4 번도 이어진다고 보았다. ③ 은 LEFT JOIN 에 DEPT_EMP 의 NULL 행까지 더했다(오른쪽에만 있는 행은 LEFT JOIN 에 나오지 않는다). PostgreSQL 16 에서 실행한 결과도 3, 2, 5 다.",
     "_source": "authored",
     "references": [
       {
@@ -829,6 +878,10 @@ export const ROUND_54: QuizQuestion[] = [
           [
             "3",
             "PARK"
+          ],
+          [
+            "5",
+            "CHOI"
           ]
         ]
       },
@@ -855,8 +908,16 @@ export const ROUND_54: QuizQuestion[] = [
           [
             "4",
             "30"
+          ],
+          [
+            "NULL",
+            "40"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT COUNT(*)\nFROM   EMP E JOIN DEPT_EMP D\n       ON E.EMPNO = D.EMPNO;\n-- ㉡\nSELECT COUNT(DISTINCT E.EMPNO)\nFROM   EMP E JOIN DEPT_EMP D\n       ON E.EMPNO = D.EMPNO;\n-- ㉢\nSELECT COUNT(*)\nFROM   EMP E LEFT JOIN DEPT_EMP D\n       ON E.EMPNO = D.EMPNO;"
       }
     ]
   },
@@ -867,15 +928,15 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 23,
-    "title": "아래 SQL 의 결과에 대한 설명으로 옳은 것은?",
+    "title": "아래 EMP, DEPT_EMP 테이블에 SQL ㉠, ㉡ 을 실행했을 때 결과로 옳은 것은?",
     "options": [
-      "SMITH 와 LEE 의 DEPT 가 NULL 로 나와 3행이다.",
-      "SMITH 만 DEPT 가 NULL 이고 LEE 는 20 으로 나와 3행이다.",
-      "KIM 한 행만 나온다.",
-      "LEE 는 조건에 맞지 않아 빠지고 KIM, SMITH 2행이 나온다."
+      "㉠ 5행 (DEPT 가 NULL 인 행 2개)\n㉡ 2행",
+      "㉠ 2행\n㉡ 2행",
+      "㉠ 4행 (DEPT 가 NULL 인 행 2개)\n㉡ 4행",
+      "㉠ 4행 (DEPT 가 NULL 인 행 2개)\n㉡ 2행"
     ],
-    "correctIndex": 0,
-    "explanation": "LEFT JOIN 의 ON 절 조건은 오른쪽 테이블에서 짝을 찾을 때만 쓰이고, 왼쪽 EMP 의 행은 모두 남는다. LEE 의 짝(DEPT 20)은 D.DEPT = 10 에 맞지 않아 짝이 없는 것으로 보고 NULL 이 된다. 결과는 (KIM, 10), (SMITH, NULL), (LEE, NULL) 3행이다. 정답은 ①번이다. ③ 은 D.DEPT = 10 을 WHERE 절로 옮겼을 때의 결과다. WHERE 는 조인이 끝난 뒤 걸러서 NULL 행까지 빠진다.",
+    "correctIndex": 3,
+    "explanation": "㉠ 은 D.DEPT = 10 이 ON 절에 있어 '부서 10 인 행과만 잇는다' 는 조인 조건이 된다. KIM 은 10 과, PARK 은 10 과 이어지고, 부서 10 이 없는 SMITH, LEE 는 왼쪽 행이 그대로 남아 DEPT 가 NULL 이다. 4 행, 그중 NULL 2 행이다. ㉡ 은 먼저 LEFT JOIN 한 결과(KIM 10·20, SMITH NULL, LEE 20, PARK 10)에서 WHERE 로 DEPT = 10 만 남긴다. NULL 은 조건을 통과하지 못해 KIM, PARK 의 2 행이다. 정답은 ④번이다. ① 은 ㉠ 에서 KIM 의 부서 20 행도 남는다고 보았다. ② 는 ON 의 조건과 WHERE 의 조건이 같은 결과를 낸다고 보았다. ③ 은 WHERE 조건이 외부 조인으로 남은 행을 지우지 않는다고 보았다. PostgreSQL 16 에서 ㉠ 4 행(NULL 2), ㉡ 2 행이다.",
     "_source": "authored",
     "references": [
       {
@@ -897,6 +958,10 @@ export const ROUND_54: QuizQuestion[] = [
           [
             "3",
             "LEE"
+          ],
+          [
+            "4",
+            "PARK"
           ]
         ]
       },
@@ -913,14 +978,26 @@ export const ROUND_54: QuizQuestion[] = [
             "10"
           ],
           [
+            "1",
+            "20"
+          ],
+          [
             "3",
             "20"
+          ],
+          [
+            "4",
+            "10"
+          ],
+          [
+            "5",
+            "10"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT E.ENAME, D.DEPT\nFROM   EMP E\nLEFT   JOIN DEPT_EMP D\n  ON   E.EMPNO = D.EMPNO\n AND   D.DEPT = 10;"
+        "code": "-- ㉠\nSELECT E.ENAME, D.DEPT\nFROM   EMP E\nLEFT   JOIN DEPT_EMP D\n  ON   E.EMPNO = D.EMPNO\n AND   D.DEPT = 10;\n-- ㉡\nSELECT E.ENAME, D.DEPT\nFROM   EMP E\nLEFT   JOIN DEPT_EMP D\n  ON   E.EMPNO = D.EMPNO\nWHERE  D.DEPT = 10;"
       }
     ]
   },
@@ -1665,15 +1742,15 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 37,
-    "title": "아래 EMP_TEST 테이블에 대한 UPDATE SQL 의 동작에 대한 설명으로 옳은 것은?",
+    "title": "아래 EMP_TEST 테이블에 UPDATE 를 실행한 뒤 SALARY 값(EMPLOYEE_ID 순)으로 옳은 것은?",
     "options": [
-      "DEPARTMENT_ID 가 60 인 사원의 SALARY 만 10% 인상되고 그 외에는 변경되지 않는다.",
-      "WHERE 절이 생략되어 UPDATE EMP_TEST SET SALARY = SALARY * 1.1 WHERE DEPARTMENT_ID = 60 과 동일한 의미가 된다.",
-      "상관 서브쿼리에 비집계 컬럼이 사용되어 SQL 컴파일 단계에서 오류가 발생한다.",
-      "DEPARTMENT_ID 가 60 이 아닌 모든 사원의 월급이 NULL 로 갱신된다."
+      "5500, 4400, 3000, 3500",
+      "5500, 4400, 3300, 3850",
+      "5500, 4400, NULL, NULL",
+      "오류가 나서 변경되지 않는다"
     ],
-    "correctIndex": 3,
-    "explanation": "WHERE 절이 없는 UPDATE 이므로 모든 행에 대해 서브쿼리가 평가된다. DEPARTMENT_ID=60 조건을 만족하지 못하면 서브쿼리 결과가 NULL 이 된다. ① WHERE 가 없어 60번 부서가 아닌 행도 모두 갱신되고(NULL), ② WHERE DEPARTMENT_ID = 60 을 붙인 UPDATE 와는 결과가 다르며, ③ 연관 서브쿼리가 행마다 한 행 이하를 돌려주므로 오류가 나지 않는다.",
+    "correctIndex": 2,
+    "explanation": "UPDATE 에 WHERE 절이 없어 네 행이 모두 갱신 대상이다. 각 행의 새 SALARY 는 상관 서브쿼리 결과다. 100, 101 은 부서 60 이라 서브쿼리가 자기 행을 찾아 5000 × 1.1 = 5500, 4000 × 1.1 = 4400 이 된다. 102, 103 은 B.DEPARTMENT_ID = 60 조건 때문에 서브쿼리가 행을 찾지 못한다. 행이 없는 스칼라 서브쿼리는 NULL 이므로 SALARY 가 NULL 로 바뀐다. 5500, 4400, NULL, NULL 이다. 정답은 ③번이다. ① 은 서브쿼리가 행을 못 찾으면 원래 값이 유지된다고 보았다. ② 는 부서 조건을 무시했다. ④ 는 상관 서브쿼리 UPDATE 를 오류로 보았다. 부서 60 만 바꾸려면 UPDATE 에도 WHERE DEPARTMENT_ID = 60 을 붙여야 한다. PostgreSQL 16 에서 실행한 결과도 5500, 4400, NULL, NULL 이다.",
     "_source": "authored",
     "references": [
       {
@@ -1720,7 +1797,7 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 38,
-    "title": "아래 제약 조건을 가진 T 테이블에 대해 SQL 을 수행한 뒤 COL2 의 합계는?",
+    "title": "아래 SQL 을 차례로 수행한 뒤 마지막 SELECT 의 결과로 옳은 것은? (실패한 문장은 그 문장만 취소된다)",
     "options": [
       "500",
       "600",
@@ -1732,26 +1809,8 @@ export const ROUND_54: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
-        "type": "table",
-        "caption": "T 테이블 제약 조건 (초기 데이터 없음)",
-        "headers": [
-          "컬럼",
-          "제약"
-        ],
-        "rows": [
-          [
-            "COL1",
-            "PRIMARY KEY"
-          ],
-          [
-            "COL2",
-            "CHECK (COL2 < 500)"
-          ]
-        ]
-      },
-      {
         "type": "sql",
-        "code": "INSERT INTO T VALUES (1, 380);\nUPDATE T SET COL2 = 600 WHERE COL1 = 1;\nINSERT INTO T VALUES (1, 200);\nINSERT INTO T VALUES (2, 390);\n\nSELECT SUM(COL2) FROM T;"
+        "code": "CREATE TABLE T (\n  COL1 NUMBER PRIMARY KEY,\n  COL2 NUMBER\n       CHECK (COL2 < 500));\n\nINSERT INTO T VALUES (1, 380);\nUPDATE T SET COL2 = 600\nWHERE  COL1 = 1;\nINSERT INTO T VALUES (1, 200);\nINSERT INTO T VALUES (2, 390);\n\nSELECT SUM(COL2) FROM T;"
       }
     ]
   },
@@ -1832,19 +1891,20 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 40,
-    "title": "아래 SQL 의 결과로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 S, S2 의 값(COL1 이 A, B, C 순)으로 옳은 것은?",
     "options": [
-      "전체 행에서 모두 NULL 반환",
-      "각 행별로 정상적인 집계 결과 반환",
-      "행별로 오류 발생",
-      "B 와 C 행의 SUM 은 NULL 반환"
+      "S  31, 20, 13\nS2 31, 20, 13",
+      "S  11, NULL, 10\nS2 31, 20, 13",
+      "S  NULL, NULL, NULL\nS2 31, NULL, 13",
+      "S  11, NULL, 10\nS2 31, NULL, 13"
     ],
     "correctIndex": 3,
-    "explanation": "A 행은 10 + 1 = 11 이라 SUM 이 11 이다. B 행은 20 + NULL, C 행은 NULL + 3 으로 덧셈 결과가 NULL 이고, 그룹에 행이 하나뿐이라 SUM 도 NULL 이다(④). 오류는 나지 않고(③), MIN·MAX(COL2) 는 B 가 20, C 는 NULL 이다. ① A 는 11 로 계산되므로 전체가 NULL 은 아니고, ② B·C 는 NULL 이 섞여 SUM 이 NULL 이다.",
+    "explanation": "S 는 행마다 COL2 + COL3 를 먼저 계산한 뒤 더한다. 한쪽이 NULL 이면 그 행의 합은 NULL 이고, SUM 은 NULL 을 빼고 더한다. A 는 11 과 NULL 이라 11, B 는 NULL 한 행뿐이라 NULL, C 는 NULL 과 10 이라 10 이다. S2 는 칼럼별로 먼저 합친 뒤 더한다. A 는 30 + 1 = 31, C 는 5 + 8 = 13 이다. B 는 SUM(COL3) 이 NULL(값이 하나도 없음)이라 20 + NULL = NULL 이다. 정답은 ④번이다. ① 은 NULL 을 0 처럼 더했다. ② 는 B 의 S2 에서 SUM(COL3) 를 0 으로 보았다. ③ 은 그룹 안에 NULL 이 하나라도 있으면 SUM 이 NULL 이 된다고 보았다. PostgreSQL 16 에서 실행한 결과도 S 11, NULL, 10 / S2 31, NULL, 13 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
+        "caption": "T",
         "headers": [
           "COL1",
           "COL2",
@@ -1857,6 +1917,11 @@ export const ROUND_54: QuizQuestion[] = [
             "1"
           ],
           [
+            "A",
+            "20",
+            "NULL"
+          ],
+          [
             "B",
             "20",
             "NULL"
@@ -1865,13 +1930,17 @@ export const ROUND_54: QuizQuestion[] = [
             "C",
             "NULL",
             "3"
+          ],
+          [
+            "C",
+            "5",
+            "5"
           ]
-        ],
-        "caption": "T 테이블"
+        ]
       },
       {
         "type": "sql",
-        "code": "SELECT COL1, MIN(COL2), MAX(COL2),\n       SUM(COL2 + COL3)\nFROM   T\nGROUP BY COL1;"
+        "code": "SELECT COL1,\n       SUM(COL2 + COL3)      AS S,\n       SUM(COL2) + SUM(COL3) AS S2\nFROM   T\nGROUP  BY COL1\nORDER  BY COL1;"
       }
     ]
   },
@@ -1906,20 +1975,20 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 42,
-    "title": "아래 주문/주문내역 테이블에 대한 SQL 의 정렬 결과에 대한 설명으로 옳은 것은?",
+    "title": "아래 주문, 주문내역 테이블에 SQL 을 실행했을 때 결과의 주문.번호 순서로 옳은 것은? (Oracle 기준)",
     "options": [
-      "계좌번호 오름차순 정렬",
-      "계좌번호가 NULL 인 행이 먼저 출력",
-      "주문번호 기준 내림차순 정렬",
-      "계좌번호 내림차순 정렬"
+      "2, 3, 5, 1, 4",
+      "1, 3, 5, 2, 4",
+      "4, 2, 5, 3, 1",
+      "4, 2, 3, 5, 1"
     ],
     "correctIndex": 3,
-    "explanation": "ORDER BY 계좌번호 DESC 로 명시되었으므로 결과는 계좌번호 내림차순으로 정렬된다. NULL 위치는 DBMS 별 기본 동작에 따르며 별도의 NULLS FIRST 지정이 없다. ① 은 DESC 를 무시한 결과, ② 계좌번호에 NULL 이 없으며, ③ 정렬 기준은 주문번호가 아니라 계좌번호다.",
+    "explanation": "Oracle 은 NULL 을 가장 큰 값으로 정렬한다. 내림차순이면 계좌번호가 NULL 인 4 가 맨 앞에 온다. 그다음 A200(2), A150(3, 5), A100(1) 순이다. A150 이 같은 3 과 5 는 두 번째 정렬 키 주문.번호 오름차순으로 3, 5 가 된다. 4, 2, 3, 5, 1 이다. 정답은 ④번이다. ① 은 NULL 이 내림차순에서도 맨 뒤라고 보았다. ② 는 오름차순으로 정렬했다. ③ 은 두 번째 키까지 내림차순으로 적용했다. PostgreSQL 16 도 NULL 을 가장 큰 값으로 보아 같은 순서(4, 2, 3, 5, 1)다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "주문 테이블",
+        "caption": "주문",
         "headers": [
           "번호",
           "고객명",
@@ -1940,12 +2009,22 @@ export const ROUND_54: QuizQuestion[] = [
             "3",
             "이영희",
             "A150"
+          ],
+          [
+            "4",
+            "박민수",
+            "NULL"
+          ],
+          [
+            "5",
+            "최지우",
+            "A150"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "주문내역 테이블",
+        "caption": "주문내역",
         "headers": [
           "번호",
           "상품",
@@ -1966,12 +2045,22 @@ export const ROUND_54: QuizQuestion[] = [
             "3",
             "키보드",
             "1"
+          ],
+          [
+            "4",
+            "모니터",
+            "1"
+          ],
+          [
+            "5",
+            "USB",
+            "3"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT *\nFROM   주문 JOIN 주문내역\n       ON 주문.번호 = 주문내역.번호\nORDER BY 계좌번호 DESC;"
+        "code": "SELECT *\nFROM   주문 JOIN 주문내역\n       ON 주문.번호 = 주문내역.번호\nORDER  BY 계좌번호 DESC, 주문.번호;"
       }
     ]
   },
@@ -2301,15 +2390,15 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 50,
-    "title": "아래 INNER JOIN 결과로 옳은 것은?",
+    "title": "아래 T1, T2 에 SQL 을 실행했을 때 결과의 T1.COL1 로 옳은 것은?",
     "options": [
-      "가, A 행만 반환",
-      "나, B 행이 조건을 만족하지 못해 공집합",
-      "T1 의 '다' 행 반환",
-      "전체 행 반환"
+      "라",
+      "나, 라, 마",
+      "가, 나, 라",
+      "나, 라"
     ],
-    "correctIndex": 1,
-    "explanation": "T1.COL2 = T2.COL2 로 짝이 맞는 행은 (가, A)–(2, A) 와 (다, C)–(3, C) 두 쌍이다. (가, A) 는 T1.COL3 = 2 라 COL3 >= 3 을 만족하지 못하고, (다, C) 는 COL3 이 NULL 인 데다 T2.COL2 = 'C' 가 IN ('A', 'B') 에 없다. T1 의 (나, B) 는 T2 에 B 가 없어 처음부터 짝이 없다. 남는 행이 없어 결과는 공집합이다(②). ① 은 COL3 >= 3 조건을, ③ 은 IN ('A', 'B') 조건과 NULL 비교를 놓친 결과, ④ 는 WHERE 조건을 모두 무시한 결과다.",
+    "correctIndex": 3,
+    "explanation": "먼저 COL2 로 조인하면 가·라(A), 나(B), 다·마(C) 가 모두 T2 와 이어진다. WHERE 의 T1.COL3 >= 3 으로 가(2)와 다(NULL)가 빠지고, T2.COL2 IN ('A', 'B') 로 C 인 마가 빠진다. WHERE 1 = 1 은 늘 참이라 영향이 없다. 나, 라 가 남는다. 정답은 ④번이다. ① 은 T2 에 B 가 있다는 것을 놓쳤다. ② 는 IN 조건을 무시했다. ③ 은 COL3 조건을 무시했다. PostgreSQL 16 에서 실행한 결과도 나, 라 다.",
     "_source": "authored",
     "references": [
       {
@@ -2335,6 +2424,16 @@ export const ROUND_54: QuizQuestion[] = [
             "다",
             "C",
             "NULL"
+          ],
+          [
+            "라",
+            "A",
+            "5"
+          ],
+          [
+            "마",
+            "C",
+            "3"
           ]
         ]
       },
@@ -2353,6 +2452,10 @@ export const ROUND_54: QuizQuestion[] = [
           [
             "3",
             "C"
+          ],
+          [
+            "4",
+            "B"
           ]
         ]
       },
