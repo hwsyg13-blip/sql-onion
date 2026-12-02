@@ -1068,7 +1068,7 @@
     {
       "subject": "2과목",
       "number": 27,
-      "title": "'팀이 A 또는 B 이면서 키가 180 이상인 선수' 를 찾으려고 아래 조건 ㉠~㉣ 을 작성했다. 각 조건으로 조회되는 행 수를 차례대로 나열한 것은?",
+      "title": "'팀이 A 또는 B 이면서 키가 180 이상인 선수' 를 찾으려고 아래 SQL ㉠~㉣ 을 작성했다. 각 SQL 로 조회되는 행 수를 차례대로 나열한 것은?",
       "options": [
         "2, 2, 2, 2",
         "3, 2, 2, 2",
@@ -1116,7 +1116,7 @@
         },
         {
           "type": "sql",
-          "code": "㉠ WHERE 팀 = 'A' OR 팀 = 'B'\n        AND 키 >= 180\n㉡ WHERE (팀 = 'A' OR 팀 = 'B')\n        AND 키 >= 180\n㉢ WHERE 팀 IN ('A', 'B')\n        AND 키 >= 180\n㉣ WHERE NOT 팀 = 'C'\n        AND 키 >= 180"
+          "code": "-- ㉠\nSELECT *\nFROM   선수\nWHERE  팀 = 'A' OR 팀 = 'B'\nAND    키 >= 180;\n-- ㉡\nSELECT *\nFROM   선수\nWHERE  (팀 = 'A' OR 팀 = 'B')\nAND    키 >= 180;\n-- ㉢\nSELECT *\nFROM   선수\nWHERE  팀 IN ('A', 'B')\nAND    키 >= 180;\n-- ㉣\nSELECT *\nFROM   선수\nWHERE  NOT 팀 = 'C'\nAND    키 >= 180;"
         }
       ]
     },
@@ -1335,7 +1335,7 @@
     {
       "subject": "2과목",
       "number": 32,
-      "title": "아래 T 테이블에 WHERE 조건 ㉠~㉣ 을 각각 적용했을 때 조회되는 행 수를 차례대로 나열한 것은?",
+      "title": "아래 T 테이블에 SQL ㉠~㉣ 을 각각 실행했을 때 조회되는 행 수를 차례대로 나열한 것은?",
       "options": [
         "2, 4, 2, 2",
         "2, 2, 2, 2",
@@ -1377,7 +1377,7 @@
         },
         {
           "type": "sql",
-          "code": "㉠ WHERE (COL1, COL2) IN\n         (('A', 1000), ('B', 2000))\n㉡ WHERE COL1 IN ('A', 'B')\n     AND COL2 IN (1000, 2000)\n㉢ WHERE (COL1 = 'A' AND COL2 = 1000)\n      OR (COL1 = 'B' AND COL2 = 2000)\n㉣ WHERE COL1 = 'A' AND COL2 = 1000\n      OR COL1 = 'B' AND COL2 = 2000"
+          "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  (COL1, COL2) IN\n       (('A', 1000), ('B', 2000));\n-- ㉡\nSELECT *\nFROM   T\nWHERE  COL1 IN ('A', 'B')\nAND    COL2 IN (1000, 2000);\n-- ㉢\nSELECT *\nFROM   T\nWHERE  (COL1 = 'A' AND COL2 = 1000)\nOR     (COL1 = 'B' AND COL2 = 2000);\n-- ㉣\nSELECT *\nFROM   T\nWHERE  COL1 = 'A' AND COL2 = 1000\nOR     COL1 = 'B' AND COL2 = 2000;"
         }
       ]
     },
@@ -1921,7 +1921,7 @@
     {
       "subject": "2과목",
       "number": 44,
-      "title": "아래 T 테이블에 대한 LIKE 조건 ㉠~㉣ 의 결과 행 수로 옳은 것은?",
+      "title": "아래 T 테이블에 대한 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은?",
       "options": [
         "5, 2, 1, 1",
         "2, 2, 3, 1",
@@ -1969,7 +1969,7 @@
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nWHERE COL2 LIKE '%_%'\n-- ㉡\nWHERE COL2 LIKE '%@_%' ESCAPE '@'\n-- ㉢\nWHERE COL2 LIKE 'A_B%'\n-- ㉣\nWHERE COL2 LIKE '%\\%%' ESCAPE '\\'"
+          "code": "-- ㉠\nSELECT *\nFROM   T\nWHERE  COL2 LIKE '%_%';\n-- ㉡\nSELECT *\nFROM   T\nWHERE  COL2 LIKE '%@_%' ESCAPE '@';\n-- ㉢\nSELECT *\nFROM   T\nWHERE  COL2 LIKE 'A_B%';\n-- ㉣\nSELECT *\nFROM   T\nWHERE  COL2 LIKE '%\\%%' ESCAPE '\\';"
         }
       ]
     },
