@@ -993,35 +993,49 @@
     {
       "subject": "2과목",
       "number": 26,
-      "title": "아래 두 테이블 A, B 에 대한 IN 서브쿼리와 동일한 결과를 반환하는 EXISTS 쿼리는?",
+      "title": "아래 A, B 테이블에서 IN 서브쿼리를 쓴 SQL 과 같은 결과를 돌려주는 EXISTS 쿼리는?",
       "options": [
-        "SELECT * FROM A WHERE EXISTS (SELECT 1 FROM B WHERE A.성별 = B.성별 AND A.번호 = B.번호);",
-        "SELECT * FROM A WHERE EXISTS (SELECT 1 FROM B WHERE A.번호 = B.번호);",
-        "SELECT * FROM A WHERE EXISTS (SELECT 1 FROM B WHERE A.성별 = B.성별);",
-        "SELECT * FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE A.성별 = B.성별 AND A.번호 = B.번호);"
+        "SELECT * FROM A\nWHERE  EXISTS\n       (SELECT 1 FROM B\n        WHERE  A.성별 = B.성별\n        AND    A.번호 = B.번호);",
+        "SELECT * FROM A\nWHERE  EXISTS\n       (SELECT 1 FROM B\n        WHERE  A.번호 = B.번호);",
+        "SELECT * FROM A\nWHERE  EXISTS\n       (SELECT 1 FROM B\n        WHERE  A.성별 = B.성별);",
+        "SELECT * FROM A\nWHERE  NOT EXISTS\n       (SELECT 1 FROM B\n        WHERE  A.성별 = B.성별\n        AND    A.번호 = B.번호);"
       ],
       "correctIndex": 0,
-      "explanation": "원본 IN 서브쿼리 `WHERE 번호 IN (SELECT 번호 FROM B WHERE A.성별 = B.성별)` 은 외부의 `A.번호 = B.번호` 조건과 서브쿼리 안의 `A.성별 = B.성별` 상관 조건을 동시에 요구한다. EXISTS 로 변환하려면 두 조건을 모두 EXISTS 절 안에 옮겨야 한다. ② 성별 조건 누락, ③ 번호 조건 누락, ④ NOT EXISTS 논리 반전.",
+      "explanation": "원본 SQL 은 A 의 번호가, 성별이 같은 B 행들의 번호 목록에 들어 있는지 본다. 번호와 성별이 모두 같은 B 행이 있어야 하므로 결과는 A 의 1(M), 4(F) 다. A 의 2 는 B 에 번호 2 가 있지만 성별이 M 이라 빠진다. EXISTS 로 바꾸려면 번호 조건과 성별 조건을 모두 서브쿼리 안에 넣어야 한다. ① 이 1, 4 를 돌려준다. 정답은 ①번이다. ② 는 성별 조건이 빠져 번호만 같은 1, 2, 4, 5 의 4 행이다. ③ 은 번호 조건이 빠져 성별이 같은 B 행이 하나라도 있으면 남아 5 행 모두다. ④ 는 반대로 2, 3, 5 를 돌려준다. PostgreSQL 16 에서 원본과 ① 은 1, 4, ② 4 행, ③ 5 행, ④ 2, 3, 5 다.",
       "references": [
         {
           "type": "table",
           "caption": "A 테이블",
           "headers": [
             "번호",
-            "성별"
+            "성별",
+            "이름"
           ],
           "rows": [
             [
               "1",
-              "M"
+              "M",
+              "김"
             ],
             [
               "2",
-              "F"
+              "F",
+              "이"
             ],
             [
               "3",
-              "M"
+              "M",
+              "박"
+            ],
+            [
+              "4",
+              "F",
+              "최"
+            ],
+            [
+              "5",
+              "M",
+              "정"
             ]
           ]
         },
@@ -1030,16 +1044,29 @@
           "caption": "B 테이블",
           "headers": [
             "번호",
-            "성별"
+            "성별",
+            "반"
           ],
           "rows": [
             [
               "1",
-              "M"
+              "M",
+              "A"
             ],
             [
               "2",
-              "M"
+              "M",
+              "B"
+            ],
+            [
+              "4",
+              "F",
+              "A"
+            ],
+            [
+              "5",
+              "F",
+              "C"
             ]
           ]
         },
