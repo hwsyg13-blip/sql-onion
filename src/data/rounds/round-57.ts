@@ -59,24 +59,70 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "1과목",
     "number": 3,
-    "title": "아래 [수강신청] 테이블과 함수 종속에 대한 설명으로 옳은 것은?",
+    "title": "기본키가 (학번, 과목코드)인 아래 수강신청 테이블에 대한 설명으로 옳은 것은?",
     "options": [
       "모든 값이 원자값이고 기본키가 있으므로 이미 3정규형이다.",
-      "교수 → 교수연구실 은 기본키 일부에만 종속된 부분 함수 종속이다.",
+      "교수 → 연구실 은 기본키 일부에만 종속된 부분 함수 종속이다.",
       "이름이 기본키의 일부인 학번에만 종속되므로 2정규형을 만족하지 않는다.",
-      "2정규형으로 분해하면 교수연구실의 이행 함수 종속도 함께 없어진다."
+      "2정규형으로 분해하면 연구실의 이행 함수 종속도 함께 없어진다."
     ],
     "correctIndex": 2,
-    "explanation": "기본키가 (학번, 과목코드) 인데 이름은 학번만으로, 과목명·교수는 과목코드만으로 정해진다. 이처럼 기본키 일부에 종속된 속성(부분 함수 종속)이 있으면 1정규형이지만 2정규형은 아니다. 정답은 ③번이다. ① 은 원자값이면 1정규형일 뿐 3정규형까지 보장하지 않는다. ② 의 교수 → 교수연구실 은 일반 속성이 다른 일반 속성을 정하는 이행 함수 종속이다. ④ 는 2정규형 분해로 학생(학번, 이름), 과목(과목코드, 과목명, 교수, 교수연구실), 수강(학번, 과목코드) 이 되는데, 과목 테이블에 과목코드 → 교수 → 교수연구실 이 남는다. 이것은 3정규화에서 교수(교수, 교수연구실)를 떼어 내야 없어진다.",
+    "explanation": "표를 보면 이름은 학번만으로 정해지고(2101 → 민수), 과목명과 교수는 과목코드만으로 정해진다(C2 → OS, 이교수). 연구실은 교수에 따라 정해진다(김교수 → 301). 이름은 기본키 (학번, 과목코드) 가운데 학번에만 종속하는 부분 함수 종속이다. 부분 종속이 있으면 제2정규형을 만족하지 않는다. 정답은 ③번이다. ① 원자값과 기본키는 제1정규형의 조건일 뿐이고, 부분·이행 종속이 남아 있어 3정규형이 아니다. ② 교수 → 연구실 은 기본키가 아닌 칼럼 사이의 종속(과목코드 → 교수 → 연구실)이라 이행 함수 종속이다. ④ 2정규화로 과목(과목코드, 과목명, 교수, 연구실)을 떼어 내도 그 안에 교수 → 연구실 이 남는다. 이행 종속은 3정규화에서 없앤다.",
     "_source": "authored",
     "references": [
       {
-        "type": "text",
-        "content": "수강신청(학번, 과목코드, 이름, 과목명, 교수, 교수연구실)\n기본키: 학번 + 과목코드"
-      },
-      {
-        "type": "text",
-        "content": "함수 종속\n학번 → 이름\n과목코드 → 과목명, 교수\n교수 → 교수연구실"
+        "type": "table",
+        "caption": "수강신청",
+        "headers": [
+          "학번",
+          "과목코드",
+          "이름",
+          "과목명",
+          "교수",
+          "연구실"
+        ],
+        "rows": [
+          [
+            "2101",
+            "C1",
+            "민수",
+            "DB",
+            "김교수",
+            "301"
+          ],
+          [
+            "2101",
+            "C2",
+            "민수",
+            "OS",
+            "이교수",
+            "402"
+          ],
+          [
+            "2102",
+            "C1",
+            "영희",
+            "DB",
+            "김교수",
+            "301"
+          ],
+          [
+            "2103",
+            "C3",
+            "철수",
+            "NW",
+            "김교수",
+            "301"
+          ],
+          [
+            "2103",
+            "C2",
+            "철수",
+            "OS",
+            "이교수",
+            "402"
+          ]
+        ]
       }
     ]
   },
@@ -148,7 +194,7 @@ export const ROUND_57: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "고객-계약-납부자 ERD (고객 1:N 계약, 계약 N:1 납부자)",
+        "caption": "고객·계약·납부자",
         "mermaid": "erDiagram\n    고객 ||--o{ 계약 : \"체결\"\n    납부자 ||--o{ 계약 : \"납부\""
       }
     ]
@@ -184,7 +230,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "1과목",
     "number": 8,
-    "title": "아래 ERD(실선 = 식별자 관계, 점선 = 비식별자 관계)의 주문상세 식별자에 대한 설명으로 옳지 않은 것은?",
+    "title": "아래 ERD 에서 주문상세의 식별자에 대한 설명으로 옳지 않은 것은?",
     "options": [
       "주문상세의 주식별자(주문번호 + 상세순번)는 복합식별자다.",
       "상품번호는 주식별자에 들어가지 않으므로 내부식별자다.",
@@ -500,20 +546,20 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 18,
-    "title": "아래 두 테이블 A, B 에 대한 네 개의 SQL 중 결과가 나머지와 다른 것은?",
+    "title": "아래 A, B 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수를 차례로 나열한 것은? (오류가 나면 '오류')",
     "options": [
-      "SELECT * FROM A WHERE A.V <> (SELECT V FROM B);",
-      "SELECT * FROM A MINUS SELECT * FROM B;",
-      "SELECT * FROM A WHERE A.V NOT IN (SELECT V FROM B);",
-      "SELECT * FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.V = A.V);"
+      "오류, 2, 3, 4",
+      "오류, 3, 0, 4",
+      "3, 2, 0, 4",
+      "오류, 2, 0, 4"
     ],
-    "correctIndex": 0,
-    "explanation": "②③④ 는 모두 \"A 에는 있지만 B 에는 없는\" V 를 반환 = {1}. ① `<>` 는 단일 값 비교 연산자이므로 서브쿼리가 다중 행(2, 3, 4) 을 반환하면 ORA-01427 오류 발생. 결과가 다른 것은 ①.",
+    "correctIndex": 3,
+    "explanation": "㉠ 은 = · <> 같은 단일 행 비교 연산자 오른쪽에 3 행을 돌려주는 서브쿼리를 썼다. 실행하면 오류다(ORA-01427). ㉡ MINUS 는 중복을 없앤 뒤 A 에만 있는 값을 남긴다. 집합 연산은 NULL 끼리를 같은 값으로 보므로 NULL 은 B 에도 있어 빠진다. 1, 3 의 2 행이다. ㉢ NOT IN 목록에 NULL 이 있으면 V <> NULL 이 UNKNOWN 이 되어 어떤 행도 참이 되지 않는다. 0 행이다. ㉣ NOT EXISTS 는 행마다 같은 값이 B 에 있는지만 본다. 2 만 빠지고 1, 3, 3, NULL 의 4 행이다. A 의 NULL 은 B.V = NULL 이 참이 아니라 '없음' 으로 남는다. 오류, 2, 0, 4 다. 정답은 ④번이다. ① 은 ㉢ 에서 B 의 NULL 을 무시했다. ② 는 MINUS 에서 NULL 끼리 다르다고 보았다. ③ 은 ㉠ 이 여러 값과 차례로 비교한다고 보았다. PostgreSQL 16 에서 ㉡(EXCEPT)·㉢·㉣ 은 2, 0, 4 행이고 ㉠ 은 오류다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "A 테이블",
+        "caption": "A",
         "headers": [
           "V"
         ],
@@ -526,12 +572,18 @@ export const ROUND_57: QuizQuestion[] = [
           ],
           [
             "3"
+          ],
+          [
+            "3"
+          ],
+          [
+            "NULL"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "B 테이블",
+        "caption": "B",
         "headers": [
           "V"
         ],
@@ -540,12 +592,16 @@ export const ROUND_57: QuizQuestion[] = [
             "2"
           ],
           [
-            "3"
+            "4"
           ],
           [
-            "4"
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT * FROM A\nWHERE  A.V <> (SELECT V FROM B);\n-- ㉡\nSELECT * FROM A\nMINUS\nSELECT * FROM B;\n-- ㉢\nSELECT * FROM A\nWHERE  A.V NOT IN (SELECT V\n                   FROM   B);\n-- ㉣\nSELECT * FROM A\nWHERE  NOT EXISTS (\n         SELECT 1 FROM B\n         WHERE  B.V = A.V);"
       }
     ]
   },
@@ -658,20 +714,20 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 22,
-    "title": "아래 부서 테이블에서 부서 ID 가 100 인 부서의 최상위부터 최하위까지 계층 경로를 출력하는 조건으로 옳은 것은?",
+    "title": "아래 부서 테이블에 SQL 을 실행했을 때 결과(출력 순서대로)로 옳은 것은?",
     "options": [
-      "서브쿼리 사용, PRIOR 부서 = 상위",
-      "서브쿼리 사용, PRIOR 상위 = 부서",
-      "PRIOR 부서 = 상위",
-      "PRIOR 상위 = 부서"
+      "영업1팀",
+      "본사, 영업본부, 영업1팀",
+      "영업1팀, 영업2팀, 영업본부, 본사",
+      "영업1팀, 영업본부, 본사"
     ],
     "correctIndex": 3,
-    "explanation": "`PRIOR 상위 = 부서` 는 \"이전(PRIOR) 행의 상위가 다음 행의 부서와 같으면 연결\" → 자식이 부모로 거슬러 올라가는 역방향 전개. 100 부서에서 시작해 최상위까지 탐색 가능. ③ `PRIOR 부서 = 상위` 는 부모 → 자식 정방향 전개라 100 부서에서 시작해도 그 아래 자식이 없어 결과가 100 한 행에 그친다. ①·②는 서브쿼리를 추가로 사용할 필요가 없으므로 부적절하다.",
+    "explanation": "START WITH 로 영업1팀(100)에서 시작한다. CONNECT BY PRIOR 상위 = 부서 는 '앞 행의 상위 값과 부서가 같은 행' 을 다음 행으로 잇는다. 즉 부모 쪽으로 올라가는 역방향 전개다. 100 의 상위 10(영업본부), 10 의 상위 1(본사) 순으로 올라가고, 본사의 상위는 NULL 이라 멈춘다. 영업1팀, 영업본부, 본사 다. 정답은 ④번이다. ① 은 PRIOR 부서 = 상위(순방향, 자식 쪽 전개)일 때의 결과다. 100 의 자식이 없어 영업1팀 하나만 나온다. ② 는 출력 순서를 거꾸로 보았다. 계층 질의는 시작 행부터 전개 순서대로 출력한다. ③ 은 형제인 영업2팀까지 따라간다고 보았다. 역방향 전개는 부모만 따라간다. PostgreSQL 16 에서 같은 전개를 재귀 CTE 로 실행한 결과도 영업1팀, 영업본부, 본사 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "부서 테이블",
+        "caption": "부서",
         "headers": [
           "부서",
           "상위",
@@ -680,24 +736,39 @@ export const ROUND_57: QuizQuestion[] = [
         "rows": [
           [
             "1",
-            "(NULL)",
+            "NULL",
             "본사"
           ],
           [
             "10",
             "1",
-            "지역본부"
+            "영업본부"
+          ],
+          [
+            "20",
+            "1",
+            "기술본부"
           ],
           [
             "100",
             "10",
-            "팀A"
+            "영업1팀"
+          ],
+          [
+            "110",
+            "10",
+            "영업2팀"
+          ],
+          [
+            "200",
+            "20",
+            "개발팀"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT 부서, 상위\nFROM   부서\nSTART WITH 부서 = 100\nCONNECT BY (  ?  );"
+        "code": "SELECT 부서명\nFROM   부서\nSTART  WITH 부서 = 100\nCONNECT BY PRIOR 상위 = 부서;"
       }
     ]
   },
@@ -827,19 +898,20 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 25,
-    "title": "아래 두 컬럼이 같은 행의 개수를 구하시오.",
+    "title": "아래 T 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과를 차례로 나열한 것은?",
     "options": [
-      "1개",
-      "2개",
-      "3개",
-      "4개"
+      "4, 5, 1",
+      "3, 5, 3",
+      "3, 4, 1",
+      "3, 5, 1"
     ],
-    "correctIndex": 1,
-    "explanation": "WHERE COL1 = COL2 는 두 값이 같을 때만 참이다. (1,1), (5,5) 는 참이고 (2,3) 은 거짓이며, (NULL,NULL) 은 NULL = NULL 이 UNKNOWN 이라 참이 아니므로 세지 않는다. 따라서 2개다(②). NULL 끼리 같다고 세면 3개(③)가 되지만 SQL 은 그렇게 비교하지 않는다. ① 1개는 (1,1)·(5,5) 중 하나를 놓친 값, ④ 4개는 모든 행이 같다고 본 값이다.",
+    "correctIndex": 3,
+    "explanation": "㉠ NULL 이 들어간 비교는 UNKNOWN 이라 WHERE 를 통과하지 못한다. (1, 1), (5, 5), (0, 0) 의 3 행이다. ㉡ NVL 로 NULL 을 0 으로 바꾼 뒤 비교한다. ㉠ 의 3 행에 (NULL, NULL) → (0, 0), (NULL, 0) → (0, 0) 이 더해져 5 행이다. (4, NULL) 은 (4, 0) 이라 다르다. ㉢ <> 도 NULL 이 있으면 UNKNOWN 이라 (2, 3) 1 행뿐이다. 3, 5, 1 이다. 정답은 ④번이다. ① 은 NULL = NULL 을 참으로 보았다. ② 는 NULL 과 값을 비교하면 '다르다' 가 참이라고 보았다. ③ 은 NVL 뒤에도 (NULL, 0) 이 다르다고 보았다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행한 결과도 3, 5, 1 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
+        "caption": "T",
         "headers": [
           "COL1",
           "COL2"
@@ -860,13 +932,24 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "5",
             "5"
+          ],
+          [
+            "NULL",
+            "0"
+          ],
+          [
+            "4",
+            "NULL"
+          ],
+          [
+            "0",
+            "0"
           ]
-        ],
-        "caption": "T 테이블"
+        ]
       },
       {
         "type": "sql",
-        "code": "SELECT COUNT(*) FROM T\nWHERE COL1 = COL2;"
+        "code": "-- ㉠\nSELECT COUNT(*) FROM T\nWHERE  COL1 = COL2;\n-- ㉡\nSELECT COUNT(*) FROM T\nWHERE  NVL(COL1, 0) = NVL(COL2, 0);\n-- ㉢\nSELECT COUNT(*) FROM T\nWHERE  COL1 <> COL2;"
       }
     ]
   },
@@ -1276,25 +1359,74 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 35,
-    "title": "아래 ERD 처럼 부서와 사원 모두에 '이름' 칼럼이 있다(부서 이름, 사원 이름). 데이터가 다음과 같을 때 SQL ㉠, ㉡, ㉢ 의 결과 행 수로 옳은 것은?",
+    "title": "아래 부서·사원 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
-      "2, 2, 2",
-      "0, 0, 2",
-      "0, 2, 2",
-      "2, 0, 2"
+      "3, 3, 3",
+      "0, 0, 3",
+      "4, 3, 3",
+      "0, 3, 3"
     ],
-    "correctIndex": 2,
-    "explanation": "NATURAL JOIN 은 이름이 같은 칼럼을 모두 조인 조건으로 쓴다. 두 테이블에 부서코드뿐 아니라 뜻이 다른 '이름' 도 있어서, ㉠ 은 부서코드가 같고 부서 이름 = 사원 이름 인 행만 찾게 되어 0행이다. USING(부서코드) 는 지정한 칼럼만 비교하므로 ㉡ 은 2행이고, ON 으로 조건을 직접 쓴 ㉢ 도 2행이다. 정답은 ③번이다. ERD 에서 같은 이름의 칼럼이 다른 뜻으로 쓰이면 NATURAL JOIN 은 의도와 다른 결과를 낸다. ① 은 NATURAL JOIN 이 외래키만 비교한다고 본 것, ② 는 USING 도 모든 같은 이름 칼럼을 비교한다고 본 것, ④ 는 두 방식을 바꿔 본 것이다.",
+    "correctIndex": 3,
+    "explanation": "㉠ NATURAL JOIN 은 이름이 같은 칼럼을 모두 조인 조건으로 쓴다. 부서와 사원에는 부서코드와 이름이 함께 있어 두 칼럼이 모두 같아야 한다. 부서 이름(영업 등)과 사원 이름(김 등)이 같은 행이 없어 0 행이다. ㉡ USING (부서코드) 는 부서코드만 비교한다. 사원 1, 2, 3 이 이어져 3 행이다. 부서코드가 NULL 인 사원 4 와 사원이 없는 D3 은 빠진다. ㉢ ON 조건도 부서코드만 비교해 3 행이다. 0, 3, 3 이다. 정답은 ④번이다. ① 은 NATURAL JOIN 이 부서코드만 쓴다고 보았다. ② 는 USING 도 같은 이름 칼럼을 모두 쓴다고 보았다. ③ 은 부서코드가 NULL 인 사원도 이어진다고 보았다. PostgreSQL 16 에서 실행한 결과도 0, 3, 3 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "erd",
-        "caption": "부서·사원 ERD (두 테이블 모두 '이름' 칼럼)",
+        "caption": "부서·사원",
         "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    부서 {\n        string 부서코드 PK\n        string 이름\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n        string 이름\n    }"
       },
       {
-        "type": "text",
-        "content": "부서: (D1, 영업), (D2, 인사)\n사원: (1, D1, 김), (2, D2, 이)"
+        "type": "table",
+        "caption": "부서",
+        "headers": [
+          "부서코드",
+          "이름"
+        ],
+        "rows": [
+          [
+            "D1",
+            "영업"
+          ],
+          [
+            "D2",
+            "인사"
+          ],
+          [
+            "D3",
+            "기획"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "부서코드",
+          "이름"
+        ],
+        "rows": [
+          [
+            "1",
+            "D1",
+            "김"
+          ],
+          [
+            "2",
+            "D2",
+            "이"
+          ],
+          [
+            "3",
+            "D1",
+            "박"
+          ],
+          [
+            "4",
+            "NULL",
+            "최"
+          ]
+        ]
       },
       {
         "type": "sql",
@@ -1309,7 +1441,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 36,
-    "title": "아래 네 개의 SQL ㄱ·ㄴ·ㄷ·ㄹ 중 오류가 발생하는 개수는?",
+    "title": "아래 SQL ㄱ~ㄹ 중 실행하면 오류가 나는 것의 개수는?",
     "options": [
       "2개",
       "1개",
@@ -1321,8 +1453,8 @@ export const ROUND_57: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
-        "type": "text",
-        "content": "ㄱ. `SELECT DEPTNO, SUM(SAL) FROM EMP GROUP BY DEPTNO;`\nㄴ. `SELECT DEPTNO, SAL FROM EMP GROUP BY DEPTNO;`\nㄷ. `SELECT DEPTNO, SUM(SAL) FROM EMP;`\nㄹ. `SELECT DEPTNO, AVG(SAL) FROM EMP GROUP BY DEPTNO ORDER BY AVG(SAL);`"
+        "type": "sql",
+        "code": "-- ㄱ\nSELECT DEPTNO, SUM(SAL)\nFROM   EMP\nGROUP  BY DEPTNO;\n-- ㄴ\nSELECT DEPTNO, SAL\nFROM   EMP\nGROUP  BY DEPTNO;\n-- ㄷ\nSELECT DEPTNO, SUM(SAL)\nFROM   EMP;\n-- ㄹ\nSELECT DEPTNO, AVG(SAL)\nFROM   EMP\nGROUP  BY DEPTNO\nORDER  BY AVG(SAL);"
       }
     ]
   },
@@ -1497,7 +1629,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 41,
-    "title": "아래 TUTOR(3건), CLASS(6건) 테이블을 튜터 기준으로 LEFT OUTER JOIN 한 결과의 행 수는?",
+    "title": "아래 TUTOR, CLASS 테이블에 SQL 을 실행했을 때 결과 행 수는?",
     "options": [
       "3건",
       "5건",
@@ -1573,15 +1705,15 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 42,
-    "title": "MERGE 문 수행 후의 결과로 옳은 것은?",
+    "title": "아래 TGT, SRC 테이블에 MERGE 문을 수행한 뒤 TGT 의 내용(ID 순)으로 옳은 것은? (Oracle 기준, 'ID.VAL' 형식)",
     "options": [
-      "1.a 2.a",
-      "1.a 2.a 4.c",
-      "1.b 2.a 4.c",
-      "1.b 4.c"
+      "1.b 2.a 3.NULL 4.c",
+      "1.b 2.a 3.a 4.c 5.d",
+      "1.b 3.a 4.c",
+      "1.b 2.a 3.a 4.c"
     ],
-    "correctIndex": 2,
-    "explanation": "ON (T.ID = S.ID) 기준으로 ID 1 은 양쪽에 있어 VAL 이 b 로 UPDATE 되고, SRC 의 ID 4 는 TGT 에 없어 (4, c) 가 INSERT 된다. TGT 에만 있는 ID 2 는 바뀌지 않는다. 결과는 1.b 2.a 4.c 다(③). MERGE 는 SRC 에 없는 TGT 행을 삭제하지 않으므로 ④ 는 틀리다. ① 은 UPDATE·INSERT 가 모두 안 된다고 본 결과, ② 는 INSERT 만 되고 UPDATE 는 안 된다고 본 결과다.",
+    "correctIndex": 3,
+    "explanation": "ID 1, 3 이 일치(MATCHED)한다. UPDATE 에 WHERE S.VAL IS NOT NULL 이 붙어 있어 1 만 b 로 바뀌고, SRC 값이 NULL 인 3 은 a 그대로다. SRC 에만 있는 4, 5 는 NOT MATCHED 인데, INSERT 의 WHERE S.ID < 5 때문에 4 만 들어간다. TGT 에만 있는 2 는 MERGE 대상이 아니라 그대로 남는다. 1.b 2.a 3.a 4.c 다. 정답은 ④번이다. ① 은 UPDATE 의 WHERE 를 무시했다. ② 는 INSERT 의 WHERE 를 무시했다. ③ 은 SRC 에 없는 TGT 행이 지워진다고 보았다. PostgreSQL 16 에서 WHEN MATCHED AND … / WHEN NOT MATCHED AND … 로 같은 조건을 걸어 실행한 결과도 1.b 2.a 3.a 4.c 다.",
     "_source": "authored",
     "references": [
       {
@@ -1599,6 +1731,10 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "2",
             "a"
+          ],
+          [
+            "3",
+            "a"
           ]
         ]
       },
@@ -1615,14 +1751,22 @@ export const ROUND_57: QuizQuestion[] = [
             "b"
           ],
           [
+            "3",
+            "NULL"
+          ],
+          [
             "4",
             "c"
+          ],
+          [
+            "5",
+            "d"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "MERGE INTO TGT T\nUSING SRC S ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.VAL = S.VAL\nWHEN NOT MATCHED THEN\n  INSERT (ID, VAL)\n  VALUES (S.ID, S.VAL);"
+        "code": "MERGE INTO TGT T\nUSING SRC S ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.VAL = S.VAL\n  WHERE  S.VAL IS NOT NULL\nWHEN NOT MATCHED THEN\n  INSERT (ID, VAL)\n  VALUES (S.ID, S.VAL)\n  WHERE  S.ID < 5;"
       }
     ]
   },
@@ -1687,7 +1831,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 44,
-    "title": "아래 EMP 에 대해 SELECT DEPT, JOB, SUM(SAL) FROM EMP 뒤에 어떤 GROUP BY 절을 써야 결과 표가 나오는가? (정렬은 무시)",
+    "title": "아래 EMP 에 SQL 을 실행해 결과 표를 얻으려 할 때 ( ? ) 에 들어갈 절로 옳은 것은? (정렬은 무시)",
     "options": [
       "GROUP BY ROLLUP(DEPT, JOB)",
       "GROUP BY GROUPING SETS(DEPT, JOB)",
@@ -1695,7 +1839,7 @@ export const ROUND_57: QuizQuestion[] = [
       "GROUP BY CUBE(DEPT, JOB)"
     ],
     "correctIndex": 0,
-    "explanation": "결과에는 (DEPT, JOB) 별 합계 3행, DEPT 별 소계 2행(JOB 이 NULL), 전체 합계 1행이 있다. 오른쪽부터 하나씩 줄여 가며 묶는 ROLLUP(DEPT, JOB) 이 이 6행을 만든다. 정답은 ①번이다. ④ CUBE 는 여기에 JOB 별 소계(NULL, CLERK 4000)(NULL, MGR 1000)까지 더해 8행이다. ② GROUPING SETS(DEPT, JOB) 은 DEPT 별·JOB 별 소계만 4행이고 (DEPT, JOB) 행과 총계가 없다. ③ 은 (DEPT, JOB) 3행뿐이다.",
+    "explanation": "결과에는 (DEPT, JOB) 별 합계 5 행, 부서별 소계(JOB 이 NULL) 3 행, 전체 합계(둘 다 NULL) 1 행이 있다. JOB 별 소계(DEPT 만 NULL)는 없다. ROLLUP(DEPT, JOB) 은 (DEPT, JOB) → (DEPT) → () 순으로 오른쪽부터 하나씩 빼며 묶으므로 정확히 이 9 행을 만든다. 정답은 ①번이다. ② GROUPING SETS(DEPT, JOB) 은 부서별 3 행과 JOB 별 3 행만 만들고 (DEPT, JOB) 행과 전체 합계가 없다(6 행). ③ GROUP BY DEPT, JOB 은 소계 없이 5 행이다. ④ CUBE(DEPT, JOB) 는 JOB 별 소계(CLERK 4500, MGR 3500, ANAL 4000)까지 더해 12 행이다. PostgreSQL 16 에서 ROLLUP 9 행, GROUPING SETS 6 행, CUBE 12 행이다.",
     "_source": "authored",
     "references": [
       {
@@ -1715,14 +1859,33 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "10",
             "MGR",
-            "1000"
+            "2000"
+          ],
+          [
+            "10",
+            "CLERK",
+            "500"
           ],
           [
             "20",
             "CLERK",
             "3000"
+          ],
+          [
+            "20",
+            "ANAL",
+            "4000"
+          ],
+          [
+            "30",
+            "MGR",
+            "1500"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT DEPT, JOB, SUM(SAL)\nFROM   EMP\n(   ?   );"
       },
       {
         "type": "table",
@@ -1736,17 +1899,22 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "10",
             "CLERK",
-            "1000"
+            "1500"
           ],
           [
             "10",
             "MGR",
-            "1000"
+            "2000"
           ],
           [
             "10",
             "NULL",
-            "2000"
+            "3500"
+          ],
+          [
+            "20",
+            "ANAL",
+            "4000"
           ],
           [
             "20",
@@ -1756,12 +1924,22 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "20",
             "NULL",
-            "3000"
+            "7000"
+          ],
+          [
+            "30",
+            "MGR",
+            "1500"
+          ],
+          [
+            "30",
+            "NULL",
+            "1500"
           ],
           [
             "NULL",
             "NULL",
-            "5000"
+            "12000"
           ]
         ]
       }
@@ -1776,10 +1954,10 @@ export const ROUND_57: QuizQuestion[] = [
     "number": 45,
     "title": "아래 매출 테이블에 UNPIVOT 을 수행한 결과로 가장 적절한 것은?",
     "options": [
-      "(서울, 1월, 100), (서울, 2월, 200), (부산, 1월, 300), (부산, 2월, 400) — 4행",
-      "(서울, 1월, 100), (서울, 2월, 200), (부산, 1월, 300), (부산, 2월, 400), (NULL, NULL, NULL) — 5행",
-      "(서울, NULL, 100), (서울, NULL, 200), (부산, NULL, 300), (부산, NULL, 400) — 4행",
-      "(서울, 1월, 100), (서울, 2월, 300), (부산, 1월, 300), (부산, 2월, 700) — 4행"
+      "",
+      "",
+      "",
+      ""
     ],
     "correctIndex": 0,
     "explanation": "UNPIVOT 은 가로로 펼쳐진 컬럼(1월, 2월)을 세로 행으로 접는다. IN 목록의 컬럼 이름이 새 컬럼 '월' 의 값이 되고, 그 칸의 값이 '매출' 이 된다. 지점 2행 × 컬럼 2개 = 4행이고 값은 그대로 옮겨지므로 ① 이다. ② 처럼 NULL 행이 생길 이유가 없고(원본에 NULL 없음), ③ 은 월 값이 비어 있으며, ④ 는 매출을 누적해 원본 값과 다르다. ※ 복원 자료에는 보기가 그림 번호(①~④)만 남아 있어, 해설의 설명대로 각 보기를 결과 행으로 복원했다.",
@@ -1949,7 +2127,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 46,
-    "title": "EMP(EMPNO, JOB, DEPT, SAL) 에 대해 SELECT ( 목록 ) FROM EMP GROUP BY JOB, DEPT; 를 실행할 때, 아래 ㉠~㉥ 중 오류가 나는 목록을 모두 고른 것은?",
+    "title": "아래 SQL 의 ( 목록 ) 에 ㉠~㉥ 을 각각 넣어 실행할 때 오류가 나는 것을 모두 고른 것은?",
     "options": [
       "㉢, ㉤",
       "㉡, ㉢, ㉤",
@@ -1960,6 +2138,10 @@ export const ROUND_57: QuizQuestion[] = [
     "explanation": "GROUP BY 를 쓰면 SELECT 에는 그룹마다 값이 하나로 정해지는 것만 올 수 있다. GROUP BY 에 쓴 칼럼(JOB, DEPT)과 그 칼럼만으로 만든 식, 집계 함수, 상수가 여기에 해당한다. ㉢ 의 EMPNO 와 ㉤ 의 SAL 은 그룹 안에 여러 값이 있어 하나로 정할 수 없으므로 오류다. 같은 칼럼이라도 AVG(SAL) 처럼 집계 함수 안에 넣으면 된다. 정답은 ①번이다. ② 는 그룹 칼럼을 이어 붙인 식(㉡)도 안 된다고 본 것이고, ③ 은 그룹 칼럼에 함수를 씌운 식(㉣)도 안 된다고 본 것이다. ④ 는 상수 'X'(㉥)도 GROUP BY 에 없어서 안 된다고 본 것이다.",
     "_source": "authored",
     "references": [
+      {
+        "type": "sql",
+        "code": "SELECT ( 목록 )\nFROM   EMP\nGROUP  BY JOB, DEPT;"
+      },
       {
         "type": "text",
         "content": "㉠ JOB, COUNT(EMPNO)\n㉡ DEPT || '-' || JOB, MAX(SAL)\n㉢ EMPNO, COUNT(*)\n㉣ UPPER(JOB), SUM(SAL)\n㉤ SAL, AVG(SAL)\n㉥ 'X', COUNT(*)"
@@ -1973,20 +2155,20 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 47,
-    "title": "동일 이름을 가진 회원 중 가장 작은 ID 만 남기고 나머지를 삭제하는 SQL 로 가장 적절한 것은?",
+    "title": "아래 회원 테이블에서 NAME 이 같은 회원 중 ID 가 가장 작은 행만 남기려 한다. 실행 결과가 아래 표와 같아지는 SQL 로 옳은 것은?",
     "options": [
-      "MIN(ID) , NAME",
-      "MAX(ID) , ID",
-      "MAX(ID) , NAME",
-      "MIN(ID) , ID"
+      "DELETE FROM 회원\nWHERE ID NOT IN (SELECT MIN(ID)\n                 FROM   회원\n                 GROUP  BY NAME);",
+      "DELETE FROM 회원\nWHERE ID IN (SELECT MAX(ID)\n             FROM   회원\n             GROUP  BY NAME);",
+      "DELETE FROM 회원\nWHERE ID NOT IN (SELECT MAX(ID)\n                 FROM   회원\n                 GROUP  BY NAME);",
+      "DELETE FROM 회원\nWHERE ID NOT IN (SELECT MIN(ID)\n                 FROM   회원\n                 GROUP  BY ID);"
     ],
     "correctIndex": 0,
-    "explanation": "이름이 같은 행 중에서 가장 작은 ID 만 남기려면, 우선 NAME 으로 그룹화한 뒤 그룹별 MIN(ID) 를 구해 'NOT IN' 으로 그 외 행을 모두 삭제해야 한다. 따라서 첫 번째 빈칸은 MIN(ID), 두 번째 빈칸은 NAME 이며 정답은 ①. 예를 들어 아래 데이터에서 '홍길동' 그룹은 MIN(ID)=1 만 남고 (3,4) 가 삭제, '김철수' 그룹은 MIN(ID)=2 만 남고 5 가 삭제된다. ② 와 ③ 은 MAX 라 가장 큰 ID 가 남고, ④ 처럼 ID 로 묶으면 모든 행이 각자 그룹이 되어 아무것도 지워지지 않는다.",
+    "explanation": "NAME 별로 묶어 MIN(ID) 를 구하면 홍길동 1, 김철수 2 다. ① 은 이 목록에 없는 ID(3, 4, 5)를 지워 1, 2 만 남긴다. 정답은 ①번이다. ② 는 NAME 별 가장 큰 ID(4, 5)만 지운다. 홍길동이 1, 3 두 행 남아 1, 2, 3 이 된다. ③ 은 가장 큰 ID 를 남기는 쪽이라 4, 5 가 남는다. ④ 는 ID 로 묶어 서브쿼리가 모든 ID 를 돌려주므로 아무 행도 지우지 않는다. PostgreSQL 16 에서 실행한 뒤 남은 ID 는 ① 1, 2 / ② 1, 2, 3 / ③ 4, 5 / ④ 1~5 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "회원 테이블",
+        "caption": "회원",
         "headers": [
           "ID",
           "NAME"
@@ -2015,12 +2197,8 @@ export const ROUND_57: QuizQuestion[] = [
         ]
       },
       {
-        "type": "sql",
-        "code": "DELETE FROM 회원\nWHERE  ID NOT IN\n       (SELECT  ?  FROM 회원\n         GROUP BY  ?  );"
-      },
-      {
         "type": "table",
-        "caption": "삭제 후 회원 테이블",
+        "caption": "결과",
         "headers": [
           "ID",
           "NAME"
@@ -2045,20 +2223,20 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 48,
-    "title": "아래 SQL 에 대한 설명으로 옳은 것은?",
+    "title": "아래 SQL 과 실행 결과가 같은 SQL 은?",
     "options": [
-      "WHERE 절을 `WHERE M.회원ID NOT IN (SELECT T.회원ID FROM 탈퇴 T)` 로 바꿔도 결과가 동일하다.",
-      "WHERE 절을 `WHERE EXISTS (SELECT 1 FROM 탈퇴 T WHERE T.회원ID = M.회원ID)` 로 바꿔도 결과가 동일하다.",
-      "WHERE 절을 `WHERE M.회원ID NOT IN T.회원ID` 로 바꿔도 결과가 동일하다.",
-      "서브쿼리의 `SELECT 'X'` 를 `SELECT NULL` 로 바꿔도 결과가 동일하다."
+      "SELECT M.*\nFROM   회원 M\nWHERE  M.회원ID NOT IN\n       (SELECT T.회원ID FROM 탈퇴 T);",
+      "SELECT M.*\nFROM   회원 M\nWHERE  EXISTS\n       (SELECT 1 FROM 탈퇴 T\n        WHERE  T.회원ID = M.회원ID);",
+      "SELECT M.*\nFROM   회원 M LEFT JOIN 탈퇴 T\n       ON T.회원ID = M.회원ID\nWHERE  T.회원ID IS NULL;",
+      "SELECT M.*\nFROM   회원 M\nWHERE  M.회원ID <> ALL\n       (SELECT T.회원ID FROM 탈퇴 T);"
     ],
-    "correctIndex": 3,
-    "explanation": "NOT EXISTS 는 서브쿼리가 행을 반환하는지 여부만 판정하므로 서브쿼리의 SELECT 절에 컬럼·상수·NULL 중 무엇을 써도 결과가 같다. 따라서 ④ 가 옳다. ① NOT IN 은 비교 대상에 NULL 이 하나라도 있으면 어떤 행도 참이 되지 못하는데, 탈퇴 테이블에 NULL 이 있으므로 결과가 공집합이 되어 달라진다. ② EXISTS 는 NOT EXISTS 와 반대로 탈퇴 이력이 있는 회원만 남긴다. ③ 은 부속 질의 없이 컬럼을 비교하는 잘못된 구문이다.",
+    "correctIndex": 2,
+    "explanation": "주어진 SQL 은 탈퇴에 같은 회원ID 가 없는 회원, 곧 M001, M003, M005 를 돌려준다. 탈퇴의 NULL 행은 T.회원ID = M.회원ID 가 참이 되지 않아 결과에 영향이 없다. ③ 은 LEFT JOIN 으로 짝이 없는 회원의 T.회원ID 를 NULL 로 채운 뒤 그 행만 고르므로 같은 3 행이다. 정답은 ③번이다. ① NOT IN 과 ④ <> ALL 은 목록에 NULL 이 있으면 비교가 UNKNOWN 이 되어 0 행이다. ② EXISTS 는 반대로 탈퇴한 M002, M004 를 돌려준다. PostgreSQL 16 에서 ③ 은 M001, M003, M005, ①·④ 는 0 행, ② 는 M002, M004 다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "회원 테이블",
+        "caption": "회원",
         "headers": [
           "회원ID",
           "회원명"
@@ -2075,12 +2253,20 @@ export const ROUND_57: QuizQuestion[] = [
           [
             "M003",
             "박민수"
+          ],
+          [
+            "M004",
+            "최지우"
+          ],
+          [
+            "M005",
+            "정하늘"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "탈퇴 테이블",
+        "caption": "탈퇴",
         "headers": [
           "회원ID"
         ],
@@ -2089,13 +2275,16 @@ export const ROUND_57: QuizQuestion[] = [
             "M002"
           ],
           [
-            "(NULL)"
+            "NULL"
+          ],
+          [
+            "M004"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT *\nFROM   회원 M\nWHERE  NOT EXISTS\n       ( SELECT 'X'\n           FROM 탈퇴 T\n          WHERE T.회원ID = M.회원ID );"
+        "code": "SELECT M.*\nFROM   회원 M\nWHERE  NOT EXISTS\n       (SELECT 'X'\n        FROM   탈퇴 T\n        WHERE  T.회원ID = M.회원ID);"
       }
     ]
   },
@@ -2158,10 +2347,10 @@ export const ROUND_57: QuizQuestion[] = [
     "number": 50,
     "title": "아래 사원 테이블에 대한 SQL 의 실행 결과로 가장 적절한 것은?",
     "options": [
-      "2건 반환 (김유신, 변사또)",
-      "3건 반환 (홍길동, 유학생, 박문수)",
-      "3건 반환 (강감찬, 김유신, 변사또)",
-      "1건 반환 (김유신)"
+      "",
+      "",
+      "",
+      ""
     ],
     "correctIndex": 2,
     "explanation": "인라인 뷰 X 에서 각 사원에 부서별 최고 연봉이 매핑된다. Y 와 조인하면서 사원ID 가 같고 '본인 연봉 = 부서 최고 연봉' 조건까지 만족하는 행만 남는다. 부서 100은 002(강감찬, 3000), 200은 003(김유신, 4500), 300은 006(변사또, 4500) 이 반환된다. ① 은 부서 100 을 빠뜨렸고, ② 는 부서별 최저 연봉자를, ④ 는 부서 200 만 본 결과다.",
