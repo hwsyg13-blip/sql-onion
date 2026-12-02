@@ -367,7 +367,7 @@
     {
       "subject": "2과목",
       "number": 12,
-      "title": "아래 T 테이블(평가 칼럼에 실제 NULL 이 있음)에 SQL 을 실행했을 때 '결과 행 수, 평가 칼럼이 NULL 로 보이는 행 수, GROUPING(평가) 가 1 인 행 수' 를 차례대로 나열한 것은?",
+      "title": "아래 T 테이블에 SQL 을 실행했을 때 결과 행 수, 평가가 NULL 로 보이는 행 수, G 가 1 인 행 수를 차례로 나열한 것은?",
       "options": [
         "6, 3, 3",
         "6, 4, 3",
@@ -464,7 +464,7 @@
     {
       "subject": "2과목",
       "number": 16,
-      "title": "아래 ERD 와 데이터에 대한 SQL ㉠~㉣ 의 결과로 옳은 것은? ('㉠ 행 수, ㉡ 행 수, ㉢ 값, ㉣ 값' 순서)",
+      "title": "아래 고객·주문 테이블에 SQL ㉠~㉣ 을 실행했을 때 ㉠ 의 행 수, ㉡ 의 행 수, ㉢ 의 값, ㉣ 의 값을 차례로 나열한 것은?",
       "options": [
         "3, 3, 1, NULL",
         "3, 4, 1, 1",
@@ -472,20 +472,60 @@
         "3, 4, 1, 0"
       ],
       "correctIndex": 3,
-      "explanation": "ERD 에서 주문 쪽 끝이 동그라미 + 까마귀발이라 주문이 없는 고객(C3)이 있을 수 있다. 이런 관계는 조인 방식에 따라 결과가 달라진다. ㉠ INNER JOIN 은 짝이 있는 주문 3행만 나온다. ㉡ LEFT JOIN 은 주문 없는 C3 도 주문 칼럼 NULL 로 남아 4행이다. ㉢ 은 주문이 없는 고객 수라 C3 하나로 1 이다. ㉣ 은 C3 의 LEFT JOIN 결과 1행에서 주문번호가 NULL 이라 COUNT(O.주문번호) 는 0 이다(COUNT(*) 였다면 1). 정답은 ④번이다. ① 은 LEFT JOIN 도 짝 없는 행을 버린다고 보고 COUNT 가 NULL 을 돌려준다고 본 것, ② 는 COUNT(칼럼) 이 NULL 행도 센다고 본 것, ③ 은 INNER JOIN 에도 C3 가 남는다고 본 것이다.",
+      "explanation": "ERD 에서 주문 쪽 끝이 동그라미 + 까마귀발이라 주문이 없는 고객(C3)이 있을 수 있다. 이런 관계는 조인 방식에 따라 결과가 달라진다. ㉠ INNER JOIN 은 짝이 있는 주문 3행만 나온다. ㉡ LEFT JOIN 은 주문 없는 C3 도 주문 칼럼 NULL 로 남아 4행이다. ㉢ 은 주문이 없는 고객 수라 C3 하나로 1 이다. ㉣ 은 C3 의 LEFT JOIN 결과 1행에서 주문번호가 NULL 이라 COUNT(O.주문번호) 는 0 이다(COUNT(*) 였다면 1). 정답은 ④번이다. ① 은 LEFT JOIN 도 짝 없는 행을 버린다고 보고 COUNT 가 NULL 을 돌려준다고 본 것, ② 는 COUNT(칼럼) 이 NULL 행도 센다고 본 것, ③ 은 INNER JOIN 에도 C3 가 남는다고 본 것이다. 고객번호가 NULL 인 비회원 주문 O4 는 어느 고객과도 이어지지 않아 ㉠·㉡ 의 행 수에 영향이 없다.",
       "references": [
         {
           "type": "erd",
-          "caption": "고객·주문 ERD (주문 쪽 0개 이상)",
+          "caption": "고객·주문",
           "mermaid": "erDiagram\n    고객 ||..o{ 주문 : \"주문함\"\n    고객 {\n        string 고객번호 PK\n    }\n    주문 {\n        string 주문번호 PK\n        string 고객번호 FK\n    }"
         },
         {
-          "type": "text",
-          "content": "고객: C1, C2, C3\n주문: (O1, C1), (O2, C1), (O3, C2)"
+          "type": "table",
+          "caption": "고객",
+          "headers": [
+            "고객번호"
+          ],
+          "rows": [
+            [
+              "C1"
+            ],
+            [
+              "C2"
+            ],
+            [
+              "C3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "주문",
+          "headers": [
+            "주문번호",
+            "고객번호"
+          ],
+          "rows": [
+            [
+              "O1",
+              "C1"
+            ],
+            [
+              "O2",
+              "C1"
+            ],
+            [
+              "O3",
+              "C2"
+            ],
+            [
+              "O4",
+              "NULL"
+            ]
+          ]
         },
         {
           "type": "sql",
-          "code": "-- ㉠\nSELECT * FROM 고객 C\nJOIN 주문 O ON C.고객번호 = O.고객번호;\n-- ㉡\nSELECT * FROM 고객 C\nLEFT JOIN 주문 O\n  ON C.고객번호 = O.고객번호;\n-- ㉢\nSELECT COUNT(*) FROM 고객 C\nWHERE NOT EXISTS\n  (SELECT 1 FROM 주문 O\n   WHERE O.고객번호 = C.고객번호);\n-- ㉣ C3 의 주문 수\nSELECT COUNT(O.주문번호)\nFROM 고객 C LEFT JOIN 주문 O\n  ON C.고객번호 = O.고객번호\nWHERE C.고객번호 = 'C3';"
+          "code": "-- ㉠\nSELECT * FROM 고객 C\nJOIN 주문 O ON C.고객번호 = O.고객번호;\n-- ㉡\nSELECT * FROM 고객 C\nLEFT JOIN 주문 O\n  ON C.고객번호 = O.고객번호;\n-- ㉢\nSELECT COUNT(*) FROM 고객 C\nWHERE NOT EXISTS\n  (SELECT 1 FROM 주문 O\n   WHERE O.고객번호 = C.고객번호);\n-- ㉣\nSELECT COUNT(O.주문번호)\nFROM 고객 C LEFT JOIN 주문 O\n  ON C.고객번호 = O.고객번호\nWHERE C.고객번호 = 'C3';"
         }
       ]
     },
@@ -653,7 +693,7 @@
     {
       "subject": "2과목",
       "number": 20,
-      "title": "아래 ERD 와 데이터에 대한 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은?",
+      "title": "아래 학생·과목·수강 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수로 옳은 것은?",
       "options": [
         "3, 3, 1, 4",
         "3, 4, 2, 4",
@@ -665,12 +705,63 @@
       "references": [
         {
           "type": "erd",
-          "caption": "학생·수강·과목 ERD (M:N 해소)",
+          "caption": "학생·수강·과목",
           "mermaid": "erDiagram\n    학생 ||--o{ 수강 : \"신청\"\n    과목 ||--o{ 수강 : \"개설\"\n    학생 {\n        string 학번 PK\n    }\n    수강 {\n        string 학번 PK, FK\n        string 과목코드 PK, FK\n    }\n    과목 {\n        string 과목코드 PK\n    }"
         },
         {
-          "type": "text",
-          "content": "학생: S1, S2, S3 / 과목: K1, K2\n수강: (S1, K1), (S1, K2), (S2, K1)"
+          "type": "table",
+          "caption": "학생",
+          "headers": [
+            "학번"
+          ],
+          "rows": [
+            [
+              "S1"
+            ],
+            [
+              "S2"
+            ],
+            [
+              "S3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "과목",
+          "headers": [
+            "과목코드"
+          ],
+          "rows": [
+            [
+              "K1"
+            ],
+            [
+              "K2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "수강",
+          "headers": [
+            "학번",
+            "과목코드"
+          ],
+          "rows": [
+            [
+              "S1",
+              "K1"
+            ],
+            [
+              "S1",
+              "K2"
+            ],
+            [
+              "S2",
+              "K1"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1186,7 +1277,7 @@
     {
       "subject": "2과목",
       "number": 30,
-      "title": "아래 ERD 와 데이터에 대한 SQL ㉠, ㉡ 의 결과로 옳은 것은? ('㉠ 행 수, ㉠ 의 기획 부서 값, ㉡ 행 수' 순서)",
+      "title": "아래 부서·사원 테이블에 SQL ㉠, ㉡ 을 실행했을 때 ㉠ 의 행 수, ㉠ 에서 기획 부서의 값, ㉡ 의 행 수를 차례로 나열한 것은?",
       "options": [
         "3, 0, 2",
         "3, NULL, 2",
@@ -1194,16 +1285,65 @@
         "3, NULL, 3"
       ],
       "correctIndex": 1,
-      "explanation": "ERD 에서 사원 쪽이 0명 이상이라 사원이 없는 부서(기획)가 있을 수 있다. ㉠ 은 부서 테이블의 행마다 스칼라 서브쿼리로 최고 급여를 구하므로 부서 3행이 모두 나오고, 사원이 없는 기획은 서브쿼리 결과가 없어 NULL 이다. ㉡ 은 INNER JOIN 뒤에 묶어 사원이 있는 영업·인사 2행만 나온다. 같은 '부서별 최고 급여' 라도 사원 없는 부서를 보여 줄지에 따라 방식을 골라야 한다. 정답은 ②번이다. ① 은 결과가 없는 스칼라 서브쿼리를 0 으로 본 것, ③ 은 스칼라 서브쿼리도 행을 버린다고 본 것, ④ 는 INNER JOIN 에도 기획이 남는다고 본 것이다.",
+      "explanation": "ERD 에서 사원 쪽이 0명 이상이라 사원이 없는 부서(기획)가 있을 수 있다. ㉠ 은 부서 테이블의 행마다 스칼라 서브쿼리로 최고 급여를 구하므로 부서 3행이 모두 나오고, 사원이 없는 기획은 서브쿼리 결과가 없어 NULL 이다. ㉡ 은 INNER JOIN 뒤에 묶어 사원이 있는 영업·인사 2행만 나온다. 같은 '부서별 최고 급여' 라도 사원 없는 부서를 보여 줄지에 따라 방식을 골라야 한다. 정답은 ②번이다. ① 은 결과가 없는 스칼라 서브쿼리를 0 으로 본 것, ③ 은 스칼라 서브쿼리도 행을 버린다고 본 것, ④ 는 INNER JOIN 에도 기획이 남는다고 본 것이다. 부서코드가 NULL 인 사원 최는 어느 부서에도 속하지 않아 두 SQL 결과에 나오지 않는다.",
       "references": [
         {
           "type": "erd",
-          "caption": "부서·사원 ERD (사원 쪽 0명 이상)",
+          "caption": "부서·사원",
           "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    부서 {\n        string 부서코드 PK\n        string 부서명\n    }\n    사원 {\n        string 사번 PK\n        string 부서코드 FK\n        int 급여\n    }"
         },
         {
-          "type": "text",
-          "content": "부서: (D1, 영업), (D2, 인사), (D3, 기획)\n사원: (김, D1, 300), (이, D1, 500), (박, D2, 400)"
+          "type": "table",
+          "caption": "부서",
+          "headers": [
+            "부서코드",
+            "부서명"
+          ],
+          "rows": [
+            [
+              "D1",
+              "영업"
+            ],
+            [
+              "D2",
+              "인사"
+            ],
+            [
+              "D3",
+              "기획"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "이름",
+            "부서코드",
+            "급여"
+          ],
+          "rows": [
+            [
+              "김",
+              "D1",
+              "300"
+            ],
+            [
+              "이",
+              "D1",
+              "500"
+            ],
+            [
+              "박",
+              "D2",
+              "400"
+            ],
+            [
+              "최",
+              "NULL",
+              "600"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1214,22 +1354,19 @@
     {
       "subject": "2과목",
       "number": 31,
-      "title": "아래 SQL 의 결과로 옳은 것은?",
+      "title": "아래 T 테이블에 SQL ㉠~㉢ 을 실행했을 때 결과로 옳은 것은? (Oracle 기준)",
       "options": [
-        "10",
-        "15",
-        "20",
-        "NULL"
+        "20, 20, 5",
+        "30, 30, 5",
+        "30, 20, 30",
+        "30, 20, 5"
       ],
-      "correctIndex": 2,
-      "explanation": "`KEEP (DENSE_RANK FIRST ORDER BY ...)` 구문은 \"정렬 결과의 1순위 그룹\"만 골라낸 뒤 그 안에서 집계 함수를 적용한다. 여기서는 COL2 DESC 정렬 시 COL2 = 1이 1순위 그룹이고, 그 안에 COL1 = 10과 20 두 행이 들어 있다. MAX(COL1)을 적용하면 20이 반환되어 정답은 ③번이다. ① 10 은 MAX 대신 MIN 을, ② 15 는 AVG 를 적용한 값이고, 1순위 그룹에 값이 있으므로 ④ NULL 이 되지 않는다.",
+      "correctIndex": 3,
+      "explanation": "KEEP (DENSE_RANK FIRST/LAST ORDER BY …) 는 정렬했을 때 맨 앞(또는 맨 뒤) 순위의 행들만 남겨 그 안에서 집계한다. ㉠ Oracle 은 NULL 을 가장 큰 값으로 보아 DESC 정렬에서 COL2 가 NULL 인 행이 맨 앞이다. 첫 순위는 (30, NULL) 하나뿐이라 MAX(COL1) 은 30 이다. ㉡ NULLS LAST 로 NULL 을 뒤로 보내면 첫 순위는 COL2 = 1 인 10, 20 두 행이고 MAX 는 20 이다. ㉢ DESC 정렬의 마지막 순위는 COL2 = 0 인 (5, 0) 이라 MIN(COL1) 은 5 다. 30, 20, 5 다. 정답은 ④번이다. ① 은 정렬에서 NULL 이 빠진다고 보았다. ② 는 NULLS LAST 를 붙여도 NULL 이 앞에 온다고 보았다. ③ 은 DESC 의 마지막 순위가 NULL 행이라고 보았다.",
       "references": [
         {
-          "type": "sql",
-          "code": "SELECT MAX(COL1)\n       KEEP (DENSE_RANK FIRST\n             ORDER BY COL2 DESC)\nFROM T;"
-        },
-        {
           "type": "table",
+          "caption": "T",
           "headers": [
             "COL1",
             "COL2"
@@ -1242,9 +1379,20 @@
             [
               "20",
               "1"
+            ],
+            [
+              "5",
+              "0"
+            ],
+            [
+              "30",
+              "NULL"
             ]
-          ],
-          "caption": "T 테이블"
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "-- ㉠\nSELECT MAX(COL1)\n       KEEP (DENSE_RANK FIRST\n             ORDER BY COL2 DESC)\nFROM   T;\n-- ㉡\nSELECT MAX(COL1)\n       KEEP (DENSE_RANK FIRST\n             ORDER BY COL2 DESC\n             NULLS LAST)\nFROM   T;\n-- ㉢\nSELECT MIN(COL1)\n       KEEP (DENSE_RANK LAST\n             ORDER BY COL2 DESC)\nFROM   T;"
         }
       ]
     },
@@ -1401,7 +1549,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "사원 자기 참조 ERD (관리자는 없을 수 있음)",
+          "caption": "사원",
           "mermaid": "erDiagram\n    사원 |o..o{ 사원 : \"관리\"\n    사원 {\n        int 사번 PK\n        string 이름\n        int 관리자사번 FK\n    }"
         },
         {
@@ -1600,7 +1748,7 @@
     {
       "subject": "2과목",
       "number": 39,
-      "title": "아래 ERD(모든 관계가 식별 관계)에 대한 설명으로 옳지 않은 것은?",
+      "title": "아래 ERD 에 대한 설명으로 옳지 않은 것은?",
       "options": [
         "주문상세와 고객은 주문을 거치지 않고 고객번호 하나로 바로 조인할 수 있다.",
         "주문상세와 주문을 조인할 때는 고객번호와 주문순번 두 조건이 모두 필요하다.",
@@ -1887,7 +2035,7 @@
     {
       "subject": "2과목",
       "number": 45,
-      "title": "아래 ERD 와 데이터에서 '주문했거나 문의한 고객' 등을 구하는 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은?",
+      "title": "아래 주문·문의 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수로 옳은 것은?",
       "options": [
         "3, 5, 2, 1",
         "5, 5, 1, 1",
@@ -1903,8 +2051,44 @@
           "mermaid": "erDiagram\n    고객 ||..o{ 주문 : \"주문함\"\n    고객 ||..o{ 문의 : \"문의함\"\n    고객 {\n        string 고객번호 PK\n    }\n    주문 {\n        string 주문번호 PK\n        string 고객번호 FK\n    }\n    문의 {\n        string 문의번호 PK\n        string 고객번호 FK\n    }"
         },
         {
-          "type": "text",
-          "content": "주문의 고객번호: C1, C1, C2\n문의의 고객번호: C2, C3"
+          "type": "table",
+          "caption": "주문",
+          "headers": [
+            "주문번호",
+            "고객번호"
+          ],
+          "rows": [
+            [
+              "O1",
+              "C1"
+            ],
+            [
+              "O2",
+              "C1"
+            ],
+            [
+              "O3",
+              "C2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "문의",
+          "headers": [
+            "문의번호",
+            "고객번호"
+          ],
+          "rows": [
+            [
+              "Q1",
+              "C2"
+            ],
+            [
+              "Q2",
+              "C3"
+            ]
+          ]
         },
         {
           "type": "sql",
