@@ -2439,6 +2439,16 @@ export const ROUND_57: QuizQuestion[] = [
             "20",
             "MGR",
             "4500"
+          ],
+          [
+            "20",
+            "CLERK",
+            "1500"
+          ],
+          [
+            "30",
+            "ANAL",
+            "3000"
           ]
         ]
       },
