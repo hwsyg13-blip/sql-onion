@@ -42,7 +42,7 @@
     {
       "subject": "1과목",
       "number": 3,
-      "title": "아래 ERD(A, B, C, D 네 테이블의 모든 관계가 식별자 관계)에 대한 설명으로 적절하지 않은 것은?",
+      "title": "아래 ERD 에 대한 설명으로 적절하지 않은 것은?",
       "options": [
         "A의 PK는 B, C, D로 순차적으로 전파된다.",
         "A와 C를 조인할 때 B를 경유하지 않고도 조인이 가능하다.",
@@ -54,7 +54,7 @@
       "references": [
         {
           "type": "erd",
-          "caption": "A-B-C-D 식별자 관계 ERD (모두 1:N, A 의 PK 가 D 까지 순차 전파)",
+          "caption": "A·B·C·D",
           "mermaid": "erDiagram\n    A ||--o{ B : \"갖는다\"\n    B ||--o{ C : \"갖는다\"\n    C ||--o{ D : \"갖는다\""
         }
       ]
@@ -424,7 +424,7 @@
     {
       "subject": "2과목",
       "number": 12,
-      "title": "COL 값이 NULL, 'A', 'B' 인 세 행에 대해 결과가 나머지와 다른 식은?",
+      "title": "아래 T 테이블의 세 행에 대해 결과가 나머지와 다른 식은?",
       "options": [
         "NVL(COL, 'A')",
         "COALESCE(COL, 'A')",
@@ -506,15 +506,15 @@
     {
       "subject": "2과목",
       "number": 14,
-      "title": "아래 두 테이블에 대해 UNION ALL 과 UNION 으로 합친 결과의 행 수로 옳은 것은?",
+      "title": "아래 TAB1, TAB2 를 UNION ALL 과 UNION 으로 합쳤을 때 결과 행 수로 옳은 것은?",
       "options": [
-        "UNION ALL 5행, UNION 4행",
-        "UNION ALL 5행, UNION 3행",
-        "UNION ALL 4행, UNION 3행",
-        "UNION ALL 5행, UNION 5행"
+        "UNION ALL 8행, UNION 6행",
+        "UNION ALL 8행, UNION 4행",
+        "UNION ALL 7행, UNION 5행",
+        "UNION ALL 8행, UNION 5행"
       ],
-      "correctIndex": 1,
-      "explanation": "UNION ALL 은 중복을 그대로 두어 3 + 2 = 5행이다. UNION 은 두 집합 사이의 중복뿐 아니라 한 테이블 안의 중복도 없애고 결과 전체에서 서로 다른 행만 남긴다. (1, a), (2, b), (3, c) 세 행이다. 정답은 ②번이다. ① 의 4행은 TAB1 안의 (1, a) 두 행을 그대로 두고 두 테이블 사이의 (2, b) 만 지웠다고 본 것이다.",
+      "correctIndex": 3,
+      "explanation": "UNION ALL 은 중복을 없애지 않고 그대로 이어 붙여 4 + 4 = 8 행이다. UNION 은 전체에서 중복을 없앤다. 집합 연산은 NULL 끼리를 같은 값으로 보므로 (NULL, NULL) 두 행은 하나가 된다. TAB1 안의 (1, a) 중복과 양쪽의 (2, b) 도 하나로 합쳐져 (1, a), (2, b), (NULL, NULL), (3, c), (3, NULL) 의 5 행이다. 정답은 ④번이다. ① 은 UNION 에서 NULL 끼리 다르다고 보았다. ② 는 NULL 이 있는 행이 빠진다고 보았다. ③ 은 UNION ALL 도 한 테이블 안의 중복은 없앤다고 보았다. PostgreSQL 16 에서 실행한 결과도 8 행, 5 행이다.",
       "references": [
         {
           "type": "table",
@@ -535,6 +535,10 @@
             [
               "2",
               "b"
+            ],
+            [
+              "NULL",
+              "NULL"
             ]
           ]
         },
@@ -553,6 +557,14 @@
             [
               "3",
               "c"
+            ],
+            [
+              "NULL",
+              "NULL"
+            ],
+            [
+              "3",
+              "NULL"
             ]
           ]
         },
@@ -752,19 +764,19 @@
     {
       "subject": "2과목",
       "number": 18,
-      "title": "아래 세 SQL의 결과에 대한 설명으로 옳은 것은? (WHERE 1=2 이므로 모두 공집합)",
+      "title": "아래 T 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과를 차례로 나열한 것은?",
       "options": [
-        "(가) 는 NULL, (나) 는 0, (다) 는 0 을 반환한다.",
-        "(가) 는 0, (나) 는 NULL, (다) 는 0 을 반환한다.",
-        "(가) 는 0, (나) 는 0, (다) 는 NULL 을 반환한다.",
-        "세 SQL 모두 NULL 을 반환한다."
+        "NULL, NULL, 0, 공집합",
+        "0, 0, 0, 공집합",
+        "0, NULL, 0, NULL",
+        "0, NULL, 0, 공집합"
       ],
-      "correctIndex": 1,
-      "explanation": "공집합을 집계하면 COUNT 는 0 을, SUM·MIN·MAX·AVG 는 NULL 을 돌려준다. (가) 는 SUM 이 NULL 이지만 NVL 로 감싸 0 이 되고, (나) MIN 은 NULL, (다) COUNT(*) 는 0 이다. 정답은 ②다. ① 은 (가) 의 NVL 을 놓쳤고, ③ 과 ④ 는 COUNT 가 공집합에서도 0 을 돌려준다는 점을 놓쳤다.",
+      "correctIndex": 3,
+      "explanation": "WHERE 1 = 2 는 늘 거짓이라 조건을 통과하는 행이 하나도 없다. GROUP BY 없이 집계 함수만 쓰면 입력이 비어도 결과는 한 행이다. ㉠ SUM 은 NULL 이고 NVL 이 0 으로 바꾼다. ㉡ MIN 은 NULL 이다. ㉢ COUNT(*) 는 0 이다. ㉣ 은 집계 함수가 없는 일반 SELECT 라 행이 없으면 결과도 0 행(공집합)이다. 0, NULL, 0, 공집합 이다. 정답은 ④번이다. ① 은 NVL 을 놓쳤다. ② 는 MIN 도 0 이 된다고 보았다. ③ 은 일반 SELECT 도 NULL 한 행을 돌려준다고 보았다. PostgreSQL 16 에서 실행한 결과도 같다.",
       "references": [
         {
           "type": "table",
-          "caption": "T 테이블",
+          "caption": "T",
           "headers": [
             "COL1"
           ],
@@ -782,7 +794,7 @@
         },
         {
           "type": "sql",
-          "code": "-- (가)\nSELECT NVL(SUM(COL1), 0) FROM T\nWHERE 1=2;\n\n-- (나)\nSELECT MIN(COL1) FROM T WHERE 1=2;\n\n-- (다)\nSELECT COUNT(*) FROM T WHERE 1=2;"
+          "code": "-- ㉠\nSELECT NVL(SUM(COL1), 0) FROM T\nWHERE  1 = 2;\n-- ㉡\nSELECT MIN(COL1) FROM T\nWHERE  1 = 2;\n-- ㉢\nSELECT COUNT(*) FROM T\nWHERE  1 = 2;\n-- ㉣\nSELECT COL1 FROM T\nWHERE  1 = 2;"
         }
       ]
     },
@@ -1201,7 +1213,7 @@
     {
       "subject": "2과목",
       "number": 28,
-      "title": "아래 ERD 와 데이터에서 SQL ㉠, ㉡, ㉢ 의 결과(COUNT(*))를 차례대로 나열한 것은?",
+      "title": "아래 지점·고객 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 결과를 차례로 나열한 것은?",
       "options": [
         "3, 4, 4",
         "4, 4, 5",
@@ -1213,12 +1225,52 @@
       "references": [
         {
           "type": "erd",
-          "caption": "지점-고객 ERD",
+          "caption": "지점·고객",
           "mermaid": "erDiagram\n    지점 |o..o{ 고객 : \"소속\"\n    지점 {\n        string 지점코드 PK\n    }\n    고객 {\n        int 고객번호 PK\n        string 지점코드 FK\n    }"
         },
         {
-          "type": "text",
-          "content": "지점: S1, S2, S3\n고객: (1, S1), (2, S1), (3, NULL), (4, S2)"
+          "type": "table",
+          "caption": "지점",
+          "headers": [
+            "지점코드"
+          ],
+          "rows": [
+            [
+              "S1"
+            ],
+            [
+              "S2"
+            ],
+            [
+              "S3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "고객",
+          "headers": [
+            "고객번호",
+            "지점코드"
+          ],
+          "rows": [
+            [
+              "1",
+              "S1"
+            ],
+            [
+              "2",
+              "S1"
+            ],
+            [
+              "3",
+              "NULL"
+            ],
+            [
+              "4",
+              "S2"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -1818,7 +1870,7 @@
     {
       "subject": "2과목",
       "number": 43,
-      "title": "아래 ERD 와 데이터에서 SQL 의 ㉠, ㉡, ㉢ 값을 차례대로 나열한 것은?",
+      "title": "아래 사원·수당 테이블에 SQL 을 실행했을 때 ㉠, ㉡, ㉢ 의 값을 차례로 나열한 것은?",
       "options": [
         "350, 650, 1",
         "350, 650, 2",
@@ -1830,12 +1882,48 @@
       "references": [
         {
           "type": "erd",
-          "caption": "사원·수당 ERD (수당은 0 또는 1건)",
+          "caption": "사원·수당",
           "mermaid": "erDiagram\n    사원 ||--o| 수당 : \"지급\"\n    사원 {\n        int 사번 PK\n        int 기본급\n    }\n    수당 {\n        int 사번 PK, FK\n        int 금액\n    }"
         },
         {
-          "type": "text",
-          "content": "사원(사번, 기본급): (1, 300), (2, 200), (3, 100)\n수당(사번, 금액): (1, 50), (3, NULL)"
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "기본급"
+          ],
+          "rows": [
+            [
+              "1",
+              "300"
+            ],
+            [
+              "2",
+              "200"
+            ],
+            [
+              "3",
+              "100"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "수당",
+          "headers": [
+            "사번",
+            "금액"
+          ],
+          "rows": [
+            [
+              "1",
+              "50"
+            ],
+            [
+              "3",
+              "NULL"
+            ]
+          ]
         },
         {
           "type": "sql",
@@ -2037,7 +2125,7 @@
     {
       "subject": "2과목",
       "number": 49,
-      "title": "아래 ERD 와 데이터에서 SQL ㉠, ㉡, ㉢ 의 결과(COUNT(*))를 차례대로 나열한 것은?",
+      "title": "아래 부서·사원·참여 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 결과를 차례로 나열한 것은?",
       "options": [
         "4, 3, 4",
         "4, 4, 4",
@@ -2053,8 +2141,66 @@
           "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    사원 ||--o{ 참여 : \"투입\"\n    부서 {\n        string 부서코드 PK\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n    }\n    참여 {\n        int 사번 PK, FK\n        string 과제 PK\n    }"
         },
         {
-          "type": "text",
-          "content": "부서: D1, D2, D3\n사원: (1, D1), (2, D1), (3, D2)\n참여: (1, P1), (1, P2), (3, P1)"
+          "type": "table",
+          "caption": "부서",
+          "headers": [
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "D1"
+            ],
+            [
+              "D2"
+            ],
+            [
+              "D3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "부서코드"
+          ],
+          "rows": [
+            [
+              "1",
+              "D1"
+            ],
+            [
+              "2",
+              "D1"
+            ],
+            [
+              "3",
+              "D2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "참여",
+          "headers": [
+            "사번",
+            "프로젝트"
+          ],
+          "rows": [
+            [
+              "1",
+              "P1"
+            ],
+            [
+              "1",
+              "P2"
+            ],
+            [
+              "3",
+              "P1"
+            ]
+          ]
         },
         {
           "type": "sql",
