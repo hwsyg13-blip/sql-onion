@@ -223,7 +223,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "1과목",
     "number": 9,
-    "title": "주식별자가 (주문번호, 상품코드) 인 첫 번째 [주문상세] 테이블을 아래 [주문상세] 와 [상품] 으로 나눴다. 이 분리에 해당하는 정규화 단계로 가장 적절한 것은?",
+    "title": "주식별자가 (주문번호, 상품코드)인 주문상세 테이블을 아래처럼 주문상세와 상품으로 나눴다. 이 분해에 해당하는 정규화 단계로 가장 적절한 것은?",
     "options": [
       "제1정규화",
       "제2정규화",
@@ -236,7 +236,7 @@ export const ROUND_63: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "주문상세",
+        "caption": "[분해 전] 주문상세",
         "headers": [
           "주문번호",
           "상품코드",
@@ -277,7 +277,7 @@ export const ROUND_63: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "주문상세",
+        "caption": "[분해 후] 주문상세",
         "headers": [
           "주문번호",
           "상품코드",
@@ -308,7 +308,7 @@ export const ROUND_63: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "상품",
+        "caption": "[분해 후] 상품",
         "headers": [
           "상품코드",
           "상품명",
@@ -728,7 +728,7 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 20,
-    "title": "아래 SQL 을 T1, T2 에 각각 실행했다. 식 NVL(MAX(C1), 0) + 1 대신 넣었을 때 두 테이블 모두에서 같은 값을 돌려주는 식은? (Oracle 기준)",
+    "title": "아래 T1, T2 에 각각 SQL 을 실행했다. 두 SQL 의 식 NVL(MAX(C1), 0) + 1 대신 넣었을 때 T1, T2 모두에서 원래와 같은 값을 돌려주는 식은? (Oracle 기준)",
     "options": [
       "COALESCE(MAX(C1) + 1, 1)",
       "NULLIF(MAX(C1) + 1, NULL)",
@@ -736,24 +736,37 @@ export const ROUND_63: QuizQuestion[] = [
       "CASE WHEN MAX(C1) = NULL THEN 1 ELSE MAX(C1) + 1 END"
     ],
     "correctIndex": 0,
-    "explanation": "원래 식은 T1 에서 MAX(C1) = 7 이라 8, T2 에서는 C1 이 모두 NULL 이라 MAX 가 NULL 이고 NVL 로 0 을 만든 뒤 1 을 더해 1 이다. 네 식 모두 T1 에서는 8 이 나오므로, 갈리는 곳은 MAX 가 NULL 인 T2 다. ① COALESCE(MAX(C1) + 1, 1) 은 MAX(C1) + 1 이 NULL 이면 1 을 돌려줘 T2 에서도 1 이다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. T2 에서 x 가 NULL 이라 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행하면 T1 은 다섯 식 모두 8, T2 는 원래 식과 ① 만 1 이고 나머지는 NULL 이다.",
+    "explanation": "원래 식은 T1 에서 MAX(C1) = 7 이라(NULL 은 빼고 3, 7, 5 중 최댓값) 8, T2 에서는 C1 이 모두 NULL 이라 MAX 가 NULL 이고 NVL 로 0 을 만든 뒤 1 을 더해 1 이다. 네 식 모두 T1 에서는 8 이 나오므로, 갈리는 곳은 MAX 가 NULL 인 T2 다. ① COALESCE(MAX(C1) + 1, 1) 은 MAX(C1) + 1 이 NULL 이면 1 을 돌려줘 T2 에서도 1 이다. 정답은 ①번이다. ② NULLIF(x, NULL) 은 x 와 NULL 을 = 로 비교하는데 그 결과가 참이 될 수 없어 늘 x 를 돌려준다. T2 에서 x 가 NULL 이라 결과도 NULL 이다. ③ 도 같은 이유로 NULL + 1 = NULL 이다. ④ 의 MAX(C1) = NULL 은 늘 UNKNOWN 이라 ELSE 로 가고, NULL + 1 이 되어 NULL 이다. NULL 은 IS NULL 로만 확인할 수 있다. PostgreSQL 16 에서 NVL 을 COALESCE 로 바꿔 실행하면 T1 은 다섯 식 모두 8, T2 는 원래 식과 ① 만 1 이고 나머지는 NULL 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
         "caption": "T1",
         "headers": [
-          "C1"
+          "ID",
+          "C1",
+          "C2"
         ],
         "rows": [
           [
-            "3"
+            "1",
+            "3",
+            "A"
           ],
           [
+            "2",
+            "NULL",
+            "B"
+          ],
+          [
+            "3",
+            "7",
+            "C"
+          ],
+          [
+            "4",
+            "5",
             "NULL"
-          ],
-          [
-            "7"
           ]
         ]
       },
@@ -761,20 +774,31 @@ export const ROUND_63: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "C1"
+          "ID",
+          "C1",
+          "C2"
         ],
         "rows": [
           [
-            "NULL"
+            "1",
+            "NULL",
+            "A"
           ],
           [
+            "2",
+            "NULL",
+            "B"
+          ],
+          [
+            "3",
+            "NULL",
             "NULL"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T1;   -- T2 도 같은 방식"
+        "code": "SELECT NVL(MAX(C1), 0) + 1\nFROM   T1;\n\nSELECT NVL(MAX(C1), 0) + 1\nFROM   T2;"
       }
     ]
   },
@@ -1285,32 +1309,45 @@ export const ROUND_63: QuizQuestion[] = [
     "round": 63,
     "subject": "2과목",
     "number": 28,
-    "title": "아래 세 테이블에 [SQL 1] 과 [SQL 2] 를 실행한 결과를 차례로 나열한 것은?",
+    "title": "아래 세 테이블에 [SQL 1] 과 [SQL 2] 를 실행했을 때 결과(행 수, 합계)를 차례로 나열한 것은?",
     "options": [
-      "4, 4",
-      "4, 6",
-      "6, 4",
-      "6, 6"
+      "[SQL 1] 3행, 800\n[SQL 2] 4행, 1000",
+      "[SQL 1] 4행, 1000\n[SQL 2] 5행, 1200",
+      "[SQL 1] 3행, 600\n[SQL 2] 3행, 600",
+      "[SQL 1] 4행, 1000\n[SQL 2] 4행, 1000"
     ],
     "correctIndex": 3,
-    "explanation": "두 SQL 모두 마지막에 TAB3 를 RIGHT OUTER JOIN 하므로, TAB3 의 1, 2, 3 세 행은 짝이 있든 없든 모두 남는다. SUM(C.COL) 은 TAB3 쪽 값만 더하니 짝 여부와 상관없이 1 + 2 + 3 = 6 이다. [SQL 1] 에서 B.COL <> 2 때문에 2 의 짝이 없어지고, [SQL 2] 에서 RIGHT JOIN 의 ON 에 B.COL <> 2 가 있어 C 2 가 짝을 잃지만, 어느 경우든 C 의 행은 지워지지 않는다. 정답은 ④번이다. ①·②·③ 은 ON 의 조건이 WHERE 처럼 행을 지운다고 보았다. 바깥 조인의 ON 조건은 짝을 고르는 데만 쓰이고, 기준 쪽 행을 없애지 않는다. PostgreSQL 16 에서 실행한 결과도 6, 6 이다.",
+    "explanation": "두 SQL 모두 마지막에 TAB3 를 RIGHT OUTER JOIN 하므로 TAB3 의 네 행은 짝이 있든 없든 모두 남는다. 바깥 조인의 ON 조건은 짝을 고를 뿐 기준 쪽 행을 지우지 않는다. [SQL 1] 은 A 와 B 를 이을 때 B.COL <> 2 라 TAB2 의 2 번 두 행(Y, W)이 짝에서 빠진다. 그 결과에서 B.COL 이 있는 것은 1 하나뿐이라 C 의 1 만 짝을 찾고, C 의 2, 3, NULL 은 B 쪽이 NULL 인 채로 남아 4 행이다. [SQL 2] 는 A–B 를 먼저 이어 2 번이 두 행(Y, W)이 되지만, C 와 이을 때 B.COL <> 2 라 C 의 2 는 짝을 찾지 못하고 한 행으로만 남는다. 역시 4 행이다. 두 SQL 모두 SUM(C.AMT) 는 TAB3 네 행의 합 100 + 200 + 300 + 400 = 1000 이다. 정답은 ④번이다. ① 은 [SQL 1] 의 ON 조건이 C 의 2 행을 지운다고 보았다. ② 는 [SQL 2] 의 B.COL <> 2 를 무시해 C 의 2 가 TAB2 의 두 행과 이어진다고 보았다. ③ 은 COL 이 NULL 인 C 행이 빠진다고 보았다. PostgreSQL 16 에서 실행한 결과도 두 SQL 모두 4 행, 1000 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
         "caption": "TAB1",
         "headers": [
-          "COL"
+          "COL",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "b",
+            "20"
           ],
           [
-            "3"
+            "3",
+            "c",
+            "30"
+          ],
+          [
+            "NULL",
+            "d",
+            "40"
           ]
         ]
       },
@@ -1318,17 +1355,30 @@ export const ROUND_63: QuizQuestion[] = [
         "type": "table",
         "caption": "TAB2",
         "headers": [
-          "COL"
+          "COL",
+          "CODE",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "X",
+            "5"
           ],
           [
-            "2"
+            "2",
+            "Y",
+            "NULL"
           ],
           [
-            "4"
+            "4",
+            "Z",
+            "7"
+          ],
+          [
+            "2",
+            "W",
+            "3"
           ]
         ]
       },
@@ -1336,23 +1386,36 @@ export const ROUND_63: QuizQuestion[] = [
         "type": "table",
         "caption": "TAB3",
         "headers": [
-          "COL"
+          "COL",
+          "GRP",
+          "AMT"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "G1",
+            "100"
           ],
           [
-            "2"
+            "2",
+            "G1",
+            "200"
           ],
           [
-            "3"
+            "3",
+            "G2",
+            "300"
+          ],
+          [
+            "NULL",
+            "G2",
+            "400"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- [SQL 1]\nSELECT SUM(C.COL)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\n AND   B.COL <> 2\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL;\n-- [SQL 2]\nSELECT SUM(C.COL)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL\n AND   B.COL <> 2;"
+        "code": "-- [SQL 1]\nSELECT COUNT(*), SUM(C.AMT)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\n AND   B.COL <> 2\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL;\n-- [SQL 2]\nSELECT COUNT(*), SUM(C.AMT)\nFROM   TAB1 A\nLEFT  OUTER JOIN TAB2 B\n  ON   A.COL = B.COL\nRIGHT OUTER JOIN TAB3 C\n  ON   C.COL = B.COL\n AND   B.COL <> 2;"
       }
     ]
   },
