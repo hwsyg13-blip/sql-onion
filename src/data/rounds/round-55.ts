@@ -940,23 +940,35 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "다"
           ],
           [
-            "3"
+            "4",
+            "3",
+            "라"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "마"
           ]
         ]
       },
@@ -964,23 +976,35 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "NAME"
         ],
         "rows": [
           [
-            "3"
+            "1",
+            "3",
+            "갑"
           ],
           [
-            "4"
+            "2",
+            "4",
+            "을"
           ],
           [
-            "5"
+            "3",
+            "5",
+            "병"
           ],
           [
-            "6"
+            "4",
+            "6",
+            "정"
           ],
           [
-            "NULL"
+            "5",
+            "NULL",
+            "무"
           ]
         ]
       }
@@ -1008,20 +1032,30 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "b",
+            "20"
           ],
           [
-            "3"
+            "3",
+            "c",
+            "30"
           ],
           [
-            "4"
+            "4",
+            "d",
+            "40"
           ]
         ]
       },
@@ -1029,20 +1063,30 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "ID"
+          "ID",
+          "CODE",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "b",
+            "20"
           ],
           [
-            "2"
+            "2",
+            "c",
+            "30"
           ],
           [
-            "4"
+            "4",
+            "d",
+            "40"
           ]
         ]
       },
@@ -1050,17 +1094,25 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T3",
         "headers": [
-          "ID"
+          "ID",
+          "GRADE",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "b",
+            "20"
           ],
           [
-            "5"
+            "5",
+            "c",
+            "30"
           ]
         ]
       },
@@ -1068,14 +1120,20 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T4",
         "headers": [
-          "ID"
+          "ID",
+          "FLAG",
+          "QTY"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "a",
+            "10"
           ],
           [
-            "2"
+            "2",
+            "b",
+            "20"
           ]
         ]
       },
@@ -2151,29 +2209,45 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "수강",
         "headers": [
-          "과목"
+          "학번",
+          "과목",
+          "학점"
         ],
         "rows": [
           [
-            "물리학"
+            "2101",
+            "물리학",
+            "3"
           ],
           [
-            "수학"
+            "2102",
+            "수학",
+            "2"
           ],
           [
-            "공학개론"
+            "2103",
+            "공학개론",
+            "3"
           ],
           [
-            "학습법"
+            "2104",
+            "학습법",
+            "1"
           ],
           [
-            "화학"
+            "2105",
+            "화학",
+            "3"
           ],
           [
-            "NULL"
+            "2106",
+            "NULL",
+            "2"
           ],
           [
-            "통계학과"
+            "2107",
+            "통계학과",
+            "3"
           ]
         ]
       },
@@ -2331,32 +2405,50 @@ export const ROUND_55: QuizQuestion[] = [
         "type": "table",
         "caption": "T",
         "headers": [
-          "V"
+          "ID",
+          "V",
+          "비고"
         ],
         "rows": [
           [
-            "A"
+            "1",
+            "A",
+            "a"
           ],
           [
-            "B"
+            "2",
+            "B",
+            "b"
           ],
           [
-            "Bob"
+            "3",
+            "Bob",
+            "c"
           ],
           [
-            "bob"
+            "4",
+            "bob",
+            "d"
           ],
           [
-            "C"
+            "5",
+            "C",
+            "e"
           ],
           [
-            "D"
+            "6",
+            "D",
+            "f"
           ],
           [
-            "Dan"
+            "7",
+            "Dan",
+            "g"
           ],
           [
-            "NULL"
+            "8",
+            "NULL",
+            "h"
           ]
         ]
       },
