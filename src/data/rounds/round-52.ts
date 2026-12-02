@@ -788,23 +788,35 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "NAMES 테이블",
         "headers": [
-          "NAME"
+          "ID",
+          "NAME",
+          "분류"
         ],
         "rows": [
           [
-            "APPLE"
+            "1",
+            "APPLE",
+            "과일"
           ],
           [
-            "HELLO"
+            "2",
+            "HELLO",
+            "인사"
           ],
           [
-            "WORLD"
+            "3",
+            "WORLD",
+            "지리"
           ],
           [
-            "MILK"
+            "4",
+            "MILK",
+            "음료"
           ],
           [
-            "GULF"
+            "5",
+            "GULF",
+            "지리"
           ]
         ]
       }
@@ -1153,23 +1165,35 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "T",
         "headers": [
-          "COL1"
+          "ID",
+          "COL1",
+          "COL2"
         ],
         "rows": [
           [
-            "10"
+            "1",
+            "10",
+            "a"
           ],
           [
-            "NULL"
+            "2",
+            "NULL",
+            "b"
           ],
           [
-            "20"
+            "3",
+            "20",
+            "c"
           ],
           [
-            "NULL"
+            "4",
+            "NULL",
+            "d"
           ],
           [
-            "30"
+            "5",
+            "30",
+            "e"
           ]
         ]
       }
@@ -1487,17 +1511,25 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "부서",
         "headers": [
-          "부서코드"
+          "부서코드",
+          "부서명",
+          "위치"
         ],
         "rows": [
           [
-            "D1"
+            "D1",
+            "영업",
+            "서울"
           ],
           [
-            "D2"
+            "D2",
+            "인사",
+            "부산"
           ],
           [
-            "D3"
+            "D3",
+            "기획",
+            "대전"
           ]
         ]
       },
@@ -1719,19 +1751,29 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "T1",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
+            "3",
+            "다",
             "3"
           ],
           [
+            "4",
+            "라",
             "4"
           ]
         ]
@@ -1740,20 +1782,30 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "T2",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "1",
+            "가",
             "1"
           ],
           [
+            "2",
+            "나",
             "2"
           ],
           [
-            "2"
+            "2",
+            "다",
+            "3"
           ],
           [
-            "5"
+            "5",
+            "라",
+            "4"
           ]
         ]
       },
@@ -1761,20 +1813,30 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "T3",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "QTY"
         ],
         "rows": [
           [
+            "2",
+            "가",
+            "1"
+          ],
+          [
+            "3",
+            "나",
             "2"
           ],
           [
+            "3",
+            "다",
             "3"
           ],
           [
-            "3"
-          ],
-          [
-            "5"
+            "5",
+            "라",
+            "4"
           ]
         ]
       },
@@ -2184,14 +2246,20 @@ export const ROUND_52: QuizQuestion[] = [
         "type": "table",
         "caption": "부서",
         "headers": [
-          "부서번호"
+          "부서번호",
+          "부서명",
+          "위치"
         ],
         "rows": [
           [
-            "D1"
+            "D1",
+            "영업",
+            "서울"
           ],
           [
-            "D2"
+            "D2",
+            "인사",
+            "부산"
           ]
         ]
       },
