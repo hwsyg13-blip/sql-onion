@@ -1198,12 +1198,12 @@ export const ROUND_45: QuizQuestion[] = [
     "round": 45,
     "subject": "2과목",
     "number": 27,
-    "title": "아래 고객/주문 테이블에서 특정 기간 고객의 주문금액을 구하되, 현재 고객 테이블에 존재하는 고객 데이터(주문 없는 고객 포함) 만으로 집계하려 한다. 동일 기간의 주문 금액 합계를 구하는 SQL 로 가장 적절한 것은?",
+    "title": "아래 고객·주문 테이블에서 주문이 없는 고객까지 모든 고객에 대해 :시작 ~ :종료 기간의 주문 금액 합계를 구하는 SQL 로 가장 적절한 것은?",
     "options": [
-      "SELECT C.고객ID, SUM(O.금액) FROM 고객 C, 주문 O WHERE O.주문일 BETWEEN :시작 AND :종료 GROUP BY C.고객ID;",
-      "SELECT C.고객ID, SUM(O.금액) FROM 주문 O, 고객 C WHERE C.고객ID = O.고객ID(+) GROUP BY C.고객ID;",
-      "SELECT C.고객ID, (SELECT SUM(금액) FROM 주문 WHERE 고객ID = C.고객ID) FROM 고객 C;",
-      "SELECT C.고객ID, SUM(O.금액) FROM 고객 C LEFT OUTER JOIN 주문 O ON C.고객ID = O.고객ID AND O.주문일 BETWEEN :시작 AND :종료 GROUP BY C.고객ID;"
+      "SELECT C.고객ID, SUM(O.금액)\nFROM   고객 C, 주문 O\nWHERE  O.주문일 BETWEEN :시작\n                     AND :종료\nGROUP  BY C.고객ID;",
+      "SELECT C.고객ID, SUM(O.금액)\nFROM   주문 O, 고객 C\nWHERE  C.고객ID = O.고객ID(+)\nGROUP  BY C.고객ID;",
+      "SELECT C.고객ID,\n       (SELECT SUM(금액) FROM 주문\n        WHERE  고객ID = C.고객ID)\nFROM   고객 C;",
+      "SELECT C.고객ID, SUM(O.금액)\nFROM   고객 C LEFT OUTER JOIN 주문 O\n       ON C.고객ID = O.고객ID\n      AND O.주문일 BETWEEN :시작\n                       AND :종료\nGROUP  BY C.고객ID;"
     ],
     "correctIndex": 3,
     "explanation": "고객 전체를 남기려면 고객을 기준으로 LEFT OUTER JOIN 하고, 기간 조건은 ON 절에 함께 둬야 한다(④). 그래야 기간 안에 주문이 없는 고객도 금액이 NULL 인 행으로 남는다. ① 은 고객-주문 조인 조건이 없어 카티션 곱이 되고, 기간 조건이 WHERE 에 있어 주문 없는 고객도 남지 않는다. ② 는 (+) 외부조인으로 고객은 모두 남지만 기간 조건이 없고, ③ 스칼라 서브쿼리도 기간 조건이 없어 전체 기간을 합산한다. 참고로 ④ 의 기간 조건을 WHERE 로 옮기면 조인 뒤에 필터가 적용되어 주문 없는 고객 행(주문일 NULL)이 걸러진다.",

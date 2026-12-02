@@ -1911,10 +1911,10 @@ export const ROUND_50: QuizQuestion[] = [
     "number": 42,
     "title": "아래 네 개의 SQL 중 결과 행 수가 나머지와 다른 것은?",
     "options": [
-      "SELECT * FROM T1 NATURAL JOIN T2;",
-      "SELECT * FROM T1 JOIN T2 USING(COL);",
-      "SELECT * FROM T2 WHERE T2.COL IN (SELECT COL FROM T1);",
-      "SELECT * FROM T1 LEFT OUTER JOIN T2 ON T1.COL = T2.COL;"
+      "SELECT *\nFROM   T1 NATURAL JOIN T2;",
+      "SELECT *\nFROM   T1 JOIN T2 USING (COL);",
+      "SELECT *\nFROM   T2\nWHERE  T2.COL IN (SELECT COL\n                  FROM   T1);",
+      "SELECT *\nFROM   T1 LEFT OUTER JOIN T2\n       ON T1.COL = T2.COL;"
     ],
     "correctIndex": 3,
     "explanation": "T1·T2 에 공통으로 있는 COL 값은 A, B 두 개다. ① NATURAL JOIN 과 ② USING 은 공통 값 A, B 로 이너 조인해 2행, ③ IN 서브쿼리도 T2 의 A, B 를 걸러 2행이다. ④ LEFT OUTER JOIN 은 T2 에 짝이 없는 T1 의 C 까지 남겨(VAL2 는 NULL) 3행이 되므로 나머지와 다르다. ※ 복원 자료에서 이 번호가 2과목 45번과 똑같은 문제로 겹쳐 있어, 같은 범위(조인 결과 비교)에서 행 수를 묻는 형태로 바꿨다.",
@@ -1925,20 +1925,24 @@ export const ROUND_50: QuizQuestion[] = [
         "caption": "T1",
         "headers": [
           "COL",
-          "VAL1"
+          "VAL1",
+          "NOTE1"
         ],
         "rows": [
           [
             "A",
-            "10"
+            "10",
+            "가"
           ],
           [
             "B",
-            "20"
+            "20",
+            "나"
           ],
           [
             "C",
-            "30"
+            "30",
+            "다"
           ]
         ]
       },
@@ -1947,16 +1951,19 @@ export const ROUND_50: QuizQuestion[] = [
         "caption": "T2",
         "headers": [
           "COL",
-          "VAL2"
+          "VAL2",
+          "NOTE2"
         ],
         "rows": [
           [
             "A",
-            "100"
+            "100",
+            "갑"
           ],
           [
             "B",
-            "200"
+            "200",
+            "을"
           ]
         ]
       }
