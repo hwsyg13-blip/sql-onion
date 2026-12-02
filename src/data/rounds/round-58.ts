@@ -1876,7 +1876,7 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 39,
-    "title": "아래 연락처 테이블에 대해 '이름이 나 인 행의 ㉠ 과 ㉡, 전체 행에 대한 ㉢ 과 ㉣' 을 차례대로 나열한 것은?",
+    "title": "아래 연락처 테이블에 SQL 을 실행했을 때 ㉠, ㉡, ㉢, ㉣ 의 값을 차례로 나열한 것은?",
     "options": [
       "031-2, 031-2, 3, 1",
       "031-2, NULL, 3, 1",
@@ -1925,11 +1925,11 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "㉠ COALESCE(휴대폰, 집, 회사)\n㉡ COALESCE(휴대폰, 집)"
+        "code": "-- ㉠\nSELECT COALESCE(휴대폰, 집, 회사)\nFROM   연락처\nWHERE  이름 = '나';\n-- ㉡\nSELECT COALESCE(휴대폰, 집)\nFROM   연락처\nWHERE  이름 = '나';"
       },
       {
         "type": "sql",
-        "code": "SELECT\n  COUNT(COALESCE(휴대폰, 집, 회사))\n    AS ㉢,\n  COUNT(NVL2(휴대폰, 1, NULL))\n    AS ㉣\nFROM 연락처;"
+        "code": "-- ㉢, ㉣\nSELECT\n  COUNT(COALESCE(휴대폰, 집, 회사))\n    AS ㉢,\n  COUNT(NVL2(휴대폰, 1, NULL))\n    AS ㉣\nFROM 연락처;"
       }
     ]
   },

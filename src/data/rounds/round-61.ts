@@ -980,7 +980,7 @@ export const ROUND_61: QuizQuestion[] = [
     "round": 61,
     "subject": "2과목",
     "number": 20,
-    "title": "주문 테이블에 (주문일자, 상품코드) 조합이 (D1, P1), (D1, P2), (D2, P1) 세 가지 있다. 아래 ㉠, ㉡, ㉢ 의 결과 행 수로 옳은 것은?",
+    "title": "아래 주문 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
       "6, 6, 8",
       "4, 6, 8",
@@ -992,8 +992,34 @@ export const ROUND_61: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "주문",
+        "headers": [
+          "주문일자",
+          "상품코드",
+          "수량"
+        ],
+        "rows": [
+          [
+            "D1",
+            "P1",
+            "10"
+          ],
+          [
+            "D1",
+            "P2",
+            "20"
+          ],
+          [
+            "D2",
+            "P1",
+            "30"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\nGROUP BY ROLLUP((주문일자, 상품코드))\n-- ㉡\nGROUP BY ROLLUP(주문일자, 상품코드)\n-- ㉢\nGROUP BY CUBE((주문일자, 상품코드))"
+        "code": "-- ㉠\nSELECT 주문일자, 상품코드, SUM(수량)\nFROM   주문\nGROUP  BY ROLLUP((주문일자,\n                   상품코드));\n-- ㉡\nSELECT 주문일자, 상품코드, SUM(수량)\nFROM   주문\nGROUP  BY ROLLUP(주문일자,\n                  상품코드);\n-- ㉢\nSELECT 주문일자, 상품코드, SUM(수량)\nFROM   주문\nGROUP  BY CUBE((주문일자,\n                 상품코드));"
       }
     ]
   },
@@ -2074,7 +2100,7 @@ export const ROUND_61: QuizQuestion[] = [
     "round": 61,
     "subject": "2과목",
     "number": 39,
-    "title": "SAL 값이 NULL, 0, 200 인 세 행이 있는 EMP 테이블에서, 아래 [기준] 식과 모든 행의 결과가 같은 식만 모두 고른 것은? (Oracle 기준)",
+    "title": "아래 EMP 테이블에서 [기준] SQL 과 모든 행의 결과가 같은 SQL 만 모두 고른 것은? (Oracle 기준)",
     "options": [
       "㉠, ㉣",
       "㉠, ㉡, ㉢",
@@ -2086,12 +2112,38 @@ export const ROUND_61: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
-        "type": "sql",
-        "code": "-- [기준]\nCASE WHEN SAL IS NULL THEN 100\n     ELSE SAL END"
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "ENAME",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "1",
+            "김",
+            "NULL"
+          ],
+          [
+            "2",
+            "이",
+            "0"
+          ],
+          [
+            "3",
+            "박",
+            "200"
+          ]
+        ]
       },
       {
         "type": "sql",
-        "code": "㉠ NVL(SAL, 100)\n㉡ NVL2(SAL, SAL, 100)\n㉢ NVL2(SAL, 100, SAL)\n㉣ DECODE(SAL, NULL, 100, SAL)\n㉤ COALESCE(NULLIF(SAL, 0), 100)"
+        "code": "-- [기준]\nSELECT CASE WHEN SAL IS NULL THEN 100\n            ELSE SAL END\nFROM   EMP;"
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT NVL(SAL, 100) FROM EMP;\n-- ㉡\nSELECT NVL2(SAL, SAL, 100)\nFROM   EMP;\n-- ㉢\nSELECT NVL2(SAL, 100, SAL)\nFROM   EMP;\n-- ㉣\nSELECT DECODE(SAL, NULL, 100, SAL)\nFROM   EMP;\n-- ㉤\nSELECT COALESCE(NULLIF(SAL, 0), 100)\nFROM   EMP;"
       }
     ]
   },

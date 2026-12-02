@@ -425,7 +425,7 @@
     {
       "subject": "2과목",
       "number": 14,
-      "title": "'COMM 이 NULL 이면 0, 아니면 COMM 의 2배' 를 돌려주려 한다. 아래 식 ㉠~㉤ 중 항상 원하는 결과를 내는 것만 모두 고른 것은? (Oracle 기준)",
+      "title": "아래 EMP 테이블에서 'COMM 이 NULL 이면 0, 아니면 COMM 의 2배' 를 돌려주려 한다. SQL ㉠~㉤ 중 항상 원하는 결과를 내는 것만 모두 고른 것은? (Oracle 기준)",
       "options": [
         "㉠, ㉣",
         "㉠, ㉡, ㉢, ㉣",
@@ -436,8 +436,34 @@
       "explanation": "㉠ NVL2 는 NULL 이 아니면 두 번째, NULL 이면 세 번째 인자를 돌려준다. ㉡ 은 COMM 이 NULL 이면 COMM * 2 도 NULL 이 되어 NVL 이 0 으로 바꾼다. ㉢ 은 NULL 을 먼저 0 으로 바꾼 뒤 2배 해도 0 이다. ㉣ DECODE 는 NULL 과 NULL 을 같은 값으로 보므로 NULL 일 때 0 이다. ㉤ 은 COMM = NULL 이 언제나 UNKNOWN 이라 ELSE 로 가서 NULL * 2 = NULL 이 나온다. 정답은 ②번이다. ① 은 ㉡·㉢ 처럼 계산 순서가 달라도 결과가 같다는 점을 놓친 것, ③ 은 ㉡ 을 놓친 것, ④ 는 = NULL 비교가 NULL 을 잡는다고 본 것이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "EMPNO",
+            "ENAME",
+            "COMM"
+          ],
+          "rows": [
+            [
+              "1",
+              "김",
+              "NULL"
+            ],
+            [
+              "2",
+              "이",
+              "0"
+            ],
+            [
+              "3",
+              "박",
+              "300"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "-- ㉠\nNVL2(COMM, COMM * 2, 0)\n-- ㉡\nNVL(COMM * 2, 0)\n-- ㉢\nCOALESCE(COMM, 0) * 2\n-- ㉣\nDECODE(COMM, NULL, 0, COMM * 2)\n-- ㉤\nCASE WHEN COMM = NULL THEN 0\n     ELSE COMM * 2 END"
+          "code": "-- ㉠\nSELECT NVL2(COMM, COMM * 2, 0)\nFROM   EMP;\n-- ㉡\nSELECT NVL(COMM * 2, 0)\nFROM   EMP;\n-- ㉢\nSELECT COALESCE(COMM, 0) * 2\nFROM   EMP;\n-- ㉣\nSELECT DECODE(COMM, NULL, 0,\n                    COMM * 2)\nFROM   EMP;\n-- ㉤\nSELECT CASE WHEN COMM = NULL THEN 0\n            ELSE COMM * 2 END\nFROM   EMP;"
         }
       ]
     },

@@ -371,7 +371,7 @@ export const ROUND_57: QuizQuestion[] = [
     "round": 57,
     "subject": "2과목",
     "number": 12,
-    "title": "Oracle 에서 아래 ㉠~㉤ 의 결과가 NULL 인 것만 모두 고른 것은?",
+    "title": "Oracle 에서 아래 SQL ㉠~㉤ 의 결과가 NULL 인 것만 모두 고른 것은?",
     "options": [
       "㉡, ㉣",
       "㉠, ㉡, ㉣",
@@ -384,7 +384,7 @@ export const ROUND_57: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "㉠ SUBSTR('abcdefgh', 0, 3)\n㉡ SUBSTR('abcdefgh', 9)\n㉢ SUBSTR('abcdefgh', -3, 2)\n㉣ SUBSTR('abcdefgh', 8, -2)\n㉤ SUBSTR('abcdefgh', 3, 0)"
+        "code": "-- ㉠\nSELECT SUBSTR('abcdefgh', 0, 3)\nFROM   DUAL;\n-- ㉡\nSELECT SUBSTR('abcdefgh', 9) FROM DUAL;\n-- ㉢\nSELECT SUBSTR('abcdefgh', -3, 2)\nFROM   DUAL;\n-- ㉣\nSELECT SUBSTR('abcdefgh', 8, -2)\nFROM   DUAL;\n-- ㉤\nSELECT SUBSTR('abcdefgh', 3, 0)\nFROM   DUAL;"
       }
     ]
   },

@@ -435,7 +435,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 15,
-    "title": "Oracle 에서 다음 식 ㉠~㉤ 중 결과가 NULL 이 아닌 것만 모두 고른 것은?",
+    "title": "Oracle 에서 다음 SQL ㉠~㉤ 중 결과가 NULL 이 아닌 것만 모두 고른 것은?",
     "options": [
       "㉠, ㉣",
       "㉠, ㉢, ㉣",
@@ -448,7 +448,7 @@ export const ROUND_62: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "㉠ NVL2(NULL, 'A', 'B')\n㉡ NULLIF('A', 'A')\n㉢ LENGTH('')\n㉣ DECODE(NULL, NULL, 'Y')\n㉤ 'A' || NULL"
+        "code": "-- ㉠\nSELECT NVL2(NULL, 'A', 'B') FROM DUAL;\n-- ㉡\nSELECT NULLIF('A', 'A') FROM DUAL;\n-- ㉢\nSELECT LENGTH('') FROM DUAL;\n-- ㉣\nSELECT DECODE(NULL, NULL, 'Y')\nFROM   DUAL;\n-- ㉤\nSELECT 'A' || NULL FROM DUAL;"
       }
     ]
   },

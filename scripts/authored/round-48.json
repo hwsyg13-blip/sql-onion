@@ -1472,7 +1472,7 @@
     {
       "subject": "2과목",
       "number": 34,
-      "title": "점수가 95, 85, 72, 55 인 4행에 아래 CASE 식을 적용한 결과(점수 순서대로)로 옳은 것은?",
+      "title": "아래 성적 테이블에 SQL 을 실행했을 때 등급의 결과(점수 높은 순)로 옳은 것은?",
       "options": [
         "A, B, C, F",
         "A, B, C, NULL",
@@ -1483,8 +1483,39 @@
       "explanation": "검색 CASE 는 WHEN 을 위에서부터 차례로 검사하고, 처음 참이 된 WHEN 의 값을 돌려준 뒤 나머지는 보지 않는다. 95·85·72 는 모두 첫 조건 '>= 60' 에서 이미 참이라 C 가 되고, 아래의 B·A 조건까지 가지 못한다. 55 는 어느 WHEN 에도 맞지 않아 ELSE 의 F 다. 정답은 ④번이다. 그래서 범위 조건은 큰 값(>= 90)부터 적어야 한다. ① 은 가장 잘 맞는 조건을 골라 준다고 본 것, ②·③ 은 ELSE 가 있는데도 NULL 이 나온다고 본 것이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "성적",
+          "headers": [
+            "학번",
+            "이름",
+            "점수"
+          ],
+          "rows": [
+            [
+              "2101",
+              "김",
+              "95"
+            ],
+            [
+              "2102",
+              "이",
+              "85"
+            ],
+            [
+              "2103",
+              "박",
+              "72"
+            ],
+            [
+              "2104",
+              "최",
+              "55"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "CASE WHEN 점수 >= 60 THEN 'C'\n     WHEN 점수 >= 80 THEN 'B'\n     WHEN 점수 >= 90 THEN 'A'\n     ELSE 'F'\nEND"
+          "code": "SELECT 이름,\n       CASE WHEN 점수 >= 60 THEN 'C'\n            WHEN 점수 >= 80 THEN 'B'\n            WHEN 점수 >= 90 THEN 'A'\n            ELSE 'F'\n       END AS 등급\nFROM   성적\nORDER  BY 점수 DESC;"
         }
       ]
     },

@@ -870,7 +870,7 @@
     {
       "subject": "2과목",
       "number": 22,
-      "title": "칼럼 C 가 NULL 인 행에서 아래 네 식의 값으로 옳은 것은? (순서대로, Oracle 기준)",
+      "title": "아래 T 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과를 차례로 나열한 것은? (Oracle 기준)",
       "options": [
         "0, -1, -1, -1",
         "-1, -1, -1, -1",
@@ -881,8 +881,29 @@
       "explanation": "㉠ 처럼 CASE 뒤에 칼럼을 쓰는 단순 CASE 는 'C = NULL' 로 비교하는데, NULL 과의 = 비교는 UNKNOWN 이라 참이 되지 않아 ELSE 의 0 이 나온다. ㉡ 은 IS NULL 로 확인해 -1 이다. DECODE 는 예외적으로 NULL 과 NULL 을 같은 값으로 보므로 ㉢ 은 -1 이다. NVL2 는 C 가 NULL 이면 세 번째 인자를 돌려줘 ㉣ 도 -1 이다. 정답은 ①번이다. ② 는 단순 CASE 도 NULL 을 잡는다고 본 것, ③ 은 DECODE 도 = 처럼 NULL 을 못 잡는다고 본 것, ④ 는 DECODE 와 NVL2 를 거꾸로 본 것이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "ID",
+            "C",
+            "NAME"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "가"
+            ],
+            [
+              "2",
+              "NULL",
+              "나"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "-- ㉠\nCASE C WHEN NULL THEN -1 ELSE 0 END\n-- ㉡\nCASE WHEN C IS NULL THEN -1\n     ELSE 0 END\n-- ㉢\nDECODE(C, NULL, -1, 0)\n-- ㉣\nNVL2(C, 0, -1)"
+          "code": "-- ㉠\nSELECT CASE C WHEN NULL THEN -1\n              ELSE 0 END\nFROM   T\nWHERE  ID = 2;\n-- ㉡\nSELECT CASE WHEN C IS NULL THEN -1\n            ELSE 0 END\nFROM   T\nWHERE  ID = 2;\n-- ㉢\nSELECT DECODE(C, NULL, -1, 0)\nFROM   T\nWHERE  ID = 2;\n-- ㉣\nSELECT NVL2(C, 0, -1)\nFROM   T\nWHERE  ID = 2;"
         }
       ]
     },

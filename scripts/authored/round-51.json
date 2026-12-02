@@ -1786,7 +1786,7 @@
     {
       "subject": "2과목",
       "number": 41,
-      "title": "SYSDATE 가 2023-05-10 일 때 아래 식 ㉠~㉣ 의 결과로 옳은 것은? (Oracle 기준, 모두 2023년이라 월-일만 표시)",
+      "title": "SYSDATE 가 2023-05-10 일 때 아래 SQL ㉠~㉣ 의 결과로 옳은 것은? (Oracle 기준, 모두 2023년이라 월-일만 표시)",
       "options": [
         "01-01, 07-01, 05-15, 05-01",
         "05-01, 07-01, 05-15, 05-01",
@@ -1798,7 +1798,7 @@
       "references": [
         {
           "type": "sql",
-          "code": "-- ㉠\nTO_DATE('2023', 'YYYY')\n-- ㉡\nTO_DATE('202307', 'YYYYMM')\n-- ㉢\nTO_DATE('15', 'DD')\n-- ㉣\nTRUNC(SYSDATE, 'MM')"
+          "code": "-- ㉠\nSELECT TO_DATE('2023', 'YYYY')\nFROM   DUAL;\n-- ㉡\nSELECT TO_DATE('202307', 'YYYYMM')\nFROM   DUAL;\n-- ㉢\nSELECT TO_DATE('15', 'DD') FROM DUAL;\n-- ㉣\nSELECT TRUNC(SYSDATE, 'MM') FROM DUAL;"
         }
       ]
     },

@@ -980,7 +980,7 @@ export const ROUND_56: QuizQuestion[] = [
     "round": 56,
     "subject": "2과목",
     "number": 22,
-    "title": "칼럼 C 가 NULL 인 행에서 아래 네 식의 값으로 옳은 것은? (순서대로, Oracle 기준)",
+    "title": "아래 T 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과를 차례로 나열한 것은? (Oracle 기준)",
     "options": [
       "0, -1, -1, -1",
       "-1, -1, -1, -1",
@@ -992,8 +992,29 @@ export const ROUND_56: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID",
+          "C",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "가"
+          ],
+          [
+            "2",
+            "NULL",
+            "나"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\nCASE C WHEN NULL THEN -1 ELSE 0 END\n-- ㉡\nCASE WHEN C IS NULL THEN -1\n     ELSE 0 END\n-- ㉢\nDECODE(C, NULL, -1, 0)\n-- ㉣\nNVL2(C, 0, -1)"
+        "code": "-- ㉠\nSELECT CASE C WHEN NULL THEN -1\n              ELSE 0 END\nFROM   T\nWHERE  ID = 2;\n-- ㉡\nSELECT CASE WHEN C IS NULL THEN -1\n            ELSE 0 END\nFROM   T\nWHERE  ID = 2;\n-- ㉢\nSELECT DECODE(C, NULL, -1, 0)\nFROM   T\nWHERE  ID = 2;\n-- ㉣\nSELECT NVL2(C, 0, -1)\nFROM   T\nWHERE  ID = 2;"
       }
     ]
   },

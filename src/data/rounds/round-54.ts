@@ -1301,7 +1301,7 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 28,
-    "title": "COL 값이 A, B, C, NULL 인 TAB 테이블에 대한 조건 ㉠~㉣ 의 결과 행 수로 옳은 것은?",
+    "title": "아래 TAB 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
       "2, 1, 2, 2",
       "2, 0, 1, 2",
@@ -1313,8 +1313,39 @@ export const ROUND_54: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "TAB",
+        "headers": [
+          "ID",
+          "COL",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "A",
+            "가"
+          ],
+          [
+            "2",
+            "B",
+            "나"
+          ],
+          [
+            "3",
+            "C",
+            "다"
+          ],
+          [
+            "4",
+            "NULL",
+            "라"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\nWHERE COL IN ('A', 'B', NULL)\n-- ㉡\nWHERE COL NOT IN ('A', 'B', NULL)\n-- ㉢\nWHERE COL NOT IN ('A', 'B')\n-- ㉣\nWHERE COL = 'A' OR COL IS NULL"
+        "code": "-- ㉠\nSELECT * FROM TAB\nWHERE  COL IN ('A', 'B', NULL);\n-- ㉡\nSELECT * FROM TAB\nWHERE  COL NOT IN ('A', 'B', NULL);\n-- ㉢\nSELECT * FROM TAB\nWHERE  COL NOT IN ('A', 'B');\n-- ㉣\nSELECT * FROM TAB\nWHERE  COL = 'A' OR COL IS NULL;"
       }
     ]
   },
@@ -2162,7 +2193,7 @@ export const ROUND_54: QuizQuestion[] = [
     "round": 54,
     "subject": "2과목",
     "number": 44,
-    "title": "분류 값이 A, B, C, NULL 인 T 테이블에 아래 식 ㉠, ㉡, ㉢ 을 적용했을 때 '취급안함' 이 나오는 행 수로 옳은 것은? (Oracle 기준)",
+    "title": "아래 T 테이블에 SQL ㉠, ㉡, ㉢ 을 실행했을 때 '취급안함' 이 나오는 행 수로 옳은 것은? (Oracle 기준)",
     "options": [
       "1, 1, 1",
       "2, 2, 2",
@@ -2174,8 +2205,39 @@ export const ROUND_54: QuizQuestion[] = [
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID",
+          "분류",
+          "품명"
+        ],
+        "rows": [
+          [
+            "1",
+            "A",
+            "볼펜"
+          ],
+          [
+            "2",
+            "B",
+            "노트"
+          ],
+          [
+            "3",
+            "C",
+            "가위"
+          ],
+          [
+            "4",
+            "NULL",
+            "풀"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "-- ㉠\nCASE WHEN 분류 IN ('A', 'B')\n     THEN '취급' ELSE '취급안함' END\n-- ㉡\nCASE WHEN 분류 NOT IN ('A', 'B')\n     THEN '취급안함' ELSE '취급' END\n-- ㉢\nDECODE(분류, 'A', '취급',\n             'B', '취급', '취급안함')"
+        "code": "-- ㉠\nSELECT CASE WHEN 분류 IN ('A', 'B')\n            THEN '취급'\n            ELSE '취급안함' END\nFROM   T;\n-- ㉡\nSELECT CASE WHEN 분류 NOT IN ('A', 'B')\n            THEN '취급안함'\n            ELSE '취급' END\nFROM   T;\n-- ㉢\nSELECT DECODE(분류, 'A', '취급',\n                    'B', '취급',\n                    '취급안함')\nFROM   T;"
       }
     ]
   },
