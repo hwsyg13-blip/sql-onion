@@ -194,7 +194,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "1과목",
     "number": 7,
-    "title": "아래 부서·사원 ERD(점선 = 비식별자 관계)에 대한 설명으로 옳지 않은 것은?",
+    "title": "아래 부서·사원 ERD 에 대한 설명으로 옳지 않은 것은?",
     "options": [
       "주민등록번호도 사원마다 달라 주식별자 후보가 되지만, 민감한 개인정보라 사원번호를 주식별자로 쓰는 편이 낫다.",
       "사원.부서번호 에는 부서 테이블에 없는 부서번호를 넣을 수 없다.",
@@ -287,7 +287,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "1과목",
     "number": 10,
-    "title": "주문 등록 업무는 ① 주문 저장 ② 주문상세 저장 ③ 상품 재고 차감 의 세 작업으로 이루어진다. 데이터 모델링 관점에서 트랜잭션에 대한 설명으로 가장 적절한 것은?",
+    "title": "주문 등록 업무는 주문 저장, 주문상세 저장, 상품 재고 차감의 세 작업으로 이루어진다. 데이터 모델링 관점에서 트랜잭션에 대한 설명으로 가장 적절한 것은?",
     "options": [
       "주문상세를 저장하기 전에 장애가 나도 주문은 남겨 두는 것이 무결성에 맞다.",
       "재고 차감은 여러 사용자가 겹치지 않게 하는 일이므로 트랜잭션 범위와는 관계없다.",
@@ -296,13 +296,7 @@ export const ROUND_62: QuizQuestion[] = [
     ],
     "correctIndex": 2,
     "explanation": "모델링에서 트랜잭션은 함께 처리되어야 하는 데이터의 범위를 하나의 업무 단위로 정해 무결성을 지키는 역할을 한다. 주문만 있고 주문상세가 없거나, 주문은 됐는데 재고가 줄지 않으면 데이터가 서로 맞지 않는다. 세 작업을 한 트랜잭션으로 묶어 모두 성공하면 반영하고 하나라도 실패하면 모두 취소해야 한다. 정답은 ③번이다. ① 주문만 남으면 주문상세 없는 주문이 생겨 무결성이 깨진다. ② 재고 차감도 주문과 함께 맞아야 하는 데이터라 같은 범위에 넣어야 한다. ④ 따로 커밋하면 중간에 실패했을 때 앞의 작업만 반영되어 데이터가 어긋난다.",
-    "_source": "authored",
-    "references": [
-      {
-        "type": "text",
-        "content": "주문 등록 = 주문 저장 + 주문상세 저장 + 재고 차감"
-      }
-    ]
+    "_source": "authored"
   },
   {
     "id": 9910,
@@ -359,15 +353,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 13,
-    "title": "아래 T 테이블에 대한 SQL 의 결과(P, Q, R, S)로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 결과(P, Q, R, S)로 옳은 것은?",
     "options": [
-      "42, 42, 3, 10",
-      "25, 42, 3, 15",
-      "25, 25, 1, 15",
-      "25, 42, 1, 15"
+      "122, 122, 3, 25",
+      "105, 122, 6, 25",
+      "105, 122, 3, 16.7",
+      "105, 122, 3, 25"
     ],
     "correctIndex": 3,
-    "explanation": "NULL 이 섞인 덧셈은 결과가 NULL 이다. 행마다 A + B 는 NULL, 25, NULL 이라 P 는 NULL 을 뺀 합 25, R 은 NULL 이 아닌 값의 개수 1 이다. Q 는 칼럼별로 먼저 합해서 SUM(A) 30 + SUM(B) 12 = 42 다. 같은 데이터라도 더하는 순서에 따라 P 와 Q 가 달라진다. S 의 AVG(A) 는 NULL 을 빼고 (10 + 20) / 2 = 15 다. 정답은 ④번이다. ① 은 NULL 을 0 으로 보고 계산한 것, ② 는 COUNT 가 NULL 결과도 센다고 본 것, ③ 은 SUM(A) + SUM(B) 도 행별 덧셈과 같다고 본 것이다.",
+    "explanation": "NULL 이 섞인 덧셈은 결과가 NULL 이다. 행마다 A + B 는 NULL, 25, NULL, 40, NULL, 40 이라 P 는 NULL 을 뺀 합 105, R 은 NULL 이 아닌 값의 개수 3 이다. Q 는 칼럼별로 먼저 합한다. SUM(A) = 10 + 20 + 30 + 40 = 100, SUM(B) = 5 + 7 + 10 + 0 = 22 라 122 다. 같은 데이터라도 더하는 순서에 따라 P 와 Q 가 달라진다. S 의 AVG(A) 는 NULL 을 빼고 100 / 4 = 25 다. B 의 0 은 NULL 이 아니라 값이라는 점도 주의한다. 정답은 ④번이다. ① 은 P 에서 NULL 을 0 으로 보고 더했다. ② 는 COUNT 가 NULL 결과도 센다고 보았다. ③ 은 AVG 를 전체 6 행으로 나눴다. PostgreSQL 16 에서 실행한 결과도 105, 122, 3, 25 다.",
     "_source": "authored",
     "references": [
       {
@@ -389,6 +383,18 @@ export const ROUND_62: QuizQuestion[] = [
           [
             "NULL",
             "7"
+          ],
+          [
+            "30",
+            "10"
+          ],
+          [
+            "NULL",
+            "NULL"
+          ],
+          [
+            "40",
+            "0"
           ]
         ]
       },
@@ -511,15 +517,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 17,
-    "title": "다음 UPDATE 문으로 급여가 갱신되는 행의 범위는?",
+    "title": "아래 두 테이블에 UPDATE 문을 실행했다. 갱신되는 행 수와 갱신 후 직원 테이블의 급여 합계로 옳은 것은?",
     "options": [
-      "서울 부서 소속(홍길동, 이몽룡)만 급여 * 1.1",
-      "전체(3명) 급여 * 1.1",
-      "갱신되는 행이 없다.",
-      "단일 행이 반환되지 않아 오류가 발생한다."
+      "2행, 16650",
+      "6행, 17600",
+      "5행, 17500",
+      "0행, 16000"
     ],
     "correctIndex": 1,
-    "explanation": "EXISTS 서브쿼리가 메인 쿼리와 연결(상관)되어 있지 않아 부서 테이블에 지역이 '서울'인 행이 존재하기만 하면 모든 직원 행에 대해 항상 참이 된다. 따라서 3명 모두 갱신된다. ① 은 서브쿼리가 직원 A 와 연결된(WHERE B.부서번호 = A.부서번호 를 넣은) 경우의 결과이고, ③ 은 서울 부서가 하나도 없을 때의 결과다. ④ 단일 행 오류는 = 로 여러 행을 비교할 때 나는 것이라 EXISTS 와 관계없다.",
+    "explanation": "서브쿼리에 직원 A 와 잇는 조건(B.부서번호 = A.부서번호)이 없다. 그래서 '부서 테이블에 서울인 행이 하나라도 있는가' 만 보게 되고, 서울 부서가 있으니 직원 행마다 늘 참이다. 부서번호가 NULL 인 임꺽정까지 6 행이 모두 갱신되고, 급여 합계는 16000 × 1.1 = 17600 이다. 정답은 ②번이다. ① 은 서브쿼리가 직원과 연결된 경우(서울 부서인 홍길동·이몽룡만 갱신, 6500 × 1.1 + 9500 = 16650)다. ③ 은 부서번호가 NULL 인 임꺽정은 빠진다고 보았다. 이 서브쿼리는 직원의 부서번호를 보지 않는다. ④ 는 아무 행도 갱신되지 않는다고 보았다. PostgreSQL 16 에서 실행하면 6 행이 갱신되고 합계 17600, 연결 조건을 넣으면 16650 이다.",
     "_source": "authored",
     "references": [
       {
@@ -545,6 +551,21 @@ export const ROUND_62: QuizQuestion[] = [
             "이영희",
             "20",
             "4000"
+          ],
+          [
+            "성춘향",
+            "20",
+            "2500"
+          ],
+          [
+            "변학도",
+            "30",
+            "2000"
+          ],
+          [
+            "임꺽정",
+            "NULL",
+            "1000"
           ]
         ]
       },
@@ -567,6 +588,14 @@ export const ROUND_62: QuizQuestion[] = [
           [
             "20",
             "부산"
+          ],
+          [
+            "30",
+            "대구"
+          ],
+          [
+            "40",
+            "서울"
           ]
         ]
       },
@@ -583,15 +612,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 18,
-    "title": "다음 SQL의 수행 결과는?",
+    "title": "아래 TBL 테이블에 SQL 을 실행했을 때 결과(A, B)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "10",
-      "100",
-      "120",
+      "1005, 1000",
+      "100, 1000",
+      "100, 95",
       "오류가 발생한다."
     ],
     "correctIndex": 1,
-    "explanation": "TO_CHAR로 값이 문자열('100', '90', '80')이 되므로 MAX는 문자열 비교로 '90'을 반환한다(첫 글자 9 > 1). 이후 MIN(COL_A)=10과 더할 때 문자 '90'이 숫자 90으로 묵시적 형변환되어 10 + 90 = 100이 된다. ① 10 은 MAX 결과를 더하지 않은 값이고, ④ 문자 '90' 은 숫자로 자동 변환되어 더해지므로 오류가 나지 않는다.",
+    "explanation": "TO_CHAR 로 바꾼 COL_B 는 문자열 '100', '90', '80', '1000', '95' 이고, 문자열의 MAX 는 앞 글자부터 비교한다. 첫 글자 9 가 가장 크고 그중 '95' 가 '90' 보다 커 '95' 다. MIN(COL_A) 는 NULL 을 빼고 5 다. 숫자와 문자 '95' 를 더하면 문자가 숫자로 바뀌어 5 + 95 = 100 이다. B 의 MAX(COL_B) 는 숫자 비교라 1000 이다. 정답은 ②번이다. ① 은 A 에서도 숫자 비교로 1000 을 골랐다. ③ 은 B 까지 문자 비교로 보았다. ④ 는 문자와 숫자를 더하면 오류가 난다고 보았지만, '95' 처럼 숫자로 바꿀 수 있는 문자는 자동 변환된다. PostgreSQL 16 에서 문자로 바꾼 최댓값을 다시 숫자로 변환해 계산하면 100, 1000 이다.",
     "_source": "authored",
     "references": [
       {
@@ -611,14 +640,22 @@ export const ROUND_62: QuizQuestion[] = [
             "90"
           ],
           [
-            "30",
+            "NULL",
             "80"
+          ],
+          [
+            "30",
+            "1000"
+          ],
+          [
+            "5",
+            "95"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT MIN(COL_A) + MAX(TO_CHAR(COL_B))\nFROM   TBL;"
+        "code": "SELECT MIN(COL_A)\n       + MAX(TO_CHAR(COL_B)) AS A,\n       MAX(COL_B)            AS B\nFROM   TBL;"
       }
     ]
   },
@@ -629,15 +666,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 19,
-    "title": "다음 중 결과 행 수가 가장 많은 쿼리는?",
+    "title": "아래 두 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과 행 수를 차례대로 나열한 것은?",
     "options": [
-      "SELECT * FROM 테이블1 A LEFT JOIN 테이블2 B\nON A.ID = B.ID AND B.COUNTRY = 'UK';",
-      "SELECT * FROM 테이블1 A LEFT JOIN 테이블2 B\nON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';",
-      "SELECT * FROM 테이블1 A INNER JOIN 테이블2 B\nON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';",
-      "SELECT * FROM 테이블1 A RIGHT OUTER JOIN 테이블2 B\nON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';"
+      "7, 2, 2, 3",
+      "6, 2, 2, 3",
+      "7, 7, 2, 3",
+      "7, 2, 2, 2"
     ],
     "correctIndex": 0,
-    "explanation": "아우터 조인에서 ON 절의 조건은 조인 과정에서 적용되므로 기준 테이블(왼쪽)의 4행이 모두 보존된다(①은 4행). 반면 WHERE 절의 B.COUNTRY = 'UK' 조건은 조인 이후에 적용되어 ②③④는 모두 Shakespeare(200) 1행만 남는다.",
+    "explanation": "아우터 조인에서 ON 의 조건은 짝을 고를 때 쓰이고, WHERE 의 조건은 조인이 끝난 뒤 행을 거른다. ㉠ 은 테이블1 의 6 행이 모두 남는다. 그중 ID 200 은 UK 인 짝이 Shakespeare·Orwell 둘이라 2 행으로 늘고, 나머지 100·100·300·NULL·400 은 짝 없이 한 행씩이라 7 행이다. ㉡ 은 조인 뒤 COUNTRY 가 UK 인 행만 남기므로 ID 200 의 2 행이다. ㉢ 도 같은 2 행이다. ㉣ 은 테이블2 쪽을 남긴 뒤 UK 만 거른다. 200 의 두 행에 짝 없는 500(Austen) 이 더해져 3 행이다. 정답은 ①번이다. ② 는 ㉠ 에서 짝이 둘인 200 을 한 행으로 셌다. ③ 은 WHERE 조건도 ON 처럼 왼쪽 행을 남긴다고 보았다. ④ 는 RIGHT JOIN 에서 짝 없는 500 이 빠진다고 보았다. PostgreSQL 16 에서 실행한 행 수도 7, 2, 2, 3 이다.",
     "_source": "authored",
     "references": [
       {
@@ -658,6 +695,12 @@ export const ROUND_62: QuizQuestion[] = [
           ],
           [
             "300"
+          ],
+          [
+            "NULL"
+          ],
+          [
+            "400"
           ]
         ]
       },
@@ -681,11 +724,25 @@ export const ROUND_62: QuizQuestion[] = [
             "UK"
           ],
           [
+            "200",
+            "Orwell",
+            "UK"
+          ],
+          [
             "300",
             "Goethe",
             "DE"
+          ],
+          [
+            "500",
+            "Austen",
+            "UK"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT * FROM 테이블1 A\nLEFT JOIN 테이블2 B\n  ON A.ID = B.ID\n AND B.COUNTRY = 'UK';\n-- ㉡\nSELECT * FROM 테이블1 A\nLEFT JOIN 테이블2 B\n  ON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';\n-- ㉢\nSELECT * FROM 테이블1 A\nINNER JOIN 테이블2 B\n  ON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';\n-- ㉣\nSELECT * FROM 테이블1 A\nRIGHT OUTER JOIN 테이블2 B\n  ON A.ID = B.ID\nWHERE B.COUNTRY = 'UK';"
       }
     ]
   },
@@ -861,15 +918,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 23,
-    "title": "다음 MERGE 수행 후 테이블1의 total_pay 합계는?",
+    "title": "아래 MERGE 를 수행한 뒤 테이블1 의 행 수와 total_pay 합계로 옳은 것은? (Oracle 기준)",
     "options": [
-      "10000",
-      "13000",
-      "16000",
-      "19000"
+      "4행, 14300",
+      "5행, 17300",
+      "4행, 17300",
+      "5행, 19800"
     ],
     "correctIndex": 1,
-    "explanation": "num이 일치하는 1001은 total_pay가 5000+1000=6000, 1002는 3000+0=3000이 되는데 DELETE WHERE total_pay < 4000에 의해 삭제된다. 1003은 테이블2에 없어 4000 그대로이고, 일치하지 않는 1004는 (1004, 3000, 3000)으로 삽입된다. 합계는 6000 + 4000 + 3000 = 13000이다. ① 10000 은 새로 들어간 1004 를 빠뜨린 값이고, ③ 16000 은 DELETE WHERE 를 적용하지 않아 1002(3000)가 남은 값이다.",
+    "explanation": "num 이 맞는 행은 UPDATE 로 total_pay = salary + comm 이 된 뒤, 바뀐 값으로 DELETE WHERE 를 검사한다. 1001 은 5000 + 1000 = 6000, 1006 은 3500 + 800 = 4300 이라 남는다. 1002 는 3000 + 0 = 3000 이라 4000 미만으로 지워진다. 1005 는 comm 이 NULL 이라 2500 + NULL = NULL 이 되고, NULL < 4000 은 UNKNOWN 이라 지워지지 않고 total_pay 가 NULL 인 채 남는다. 1003 은 테이블2 에 없어 그대로 4000 이고, 맞는 짝이 없는 1004 는 (1004, 3000, 3000) 으로 들어간다. 남는 행은 1001, 1003, 1004, 1005, 1006 의 5 행이고, 합계는 NULL 을 빼고 6000 + 4000 + 3000 + 4300 = 17300 이다. 정답은 ②번이다. ① 은 1005 를 지우고 1004 의 INSERT 도 빠뜨렸다. ③ 은 1005 가 2500 이라 지워진다고 보았다. ④ 는 comm 이 NULL 이면 salary 2500 이 그대로 남는다고 보았다. PostgreSQL 16 에서 같은 순서(UPDATE → 바뀐 값으로 DELETE → INSERT)로 실행하면 5 행, 17300 이다.",
     "_source": "authored",
     "references": [
       {
@@ -895,6 +952,16 @@ export const ROUND_62: QuizQuestion[] = [
             "1003",
             "4000",
             "4000"
+          ],
+          [
+            "1005",
+            "2500",
+            "2500"
+          ],
+          [
+            "1006",
+            "3500",
+            "3500"
           ]
         ]
       },
@@ -917,6 +984,14 @@ export const ROUND_62: QuizQuestion[] = [
           [
             "1004",
             "1000"
+          ],
+          [
+            "1005",
+            "NULL"
+          ],
+          [
+            "1006",
+            "800"
           ]
         ]
       },
@@ -1045,7 +1120,7 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 26,
-    "title": "주문을 하지 않은 고객을 찾으려 할 때, 다음 중 결과가 다른 것은? (주문 테이블의 NULL은 비회원 주문이다.)",
+    "title": "주문을 하지 않은 고객을 찾으려 한다. 아래 SQL 중 결과가 나머지 셋과 다른 것은? (주문 테이블의 고객번호 NULL 은 비회원 주문이다)",
     "options": [
       "SELECT * FROM 고객\nWHERE 고객번호 NOT IN (SELECT 고객번호 FROM 주문 WHERE 고객번호 IS NOT NULL);",
       "SELECT * FROM 고객\nWHERE 고객번호 NOT IN (SELECT NVL(고객번호, 9999) FROM 주문);",
@@ -1053,7 +1128,7 @@ export const ROUND_62: QuizQuestion[] = [
       "SELECT * FROM 고객 C\nWHERE NOT EXISTS (SELECT 1 FROM 주문 O WHERE O.고객번호 = C.고객번호);"
     ],
     "correctIndex": 2,
-    "explanation": "①②④는 NULL의 영향을 제거했거나 받지 않아 모두 주문하지 않은 고객(2번)만 조회한다. ③은 '다른 고객번호의 주문이 존재하는' 고객을 찾는 조건이라 모든 고객이 조회되어 결과가 다르다. NOT IN은 서브쿼리에 NULL이 있으면 결과가 나오지 않으므로 반드시 NULL을 걸러야 한다.",
+    "explanation": "주문 테이블에 고객번호가 있는 고객은 1·3·5 이므로, 주문하지 않은 고객은 2 이영희, 4 최지아 다. ① 은 서브쿼리에서 NULL 을 걸러 NOT IN 이 제대로 동작한다. ② 는 NULL 을 9999 로 바꿔 NULL 비교가 없어진다. ④ 의 NOT EXISTS 는 = 비교가 UNKNOWN 이어도 '짝이 없음' 으로 처리돼 NULL 의 영향을 받지 않는다. 셋 다 이영희, 최지아 다. ③ 은 '나와 다른 고객번호의 주문이 하나라도 있는가' 라서 다섯 명 모두 참이 되어 결과가 다르다. 정답은 ③번이다. NULL 을 거르지 않은 NOT IN (SELECT 고객번호 FROM 주문) 이었다면 서브쿼리의 NULL 때문에 한 명도 나오지 않는다. PostgreSQL 16 에서 실행하면 ①②④ 는 이영희·최지아, ③ 은 다섯 명 모두, NULL 을 거르지 않은 NOT IN 은 0 행이다.",
     "_source": "authored",
     "references": [
       {
@@ -1075,6 +1150,14 @@ export const ROUND_62: QuizQuestion[] = [
           [
             "3",
             "박민수"
+          ],
+          [
+            "4",
+            "최지아"
+          ],
+          [
+            "5",
+            "정하늘"
           ]
         ]
       },
@@ -1082,19 +1165,36 @@ export const ROUND_62: QuizQuestion[] = [
         "type": "table",
         "caption": "주문",
         "headers": [
+          "주문번호",
           "고객번호"
         ],
         "rows": [
           [
+            "1",
             "1"
           ],
           [
+            "2",
             "NULL"
           ],
           [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
             "NULL"
           ],
           [
+            "6",
+            "5"
+          ],
+          [
+            "7",
             "3"
           ]
         ]
@@ -1194,50 +1294,66 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 29,
-    "title": "Oracle 에서 아래 TABLE 의 PRICE 를 결과처럼(1000, 2000, 0) 출력하는 식으로 옳은 것은?",
+    "title": "아래 상품 테이블의 PRICE 를 [결과] 처럼 출력하는 SQL 로 옳은 것은? (Oracle 기준)",
     "options": [
-      "COALESCE(PRICE, 0)",
-      "NVL2(PRICE, 0, PRICE)",
-      "IFNULL(PRICE, 0)",
-      "NULLIF(PRICE, 0)"
+      "SELECT 상품ID, COALESCE(PRICE, 0) AS PRICE FROM 상품;",
+      "SELECT 상품ID, NVL2(PRICE, 0, PRICE) AS PRICE FROM 상품;",
+      "SELECT 상품ID, IFNULL(PRICE, 0) AS PRICE FROM 상품;",
+      "SELECT 상품ID, NULLIF(PRICE, 0) AS PRICE FROM 상품;"
     ],
     "correctIndex": 0,
-    "explanation": "COALESCE 는 인수 중 처음으로 NULL 이 아닌 값을 돌려준다. PRICE 가 있으면 그 값, NULL 이면 0 이라 1000, 2000, 0 이다. 정답은 ①번이다(NVL(PRICE, 0) 도 같다). ② NVL2(a, b, c) 는 a 가 NULL 이 아니면 b, NULL 이면 c 라 0, 0, NULL 이 된다. ③ IFNULL 은 MySQL 함수라 Oracle 에서는 오류다. ④ NULLIF(PRICE, 0) 은 PRICE 가 0 일 때 NULL 로 바꾸는 함수라 1000, 2000, NULL 이다.",
+    "explanation": "COALESCE 는 인수 중 처음으로 NULL 이 아닌 값을 돌려준다. PRICE 가 있으면 그 값, NULL 이면 0 이라 1000, 0, 0, 2000 이다. C 의 0 은 NULL 이 아니라 그대로 0 이다. 정답은 ①번이다(NVL(PRICE, 0) 도 같다). ② NVL2(a, b, c) 는 a 가 NULL 이 아니면 b, NULL 이면 c 라 0, NULL, 0, 0 이 된다. ③ IFNULL 은 MySQL 함수라 Oracle 에서는 오류다. ④ NULLIF(PRICE, 0) 은 PRICE 가 0 이면 NULL 을 돌려줘 1000, NULL, NULL, 2000 이 된다. 0 과 NULL 을 거꾸로 바꾼 셈이다. PostgreSQL 16 에서 실행하면 ① 1000·0·0·2000, ② 0·NULL·0·0, ④ 1000·NULL·NULL·2000 이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "TABLE",
+        "caption": "상품",
         "headers": [
+          "상품ID",
           "PRICE"
         ],
         "rows": [
           [
+            "A",
             "1000"
           ],
           [
-            "2000"
+            "B",
+            "NULL"
           ],
           [
-            "NULL"
+            "C",
+            "0"
+          ],
+          [
+            "D",
+            "2000"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "결과",
+        "caption": "[결과]",
         "headers": [
+          "상품ID",
           "PRICE"
         ],
         "rows": [
           [
+            "A",
             "1000"
           ],
           [
-            "2000"
+            "B",
+            "0"
           ],
           [
+            "C",
             "0"
+          ],
+          [
+            "D",
+            "2000"
           ]
         ]
       }
@@ -1325,15 +1441,15 @@ export const ROUND_62: QuizQuestion[] = [
     "round": 62,
     "subject": "2과목",
     "number": 32,
-    "title": "아래 A, B, C 테이블에 대해 ㉠ (A INTERSECT B) UNION ALL C 와 ㉡ (A INTERSECT B) UNION C 의 결과 행 수로 옳은 것은?",
+    "title": "아래 A, B, C 테이블에 ㉠ (A INTERSECT B) UNION ALL C 와 ㉡ (A INTERSECT B) UNION C 를 실행했을 때 결과 행 수로 옳은 것은?",
     "options": [
-      "㉠ 4, ㉡ 3",
-      "㉠ 5, ㉡ 4",
-      "㉠ 5, ㉡ 3",
-      "㉠ 4, ㉡ 2"
+      "㉠ 8, ㉡ 4",
+      "㉠ 6, ㉡ 4",
+      "㉠ 7, ㉡ 4",
+      "㉠ 7, ㉡ 6"
     ],
     "correctIndex": 2,
-    "explanation": "집합 연산자는 NULL 끼리를 같은 값으로 본다. A INTERSECT B 는 양쪽에 다 있는 2 와 NULL 의 2행이다. ㉠ UNION ALL 은 중복을 그대로 두므로 2 + 3 = 5행이다. ㉡ UNION 은 중복을 없애 2, NULL, 4 의 3행이 된다(C 의 NULL 두 개와 교집합의 NULL 이 하나로 합쳐진다). 정답은 ③번이다. ① 은 INTERSECT 에서 NULL 이 빠진다고 본 것, ② 는 UNION 에서 C 의 NULL 을 따로 센 것, ④ 는 둘 다 잘못 센 것이다.",
+    "explanation": "집합 연산자는 NULL 끼리를 같은 값으로 보고, INTERSECT·UNION 은 결과에서 중복을 없앤다. A INTERSECT B 는 양쪽에 다 있는 2, NULL, 5 의 3 행이다. A 에 2 가 두 번 있어도 한 번만 남는다. ㉠ 의 UNION ALL 은 중복을 그대로 두므로 3 + 4 = 7 행이다. ㉡ 의 UNION 은 전체에서 중복을 없애 2, NULL, 5, 4 의 4 행이 된다(교집합의 NULL·5 와 C 의 NULL 두 개·5 가 하나씩으로 합쳐진다). 정답은 ③번이다. ① 은 INTERSECT 가 A 의 중복 2 를 그대로 둔다고 보았다. ② 는 NULL 은 비교할 수 없어 교집합에 들어가지 않는다고 보았다. ④ 는 UNION 에서 NULL 끼리 합쳐지지 않는다고 보았다. PostgreSQL 16 에서 실행한 행 수도 7, 4 다.",
     "_source": "authored",
     "references": [
       {
@@ -1350,7 +1466,13 @@ export const ROUND_62: QuizQuestion[] = [
             "2"
           ],
           [
+            "2"
+          ],
+          [
             "NULL"
+          ],
+          [
+            "5"
           ]
         ]
       },
@@ -1369,6 +1491,12 @@ export const ROUND_62: QuizQuestion[] = [
           ],
           [
             "NULL"
+          ],
+          [
+            "NULL"
+          ],
+          [
+            "5"
           ]
         ]
       },
@@ -1387,6 +1515,9 @@ export const ROUND_62: QuizQuestion[] = [
           ],
           [
             "4"
+          ],
+          [
+            "5"
           ]
         ]
       }
@@ -1947,8 +2078,8 @@ export const ROUND_62: QuizQuestion[] = [
       "4",
       "5"
     ],
-    "correctIndex": 1,
-    "explanation": "START WITH MGR IS NULL로 7782와 7839가 각각 루트가 되고, CONNECT BY MGR = PRIOR EMPNO로 자식 방향으로 전개한다. 7839를 루트로 하는 계층에는 루트인 KING 자신과 직속 자식 7876, 7900이 포함되어 COUNT(*)는 3이다. (7782 계층은 루트 자신과 7844로 2건이라 제시된 결과와 일치한다.) ① 2 는 루트(KING)를 빼고 센 값, ③ 4·④ 5 는 다른 계층의 행까지 센 값이다.",
+    "correctIndex": 2,
+    "explanation": "START WITH MGR IS NULL 로 7782 와 7839 가 각각 루트가 되고, CONNECT BY MGR = PRIOR EMPNO 로 자식 방향으로 전개한다. CONNECT_BY_ROOT EMPNO 는 각 행이 어느 루트에서 펼쳐졌는지를 돌려준다. 7839 계층에는 루트 KING, 직속 7876·7900, 그리고 7900 아래 손자 7934(MILLER) 까지 4 행이 들어가 COUNT(*) 는 4 다. 7782 계층은 루트와 7844 로 2 건이라 제시된 결과와 맞는다. 정답은 ③번이다. ① 은 루트를 빼고 셌다. ② 는 직속 자식까지만 세고 손자 7934 를 빠뜨렸다. ④ 는 상위 사원 9999 가 없는 7950(FORD) 까지 넣었다. 7950 은 MGR 이 NULL 이 아니라 루트가 아니고, 9999 가 없어 어느 계층에도 연결되지 않는다. PostgreSQL 16 에서 재귀 CTE 로 루트별 건수를 세면 7782 는 2, 7839 는 4 다.",
     "_source": "authored",
     "references": [
       {
@@ -1984,6 +2115,16 @@ export const ROUND_62: QuizQuestion[] = [
             "7900",
             "SMITH",
             "7839"
+          ],
+          [
+            "7934",
+            "MILLER",
+            "7900"
+          ],
+          [
+            "7950",
+            "FORD",
+            "9999"
           ]
         ]
       },
@@ -2020,13 +2161,13 @@ export const ROUND_62: QuizQuestion[] = [
     "number": 45,
     "title": "아래 SALES 테이블에 대한 ㉠~㉢ 의 결과를 차례로 나열한 것은? (Oracle 기준)",
     "options": [
-      "6, 6, 110",
-      "4, 6, 110",
-      "4, 4, 110",
-      "2, 6, 110"
+      "12, 12, 150",
+      "7, 12, 150",
+      "7, 7, 150",
+      "7, 12, 280"
     ],
     "correctIndex": 1,
-    "explanation": "UNPIVOT 은 칼럼 Q1·Q2·Q3 을 행으로 바꿔 원래 한 행이 세 행이 된다. 다만 기본값이 EXCLUDE NULLS 라 값이 NULL 인 칸은 행으로 만들지 않는다. ㉠ 은 6칸 중 NULL 두 칸을 뺀 4행이다. ㉡ 은 INCLUDE NULLS 를 붙여 NULL 칸도 행이 되므로 6행이다. ㉢ 은 ㉠ 의 4행(20, 40, 50, 60) 중 50 이하인 20 + 40 + 50 = 110 이다. 정답은 ②번이다. ① 은 기본값이 NULL 도 포함한다고 본 값이다. ③ 은 INCLUDE NULLS 를 붙여도 달라지지 않는다고 생각하면 나오는 값이다. ④ 는 UNPIVOT 뒤에도 원래 행 수가 그대로라고 착각한 결과다.",
+    "explanation": "UNPIVOT 은 칼럼 Q1·Q2·Q3 을 행으로 바꿔 원래 한 행이 세 행이 된다. 다만 기본값이 EXCLUDE NULLS 라 값이 NULL 인 칸은 행으로 만들지 않는다. ㉠ 은 12 칸 중 NULL 다섯 칸(100 의 Q2, 200 의 Q3, 300 의 세 칸)을 뺀 7 행이다. 300 은 세 칸이 모두 NULL 이라 한 행도 남지 않는다. ㉡ 은 INCLUDE NULLS 를 붙여 NULL 칸도 행이 되므로 12 행이다. ㉢ 은 ㉠ 의 7 행(20, 40, 50, 60, 70, 30, 10) 중 50 이하인 20, 40, 50, 30, 10 을 더해 150 이다. 정답은 ②번이다. ① 은 UNPIVOT 이 기본으로 NULL 칸도 행으로 만든다고 보았다. ③ 은 INCLUDE NULLS 를 무시했다. ④ 는 WHERE AMOUNT <= 50 을 적용하지 않은 전체 합이다. PostgreSQL 16 에서 칼럼을 행으로 펼쳐 같은 조건으로 계산한 결과도 7, 12, 150 이다.",
     "_source": "authored",
     "references": [
       {
@@ -2050,6 +2191,18 @@ export const ROUND_62: QuizQuestion[] = [
             "50",
             "60",
             "NULL"
+          ],
+          [
+            "300",
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "400",
+            "70",
+            "30",
+            "10"
           ]
         ]
       },
