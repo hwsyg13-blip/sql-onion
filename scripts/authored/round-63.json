@@ -291,30 +291,35 @@
     {
       "subject": "1과목",
       "number": 10,
-      "title": "인조식별자를 만드는 방법으로 가장 적절하지 않은 것은?",
+      "title": "아래 보기는 주문 테이블의 식별자를 만드는 SQL 이다. 인조식별자를 만드는 방법으로 가장 적절하지 않은 것은? (Oracle 기준)",
       "options": [
-        "IDENTITY 칼럼으로 정의해 행이 들어올 때 DBMS 가 번호를 자동으로 매기게 한다.",
-        "UUID 처럼 어디서 만들어도 겹치지 않는 값을 생성해 식별자로 쓴다.",
-        "테이블의 모든 칼럼 값을 이어 붙여 하나의 식별자로 쓴다.",
-        "시퀀스(SEQUENCE) 객체에서 번호를 받아 식별자로 쓴다."
+        "CREATE TABLE 주문 (\n  주문번호 NUMBER\n    GENERATED ALWAYS AS IDENTITY,\n  고객번호 VARCHAR2(10)\n);",
+        "INSERT INTO 주문 (주문ID, 고객번호)\nVALUES (SYS_GUID(), 'C01');",
+        "UPDATE 주문\nSET    주문ID = 고객번호\n            || 주문일자\n            || 상품번호\n            || 수량;",
+        "INSERT INTO 주문 (주문번호, 고객번호)\nVALUES (주문_SEQ.NEXTVAL, 'C01');"
       ],
       "correctIndex": 2,
-      "explanation": "인조식별자는 업무에 원래 있던 값이 아니라, 구별만을 위해 새로 만든 값이다. IDENTITY, 시퀀스, UUID 처럼 업무와 상관없이 겹치지 않는 값을 만들어 낸다. 모든 칼럼 값을 이어 붙이는 것은 업무 데이터를 조합한 것이라 인조식별자가 아니고, 값이 바뀌면 식별자도 바뀌어 불변성이 깨지며 최소성도 지키지 못한다. 정답은 ③번이다. ①·④ 는 DBMS 가 일련번호를 매겨 주는 대표적인 방법이다. ② UUID 는 여러 서버에서 동시에 만들어도 겹치지 않아 분산 환경에서 쓴다. 인조식별자를 쓰면 본질식별자(업무상 구별 기준)의 중복은 따로 유일 제약으로 막아야 한다.",
+      "explanation": "인조식별자는 업무에 원래 있던 값이 아니라, 구별만을 위해 새로 만든 값이다. ③ 은 고객번호·주문일자·상품번호·수량을 이어 붙여 주문ID 로 쓴다. 업무 데이터를 조합한 것이라 인조식별자가 아니고, 수량이 바뀌면 식별자도 바뀌어 불변성이 깨지며 필요 없는 칼럼까지 들어가 최소성도 지키지 못한다. 정답은 ③번이다. ① GENERATED ALWAYS AS IDENTITY 는 행이 들어올 때 DBMS 가 번호를 자동으로 매긴다. ② SYS_GUID() 는 UUID 같은 전역 고유값을 만들어 여러 서버에서 동시에 만들어도 겹치지 않는다. ④ 시퀀스의 NEXTVAL 로 일련번호를 받는 대표적인 방법이다. 인조식별자를 쓰면 본질식별자(업무상 구별 기준)의 중복은 따로 유일 제약으로 막아야 한다.",
       "references": []
     },
     {
       "subject": "2과목",
       "number": 11,
-      "title": "SQL 명령어와 그 분류를 짝지은 것 중 틀린 것은?",
+      "title": "아래 SQL ㉠~㉣ 과 그 분류를 짝지은 것 중 틀린 것은?",
       "options": [
-        "INSERT — DCL",
-        "UPDATE — DML",
-        "DROP — DDL",
-        "COMMIT — TCL"
+        "㉠ — DCL",
+        "㉡ — DML",
+        "㉢ — DDL",
+        "㉣ — TCL"
       ],
       "correctIndex": 0,
-      "explanation": "INSERT 는 테이블에 행을 넣는 명령이라 UPDATE·DELETE·MERGE 와 함께 DML(데이터 조작어)이다. DCL(데이터 제어어)은 GRANT·REVOKE 처럼 권한을 주고 거두는 명령이다. 정답은 ①번이다. ② UPDATE 는 DML, ③ DROP 은 CREATE·ALTER·TRUNCATE 와 함께 구조를 다루는 DDL, ④ COMMIT 은 ROLLBACK·SAVEPOINT 와 함께 트랜잭션을 다루는 TCL 이다. Oracle 에서 DDL·DCL 은 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다는 점까지 같이 기억해 둔다.",
-      "references": []
+      "explanation": "㉠ INSERT 는 테이블에 행을 넣는 명령이라 UPDATE·DELETE·MERGE 와 함께 DML(데이터 조작어)이다. DCL(데이터 제어어)은 GRANT·REVOKE 처럼 권한을 주고 거두는 명령이다. 정답은 ①번이다. ② ㉡ UPDATE 는 DML, ③ ㉢ DROP 은 CREATE·ALTER·TRUNCATE 와 함께 구조를 다루는 DDL, ④ ㉣ COMMIT 은 ROLLBACK·SAVEPOINT 와 함께 트랜잭션을 다루는 TCL 이다. Oracle 에서 DDL·DCL 은 실행 전후로 자동 COMMIT 되어 되돌릴 수 없다는 점까지 같이 기억해 둔다.",
+      "references": [
+        {
+          "type": "sql",
+          "code": "-- ㉠\nINSERT INTO 고객 (고객번호, 이름)\nVALUES ('C09', '한지민');\n\n-- ㉡\nUPDATE 고객\nSET    등급 = 'VIP'\nWHERE  고객번호 = 'C01';\n\n-- ㉢\nDROP TABLE 임시주문;\n\n-- ㉣\nCOMMIT;"
+        }
+      ]
     },
     {
       "subject": "2과목",
