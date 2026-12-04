@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 116" width="320" height="116" font-family="sans-serif">
+<rect width="320" height="116" fill="#ffffff"/>
+<text x="4" y="34" font-size="12" fill="#555">IE</text>
+<rect x="50" y="14" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="85.0" y="35.0" text-anchor="middle" font-size="14" fill="#222">주문</text>
+<rect x="240" y="14" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="275.0" y="35.0" text-anchor="middle" font-size="14" fill="#222">주문상세</text>
+<line x1="120" y1="30" x2="180" y2="30" stroke="#222" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="180" y1="30" x2="240" y2="30" stroke="#222" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="130" y1="20" x2="130" y2="40" stroke="#222" stroke-width="1.8"/>
+<line x1="136" y1="20" x2="136" y2="40" stroke="#222" stroke-width="1.8"/>
+<line x1="214" y1="20" x2="214" y2="40" stroke="#222" stroke-width="1.8"/>
+<path d="M222,30 L240,21 M222,30 L240,39" stroke="#222" stroke-width="1.6" fill="none"/>
+<text x="4" y="90" font-size="12" fill="#555">Barker</text>
+<rect x="50" y="70" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="85.0" y="91.0" text-anchor="middle" font-size="14" fill="#222">주문</text>
+<rect x="240" y="70" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="275.0" y="91.0" text-anchor="middle" font-size="14" fill="#222">주문상세</text>
+<line x1="120" y1="86" x2="180" y2="86" stroke="#222" stroke-width="1.6"/>
+<line x1="180" y1="86" x2="240" y2="86" stroke="#222" stroke-width="1.6"/>
+<path d="M222,86 L240,77 M222,86 L240,95" stroke="#222" stroke-width="1.6" fill="none"/>
+</svg>

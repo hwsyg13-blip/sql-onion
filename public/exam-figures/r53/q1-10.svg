@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" font-family="sans-serif">
+<rect width="320" height="64" fill="#ffffff"/>
+<rect x="50" y="16" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="85.0" y="37.0" text-anchor="middle" font-size="14" fill="#222">부서</text>
+<rect x="240" y="16" width="70" height="32" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.6"/><text x="275.0" y="37.0" text-anchor="middle" font-size="14" fill="#222">사원</text>
+<line x1="120" y1="32" x2="180" y2="32" stroke="#222" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="180" y1="32" x2="240" y2="32" stroke="#222" stroke-width="1.6"/>
+<path d="M222,32 L240,23 M222,32 L240,41" stroke="#222" stroke-width="1.6" fill="none"/>
+</svg>
