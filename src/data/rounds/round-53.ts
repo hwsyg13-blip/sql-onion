@@ -1453,16 +1453,64 @@ export const ROUND_53: QuizQuestion[] = [
     "round": 53,
     "subject": "2과목",
     "number": 34,
-    "title": "ROLLUP(A, B) 와 같은 결과를 내는 GROUPING SETS 식과, CUBE(A, B) 가 만드는 그룹 묶음의 수로 옳은 것은?",
+    "title": "아래 SQL 의 GROUP BY ROLLUP(지역, 채널) 과 같은 결과를 내는 GROUPING SETS 식과, 이 부분을 CUBE(지역, 채널) 로 바꿨을 때 만들어지는 그룹 묶음의 수로 옳은 것은?",
     "options": [
-      "GROUPING SETS ((A), (B), ()) / 3",
-      "GROUPING SETS ((A, B), (B), ()) / 4",
-      "GROUPING SETS ((A, B), (A), (B), ()) / 3",
-      "GROUPING SETS ((A, B), (A), ()) / 4"
+      "GROUPING SETS ((지역), (채널), ()) / 3",
+      "GROUPING SETS ((지역, 채널), (채널), ()) / 4",
+      "GROUPING SETS ((지역, 채널), (지역), (채널), ()) / 3",
+      "GROUPING SETS ((지역, 채널), (지역), ()) / 4"
     ],
     "correctIndex": 3,
-    "explanation": "ROLLUP 은 나열한 칼럼을 오른쪽부터 하나씩 빼 가며 묶는다. ROLLUP(A, B) 는 (A, B), (A), () 의 세 묶음이라 GROUPING SETS ((A, B), (A), ()) 와 같다. CUBE 는 가능한 모든 조합을 만들어 (A, B), (A), (B), () 의 4가지 묶음이 된다(칼럼이 n 개면 2ⁿ 개). 정답은 ④번이다. ① 은 ROLLUP 에 (A, B) 묶음이 없다고 보고 B 소계를 넣은 것, ② 는 B 쪽 소계를 만든다고 본 것, ③ 은 CUBE 의 묶음을 ROLLUP 으로 보고 묶음 수를 잘못 센 것이다.",
-    "_source": "authored"
+    "explanation": "ROLLUP(지역, 채널) 은 오른쪽 칼럼부터 하나씩 빼며 (지역, 채널), (지역), () 세 묶음을 만든다. 이 SQL 의 결과는 지역·채널별 4행(부산 매장 70, 부산 온라인 80, 서울 매장 200, 서울 온라인 100), 지역별 소계 2행(부산 150, 서울 300), 전체 합계 1행(450) 이다. GROUPING SETS ((지역, 채널), (지역), ()) 가 같은 결과를 낸다. CUBE(지역, 채널) 은 가능한 모든 조합 (지역, 채널), (지역), (채널), () 의 4묶음을 만든다. 정답은 ④번이다. ① 은 (지역, 채널) 묶음이 빠지고 (채널) 이 들어갔다. ② 는 (지역) 대신 (채널) 을 넣었다. ③ 은 CUBE 와 같은 식이고 묶음 수도 4개다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "매출",
+        "headers": [
+          "매출번호",
+          "지역",
+          "채널",
+          "금액"
+        ],
+        "rows": [
+          [
+            "1",
+            "서울",
+            "온라인",
+            "100"
+          ],
+          [
+            "2",
+            "서울",
+            "매장",
+            "200"
+          ],
+          [
+            "3",
+            "부산",
+            "온라인",
+            "50"
+          ],
+          [
+            "4",
+            "부산",
+            "매장",
+            "70"
+          ],
+          [
+            "5",
+            "부산",
+            "온라인",
+            "30"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 지역, 채널,\n       SUM(금액) AS 합계\nFROM   매출\nGROUP  BY ROLLUP(지역, 채널)\nORDER  BY 지역, 채널;"
+      }
+    ]
   },
   {
     "id": 10384,
