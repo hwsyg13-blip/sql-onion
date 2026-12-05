@@ -513,3 +513,7 @@
 ## 12-05 22시 정기 실행
 - 문의 시트 변화 없음. 4차 패스(모의고사 풀) 시작: #400(ai-mock-002·011·043), #401(ai-mock-024·035) 머지·배포 success.
 - 모의고사 문항은 ?cbt=round-NN 경로가 없어 scan390 불가 → SQL 줄 폭(39칸)·3칸 표로 대신 확인, shipx.sh 사용.
+
+## 12-06 06시 정기 실행
+- 문의 시트 변화 없음. #402(cbt-044 역방향 전개, cbt-153 접속로그 날짜 조건, ai-mock-009 UNION) 머지·배포 success. 모의고사 풀 누적 8문항.
+- cbt-mock 도 ai-mock.ts 하나로 합쳐 생성됨 → shipx 때 src/data/rounds/ai-mock.ts 만 add.
