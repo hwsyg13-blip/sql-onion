@@ -224,15 +224,59 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "A(이름 VARCHAR2, 급여 NUMBER), B(성명 VARCHAR2, 입사일 DATE) 테이블에 대해 오류 없이 실행되는 SQL 은?",
+      "title": "아래 재직자(이름 VARCHAR2, 급여 NUMBER), 퇴직자(성명 VARCHAR2, 입사일 DATE) 테이블에 대해 오류 없이 실행되는 SQL 은?",
       "options": [
-        "SELECT 이름, 급여 FROM A UNION SELECT 성명 FROM B;",
-        "SELECT 이름, 급여 FROM A UNION SELECT 성명, 입사일 FROM B;",
-        "SELECT 이름 FROM A ORDER BY 이름 UNION SELECT 성명 FROM B;",
-        "SELECT 이름 AS NM FROM A UNION SELECT 성명 FROM B ORDER BY NM;"
+        "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자;",
+        "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명, 입사일 FROM 퇴직자;",
+        "SELECT 이름 FROM 재직자\nORDER BY 이름\nUNION\nSELECT 성명 FROM 퇴직자;",
+        "SELECT 이름 AS NM FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자\nORDER BY NM;"
       ],
       "correctIndex": 3,
-      "explanation": "집합 연산자로 위아래 결과를 합치려면 칼럼 수가 같고, 같은 자리 칼럼의 데이터 타입이 서로 맞아야 한다. 결과 칼럼 이름은 첫 번째 SELECT 를 따르고, ORDER BY 는 맨 끝에 한 번만 쓴다. ④ 는 칼럼 수(1개)와 타입(문자)이 맞고, 끝의 ORDER BY 에서 첫 SELECT 의 별칭 NM 을 썼으므로 실행된다. 정답은 ④번이다. ① 은 칼럼 수가 2개와 1개로 달라 오류다. ② 는 두 번째 칼럼이 NUMBER 와 DATE 로 타입이 맞지 않아 오류다. ③ 은 집합 연산 중간의 SELECT 에 ORDER BY 를 써서 오류다. PostgreSQL 16 에서도 ①·②·③ 은 오류, ④ 는 김, 박, 이 순으로 나온다."
+      "explanation": "집합 연산자로 위아래 결과를 합치려면 칼럼 수가 같고, 같은 자리 칼럼의 데이터 타입이 서로 맞아야 한다. 결과 칼럼 이름은 첫 번째 SELECT 를 따르고, ORDER BY 는 맨 끝에 한 번만 쓴다. ④ 는 칼럼 수(1개)와 타입(문자)이 맞고, 끝의 ORDER BY 에서 첫 SELECT 의 별칭 NM 을 썼으므로 실행되어 김민수, 박지훈, 이서연, 최유진 순으로 나온다. 정답은 ④번이다. ① 은 칼럼 수가 2개와 1개로 달라 오류다. ② 는 두 번째 칼럼이 급여(NUMBER) 와 입사일(DATE) 로 타입이 맞지 않아 오류다. ③ 은 집합 연산 중간의 SELECT 에 ORDER BY 를 써서 오류다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "재직자",
+          "headers": [
+            "사번",
+            "이름",
+            "급여"
+          ],
+          "rows": [
+            [
+              "101",
+              "김민수",
+              "420"
+            ],
+            [
+              "102",
+              "이서연",
+              "380"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "퇴직자",
+          "headers": [
+            "사번",
+            "성명",
+            "입사일"
+          ],
+          "rows": [
+            [
+              "201",
+              "박지훈",
+              "2019-03-02"
+            ],
+            [
+              "202",
+              "최유진",
+              "2015-07-01"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-010",
