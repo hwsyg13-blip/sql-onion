@@ -982,7 +982,7 @@
     {
       "subject": "2과목",
       "number": 29,
-      "title": "사원 100명에게 같은 권한 5개를 줘야 하고, 나중에 권한 1개를 더 줄 예정이다. ROLE 에 대한 설명으로 옳은 것은? (Oracle 기준)",
+      "title": "영업팀 사원 100명에게 아래 권한 5개를 똑같이 줘야 하고, 다음 달에는 '추가 예정' 권한 1개를 더 줄 예정이다. ROLE 에 대한 설명으로 옳은 것은? (Oracle 기준)",
       "options": [
         "사용자마다 권한 5개를 따로 GRANT 해 두어야 나중에 권한을 추가하기도 쉽다.",
         "ROLE 은 CREATE 로 권한을 부여하고 DROP 으로 권한을 회수한다.",
@@ -990,7 +990,50 @@
         "ROLE 에는 객체 권한만 담을 수 있고 시스템 권한은 담을 수 없다."
       ],
       "correctIndex": 2,
-      "explanation": "ROLE 은 여러 권한을 묶어 이름을 붙인 것이다. CREATE ROLE R 로 만들고, GRANT 권한 TO R 로 권한을 담은 뒤, GRANT R TO 사용자 로 나눠 준다. 롤에 권한을 추가하거나 회수하면 롤을 받은 모든 사용자에게 곧바로 반영되므로 관리가 쉬워진다. 정답은 ③번이다. ① 은 사용자 100명에게 매번 따로 GRANT 해야 하는 비효율이고, ② 의 권한 부여·회수는 CREATE·DROP 이 아니라 GRANT·REVOKE 다. ④ 는 틀렸다. ROLE 에는 CREATE SESSION 같은 시스템 권한도 담을 수 있다(CONNECT, RESOURCE 가 대표적인 롤이다)."
+      "explanation": "ROLE 은 여러 권한을 묶어 이름을 붙인 것이다. CREATE ROLE 영업롤 로 만들고, GRANT 권한 TO 영업롤 로 표의 권한 5개를 담은 뒤, GRANT 영업롤 TO 사용자 로 100명에게 나눠 준다. 다음 달에 GRANT DELETE ON 주문 TO 영업롤 한 번만 실행하면 롤을 받은 100명 모두에게 곧바로 반영된다. 정답은 ③번이다. ① 사용자마다 따로 GRANT 하면 처음 500번, 추가할 때 또 100번을 실행해야 한다. ② 롤에 권한을 담고 빼는 것은 CREATE·DROP 이 아니라 GRANT·REVOKE 다. ④ 표의 CREATE SESSION 처럼 ROLE 에는 시스템 권한도 담을 수 있다(CONNECT, RESOURCE 가 대표적인 롤이다).",
+      "references": [
+        {
+          "type": "table",
+          "caption": "부여할 권한",
+          "headers": [
+            "권한",
+            "대상 객체",
+            "종류"
+          ],
+          "rows": [
+            [
+              "CREATE SESSION",
+              "-",
+              "시스템 권한"
+            ],
+            [
+              "SELECT",
+              "주문",
+              "객체 권한"
+            ],
+            [
+              "INSERT",
+              "주문",
+              "객체 권한"
+            ],
+            [
+              "SELECT",
+              "고객",
+              "객체 권한"
+            ],
+            [
+              "UPDATE",
+              "고객",
+              "객체 권한"
+            ],
+            [
+              "DELETE (추가 예정)",
+              "주문",
+              "객체 권한"
+            ]
+          ]
+        }
+      ]
     },
     {
       "subject": "2과목",
