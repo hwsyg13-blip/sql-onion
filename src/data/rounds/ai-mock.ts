@@ -206,18 +206,62 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 7,
-    "title": "A(이름 VARCHAR2, 급여 NUMBER), B(성명 VARCHAR2, 입사일 DATE) 테이블에 대해 오류 없이 실행되는 SQL 은?",
+    "title": "아래 재직자(이름 VARCHAR2, 급여 NUMBER), 퇴직자(성명 VARCHAR2, 입사일 DATE) 테이블에 대해 오류 없이 실행되는 SQL 은?",
     "options": [
-      "SELECT 이름, 급여 FROM A UNION SELECT 성명 FROM B;",
-      "SELECT 이름, 급여 FROM A UNION SELECT 성명, 입사일 FROM B;",
-      "SELECT 이름 FROM A ORDER BY 이름 UNION SELECT 성명 FROM B;",
-      "SELECT 이름 AS NM FROM A UNION SELECT 성명 FROM B ORDER BY NM;"
+      "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자;",
+      "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명, 입사일 FROM 퇴직자;",
+      "SELECT 이름 FROM 재직자\nORDER BY 이름\nUNION\nSELECT 성명 FROM 퇴직자;",
+      "SELECT 이름 AS NM FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자\nORDER BY NM;"
     ],
     "correctIndex": 3,
-    "explanation": "집합 연산자로 위아래 결과를 합치려면 칼럼 수가 같고, 같은 자리 칼럼의 데이터 타입이 서로 맞아야 한다. 결과 칼럼 이름은 첫 번째 SELECT 를 따르고, ORDER BY 는 맨 끝에 한 번만 쓴다. ④ 는 칼럼 수(1개)와 타입(문자)이 맞고, 끝의 ORDER BY 에서 첫 SELECT 의 별칭 NM 을 썼으므로 실행된다. 정답은 ④번이다. ① 은 칼럼 수가 2개와 1개로 달라 오류다. ② 는 두 번째 칼럼이 NUMBER 와 DATE 로 타입이 맞지 않아 오류다. ③ 은 집합 연산 중간의 SELECT 에 ORDER BY 를 써서 오류다. PostgreSQL 16 에서도 ①·②·③ 은 오류, ④ 는 김, 박, 이 순으로 나온다.",
+    "explanation": "집합 연산자로 위아래 결과를 합치려면 칼럼 수가 같고, 같은 자리 칼럼의 데이터 타입이 서로 맞아야 한다. 결과 칼럼 이름은 첫 번째 SELECT 를 따르고, ORDER BY 는 맨 끝에 한 번만 쓴다. ④ 는 칼럼 수(1개)와 타입(문자)이 맞고, 끝의 ORDER BY 에서 첫 SELECT 의 별칭 NM 을 썼으므로 실행되어 김민수, 박지훈, 이서연, 최유진 순으로 나온다. 정답은 ④번이다. ① 은 칼럼 수가 2개와 1개로 달라 오류다. ② 는 두 번째 칼럼이 급여(NUMBER) 와 입사일(DATE) 로 타입이 맞지 않아 오류다. ③ 은 집합 연산 중간의 SELECT 에 ORDER BY 를 써서 오류다.",
     "chapter": "집합 연산자",
     "_source": "ai-mock",
-    "_origId": "ai-mock-009"
+    "_origId": "ai-mock-009",
+    "references": [
+      {
+        "type": "table",
+        "caption": "재직자",
+        "headers": [
+          "사번",
+          "이름",
+          "급여"
+        ],
+        "rows": [
+          [
+            "101",
+            "김민수",
+            "420"
+          ],
+          [
+            "102",
+            "이서연",
+            "380"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "퇴직자",
+        "headers": [
+          "사번",
+          "성명",
+          "입사일"
+        ],
+        "rows": [
+          [
+            "201",
+            "박지훈",
+            "2019-03-02"
+          ],
+          [
+            "202",
+            "최유진",
+            "2015-07-01"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10807,
@@ -3046,19 +3090,87 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 91,
-    "title": "다음 중 역방향 전개가 되기 위한 전개 조건으로 올바른 것은? (단, EMP_ID와 MANAGER_ID는 서로 계층관계가 있으며 EMP_ID가 하위, MANAGER_ID가 상위이다.)",
+    "title": "아래 조직 테이블에서 재무담당부터 위로(역방향) 전개해 [결과]를 얻으려 한다. ㉠ 에 들어갈 것으로 옳은 것은?",
     "options": [
-      "CONNECT BY PRIOR EMP_ID = MANAGER_ID",
-      "CONNECT BY EMP_ID = PRIOR MANAGER_ID",
-      "WHERE PRIOR EMP_ID = MANAGER_ID",
-      "WHERE EMP_ID = PRIOR MANAGER_ID"
+      "CONNECT BY PRIOR 사원ID = 상사ID",
+      "CONNECT BY 사원ID = PRIOR 상사ID",
+      "WHERE PRIOR 사원ID = 상사ID",
+      "WHERE 사원ID = PRIOR 상사ID"
     ],
     "correctIndex": 1,
-    "explanation": "WHERE 절은 PRIOR를 쓸 수 없다. PRIOR가 하위계층(=자식컬럼, EMP_ID)에 붙어있으면 순방향 전개이고 상위계층(=부모컬럼, MANAGER_ID)에 붙어있으면 역방향 전개이다. 따라서 ②가 정답이다.",
+    "explanation": "PRIOR 는 직전에 읽은 행의 칼럼을 가리킨다. 재무담당(상사ID 40) 을 읽은 뒤 사원ID 가 40 인 재무팀장을 찾아 위로 올라가야 하므로 '다음 행의 사원ID = 직전 행의 상사ID', 즉 CONNECT BY 사원ID = PRIOR 상사ID 다. 정답은 ②번이다. PRIOR 가 상위 칼럼(상사ID) 쪽에 붙으면 역방향, 하위 칼럼(사원ID) 쪽에 붙으면 순방향이다. ① 은 순방향 조건이라 재무담당의 부하를 찾는데, 상사ID 가 50 인 사원이 없어 재무담당 1행만 나온다. ③·④ WHERE 절에서는 PRIOR 를 쓸 수 없고, 계층 전개 조건은 CONNECT BY 절에 써야 한다.",
     "chapter": "계층형 질의",
     "_source": "cbt-mock",
     "_origId": "cbt-044",
-    "_cbtOrigNo": 44
+    "_cbtOrigNo": 44,
+    "references": [
+      {
+        "type": "table",
+        "caption": "조직",
+        "headers": [
+          "사원ID",
+          "이름",
+          "상사ID"
+        ],
+        "rows": [
+          [
+            "10",
+            "사장",
+            "NULL"
+          ],
+          [
+            "20",
+            "재무본부장",
+            "10"
+          ],
+          [
+            "30",
+            "인사본부장",
+            "10"
+          ],
+          [
+            "40",
+            "재무팀장",
+            "20"
+          ],
+          [
+            "50",
+            "재무담당",
+            "40"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT LEVEL, 이름\nFROM   조직\nSTART  WITH 이름 = '재무담당'\n㉠;"
+      },
+      {
+        "type": "table",
+        "caption": "[결과]",
+        "headers": [
+          "LEVEL",
+          "이름"
+        ],
+        "rows": [
+          [
+            "1",
+            "재무담당"
+          ],
+          [
+            "2",
+            "재무팀장"
+          ],
+          [
+            "3",
+            "재무본부장"
+          ],
+          [
+            "4",
+            "사장"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10891,
@@ -6760,19 +6872,57 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 195,
-    "title": "다음 쿼리 중 의미가 다른 하나는? (단, COL1은 날짜형 컬럼이다.)",
+    "title": "아래 접속로그 테이블에 실행했을 때 결과가 나머지 셋과 다른 SQL 은? (Oracle 기준, 접속일시는 DATE 형)",
     "options": [
-      "SELECT * FROM TAB WHERE TO_CHAR(COL1,'YYYYMMDDHH24') = '2025010113' OR TO_CHAR(COL1,'YYYYMMDDHH24') = '2025010114' ;",
-      "SELECT * FROM TAB WHERE COL1 >= TO_DATE('20250101130000', 'YYYYMMDDHH24MISS') AND COL1 <= TO_DATE('20250101145959', 'YYYYMMDDHH24MISS') ;",
-      "SELECT * FROM TAB WHERE (TO_CHAR(COL1, 'YYYYMMDD'), TO_CHAR(COL1, 'HH24')) IN (('20250101', '13'),('20250101', '14')) ;",
-      "SELECT * FROM TAB WHERE COL1 = TO_DATE('2025010113','YYYYMMDDHH24') OR COL1 = TO_DATE('2025010114','YYYYMMDDHH24');"
+      "SELECT 로그번호\nFROM   접속로그\nWHERE  TO_CHAR(접속일시,\n       'YYYYMMDDHH24') = '2025010113'\n   OR  TO_CHAR(접속일시,\n       'YYYYMMDDHH24') = '2025010114';",
+      "SELECT 로그번호\nFROM   접속로그\nWHERE  접속일시 >= TO_DATE(\n       '20250101130000',\n       'YYYYMMDDHH24MISS')\n  AND  접속일시 <= TO_DATE(\n       '20250101145959',\n       'YYYYMMDDHH24MISS');",
+      "SELECT 로그번호\nFROM   접속로그\nWHERE  (TO_CHAR(접속일시, 'YYYYMMDD'),\n        TO_CHAR(접속일시, 'HH24'))\n       IN (('20250101', '13'),\n         ('20250101', '14'));",
+      "SELECT 로그번호\nFROM   접속로그\nWHERE  접속일시 = TO_DATE(\n       '2025010113', 'YYYYMMDDHH24')\n   OR  접속일시 = TO_DATE(\n       '2025010114', 'YYYYMMDDHH24');"
     ],
     "correctIndex": 3,
-    "explanation": "①~③은 모두 2025년 1월 1일 13시 00분 00초부터 2025년 1월 1일 14시 59분 59초까지 범위를 대상으로 필터링하고 있다.④는 COL1이 2025년 1월 1일 13시 00분 00초이거나 2025년 1월 1일 14시 00분 00초인 대상만 정확하게 추출하므로 ①~③보다 조건 범위가 좁아 의미가 다르다.",
+    "explanation": "①~③ 은 모두 2025-01-01 13:00:00 부터 14:59:59 까지를 고르므로 로그번호 1, 2, 3, 4 가 나온다(15:00:00 인 5 는 빠진다). ④ 는 TO_DATE('2025010113', 'YYYYMMDDHH24') 가 13:00:00 정각이 되어, 접속일시가 정확히 13:00:00 이거나 14:00:00 인 행만 고른다. 그래서 로그번호 1, 3 두 건만 나와 결과가 다르다. 정답은 ④번이다. 참고로 ① 과 ③ 은 칼럼에 TO_CHAR 를 씌워 접속일시 인덱스를 쓸 수 없고, ② 처럼 칼럼을 그대로 두고 범위로 비교하는 것이 인덱스에 유리하다.",
     "chapter": "함수",
     "_source": "cbt-mock",
     "_origId": "cbt-153",
-    "_cbtOrigNo": 153
+    "_cbtOrigNo": 153,
+    "references": [
+      {
+        "type": "table",
+        "caption": "접속로그",
+        "headers": [
+          "로그번호",
+          "회원ID",
+          "접속일시"
+        ],
+        "rows": [
+          [
+            "1",
+            "M01",
+            "2025-01-01 13:00:00"
+          ],
+          [
+            "2",
+            "M02",
+            "2025-01-01 13:25:10"
+          ],
+          [
+            "3",
+            "M03",
+            "2025-01-01 14:00:00"
+          ],
+          [
+            "4",
+            "M01",
+            "2025-01-01 14:59:30"
+          ],
+          [
+            "5",
+            "M04",
+            "2025-01-01 15:00:00"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10995,

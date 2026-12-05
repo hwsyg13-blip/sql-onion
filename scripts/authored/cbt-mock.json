@@ -1417,15 +1417,83 @@
       "_origNo": 44,
       "subject": "2과목",
       "chapter": "계층형 질의",
-      "title": "다음 중 역방향 전개가 되기 위한 전개 조건으로 올바른 것은? (단, EMP_ID와 MANAGER_ID는 서로 계층관계가 있으며 EMP_ID가 하위, MANAGER_ID가 상위이다.)",
+      "title": "아래 조직 테이블에서 재무담당부터 위로(역방향) 전개해 [결과]를 얻으려 한다. ㉠ 에 들어갈 것으로 옳은 것은?",
       "options": [
-        "CONNECT BY PRIOR EMP_ID = MANAGER_ID",
-        "CONNECT BY EMP_ID = PRIOR MANAGER_ID",
-        "WHERE PRIOR EMP_ID = MANAGER_ID",
-        "WHERE EMP_ID = PRIOR MANAGER_ID"
+        "CONNECT BY PRIOR 사원ID = 상사ID",
+        "CONNECT BY 사원ID = PRIOR 상사ID",
+        "WHERE PRIOR 사원ID = 상사ID",
+        "WHERE 사원ID = PRIOR 상사ID"
       ],
       "correctIndex": 1,
-      "explanation": "WHERE 절은 PRIOR를 쓸 수 없다. PRIOR가 하위계층(=자식컬럼, EMP_ID)에 붙어있으면 순방향 전개이고 상위계층(=부모컬럼, MANAGER_ID)에 붙어있으면 역방향 전개이다. 따라서 ②가 정답이다."
+      "explanation": "PRIOR 는 직전에 읽은 행의 칼럼을 가리킨다. 재무담당(상사ID 40) 을 읽은 뒤 사원ID 가 40 인 재무팀장을 찾아 위로 올라가야 하므로 '다음 행의 사원ID = 직전 행의 상사ID', 즉 CONNECT BY 사원ID = PRIOR 상사ID 다. 정답은 ②번이다. PRIOR 가 상위 칼럼(상사ID) 쪽에 붙으면 역방향, 하위 칼럼(사원ID) 쪽에 붙으면 순방향이다. ① 은 순방향 조건이라 재무담당의 부하를 찾는데, 상사ID 가 50 인 사원이 없어 재무담당 1행만 나온다. ③·④ WHERE 절에서는 PRIOR 를 쓸 수 없고, 계층 전개 조건은 CONNECT BY 절에 써야 한다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "조직",
+          "headers": [
+            "사원ID",
+            "이름",
+            "상사ID"
+          ],
+          "rows": [
+            [
+              "10",
+              "사장",
+              "NULL"
+            ],
+            [
+              "20",
+              "재무본부장",
+              "10"
+            ],
+            [
+              "30",
+              "인사본부장",
+              "10"
+            ],
+            [
+              "40",
+              "재무팀장",
+              "20"
+            ],
+            [
+              "50",
+              "재무담당",
+              "40"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT LEVEL, 이름\nFROM   조직\nSTART  WITH 이름 = '재무담당'\n㉠;"
+        },
+        {
+          "type": "table",
+          "caption": "[결과]",
+          "headers": [
+            "LEVEL",
+            "이름"
+          ],
+          "rows": [
+            [
+              "1",
+              "재무담당"
+            ],
+            [
+              "2",
+              "재무팀장"
+            ],
+            [
+              "3",
+              "재무본부장"
+            ],
+            [
+              "4",
+              "사장"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "cbt-045",
@@ -5391,15 +5459,53 @@
       "_origNo": 153,
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음 쿼리 중 의미가 다른 하나는? (단, COL1은 날짜형 컬럼이다.)",
+      "title": "아래 접속로그 테이블에 실행했을 때 결과가 나머지 셋과 다른 SQL 은? (Oracle 기준, 접속일시는 DATE 형)",
       "options": [
-        "SELECT * FROM TAB WHERE TO_CHAR(COL1,'YYYYMMDDHH24') = '2025010113' OR TO_CHAR(COL1,'YYYYMMDDHH24') = '2025010114' ;",
-        "SELECT * FROM TAB WHERE COL1 >= TO_DATE('20250101130000', 'YYYYMMDDHH24MISS') AND COL1 <= TO_DATE('20250101145959', 'YYYYMMDDHH24MISS') ;",
-        "SELECT * FROM TAB WHERE (TO_CHAR(COL1, 'YYYYMMDD'), TO_CHAR(COL1, 'HH24')) IN (('20250101', '13'),('20250101', '14')) ;",
-        "SELECT * FROM TAB WHERE COL1 = TO_DATE('2025010113','YYYYMMDDHH24') OR COL1 = TO_DATE('2025010114','YYYYMMDDHH24');"
+        "SELECT 로그번호\nFROM   접속로그\nWHERE  TO_CHAR(접속일시,\n       'YYYYMMDDHH24') = '2025010113'\n   OR  TO_CHAR(접속일시,\n       'YYYYMMDDHH24') = '2025010114';",
+        "SELECT 로그번호\nFROM   접속로그\nWHERE  접속일시 >= TO_DATE(\n       '20250101130000',\n       'YYYYMMDDHH24MISS')\n  AND  접속일시 <= TO_DATE(\n       '20250101145959',\n       'YYYYMMDDHH24MISS');",
+        "SELECT 로그번호\nFROM   접속로그\nWHERE  (TO_CHAR(접속일시, 'YYYYMMDD'),\n        TO_CHAR(접속일시, 'HH24'))\n       IN (('20250101', '13'),\n         ('20250101', '14'));",
+        "SELECT 로그번호\nFROM   접속로그\nWHERE  접속일시 = TO_DATE(\n       '2025010113', 'YYYYMMDDHH24')\n   OR  접속일시 = TO_DATE(\n       '2025010114', 'YYYYMMDDHH24');"
       ],
       "correctIndex": 3,
-      "explanation": "①~③은 모두 2025년 1월 1일 13시 00분 00초부터 2025년 1월 1일 14시 59분 59초까지 범위를 대상으로 필터링하고 있다.④는 COL1이 2025년 1월 1일 13시 00분 00초이거나 2025년 1월 1일 14시 00분 00초인 대상만 정확하게 추출하므로 ①~③보다 조건 범위가 좁아 의미가 다르다."
+      "explanation": "①~③ 은 모두 2025-01-01 13:00:00 부터 14:59:59 까지를 고르므로 로그번호 1, 2, 3, 4 가 나온다(15:00:00 인 5 는 빠진다). ④ 는 TO_DATE('2025010113', 'YYYYMMDDHH24') 가 13:00:00 정각이 되어, 접속일시가 정확히 13:00:00 이거나 14:00:00 인 행만 고른다. 그래서 로그번호 1, 3 두 건만 나와 결과가 다르다. 정답은 ④번이다. 참고로 ① 과 ③ 은 칼럼에 TO_CHAR 를 씌워 접속일시 인덱스를 쓸 수 없고, ② 처럼 칼럼을 그대로 두고 범위로 비교하는 것이 인덱스에 유리하다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "접속로그",
+          "headers": [
+            "로그번호",
+            "회원ID",
+            "접속일시"
+          ],
+          "rows": [
+            [
+              "1",
+              "M01",
+              "2025-01-01 13:00:00"
+            ],
+            [
+              "2",
+              "M02",
+              "2025-01-01 13:25:10"
+            ],
+            [
+              "3",
+              "M03",
+              "2025-01-01 14:00:00"
+            ],
+            [
+              "4",
+              "M01",
+              "2025-01-01 14:59:30"
+            ],
+            [
+              "5",
+              "M04",
+              "2025-01-01 15:00:00"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "cbt-154",
