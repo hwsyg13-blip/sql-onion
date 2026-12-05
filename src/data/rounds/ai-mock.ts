@@ -41,18 +41,82 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 2,
-    "title": "다음 중 T1, T2에 어떤 값이 들어 있든 결과가 항상 0건(Empty Set)이 되는 쿼리는? (단, T1과 T2 테이블에는 각각 10건의 데이터가 있고, T1.ID에는 NULL이 없다.)",
+    "title": "아래 회원·탈퇴신청 테이블에 실행했을 때 결과가 0건인 SQL 은?",
     "options": [
-      "SELECT * FROM T1 WHERE ID IN (SELECT ID FROM T2);",
-      "SELECT * FROM T1 WHERE ID NOT IN (SELECT ID FROM T2); (단, T2 테이블의 ID 컬럼에는 NULL 값이 1개 이상 존재한다.)",
-      "SELECT * FROM T1 WHERE EXISTS (SELECT 1 FROM T2 WHERE T1.ID = T2.ID);",
-      "SELECT * FROM T1 WHERE ID <> ALL (SELECT ID FROM T2 WHERE ID IS NOT NULL);"
+      "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID IN\n       (SELECT 회원ID\n        FROM   탈퇴신청);",
+      "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID NOT IN\n       (SELECT 회원ID\n        FROM   탈퇴신청);",
+      "SELECT M.회원ID, M.이름\nFROM   회원 M\nWHERE  EXISTS\n       (SELECT 1\n        FROM   탈퇴신청 T\n        WHERE  T.회원ID = M.회원ID);",
+      "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID <> ALL\n       (SELECT 회원ID\n        FROM   탈퇴신청\n        WHERE  회원ID IS NOT NULL);"
     ],
     "correctIndex": 1,
-    "explanation": "NOT IN 은 '<> 값1 AND <> 값2 AND …' 와 같다. 서브쿼리 결과에 NULL 이 하나라도 있으면 'ID <> NULL' 이 UNKNOWN 이 되어 AND 전체가 TRUE 가 될 수 없으므로, 데이터와 관계없이 한 건도 반환하지 않는다. ①·③ 은 T1 과 T2 에 같은 ID 가 있으면 행이 나오고, ④ 는 서브쿼리에서 NULL 을 제외했으므로 T2 에 없는 T1 행이 반환된다 — 모두 데이터에 따라 결과가 달라진다.",
+    "explanation": "NOT IN 은 '<> 값1 AND <> 값2 AND …' 와 같다. 탈퇴신청 2번 행의 회원ID 가 NULL 이라 서브쿼리 결과가 (M02, NULL, M05) 이고, 어떤 회원이든 '회원ID <> NULL' 이 UNKNOWN 이 되어 AND 전체가 TRUE 가 될 수 없다. 그래서 ② 는 0건이다. 정답은 ②번이다. ① IN 은 M02 이서연, M05 정하늘 2건이 나온다(NULL 과의 = 비교는 그냥 거짓으로 빠진다). ③ EXISTS 도 탈퇴신청에 같은 회원ID 가 있는 M02, M05 2건이다. ④ 는 서브쿼리에서 NULL 을 뺐으므로 M01 김민수, M03 박지훈, M04 최유진 3건이 나온다.",
     "chapter": "서브쿼리",
     "_source": "ai-mock",
-    "_origId": "ai-mock-002"
+    "_origId": "ai-mock-002",
+    "references": [
+      {
+        "type": "table",
+        "caption": "회원",
+        "headers": [
+          "회원ID",
+          "이름",
+          "등급"
+        ],
+        "rows": [
+          [
+            "M01",
+            "김민수",
+            "VIP"
+          ],
+          [
+            "M02",
+            "이서연",
+            "일반"
+          ],
+          [
+            "M03",
+            "박지훈",
+            "일반"
+          ],
+          [
+            "M04",
+            "최유진",
+            "VIP"
+          ],
+          [
+            "M05",
+            "정하늘",
+            "일반"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "탈퇴신청",
+        "headers": [
+          "신청번호",
+          "회원ID",
+          "신청일"
+        ],
+        "rows": [
+          [
+            "1",
+            "M02",
+            "03-02"
+          ],
+          [
+            "2",
+            "NULL",
+            "03-03"
+          ],
+          [
+            "3",
+            "M05",
+            "03-05"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10802,
@@ -180,18 +244,90 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 9,
-    "title": "계층형 질의에서 순방향 전개(Top-Down)를 수행하기 위한 CONNECT BY 절의 올바른 조건은 무엇인가? (단, 부모 컬럼은 PARENT_ID, 자식 컬럼은 CHILD_ID이다.)",
+    "title": "아래 조직 테이블을 [결과]처럼 대표부터 아래로(순방향) 전개하려 한다. ㉠ 에 들어갈 조건은?",
     "options": [
-      "CONNECT BY PRIOR CHILD_ID = PARENT_ID",
-      "CONNECT BY PARENT_ID = CHILD_ID",
-      "CONNECT BY PRIOR PARENT_ID = CHILD_ID",
-      "CONNECT BY PRIOR CHILD_ID = PRIOR PARENT_ID"
+      "PRIOR 사원ID = 상사ID",
+      "상사ID = 사원ID",
+      "PRIOR 상사ID = 사원ID",
+      "PRIOR 사원ID = PRIOR 상사ID"
     ],
     "correctIndex": 0,
-    "explanation": "PRIOR는 직전(부모) 행의 값을 가리킨다. 부모에서 자식 방향(순방향)으로 전개하려면 직전 행의 CHILD_ID(방금 읽은 노드)가 다음 행의 PARENT_ID와 같아야 하므로 CONNECT BY PRIOR CHILD_ID = PARENT_ID 가 순방향 조건이다(가이드: 'PRIOR 자식 = 부모' → 순방향). ③ PRIOR PARENT_ID = CHILD_ID 는 자식에서 부모로 올라가는 역방향 전개이다.",
+    "explanation": "PRIOR 는 직전에 읽은(부모) 행의 칼럼을 가리킨다. 대표(사원ID 1) 를 읽은 뒤, 상사ID 가 1 인 영업이사·개발이사를 찾아 내려가야 하므로 '직전 행의 사원ID = 다음 행의 상사ID', 즉 PRIOR 사원ID = 상사ID 다. 정답은 ①번이다. ② 는 PRIOR 가 없어 부모와 자식을 잇는 조건이 되지 않는다. ③ PRIOR 상사ID = 사원ID 는 직전 행의 상사를 찾아 위로 올라가는 역방향 전개라, 대표에서 시작하면 상사가 없어 대표 1행만 나온다. ④ 는 양쪽 모두 직전 행의 값이라 다음에 읽을 행의 칼럼과 비교하는 부분이 없어, 부모와 자식을 잇는 조건이 되지 못한다.",
     "chapter": "계층형 질의",
     "_source": "ai-mock",
-    "_origId": "ai-mock-011"
+    "_origId": "ai-mock-011",
+    "references": [
+      {
+        "type": "table",
+        "caption": "조직",
+        "headers": [
+          "사원ID",
+          "이름",
+          "상사ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "대표",
+            "NULL"
+          ],
+          [
+            "2",
+            "영업이사",
+            "1"
+          ],
+          [
+            "3",
+            "개발이사",
+            "1"
+          ],
+          [
+            "4",
+            "영업팀장",
+            "2"
+          ],
+          [
+            "5",
+            "개발팀장",
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT LEVEL, 이름\nFROM   조직\nSTART  WITH 상사ID IS NULL\nCONNECT BY ㉠\nORDER  SIBLINGS BY 사원ID;"
+      },
+      {
+        "type": "table",
+        "caption": "[결과]",
+        "headers": [
+          "LEVEL",
+          "이름"
+        ],
+        "rows": [
+          [
+            "1",
+            "대표"
+          ],
+          [
+            "2",
+            "영업이사"
+          ],
+          [
+            "3",
+            "영업팀장"
+          ],
+          [
+            "2",
+            "개발이사"
+          ],
+          [
+            "3",
+            "개발팀장"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10809,
@@ -1050,18 +1186,55 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 38,
-    "title": "다음 윈도우 함수의 프레임(Frame) 지정 방식 중 그 결과가 나머지 셋과 다를 가능성이 가장 높은 것은? (단, SALARY 컬럼에는 중복된 값이 존재하며 오름차순 정렬한다.)",
+    "title": "아래 사원 테이블에 SQL 을 실행한다. ㉠ 에 넣었을 때 누적 칼럼 결과가 나머지 셋과 다른 것은?",
     "options": [
-      "ORDER BY SALARY RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
-      "ORDER BY SALARY",
-      "ORDER BY SALARY ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
-      "ORDER BY SALARY RANGE UNBOUNDED PRECEDING"
+      "ORDER BY 급여\nRANGE BETWEEN UNBOUNDED PRECEDING\n      AND CURRENT ROW",
+      "ORDER BY 급여",
+      "ORDER BY 급여\nROWS BETWEEN UNBOUNDED PRECEDING\n     AND CURRENT ROW",
+      "ORDER BY 급여\nRANGE UNBOUNDED PRECEDING"
     ],
     "correctIndex": 2,
-    "explanation": "ORDER BY 만 쓰거나 RANGE 를 쓰면 정렬 값이 같은 행을 한꺼번에 더한다. ROWS 는 행을 하나씩 차례로 더한다. 같은 SALARY 가 있으면 ③(ROWS)만 결과가 달라지고, ①·②(기본값이 RANGE)·④는 같다.",
+    "explanation": "ORDER BY 만 쓰면 기본 프레임이 RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW 이고, RANGE UNBOUNDED PRECEDING 도 같은 뜻이다. RANGE 는 정렬 값이 같은 행을 한꺼번에 더하므로 급여 300 인 김민수·이서연이 둘 다 600, 박지훈 1000, 최유진 1500 이 된다(①·②·④). ROWS 는 행을 하나씩 차례로 더하므로 김민수·이서연 중 먼저 읽힌 행이 300, 다음 행이 600 이 되어 결과가 다르다. 정답은 ③번이다.",
     "chapter": "윈도우 함수",
     "_source": "ai-mock",
-    "_origId": "ai-mock-043"
+    "_origId": "ai-mock-043",
+    "references": [
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "이름",
+          "급여"
+        ],
+        "rows": [
+          [
+            "101",
+            "김민수",
+            "300"
+          ],
+          [
+            "102",
+            "이서연",
+            "300"
+          ],
+          [
+            "103",
+            "박지훈",
+            "400"
+          ],
+          [
+            "104",
+            "최유진",
+            "500"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 이름, 급여,\n       SUM(급여) OVER (\n         ㉠\n       ) AS 누적\nFROM   사원;"
+      }
+    ]
   },
   {
     "id": 10838,
