@@ -2953,16 +2953,71 @@
       "_origNo": 82,
       "subject": "2과목",
       "chapter": "WHERE",
-      "title": "다음 중 오류 없이 실행되는 SQL 은?",
+      "title": "아래 사원 테이블에 대해 오류 없이 실행되는 SQL 은?",
       "options": [
-        "SELECT DEPTNO, COUNT(*) FROM EMP GROUP BY DEPTNO WHERE SAL > 100;",
-        "SELECT DEPTNO, COUNT(*) FROM EMP ORDER BY DEPTNO GROUP BY DEPTNO;",
-        "SELECT DEPTNO, COUNT(*) FROM EMP WHERE SAL > 100 GROUP BY DEPTNO HAVING COUNT(*) > 1 ORDER BY 2 DESC;",
-        "SELECT DEPTNO, ENAME, COUNT(*) FROM EMP GROUP BY DEPTNO;"
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100;",
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nORDER  BY 부서번호\nGROUP  BY 부서번호;",
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING COUNT(*) > 1\nORDER  BY 2 DESC;",
+        "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호;"
       ],
       "correctIndex": 2,
-      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 정답은 ③번이다. ① WHERE 가 GROUP BY 뒤에 와서, ② ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 ENAME 을 집계 없이 SELECT 해 오류다.",
-      "references": []
+      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ③번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서, ② 는 ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "이름",
+            "부서번호",
+            "급여"
+          ],
+          "rows": [
+            [
+              "101",
+              "김민수",
+              "10",
+              "420"
+            ],
+            [
+              "102",
+              "이서연",
+              "10",
+              "380"
+            ],
+            [
+              "103",
+              "박지훈",
+              "20",
+              "510"
+            ],
+            [
+              "104",
+              "최유진",
+              "20",
+              "90"
+            ],
+            [
+              "105",
+              "정하늘",
+              "20",
+              "300"
+            ],
+            [
+              "106",
+              "한지민",
+              "20",
+              "450"
+            ],
+            [
+              "107",
+              "오세훈",
+              "30",
+              "280"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "cbt-083",
@@ -5905,15 +5960,21 @@
       "_origNo": 170,
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음 중 인덱스를 사용할 수 없는 조건에 해당되지 않는 것은?",
+      "title": "와인 테이블에 아래 인덱스 4개가 있다. 다음 WHERE 조건 중 인덱스를 사용할 수 있는 것은? (Oracle 기준)",
       "options": [
-        "인덱스가 사용되는 칼럼에 NVL(Key, 0)을 사용했다.",
-        "인덱스가 사용되는 칼럼에 to_char(vintagedate, 'yyyymmdd') = sysdate를 사용했다.",
-        "인덱스가 사용되는 칼럼에 vintageyear = to_char(sysdate, 'yyyy')를 사용했다.",
-        "인덱스가 사용되는 칼럼에 name||' ' = 'lim'을 사용했다."
+        "WHERE NVL(재고, 0) = 10",
+        "WHERE TO_CHAR(병입일자, 'YYYYMMDD')\n      = '20240105'",
+        "WHERE 빈티지연도\n      = TO_CHAR(SYSDATE, 'YYYY')",
+        "WHERE 이름 || ' ' = 'lim '"
       ],
       "correctIndex": 2,
-      "explanation": "인덱스 컬럼을 함수나 연산으로 가공하면(NVL(Key, 0), TO_CHAR(vintagedate, ...), name || ' ') 인덱스에 저장된 값과 비교할 수 없어 인덱스를 쓰지 못한다. ③ 은 인덱스 컬럼 vintageyear 는 그대로 두고 비교 대상인 SYSDATE 쪽만 TO_CHAR 로 가공했으므로 인덱스를 사용할 수 있다. 정답은 ③ 이다."
+      "explanation": "인덱스 칼럼을 함수나 연산으로 가공하면 인덱스에 저장된 값과 바로 비교할 수 없어 인덱스를 쓰지 못한다. ③ 은 인덱스 칼럼 빈티지연도는 그대로 두고 비교 대상인 SYSDATE 쪽만 TO_CHAR 로 가공했으므로 와인_IX3 을 사용할 수 있다. 정답은 ③번이다. ① 재고에 NVL, ② 병입일자에 TO_CHAR, ④ 이름에 문자열 연결(||) 을 씌워 칼럼을 가공했으므로 인덱스를 쓰지 못한다. ② 는 병입일자 >= DATE '2024-01-05' AND 병입일자 < DATE '2024-01-06' 처럼 칼럼을 그대로 두고 범위로 바꾸면 인덱스를 쓸 수 있다.",
+      "references": [
+        {
+          "type": "sql",
+          "code": "CREATE INDEX 와인_IX1\n  ON 와인 (재고);\nCREATE INDEX 와인_IX2\n  ON 와인 (병입일자);\nCREATE INDEX 와인_IX3\n  ON 와인 (빈티지연도);\nCREATE INDEX 와인_IX4\n  ON 와인 (이름);"
+        }
+      ]
     },
     {
       "_id": "cbt-171",

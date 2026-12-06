@@ -4485,19 +4485,75 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 127,
-    "title": "다음 중 오류 없이 실행되는 SQL 은?",
+    "title": "아래 사원 테이블에 대해 오류 없이 실행되는 SQL 은?",
     "options": [
-      "SELECT DEPTNO, COUNT(*) FROM EMP GROUP BY DEPTNO WHERE SAL > 100;",
-      "SELECT DEPTNO, COUNT(*) FROM EMP ORDER BY DEPTNO GROUP BY DEPTNO;",
-      "SELECT DEPTNO, COUNT(*) FROM EMP WHERE SAL > 100 GROUP BY DEPTNO HAVING COUNT(*) > 1 ORDER BY 2 DESC;",
-      "SELECT DEPTNO, ENAME, COUNT(*) FROM EMP GROUP BY DEPTNO;"
+      "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100;",
+      "SELECT 부서번호, COUNT(*)\nFROM   사원\nORDER  BY 부서번호\nGROUP  BY 부서번호;",
+      "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING COUNT(*) > 1\nORDER  BY 2 DESC;",
+      "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호;"
     ],
     "correctIndex": 2,
-    "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 정답은 ③번이다. ① WHERE 가 GROUP BY 뒤에 와서, ② ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 ENAME 을 집계 없이 SELECT 해 오류다.",
+    "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ③번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서, ② 는 ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다.",
     "chapter": "WHERE",
     "_source": "cbt-mock",
     "_origId": "cbt-082",
-    "_cbtOrigNo": 82
+    "_cbtOrigNo": 82,
+    "references": [
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "이름",
+          "부서번호",
+          "급여"
+        ],
+        "rows": [
+          [
+            "101",
+            "김민수",
+            "10",
+            "420"
+          ],
+          [
+            "102",
+            "이서연",
+            "10",
+            "380"
+          ],
+          [
+            "103",
+            "박지훈",
+            "20",
+            "510"
+          ],
+          [
+            "104",
+            "최유진",
+            "20",
+            "90"
+          ],
+          [
+            "105",
+            "정하늘",
+            "20",
+            "300"
+          ],
+          [
+            "106",
+            "한지민",
+            "20",
+            "450"
+          ],
+          [
+            "107",
+            "오세훈",
+            "30",
+            "280"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10927,
