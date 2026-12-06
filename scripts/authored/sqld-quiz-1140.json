@@ -1739,15 +1739,71 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "팀별 포지션별 FW, MF, DF, GK 포지션의 인원수와 팀별 전체 인원수를 SQL을 작성할 때 결과가 다른 것은? (보기 1, 2, 3은 ORACLE 환경이고, 보기 4는 SQL Server 환경이다.)",
+      "title": "아래 선수 테이블에서 팀별 FW·DF 인원수와 팀 전체 인원수를 구하려 한다. 결과가 나머지 셋과 다른 SQL 은? (①~③ 은 Oracle, ④ 는 SQL Server)",
       "options": [
-        "SELECT TEAM_ID,\n NVL(SUM(CASE  POSITION WHEN 'FW' THEN 1 ELSE 1 END), 0) FW,\n NVL(SUM(CASE  POSITION WHEN 'MF' THEN 1 ELSE 1 END), 0) MF,\n NVL(SUM(CASE  POSITION WHEN 'DF' THEN 1 ELSE 1 END), 0) DF,\n NVL(SUM(CASE  POSITION WHEN 'GK' THEN 1 ELSE 1 END), 0) GK,\n COUNT(*) SUM \nFROM PLAYER\nGROUP BY TEAM_ID;",
-        "SELECT TEAM_ID,\n NVL(SUM(CASE  WHEN POSITION = 'FW' THEN 1  END), 0) FW,\n NVL(SUM(CASE  WHEN POSITION = 'MF' THEN 1  END), 0) MF,\n NVL(SUM(CASE  WHEN POSITION = 'DF' THEN 1  END), 0) DF,\n NVL(SUM(CASE  WHEN POSITION = 'GK' THEN 1  END), 0) GK,\n COUNT(*) SUM \nFROM PLAYER\nGROUP BY TEAM_ID;",
-        "SELECT TEAM_ID,\n NVL(SUM(CASE  POSITION WHEN 'FW' THEN 1  END), 0) FW,\n NVL(SUM(CASE  POSITION WHEN 'MF' THEN 1  END), 0) MF,\n NVL(SUM(CASE  POSITION WHEN 'DF' THEN 1  END), 0) DF,\n NVL(SUM(CASE  POSITION WHEN 'GK' THEN 1  END), 0) GK,\n COUNT(*) SUM \nFROM PLAYER\nGROUP BY TEAM_ID;",
-        "SELECT TEAM_ID,\n ISNULL(SUM(CASE WHEN POSITION = 'FW' THEN 1 END), 0) FW,\n ISNULL(SUM(CASE WHEN POSITION = 'MF' THEN 1 END), 0) MF,\n ISNULL(SUM(CASE WHEN POSITION = 'DF' THEN 1 END), 0) DF,\n ISNULL(SUM(CASE WHEN POSITION = 'GK' THEN 1 END), 0) GK,\n COUNT(*) SUM \nFROM PLAYER\nGROUP BY TEAM_ID;"
+        "SELECT 팀,\n  NVL(SUM(CASE 포지션\n      WHEN 'FW' THEN 1\n      ELSE 1 END), 0) AS FW,\n  NVL(SUM(CASE 포지션\n      WHEN 'DF' THEN 1\n      ELSE 1 END), 0) AS DF,\n  COUNT(*) AS 전체\nFROM   선수\nGROUP  BY 팀;",
+        "SELECT 팀,\n  NVL(SUM(CASE WHEN 포지션 = 'FW'\n      THEN 1 END), 0) AS FW,\n  NVL(SUM(CASE WHEN 포지션 = 'DF'\n      THEN 1 END), 0) AS DF,\n  COUNT(*) AS 전체\nFROM   선수\nGROUP  BY 팀;",
+        "SELECT 팀,\n  NVL(SUM(CASE 포지션\n      WHEN 'FW' THEN 1 END), 0) AS FW,\n  NVL(SUM(CASE 포지션\n      WHEN 'DF' THEN 1 END), 0) AS DF,\n  COUNT(*) AS 전체\nFROM   선수\nGROUP  BY 팀;",
+        "SELECT 팀,\n  ISNULL(SUM(CASE WHEN 포지션 = 'FW'\n      THEN 1 END), 0) AS FW,\n  ISNULL(SUM(CASE WHEN 포지션 = 'DF'\n      THEN 1 END), 0) AS DF,\n  COUNT(*) AS 전체\nFROM   선수\nGROUP  BY 팀;"
       ],
       "correctIndex": 0,
-      "explanation": "① 은 CASE 의 ELSE 를 1 로 두어 포지션과 관계없이 모든 행을 1 로 세므로 FW·MF·DF·GK 가 모두 팀 전체 인원수가 된다. ②③ 은 CASE 의 두 형식(검색형·단순형), ④ 는 SQL Server 의 ISNULL 로 같은 결과를 낸다. 결과가 다른 것은 ① 이다."
+      "explanation": "① 은 CASE 의 ELSE 를 1 로 두어 포지션과 관계없이 모든 행을 1 로 센다. 그래서 FW·DF 가 모두 팀 전체 인원수가 되어 K01 은 (4, 4, 4), K02 는 (3, 3, 3) 이 나온다. ②·③ 은 CASE 의 두 형식(검색형·단순형) 으로 ELSE 가 없어 다른 포지션은 NULL 이 되고 SUM 에서 빠진다. 그래서 K01 은 FW 1, DF 2, 전체 4, K02 는 FW 2, DF 0(NULL 을 NVL 로 0), 전체 3 이다. ④ 는 SQL Server 의 ISNULL 로 ②와 같은 결과를 낸다. 결과가 다른 것은 ①번이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "선수",
+          "headers": [
+            "선수번호",
+            "이름",
+            "팀",
+            "포지션"
+          ],
+          "rows": [
+            [
+              "1",
+              "김민수",
+              "K01",
+              "FW"
+            ],
+            [
+              "2",
+              "이서연",
+              "K01",
+              "DF"
+            ],
+            [
+              "3",
+              "박지훈",
+              "K01",
+              "DF"
+            ],
+            [
+              "4",
+              "최유진",
+              "K01",
+              "GK"
+            ],
+            [
+              "5",
+              "정하늘",
+              "K02",
+              "FW"
+            ],
+            [
+              "6",
+              "한지민",
+              "K02",
+              "FW"
+            ],
+            [
+              "7",
+              "오세훈",
+              "K02",
+              "MF"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "sqld-0073",
@@ -8276,15 +8332,83 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "도서(도서번호, 도서제목, 출판사명, 발행연도) 테이블에서, 2000년 이후에 10권 이상의 책을 발행한 출판사의 이름을 중복 없이 출력하는 SQL문으로 옳은 것은?(단, 출판사명이 동일한 출판사는 존재하지 않는 것으로 가정한다. 도서번호는 도서 테이블의 기본키이다)",
+      "title": "아래 도서 테이블에서 2000년 이후에 3권 이상의 책을 발행한 출판사의 이름을 중복 없이 출력하는 SQL 로 옳은 것은? (출판사명이 같은 출판사는 없고, 도서번호는 기본키다)",
       "options": [
-        "SELECT 출판사명 FROM 도서\nWHERE 발행연도 >= 2000\nGROUP BY 출판사명\nHAVING  COUNT(도서번호) >= 10;",
-        "SELECT 출판사명 FROM 도서\nWHERE COUNT(도서번호) >= 10\nGROUP BY 출판사명\nHAVING  발행연도 >= 2000;",
-        "SELECT 출판사명 FROM 도서\nWHERE 발행연도 >= 2000\nAND  COUNT(도서번호) >= 10\nGROUP BY 출판사명;",
-        "SELECT 출판사명 FROM 도서\nWHERE 발행연도 >= 2000\nORDER BY  COUNT(도서번호) >= 10;"
+        "SELECT 출판사명\nFROM   도서\nWHERE  발행연도 >= 2000\nGROUP  BY 출판사명\nHAVING COUNT(도서번호) >= 3;",
+        "SELECT 출판사명\nFROM   도서\nWHERE  COUNT(도서번호) >= 3\nGROUP  BY 출판사명\nHAVING 발행연도 >= 2000;",
+        "SELECT 출판사명\nFROM   도서\nWHERE  발행연도 >= 2000\n  AND  COUNT(도서번호) >= 3\nGROUP  BY 출판사명;",
+        "SELECT 출판사명\nFROM   도서\nWHERE  발행연도 >= 2000\nORDER  BY COUNT(도서번호) >= 3;"
       ],
       "correctIndex": 0,
-      "explanation": "'2000년 이후 발행' 은 그룹을 만들기 전에 행을 거르는 조건이라 WHERE 발행연도 >= 2000 에, '10권 이상' 은 출판사별로 센 결과에 거는 조건이라 HAVING COUNT(도서번호) >= 10 에 써야 한다(①). GROUP BY 출판사명 으로 출판사가 한 번씩만 나온다. ②③ 처럼 WHERE 에 집계 함수를 쓰면 오류이고, ④ 는 그룹을 만들지 않는다."
+      "explanation": "'2000년 이후 발행' 은 그룹을 만들기 전에 행을 거르는 조건이라 WHERE 발행연도 >= 2000 에, '3권 이상' 은 출판사별로 센 결과에 거는 조건이라 HAVING COUNT(도서번호) >= 3 에 써야 한다. ① 을 실행하면 2000년 이후 도서가 한빛 3권, 길벗 2권(2003·2008), 영진 2권이라 한빛만 나온다. 정답은 ①번이다. 길벗은 전체로는 4권이지만 1998·1999년 책이 WHERE 에서 먼저 빠진다. ②·③ 처럼 WHERE 에 집계 함수를 쓰면 오류다. ④ 는 GROUP BY 없이 집계를 쓰면서 출판사명을 SELECT 해 오류가 나고, 설령 실행되어도 출판사가 중복으로 나온다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "도서",
+          "headers": [
+            "도서번호",
+            "도서제목",
+            "출판사명",
+            "발행연도"
+          ],
+          "rows": [
+            [
+              "1",
+              "DB개론",
+              "한빛",
+              "2001"
+            ],
+            [
+              "2",
+              "SQL입문",
+              "한빛",
+              "2005"
+            ],
+            [
+              "3",
+              "튜닝",
+              "한빛",
+              "2010"
+            ],
+            [
+              "4",
+              "모델링",
+              "길벗",
+              "1998"
+            ],
+            [
+              "5",
+              "자바",
+              "길벗",
+              "1999"
+            ],
+            [
+              "6",
+              "파이썬",
+              "길벗",
+              "2003"
+            ],
+            [
+              "7",
+              "C언어",
+              "길벗",
+              "2008"
+            ],
+            [
+              "8",
+              "통계",
+              "영진",
+              "2002"
+            ],
+            [
+              "9",
+              "AI",
+              "영진",
+              "2004"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "sqld-0252",
