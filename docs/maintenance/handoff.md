@@ -517,3 +517,6 @@
 ## 12-06 06시 정기 실행
 - 문의 시트 변화 없음. #402(cbt-044 역방향 전개, cbt-153 접속로그 날짜 조건, ai-mock-009 UNION) 머지·배포 success. 모의고사 풀 누적 8문항.
 - cbt-mock 도 ai-mock.ts 하나로 합쳐 생성됨 → shipx 때 src/data/rounds/ai-mock.ts 만 add.
+
+## 12-06 14시 정기 실행
+- 문의 시트 변화 없음. #403(cbt-082 사원 표·줄 나눈 SQL, cbt-170 인덱스 DDL·발문 이중 부정 정리) 머지·배포 success. 모의고사 풀 누적 10문항.
