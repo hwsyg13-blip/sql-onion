@@ -321,7 +321,8 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   const [buyer, setBuyer] = React.useState(() => {
     const saved = readBuyer();
     // 이름은 묻지 않고 카카오 프로필 이름을 결제사에 넘긴다 (이니시스는 이름 칸이 비면 결제창을 안 연다)
-    return { fullName: (user?.name && user.name !== "양파학습자") ? user.name : "김양파", // 카카오 닉네임이 없을 때(로그인 기본값 양파학습자) 대신 넘기는 이름 phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
+    // 닉네임이 없으면(로그인 기본값 양파학습자) 김양파로 넘긴다
+    return { fullName: (user?.name && user.name !== "양파학습자") ? user.name : "김양파", phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
   });
   const [editBuyer, setEditBuyer] = React.useState(false);
   const [res, setRes] = React.useState({ proEnds: null, message: "", paymentId: "" });
