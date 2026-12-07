@@ -14,7 +14,7 @@ import { isPremiumRound } from '../lib/gating';
 // CBT — Exam list, CBT exam screen (sticky OMR), and result.
 // Also Mock Exam full mode (50-item with timer) reusing pieces.
 
-export const ExamListScreen = ({onNavigate, user}) => {
+export const ExamListScreen = ({onNavigate, user, showPremium}) => {
   // Group EXAM_SETS by year (parsed from `date` field "2026년 3월" → "2026")
   const byYear: Record<string, typeof EXAM_SETS> = {};
   for (const set of EXAM_SETS) {
@@ -55,7 +55,7 @@ export const ExamListScreen = ({onNavigate, user}) => {
                   <div style={{display:"flex",gap:6,marginBottom:10,alignItems:"center",flexWrap:"wrap"}}>
                     <span style={{fontSize:12,color:"var(--fg-3)"}}>{set.date.replace(/^\d{4}년\s*/, '')}</span>
                     {isLatest && <Tag tone="solid" size="sm">최신</Tag>}
-                    {isPremiumRound(set.id) && <span style={{marginLeft:"auto"}}><PremiumTag/></span>}
+                    {showPremium && isPremiumRound(set.id) && <span style={{marginLeft:"auto"}}><PremiumTag/></span>}
                   </div>
                   <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)"}}>{set.label}</div>
                   <div style={{marginTop:12,display:"flex",justifyContent:"flex-end",fontSize:12}}>

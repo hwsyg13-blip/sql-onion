@@ -341,7 +341,7 @@ export const App = () => {
     case 'mock':          screen = <MockLanding onNavigate={navigate} user={freeUser}/>; break;
     case 'endless':       screen = <EndlessScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user} limits={!BETA_NO_AUTH}/>; break;
     case 'mock-exam':     screen = <CBTExam examId="AI-MOCK-1" mockMode={true} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
-    case 'exams':         screen = <ExamListScreen onNavigate={navigate} user={freeUser}/>; break;
+    case 'exams':         screen = <ExamListScreen onNavigate={navigate} user={freeUser} showPremium={!BETA_NO_AUTH}/>; break;
     case 'cbt':           screen = <CBTExam examId={params || SAMPLE_ROUND} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
     case 'cbt-result':    screen = cbtResult ? <CBTResult result={cbtResult} onNavigate={navigate}/> : <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'final-cheatsheet': screen = <CheatSheetScreen onNavigate={navigate}/>; break;
