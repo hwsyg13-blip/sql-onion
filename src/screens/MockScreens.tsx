@@ -164,7 +164,7 @@ export const EndlessScreen = ({onNavigate}) => {
           </div>
           <div style={{flex:1,minWidth:180}}>
             <div style={{fontSize:14,fontWeight:700,color:"var(--fg-1)",marginBottom:2}}>오늘의 무료 10문제를 다 풀었어요</div>
-            <div style={{fontSize:12.5,color:"var(--fg-3)"}}>Pro로 업그레이드하면 무제한으로 계속 풀 수 있어요.</div>
+            <div style={{fontSize:12.5,color:"var(--fg-3)"}}>프리미엄으로 한도 없이 계속 풀 수 있어요.</div>
           </div>
           <Btn onClick={()=>onNavigate("pricing")} iconRight={<Ic.ArrowRight size={14}/>}>Pro 보기</Btn>
         </div>

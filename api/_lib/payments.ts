@@ -1,7 +1,7 @@
 // 결제 공용 도구 — 서버 함수(api/payments/*, api/auth/me)에서만 쓴다.
 //
-// 원칙: 금액·상태는 브라우저 말을 믿지 않는다. 서버가 주문(READY)을 만들고, 결제 뒤에는 포트원 API 로
-// 같은 주문을 다시 조회해 '결제 완료 + 금액 9,900원 + 원화'일 때만 Pro 기간을 연다.
+// 원칙: 금액·상태는 브라우저 말을 믿지 않는다. 서버가 주문(READY)과 금액을 정하고, 결제 뒤에는 포트원 API 로
+// 같은 주문을 다시 조회해 '결제 완료 + 그 상품의 금액 + 원화'일 때만 프리미엄 기간을 연다.
 //
 // 필요한 환경변수 (VITE_ 접두사 없이 — 브라우저에 노출되지 않게):
 //   PORTONE_API_SECRET      포트원 콘솔 → 결제 연동 → API Secret (V2)
@@ -10,9 +10,15 @@
 //   DATABASE_URL            Vercel Storage(Neon) 연결 시 자동으로 들어감
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 
-export const PRO_PRICE = 9900;
-export const PRO_DAYS = 30;
-export const PRO_ORDER_NAME = 'SQLD양파 Pro 30일 이용권';
+// 상품 (가격은 부가세 포함). 가격·기간을 바꾸면 화면(src/screens/PricingScreen.tsx PASSES)도 같이 바꾼다.
+export const PLANS = {
+  week:  { price: 5500, days: 7,  orderName: 'SQLD양파 프리미엄 7일' },
+  month: { price: 9900, days: 30, orderName: 'SQLD양파 프리미엄 30일' },
+} as const;
+export type PlanId = keyof typeof PLANS;
+export function isPlanId(v: unknown): v is PlanId {
+  return typeof v === 'string' && Object.prototype.hasOwnProperty.call(PLANS, v);
+}
 const DAY = 86400_000;
 
 export function paymentsEnabled(): boolean {
@@ -36,7 +42,7 @@ export async function sql(strings: TemplateStringsArray, ...values: unknown[]): 
 }
 
 export type PaymentRow = {
-  payment_id: string; user_id: string; amount: number; status: string;
+  payment_id: string; user_id: string; plan: string; amount: number; status: string;
   pro_starts: string | null; pro_ends: string | null;
 };
 
@@ -66,7 +72,8 @@ export async function fetchPortOnePayment(paymentId: string, f: typeof fetch = f
 export function checkPaid(p: PortOnePayment, row: PaymentRow): string | null {
   if (p.id !== row.payment_id) return 'id';
   if (p.status !== 'PAID') return `status:${p.status}`;
-  if (p.amount?.total !== row.amount || row.amount !== PRO_PRICE) return 'amount';
+  if (!isPlanId(row.plan)) return 'plan';
+  if (p.amount?.total !== row.amount || row.amount !== PLANS[row.plan].price) return 'amount';
   if (p.currency && p.currency !== 'KRW') return 'currency';
   const store = process.env.PORTONE_STORE_ID;
   if (store && p.storeId && p.storeId !== store) return 'store';
@@ -88,7 +95,7 @@ export async function syncPayment(paymentId: string, f: typeof fetch = fetch, no
 
   if (p.status === 'CANCELLED' || p.status === 'PARTIAL_CANCELLED') {
     if (row.status === 'PAID') {
-      // 환불하면 그 시점에 이 결제로 열린 Pro 가 끝난다 (환불정책: 남은 기간 일할 환불)
+      // 환불(결제 취소)하면 그 시점에 이 결제로 열린 프리미엄이 끝난다
       const ends = new Date(Math.min(now, row.pro_ends ? new Date(row.pro_ends).getTime() : now));
       await sql`update payments set status = 'CANCELLED', cancelled_at = now(), pro_ends = ${ends.toISOString()}, updated_at = now() where payment_id = ${paymentId}`;
     } else if (row.status === 'READY') {
@@ -108,10 +115,10 @@ export async function syncPayment(paymentId: string, f: typeof fetch = fetch, no
     return { ok: false, status: row.status, reason: bad };
   }
 
-  // 이미 Pro 기간이 남아 있으면 그 뒤에 30일을 이어 붙인다
+  // 이미 프리미엄 기간이 남아 있으면 그 뒤에 이어 붙인다 (checkPaid 가 plan 을 확인함)
   const current = await proUntil(row.user_id, now);
   const starts = Math.max(now, current ?? 0);
-  const ends = starts + PRO_DAYS * DAY;
+  const ends = starts + PLANS[row.plan as PlanId].days * DAY;
   const updated = await sql`
     update payments set status = 'PAID', paid_at = now(),
       pro_starts = ${new Date(starts).toISOString()}, pro_ends = ${new Date(ends).toISOString()}, updated_at = now()

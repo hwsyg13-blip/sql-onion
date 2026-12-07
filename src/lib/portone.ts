@@ -2,7 +2,7 @@
 // 포트원 V2 카카오페이 결제 (브라우저 쪽).
 // 1) /api/payments/prepare — 서버가 주문 번호·금액을 정함 (브라우저가 금액을 정하지 않는다)
 // 2) 포트원 결제창 — PC 는 팝업으로 결과가 바로 오고, 모바일은 redirectUrl 로 페이지가 돌아온다
-// 3) /api/payments/complete — 서버가 포트원에 다시 조회해 금액·상태를 확인한 뒤 Pro 기간을 연다
+// 3) /api/payments/complete — 서버가 포트원에 다시 조회해 금액·상태를 확인한 뒤 프리미엄 기간을 연다
 // 결제창 연결용 값(상점 ID·채널 키)은 공개돼도 되는 값이라 VITE_ 로 둔다. API Secret 은 서버에만 있다.
 import PortOne from '@portone/browser-sdk/v2';
 
@@ -30,9 +30,10 @@ async function complete(paymentId: string) {
   throw new Error('결제 확인이 아직 안 됐어요. 결제가 됐다면 잠시 뒤 자동으로 반영돼요. 계속 안 되면 문의해 주세요.');
 }
 
-export async function payProWithKakao() {
+/** plan: 'week'(7일 5,500원) | 'month'(30일 9,900원). 금액은 서버가 정한다. */
+export async function payProWithKakao(plan: 'week' | 'month') {
   if (!portoneConfigured) throw new Error('결제 설정이 아직 없어요.');
-  const { status, data } = await post('/api/payments/prepare');
+  const { status, data } = await post('/api/payments/prepare', { plan });
   if (status === 401) throw new Error('결제하려면 먼저 카카오로 로그인해 주세요.');
   if (status !== 200 || !data?.paymentId) throw new Error('결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
 

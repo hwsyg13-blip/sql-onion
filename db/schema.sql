@@ -5,10 +5,11 @@
 create table if not exists payments (
   payment_id   text primary key,                 -- 서버가 만든 주문 번호 (pro-<uuid>)
   user_id      text not null,                    -- 카카오 회원번호
-  amount       integer not null,                 -- 서버가 정한 금액 (포트원 조회 금액과 같아야 PAID)
+  plan         text not null check (plan in ('week','month')),  -- 프리미엄 7일 / 30일
+  amount       integer not null,                 -- 서버가 정한 금액 (api/_lib/payments.ts PLANS, 포트원 조회 금액과 같아야 PAID)
   status       text not null default 'READY'
                check (status in ('READY','PAID','CANCELLED','FAILED')),
-  pro_starts   timestamptz,                      -- 이 결제로 열린 Pro 기간
+  pro_starts   timestamptz,                      -- 이 결제로 열린 프리미엄 기간
   pro_ends     timestamptz,
   paid_at      timestamptz,
   cancelled_at timestamptz,

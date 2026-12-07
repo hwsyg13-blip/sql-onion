@@ -260,7 +260,7 @@ export const App = () => {
   switch (route) {
     case 'home':          screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'mypage':        screen = <MyPageScreen user={user} loading={sessionLoading} onLogout={handleLogout}/>; break;
-    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} onSubscribe={() => navigate('subscribe')} onCancel={() => alert('Pro 해지는 곧 지원해요. 필요하시면 문의해주세요.')}/>; break;
+    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} onSubscribe={() => navigate('subscribe')} onCancel={() => navigate('home')}/>; break;
     case 'subscribe':     screen = user
       ? <SubscribeFlow user={user} onComplete={() => navigate('home')} onCancel={() => navigate('pricing')}/>
       : <MyPageScreen user={null} loading={sessionLoading} onLogout={handleLogout}/>; break;
