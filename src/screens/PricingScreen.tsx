@@ -219,7 +219,6 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
           { q: "정기결제인가요?", a: "아니요. 한 번 결제하면 끝이라 해지할 필요가 없어요." },
           { q: "쓰는 중에 기간을 늘릴 수 있나요?", a: "네. 남은 기간 바로 뒤에 이어져요. 12월 14일까지 쓰는 중에 7일권을 사면 12월 21일까지 쓸 수 있어요." },
           { q: "어떤 결제 수단을 쓸 수 있나요?", a: "카카오페이, 네이버페이, 신용·체크카드로 결제할 수 있어요." },
-          { q: "중간에 그만두면 환불받을 수 있나요?", a: "네. 마이페이지 결제 내역에서 바로 환불받을 수 있어요. 지난 날만큼만 빼고 돌려드리고, 결제하고 24시간 안이면 전액 돌려드려요." },
           { q: "기간이 끝나면 푼 기록은 어떻게 되나요?", a: "그대로 남아 있어요. 하루 무료 한도 안에서 이어서 풀 수 있고, 언제든 다시 이용권을 사면 바로 한도 없이 풀 수 있어요." },
         ].map((f, i) => (
           <details key={i} style={{ background: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: "14px 16px", cursor: "pointer" }}>
@@ -501,9 +500,9 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
 
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 22, fontSize: 14, color: "var(--fg-2)", lineHeight: 1.6, cursor: "pointer", wordBreak: "keep-all" }}>
         <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, accentColor: "var(--point-600)", flexShrink: 0 }}/>
-        <span>주문 내용과 <a href="/terms.html#refund" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관·환불 규정</a>을 확인했어요 <span style={{ color: "var(--fg-3)" }}>(필수)</span></span>
+        <span>주문 내용과 <a href="/terms.html#premium" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관</a>을 확인했어요 <span style={{ color: "var(--fg-3)" }}>(필수)</span></span>
       </label>
-      <p style={{ fontSize: 12.5, color: "var(--fg-3)", margin: "6px 0 0 28px", lineHeight: 1.55, wordBreak: "keep-all" }}>결제하면 바로 이용이 시작돼요. 중간에 환불하면 지난 날만큼 빼고 돌려드려요.</p>
+      <p style={{ fontSize: 12.5, color: "var(--fg-3)", margin: "6px 0 0 28px", lineHeight: 1.55, wordBreak: "keep-all" }}>결제하면 바로 이용이 시작되어 청약철회가 제한돼요.</p>
 
       <Btn size="lg" style={{ width: "100%", marginTop: 16 }} onClick={pay} disabled={!mod || !agreed || !buyerOk}>{won(pass.price)} 결제하기</Btn>
       {!buyerOk && agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>결제자 정보를 채우면 결제할 수 있어요</p>}

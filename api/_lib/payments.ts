@@ -71,18 +71,24 @@ const ms0 = (v: unknown) => (v ? new Date(v as string).getTime() : null);
 // ---- 환불 (일할 계산) ----
 // 이용약관: 이용 기간 안에는 언제든 환불할 수 있고, 결제 금액 ÷ 이용 일수 × 지난 일수를 뺀 금액을 돌려준다.
 // 지난 일수는 이용 시작 시각부터 24시간마다 1일 (그래서 결제 후 24시간 안이면 전액). 아직 시작 전인 이어 붙인 이용권은 전액.
-export type RefundQuote = { refundable: boolean; amount: number; days: number; usedDays: number; deduct: number; refund: number; reason?: string };
+// 환불 금액 (이용약관 제4조 4항, 소비자분쟁해결기준 이러닝 기준)
+//   이용 시작 전(이어 붙인 이용권) → 전액
+//   이용 시작 후 → 결제 금액 − 이용 일수 금액(시작일 포함, 1일 미만은 1일) − 남은 금액의 10%
+// 사용자 화면에는 환불 버튼을 두지 않는다. 문의로 접수하면 운영자가 이 금액으로 처리한다.
+export type RefundQuote = { refundable: boolean; amount: number; days: number; usedDays: number; deduct: number; fee: number; refund: number; reason?: string };
 export function refundQuote(row: Pick<PaymentRow, 'amount' | 'plan' | 'status' | 'pro_starts' | 'pro_ends'>, now = Date.now()): RefundQuote {
   const days = isPlanId(row.plan) ? PLANS[row.plan].days : 0;
-  const base = { amount: row.amount, days, usedDays: 0, deduct: 0, refund: 0 };
+  const base = { amount: row.amount, days, usedDays: 0, deduct: 0, fee: 0, refund: 0 };
   if (row.status !== 'PAID' || !days) return { ...base, refundable: false, reason: 'state' };
   const start = ms0(row.pro_starts) ?? now, end = ms0(row.pro_ends) ?? now;
   if (now >= end) return { ...base, refundable: false, reason: 'ended' };
-  const usedDays = now <= start ? 0 : Math.min(days, Math.floor((now - start) / DAY));
+  if (now < start) return { ...base, refund: row.amount, refundable: true };
+  const usedDays = Math.min(days, Math.max(1, Math.ceil((now - start) / DAY)));
   const deduct = Math.round((row.amount * usedDays) / days);
-  const refund = row.amount - deduct;
-  if (refund <= 0) return { ...base, usedDays, deduct, refundable: false, reason: 'ended' };
-  return { ...base, usedDays, deduct, refund, refundable: true };
+  const fee = Math.round((row.amount - deduct) * 0.1);
+  const refund = row.amount - deduct - fee;
+  if (refund <= 0) return { ...base, usedDays, deduct, fee, refundable: false, reason: 'ended' };
+  return { ...base, usedDays, deduct, fee, refund, refundable: true };
 }
 
 /**
@@ -189,7 +195,6 @@ export type HistoryItem = {
   method: string | null; receiptUrl: string | null;
   paidAt: number | null; proStarts: number | null; proEnds: number | null; cancelledAt: number | null;
   refundAmount: number | null;
-  refund: RefundQuote; // 지금 환불하면 돌려받는 금액 (refundable=false 면 버튼 없음)
 };
 const ms = (v: unknown) => (v ? new Date(v as string).getTime() : null);
 
@@ -203,7 +208,7 @@ export async function paymentHistory(userId: string): Promise<HistoryItem[]> {
     paymentId: r.payment_id, plan: r.plan, amount: r.amount, status: r.status,
     method: r.method ?? null, receiptUrl: r.receipt_url ?? null,
     paidAt: ms(r.paid_at), proStarts: ms(r.pro_starts), proEnds: ms(r.pro_ends), cancelledAt: ms(r.cancelled_at),
-    refundAmount: r.refund_amount ?? null, refund: refundQuote(r, now),
+    refundAmount: r.refund_amount ?? null,
   }));
 }
 
