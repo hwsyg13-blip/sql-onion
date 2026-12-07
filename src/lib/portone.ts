@@ -9,7 +9,8 @@
 //   - 카드: payMethod CARD
 //   - 카카오페이·네이버페이: payMethod EASY_PAY + easyPayProvider (이니시스는 '간편결제 다이렉트 호출' 신청이 돼 있어야 바로 뜬다)
 //   카카오페이·네이버페이를 각각 직접 계약해 채널을 따로 받으면 VITE_PORTONE_CHANNEL_KEY_KAKAOPAY / _NAVERPAY 에 넣는다.
-//   VITE_PORTONE_PG=inicis 인 채널은 이니시스 규칙상 구매자 이름·전화·이메일이 필요하다.
+//   VITE_PORTONE_PG=inicis 인 채널은 이니시스 규칙상 구매자 이름이 필요하고, PC 결제일 때만 전화·이메일도 필요하다(모바일은 선택).
+//   우리 서버는 이 값을 받지도 저장하지도 않는다 — 결제창에만 넘긴다.
 // 결제창 연결용 값(상점 ID·채널 키)은 공개돼도 되는 값이라 VITE_ 로 둔다. API Secret 은 서버에만 있다.
 import PortOne from '@portone/browser-sdk/v2';
 
@@ -37,8 +38,14 @@ function routeFor(method: PayMethod): Route {
   };
 }
 
-/** 이 결제 수단이 결제사 규칙상 구매자 이름·전화·이메일을 받아야 하는지 */
-export const needsBuyerInfo = (method: PayMethod) => routeFor(method).inicis;
+export type BuyerField = 'fullName' | 'phoneNumber' | 'email';
+// 포트원 SDK 처럼 UA 로 PC/모바일을 나눈다 (iPadOS 데스크톱 UA 는 양쪽 다 PC 로 본다)
+const isMobileUA = () => typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+/** 이 결제 수단에서 결제사가 꼭 받으라고 하는 구매자 정보. 필요 없으면 빈 배열 */
+export function buyerFields(method: PayMethod): BuyerField[] {
+  if (!routeFor(method).inicis) return [];
+  return isMobileUA() ? ['fullName'] : ['fullName', 'phoneNumber', 'email'];
+}
 export const portoneConfigured = Boolean(STORE_ID && MAIN_CHANNEL);
 
 /** 결제가 끝나지 않았을 때 화면이 구분해서 보여줄 수 있게 종류를 붙인 오류 */
@@ -91,7 +98,7 @@ function failureOf(code: string, message?: string, paymentId?: string) {
   return cancelled ? new PayError('cancel', '', paymentId) : new PayError('fail', msg, paymentId);
 }
 
-type Buyer = { fullName: string; phoneNumber: string; email: string };
+type Buyer = { fullName: string; phoneNumber?: string; email?: string };
 
 /** 모바일에서 결제창으로 넘어갔다 돌아왔을 때 이어서 보여줄 정보 */
 const PENDING_KEY = 'sqlo_pay_pending';
@@ -107,7 +114,7 @@ export function readPendingPay(): null | { plan: string; method: PayMethod } {
 export async function payPremium(plan: 'week' | 'month', method: PayMethod, buyer?: Buyer, hooks?: { onWindow?: () => void; onVerify?: () => void }) {
   const route = routeFor(method);
   if (!STORE_ID || !route.channelKey) throw new PayError('fail', '지금은 결제를 받을 수 없어요. 잠시 뒤 다시 시도해 주세요.');
-  if (route.inicis && !(buyer?.fullName && buyer?.phoneNumber && buyer?.email)) throw new PayError('fail', '이름·휴대전화·이메일을 입력해 주세요.');
+  if (buyerFields(method).some(k => !buyer?.[k])) throw new PayError('fail', '결제자 정보를 입력해 주세요.');
   const { status, data } = await post('/api/payments/prepare', { plan });
   if (status === 401) throw new PayError('login', '결제하려면 카카오 로그인이 필요해요.');
   if (status !== 200 || !data?.paymentId) throw new PayError('fail', '결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
@@ -125,9 +132,12 @@ export async function payPremium(plan: 'week' | 'month', method: PayMethod, buye
     currency: 'CURRENCY_KRW',
     payMethod: route.payMethod,
     ...(route.provider ? { easyPay: { easyPayProvider: route.provider } } : {}),
-    customer: route.inicis
-      ? { customerId: data.customerId, fullName: buyer!.fullName, phoneNumber: buyer!.phoneNumber, email: buyer!.email }
-      : { customerId: data.customerId },
+    customer: {
+      customerId: data.customerId,
+      ...(route.inicis && buyer?.fullName ? { fullName: buyer.fullName } : {}),
+      ...(route.inicis && buyer?.phoneNumber ? { phoneNumber: buyer.phoneNumber } : {}),
+      ...(route.inicis && buyer?.email ? { email: buyer.email } : {}),
+    },
     redirectUrl: back.toString(), // 모바일: 결제 후 이 주소로 돌아옴 (?paymentId=...&code=...)
   });
   if (!result) throw new PayError('fail', '결제창을 열지 못했어요. 브라우저의 팝업 차단을 확인해 주세요.', data.paymentId);

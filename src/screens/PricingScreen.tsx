@@ -322,8 +322,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
     const saved = readBuyer();
     return { fullName: saved.fullName || user?.name || "", phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
   });
-  const savedBuyerOk = (() => { const b = readBuyer(); return Boolean(b.fullName && PHONE_RE.test(b.phoneNumber || "") && EMAIL_RE.test(b.email || "")); })();
-  const [editBuyer, setEditBuyer] = React.useState(!savedBuyerOk);
+  const [editBuyer, setEditBuyer] = React.useState(false);
   const [res, setRes] = React.useState({ proEnds: null, message: "", paymentId: "" });
   const back = getPayReturn();
 
@@ -346,8 +345,11 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   }, []);
 
   const methodLabel = (mod?.PAY_METHODS || []).find(x => x.id === method)?.label || "";
-  const needsBuyer = mod ? mod.needsBuyerInfo(method) : false;
-  const buyerOk = !needsBuyer || Boolean(buyer.fullName.trim() && PHONE_RE.test(buyer.phoneNumber.trim()) && EMAIL_RE.test(buyer.email.trim()));
+  const fields = mod ? mod.buyerFields(method) : [];
+  const needsBuyer = fields.length > 0;
+  const fieldOk = (b, k) => k === "fullName" ? Boolean((b[k] || "").trim()) : k === "phoneNumber" ? PHONE_RE.test((b[k] || "").trim()) : EMAIL_RE.test((b[k] || "").trim());
+  const buyerOk = fields.every(k => fieldOk(buyer, k));
+  const savedBuyerOk = needsBuyer && fields.every(k => fieldOk(readBuyer(), k));
   const curEnd = user?.plan === "pro" && user?.proUntil ? user.proUntil : null;
   const startAt = curEnd || Date.now();
   const newEnd = startAt + pass.days * 864e5;
@@ -363,7 +365,11 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
     setStep("verify");
     try {
       const r = await mod.payPremium(pass.id, method,
-        needsBuyer ? { fullName: buyer.fullName.trim(), phoneNumber: buyer.phoneNumber.trim().replace(/-/g, ""), email: buyer.email.trim() } : undefined,
+        needsBuyer ? {
+          fullName: buyer.fullName.trim(),
+          ...(fields.includes("phoneNumber") ? { phoneNumber: buyer.phoneNumber.trim().replace(/-/g, "") } : {}),
+          ...(EMAIL_RE.test(buyer.email.trim()) ? { email: buyer.email.trim() } : {}),
+        } : undefined,
         { onWindow: () => setStep("window"), onVerify: () => setStep("verify") });
       setRes({ proEnds: r.proEnds, message: "", paymentId: r.paymentId });
       setStep("done");
@@ -461,7 +467,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
       {needsBuyer && (savedBuyerOk && !editBuyer ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14, padding: "12px 16px", borderRadius: 12, background: "var(--bg-muted)", fontSize: 14 }}>
           <span style={{ flexGrow: 1, minWidth: 0, color: "var(--fg-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            결제자 · {buyer.fullName} · {maskPhone(buyer.phoneNumber)}
+            결제자 · {buyer.fullName}{fields.includes("phoneNumber") ? ` · ${maskPhone(buyer.phoneNumber)}` : ""}
           </span>
           <button onClick={() => setEditBuyer(true)} style={{ border: 0, background: "none", color: "var(--fg-1)", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit", minHeight: 40, padding: "0 4px", textDecoration: "underline" }}>바꾸기</button>
         </div>
@@ -473,7 +479,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
               { k: "fullName", l: "이름", type: "text", ac: "name", ph: "홍길동", ok: buyer.fullName.trim().length > 0, err: "이름을 입력해 주세요" },
               { k: "phoneNumber", l: "휴대폰 번호", type: "tel", ac: "tel", ph: "010-0000-0000", ok: PHONE_RE.test(buyer.phoneNumber.trim()), err: "010-1234-5678 처럼 입력해 주세요" },
               { k: "email", l: "이메일", type: "email", ac: "email", ph: "you@example.com", ok: EMAIL_RE.test(buyer.email.trim()), err: "이메일 주소를 확인해 주세요" },
-            ].map(f => {
+            ].filter(f => fields.includes(f.k)).map(f => {
               const bad = buyer[f.k] !== "" && !f.ok;
               return (
                 <label key={f.k} style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5, color: "var(--fg-2)", fontWeight: 600 }}>
