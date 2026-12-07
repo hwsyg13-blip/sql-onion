@@ -561,18 +561,13 @@ export const Paywall = ({ variant, kind, info, target, onOpen, onClose, onNaviga
       <SheetTitle>로그인하면 매일 무료로 풀 수 있어요</SheetTitle>
       <SheetText>기출·모의고사 하루 1회, 이론 3챕터, 랜덤 퀴즈 30문제</SheetText>
       <div style={{ marginTop: 6 }}><KakaoBtn onClick={() => loginThen(target || { route: "home" })}>카카오로 로그인</KakaoBtn></div>
-      <Btn variant="text" size="md" style={{ width: "100%" }} onClick={onClose}>다음에</Btn>
     </Sheet>
   );
   const two = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 };
   if (variant === "premium") return (
-    <Sheet onClose={onClose} label="프리미엄 전용">
-      <span style={{ alignSelf: "center", width: 56, height: 56, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--info-bg, #E9F0F6)", color: "var(--info-fg, #2F5D80)" }}><DiamondIcon size={28}/></span>
-      <CenterTitle>{target?.title || "프리미엄 전용"}</CenterTitle>
-      <div style={two}>
-        <Btn variant="ghost" size="lg" onClick={onClose}>닫기</Btn>
-        <Btn size="lg" onClick={toPremium}>프리미엄으로 열기</Btn>
-      </div>
+    <Sheet onClose={onClose} label="최신 기출 안내">
+      <CenterTitle>최신 기출은 이용권을 구매해<br/>풀어볼 수 있어요</CenterTitle>
+      <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={toPremium}>구매하기</Btn>
     </Sheet>
   );
   if (variant === "confirm") {
@@ -597,20 +592,17 @@ export const Paywall = ({ variant, kind, info, target, onOpen, onClose, onNaviga
     );
   }
   return (
-    <Sheet onClose={onClose} label="오늘 학습 한도 도달">
-      <IconDot tone="warn">{kind === "quiz" ? KIND_ICON.quiz : <Ic.Clock size={28}/>}</IconDot>
-      <CenterTitle>오늘 학습 한도에 도달했어요</CenterTitle>
+    <Sheet onClose={onClose} label="오늘 무료 학습 완료">
+      <IconDot>{KIND_ICON[kind] || KIND_ICON.exam}</IconDot>
+      <CenterTitle>오늘 무료 학습을 모두 마쳤어요</CenterTitle>
       <div style={{ display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap" }}>
-        {kind === "quiz" && <Pill><span style={{ color: "var(--fg-3)" }}>오늘 푼 문제</span><strong>{info?.used ?? LIMITS.quizDaily}</strong></Pill>}
+        {kind === "quiz" && <Pill><span style={{ color: "var(--fg-3)" }}>푼 문제</span><strong>{info?.used ?? LIMITS.quizDaily}</strong></Pill>}
         <Pill label={`0시에 ${REFILL[kind] || 1} 충전`}>
           <span style={{ color: "var(--point-600)", display: "inline-flex" }}><Ic.Clock size={18}/></span>
           <span style={{ color: "var(--fg-3)" }}>00:00</span><strong>+{REFILL[kind] || 1}</strong>
         </Pill>
       </div>
-      <div style={two}>
-        <Btn variant="ghost" size="lg" onClick={onClose}>닫기</Btn>
-        <Btn size="lg" onClick={toPremium}>한도 없이 계속하기</Btn>
-      </div>
+      <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={toPremium}>이용권으로 이어서 풀기</Btn>
     </Sheet>
   );
 };

@@ -28,12 +28,12 @@ export const ExamListScreen = ({onNavigate, user}) => {
     <div style={{maxWidth:1080,margin:"0 auto",padding:"32px 28px 80px"}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
         <div style={{display:"flex",alignItems:"center",gap:8,color:"var(--point-600)",fontSize:12,fontWeight:700,letterSpacing:"0.04em"}}>
-          <Ic.ListChecks size={14}/> SQLD 기출복원 · CBT
+          <Ic.ListChecks size={14}/> SQLD · CBT
         </div>
         {user && <UsageBadge user={user} onNavigate={onNavigate}/>}
       </div>
       <h1 style={{fontSize:32,fontWeight:800,color:"var(--fg-1)",margin:"6px 0 6px",letterSpacing:"-0.02em"}}>기출문제</h1>
-      <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 28px",wordBreak:"keep-all"}}>2022년부터 2026년 최신 기출을 4지선다형으로 복원했어요.</p>
+      <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 28px",wordBreak:"keep-all"}}>2022년부터 2026년까지 4지선다형으로 복원했어요.</p>
 
       {years.map((yr, yi) => (
         <React.Fragment key={yr}>
@@ -53,12 +53,11 @@ export const ExamListScreen = ({onNavigate, user}) => {
                   padding:"18px 20px",cursor:"pointer",fontFamily:"inherit",boxShadow:"var(--shadow-sm)",
                 }}>
                   <div style={{display:"flex",gap:6,marginBottom:10,alignItems:"center",flexWrap:"wrap"}}>
-                    <Tag tone="blue" size="sm">{set.label}</Tag>
-                    <span style={{fontSize:11,color:"var(--fg-3)"}}>{set.date}</span>
+                    <span style={{fontSize:12,color:"var(--fg-3)"}}>{set.date.replace(/^\d{4}년\s*/, '')}</span>
                     {isLatest && <Tag tone="solid" size="sm">최신</Tag>}
                     {isPremiumRound(set.id) && <span style={{marginLeft:"auto"}}><PremiumTag/></span>}
                   </div>
-                  <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)"}}>{set.label} 기출복원</div>
+                  <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)"}}>{set.label}</div>
                   <div style={{marginTop:12,display:"flex",justifyContent:"flex-end",fontSize:12}}>
                     <span style={{color:"var(--point-600)",fontWeight:600,display:"inline-flex",alignItems:"center",gap:3}}>시작 <Ic.ArrowRight size={12}/></span>
                   </div>
