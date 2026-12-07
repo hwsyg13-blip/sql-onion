@@ -297,7 +297,7 @@ const maskPhone = (v) => { const d = (v || "").replace(/\D/g, ""); return d.leng
 // 다음 결제 때 다시 안 적어도 되게 이 기기에만 저장 (서버로 보내지 않음, 결제할 때 결제사에만 전달)
 const BUYER_KEY = "sqlo_buyer";
 const readBuyer = () => { try { return JSON.parse(localStorage.getItem(BUYER_KEY) || "{}") || {}; } catch { return {}; } };
-const saveBuyer = (b) => { try { localStorage.setItem(BUYER_KEY, JSON.stringify({ fullName: b.fullName.trim(), phoneNumber: b.phoneNumber.trim(), email: b.email.trim() })); } catch {} };
+const saveBuyer = (b) => { try { localStorage.setItem(BUYER_KEY, JSON.stringify({ phoneNumber: b.phoneNumber.trim(), email: b.email.trim() })); } catch {} };
 const FALLBACK_METHODS = [{ id: "kakaopay", label: "카카오페이" }, { id: "naverpay", label: "네이버페이" }, { id: "card", label: "카드" }];
 // 결제 수단 표시 (토스 결제창처럼 왼쪽에 작은 표시)
 const PayBadge = ({ id }) => {
@@ -320,7 +320,8 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   const [agreed, setAgreed] = React.useState(false);
   const [buyer, setBuyer] = React.useState(() => {
     const saved = readBuyer();
-    return { fullName: saved.fullName || user?.name || "", phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
+    // 이름은 묻지 않고 카카오 프로필 이름을 결제사에 넘긴다 (이니시스는 이름 칸이 비면 결제창을 안 연다)
+    return { fullName: user?.name || "양파학습자", phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
   });
   const [editBuyer, setEditBuyer] = React.useState(false);
   const [res, setRes] = React.useState({ proEnds: null, message: "", paymentId: "" });
@@ -349,7 +350,8 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   const needsBuyer = fields.length > 0;
   const fieldOk = (b, k) => k === "fullName" ? Boolean((b[k] || "").trim()) : k === "phoneNumber" ? PHONE_RE.test((b[k] || "").trim()) : EMAIL_RE.test((b[k] || "").trim());
   const buyerOk = fields.every(k => fieldOk(buyer, k));
-  const savedBuyerOk = needsBuyer && fields.every(k => fieldOk(readBuyer(), k));
+  const askFields = fields.filter(k => k !== "fullName"); // 화면에서 실제로 묻는 칸 (PC 이니시스: 휴대폰·이메일)
+  const savedBuyerOk = askFields.length > 0 && askFields.every(k => fieldOk(readBuyer(), k));
   const curEnd = user?.plan === "pro" && user?.proUntil ? user.proUntil : null;
   const startAt = curEnd || Date.now();
   const newEnd = startAt + pass.days * 864e5;
@@ -464,10 +466,10 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
         })}
       </div>
 
-      {needsBuyer && (savedBuyerOk && !editBuyer ? (
+      {askFields.length > 0 && (savedBuyerOk && !editBuyer ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14, padding: "12px 16px", borderRadius: 12, background: "var(--bg-muted)", fontSize: 14 }}>
           <span style={{ flexGrow: 1, minWidth: 0, color: "var(--fg-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            결제자 · {buyer.fullName}{fields.includes("phoneNumber") ? ` · ${maskPhone(buyer.phoneNumber)}` : ""}
+            결제자 · {maskPhone(buyer.phoneNumber)} · {buyer.email}
           </span>
           <button onClick={() => setEditBuyer(true)} style={{ border: 0, background: "none", color: "var(--fg-1)", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit", minHeight: 40, padding: "0 4px", textDecoration: "underline" }}>바꾸기</button>
         </div>
@@ -476,10 +478,9 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
           <Label>결제자 정보</Label>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
-              { k: "fullName", l: "이름", type: "text", ac: "name", ph: "홍길동", ok: buyer.fullName.trim().length > 0, err: "이름을 입력해 주세요" },
               { k: "phoneNumber", l: "휴대폰 번호", type: "tel", ac: "tel", ph: "010-0000-0000", ok: PHONE_RE.test(buyer.phoneNumber.trim()), err: "010-1234-5678 처럼 입력해 주세요" },
               { k: "email", l: "이메일", type: "email", ac: "email", ph: "you@example.com", ok: EMAIL_RE.test(buyer.email.trim()), err: "이메일 주소를 확인해 주세요" },
-            ].filter(f => fields.includes(f.k)).map(f => {
+            ].filter(f => askFields.includes(f.k)).map(f => {
               const bad = buyer[f.k] !== "" && !f.ok;
               return (
                 <label key={f.k} style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5, color: "var(--fg-2)", fontWeight: 600 }}>

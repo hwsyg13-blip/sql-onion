@@ -10,6 +10,7 @@
 //   - 카카오페이·네이버페이: payMethod EASY_PAY + easyPayProvider (이니시스는 '간편결제 다이렉트 호출' 신청이 돼 있어야 바로 뜬다)
 //   카카오페이·네이버페이를 각각 직접 계약해 채널을 따로 받으면 VITE_PORTONE_CHANNEL_KEY_KAKAOPAY / _NAVERPAY 에 넣는다.
 //   VITE_PORTONE_PG=inicis 인 채널은 이니시스 규칙상 구매자 이름이 필요하고, PC 결제일 때만 전화·이메일도 필요하다(모바일은 선택).
+//   이름은 화면에서 묻지 않고 카카오 프로필 이름을 넘긴다.
 //   우리 서버는 이 값을 받지도 저장하지도 않는다 — 결제창에만 넘긴다.
 // 결제창 연결용 값(상점 ID·채널 키)은 공개돼도 되는 값이라 VITE_ 로 둔다. API Secret 은 서버에만 있다.
 import PortOne from '@portone/browser-sdk/v2';
