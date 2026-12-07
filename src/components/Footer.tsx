@@ -33,7 +33,6 @@ export const Footer = () => (
       <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
         <FooterLink href="/about/">소개·문의</FooterLink>
         <FooterLink href="/terms.html">이용약관</FooterLink>
-        <FooterLink href="/refund.html">환불정책</FooterLink>
         <FooterLink href="/privacy.html">개인정보처리방침</FooterLink>
       </nav>
       {BUSINESS_ROWS.length > 0 && (
