@@ -1,6 +1,6 @@
 // @ts-nocheck
 // 사이트 푸터 — 법적 링크 + 사업자 정보 (전자상거래법 제10조: 상호·대표자·주소·연락처·사업자번호·통신판매업 신고번호).
-// 빈 칸은 화면에 안 나온다. 사업자등록번호·통신판매업 신고번호·전화번호를 받으면 BUSINESS 에 채운다.
+// 빈 칸은 화면에 안 나온다. 값은 사업자등록증 기준(간이과세자). 통신판매업 신고번호·전화번호를 받으면 채운다.
 import React from 'react';
 
 const linkStyle: React.CSSProperties = {
@@ -17,11 +17,11 @@ const FooterLink = ({ href, children }: any) => (
 );
 
 export const BUSINESS = {
-  name: 'SQLD양파',
+  name: '양파제작소',
   owner: '이혜민',
-  address: '경기도 고양시 으뜸로 90 101-605',
+  address: '경기도 고양시 덕양구 으뜸로 90, 101동 605호',
   email: 'sqldyangpa@gmail.com',
-  bizNo: '',        // 사업자등록번호 000-00-00000
+  bizNo: '854-11-03263',
   mailOrderNo: '',  // 통신판매업 신고번호 제0000-경기고양-0000호
   phone: '',
 };
