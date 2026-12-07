@@ -210,13 +210,13 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
         {user
           ? <Btn size="lg" style={{ width: "100%" }} onClick={buy}>{isPro ? `${pass.name}으로 기간 늘리기` : "한도 없이 학습하기"}</Btn>
           : <KakaoBtn onClick={buy}>카카오로 로그인하고 결제</KakaoBtn>}
-        <p style={{ fontSize: 13, color: "var(--fg-3)", textAlign: "center", margin: "10px 0 0" }}>{pass.name} {won(pass.price)} · 부가세 포함 · 한 번만 결제돼요</p>
+        <p style={{ fontSize: 13, color: "var(--fg-3)", textAlign: "center", margin: "10px 0 0" }}>{pass.name} {won(pass.price)} · 부가세 포함</p>
       </div>
 
       <h2 style={{ fontSize: 17, fontWeight: 700, color: "var(--fg-1)", margin: "44px 0 12px" }}>자주 묻는 질문</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {[
-          { q: "결제는 한 번만 되나요?", a: "네, 한 번 결제하면 끝이에요. 기간이 끝나도 다시 결제되지 않으니 따로 해지할 필요가 없어요." },
+          { q: "정기결제인가요?", a: "아니요. 한 번 결제하면 끝이라 해지할 필요가 없어요." },
           { q: "쓰는 중에 기간을 늘릴 수 있나요?", a: "네. 남은 기간 바로 뒤에 이어져요. 12월 14일까지 쓰는 중에 7일권을 사면 12월 21일까지 쓸 수 있어요." },
           { q: "어떤 결제 수단을 쓸 수 있나요?", a: "카카오페이, 네이버페이, 신용·체크카드로 결제할 수 있어요." },
           { q: "중간에 그만두면 환불받을 수 있나요?", a: "네. 마이페이지 결제 내역에서 바로 환불받을 수 있어요. 지난 날만큼만 빼고 돌려드리고, 결제하고 24시간 안이면 전액 돌려드려요." },
@@ -250,6 +250,46 @@ const Spinner = () => (
     <style>{`@keyframes sqlo-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){[style*="sqlo-spin"]{animation:none!important}}`}</style>
   </>
 );
+
+// 11 · 결제창은 끝났는데 서버가 결제사 결과를 아직 못 받은 경우.
+// 10초마다 알아서 다시 확인하고(최대 1분), '다시 확인'으로 바로 물어볼 수도 있다.
+// 결제가 됐으면 웹훅으로도 반영되므로 화면을 떠나도 된다.
+const PendingView = ({ paymentId, recheck, onDone, onFail, onMyPage }) => {
+  const [busy, setBusy] = React.useState(false);
+  const [tried, setTried] = React.useState(false);
+  const check = React.useCallback(async (manual) => {
+    if (!recheck || !paymentId) return;
+    if (manual) setBusy(true);
+    try { onDone(await recheck(paymentId)); }
+    catch (e) { if (e?.kind && e.kind !== "pending") onFail(e); else if (manual) setTried(true); }
+    finally { if (manual) setBusy(false); }
+  }, [recheck, paymentId]);
+  React.useEffect(() => {
+    let n = 0;
+    const t = setInterval(() => { if (++n > 6) clearInterval(t); else check(false); }, 10000);
+    return () => clearInterval(t);
+  }, [check]);
+  return (
+    <Center>
+      <Spinner/>
+      <Title center>결제 확인이 늦어지고 있어요</Title>
+      <Sub center>결제사 응답이 오는 대로 바로 반영할게요.</Sub>
+      {paymentId && (
+        <Box style={{ padding: "14px 18px" }}>
+          <div style={{ fontSize: 13, color: "var(--fg-3)" }}>주문번호</div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--fg-1)", marginTop: 4, wordBreak: "break-all", userSelect: "all" }}>{paymentId}</div>
+        </Box>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+        <Btn variant="ghost" size="lg" onClick={onMyPage}>마이페이지로</Btn>
+        <Btn size="lg" disabled={busy} onClick={() => check(true)}>{busy ? "확인하는 중" : "다시 확인"}</Btn>
+      </div>
+      <p role="status" style={{ fontSize: 13, color: "var(--fg-3)", margin: 0, textAlign: "center", wordBreak: "keep-all" }}>
+        {tried ? "아직 결과가 오지 않았어요. 10분이 지나도 그대로면 주문번호로 문의해 주세요." : "10분이 지나도 그대로면 주문번호로 문의해 주세요."}
+      </p>
+    </Center>
+  );
+};
 
 const PHONE_RE = /^01[0-9]-?\d{3,4}-?\d{4}$/;
 const formatPhone = (v) => {
@@ -352,23 +392,21 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   );
   if (step === "done") return (
     <Center>
-      <span style={{ alignSelf: "flex-start", fontSize: 13, fontWeight: 700, padding: "5px 11px", borderRadius: 999, background: "var(--point-100)", color: "var(--point-600)" }}>프리미엄 이용 중</span>
       <Title>프리미엄이 시작됐어요</Title>
       <Box>
         <Row k="이용권" v={pass.name}/>
-        <Row k="끝나는 때" v={res.proEnds ? fmtEnd(res.proEnds) : "마이페이지에서 확인"}/>
+        <Row k="이용 기간" v={res.proEnds ? `${fmtEnd(res.proEnds)}까지` : "마이페이지에서 확인"}/>
         <Row k="결제" v={`${won(pass.price)} · ${methodLabel}`} last/>
       </Box>
       <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={goBack}>{back?.label || "기출 풀러 가기"}</Btn>
       <Btn variant="ghost" size="lg" style={{ width: "100%" }} onClick={() => { setPayReturn(null); onComplete({ route: "mypage" }); }}>결제 내역·영수증 보기</Btn>
-      <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "4px 0 0", textAlign: "center" }}>자동으로 다시 결제되지 않아요.</p>
     </Center>
   );
   if (step === "cancel" || step === "fail") return (
     <Center>
       <Title>{step === "cancel" ? "결제를 취소했어요" : "결제가 완료되지 않았어요"}</Title>
       {step === "fail" && res.message && <Sub>{res.message}</Sub>}
-      <Sub>결제된 금액은 없어요. 고른 이용권은 그대로 남아 있어요.</Sub>
+      {(step === "cancel" || !res.message) && <Sub>결제된 금액은 없어요.</Sub>}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
         <Btn variant="ghost" size="lg" onClick={onCancel}>닫기</Btn>
         <Btn size="lg" onClick={() => setStep("checkout")}>다시 결제</Btn>
@@ -376,12 +414,9 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
     </Center>
   );
   if (step === "pending") return (
-    <Center>
-      <Title>결제는 됐고, 반영이 조금 늦어요</Title>
-      <Sub>보통 1~2분 안에 자동으로 프리미엄이 켜져요. 10분이 지나도 그대로면 주문번호와 함께 문의해 주세요.</Sub>
-      {res.paymentId && <Box><Row k="주문번호" v={<span style={{ fontFamily: "var(--font-mono)", fontSize: 12.5, wordBreak: "break-all" }}>{res.paymentId}</span>} last/></Box>}
-      <Btn variant="ghost" size="lg" style={{ width: "100%" }} onClick={() => onComplete({ route: "mypage" })}>마이페이지에서 확인</Btn>
-    </Center>
+    <PendingView paymentId={res.paymentId} recheck={mod?.recheckPayment}
+      onDone={(r) => { setRes({ proEnds: r.proEnds, message: "", paymentId: r.paymentId }); setStep("done"); window.dispatchEvent(new Event("sqlo-auth-changed")); }}
+      onFail={fail} onMyPage={() => { setPayReturn(null); onComplete({ route: "mypage" }); }}/>
   );
   if (step === "login") return (
     <Center>
@@ -598,7 +633,7 @@ export const PremiumNotice = ({ user, onNavigate }) => {
   if (notice.type === "soon") return (
     <Sheet onClose={close} label="프리미엄 끝나는 날 안내">
       <SheetTitle>프리미엄이 {fmtDayLong(notice.until)}에 끝나요</SheetTitle>
-      <SheetText>{fmtEnd(notice.until)}까지 쓸 수 있어요. 자동으로 다시 결제되지 않아서, 더 쓰려면 기간을 늘려 주세요. 지금 늘리면 남은 기간 뒤에 이어 붙어요.</SheetText>
+      <SheetText>{fmtEnd(notice.until)}까지 쓸 수 있어요. 지금 늘리면 남은 기간 뒤에 이어져요.</SheetText>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <Btn variant="ghost" size="lg" onClick={close}>닫기</Btn>
         <Btn size="lg" onClick={extend}>기간 늘리기</Btn>

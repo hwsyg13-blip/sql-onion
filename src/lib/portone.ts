@@ -61,18 +61,28 @@ async function post(path: string, body?: any) {
   return { status: res.status, data };
 }
 
-async function complete(paymentId: string) {
-  let r = await post('/api/payments/complete', { paymentId });
-  // 결제사 쪽 반영이 몇 초 늦을 수 있어 한 번 더 물어본다
-  if (r.status === 409 || r.status === 502) {
-    await new Promise(res => setTimeout(res, 2500));
-    r = await post('/api/payments/complete', { paymentId });
+// 서버가 결과를 아직 모르는 경우(포트원 조회 실패, 결제사 쪽 처리 중)만 'pending'.
+// 결제 실패·금액 불일치처럼 결제가 안 된 게 확실하면 'fail' 로 보낸다.
+const WAITS = [0, 1500, 3000, 5000];
+const UNKNOWN_PG = /^status:(READY|PENDING|VIRTUAL_ACCOUNT_ISSUED)$/;
+async function complete(paymentId: string, waits = WAITS) {
+  for (const w of waits) {
+    if (w) await new Promise(res => setTimeout(res, w));
+    let r: { status: number; data: any };
+    try { r = await post('/api/payments/complete', { paymentId }); } catch { continue; }
+    if (r.status === 200 && r.data?.ok) return { paymentId, proEnds: r.data.proEnds as number };
+    if (r.data?.status === 'CANCELLED') throw new PayError('cancel', '', paymentId);
+    if (r.status === 401) throw new PayError('login', '로그인이 풀렸어요. 다시 로그인하면 마이페이지에서 결제 상태를 볼 수 있어요.', paymentId);
+    const reason = String(r.data?.reason || '');
+    if (r.status === 409 && reason && reason !== 'not-found' && !UNKNOWN_PG.test(reason)) {
+      throw new PayError('fail', reason.startsWith('status:') ? '' : '결제 정보가 맞지 않아 이용권을 열지 못했어요. 돈이 빠져나갔다면 주문번호와 함께 문의해 주세요.', paymentId);
+    }
   }
-  if (r.status === 200 && r.data?.ok) return { paymentId, proEnds: r.data.proEnds as number };
-  if (r.data?.status === 'CANCELLED') throw new PayError('cancel', '', paymentId);
-  if (r.status === 401) throw new PayError('login', '로그인이 풀렸어요. 다시 로그인하면 마이페이지에서 결제 상태를 볼 수 있어요.', paymentId);
   throw new PayError('pending', '', paymentId);
 }
+
+/** 확인이 늦어진 주문을 다시 확인한다 (확인 대기 화면의 '다시 확인') */
+export const recheckPayment = (paymentId: string) => complete(paymentId, [0]);
 
 /** 결제창에서 돌아온 실패 결과를 사용자 취소와 결제 실패로 나눈다 */
 function failureOf(code: string, message?: string, paymentId?: string) {

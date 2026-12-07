@@ -128,7 +128,6 @@ const PremiumCard = ({ user, items, onNavigate }: any) => {
           <div style={{ width: `${pct}%`, height: '100%', background: 'var(--point-600)' }}/>
         </div>
       )}
-      <div style={{ fontSize: 13, color: 'var(--fg-3)' }}>기간이 끝나도 다시 결제되지 않아요. 더 쓰고 싶으면 기간을 늘려 주세요.</div>
       {onNavigate && <Btn variant="outline" size="md" style={{ alignSelf: 'flex-start' }} onClick={() => onNavigate('pricing')}>기간 늘리기</Btn>}
     </section>
   );
