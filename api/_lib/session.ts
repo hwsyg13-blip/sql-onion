@@ -24,6 +24,21 @@ export function loginEnabled(): boolean {
   return Boolean(process.env.KAKAO_REST_API_KEY && process.env.KAKAO_CLIENT_SECRET && (process.env.SESSION_SECRET || '').length >= 16);
 }
 
+// 결제대행사(PG) 심사용 아이디·비밀번호 로그인 — REVIEW_LOGIN_ID / REVIEW_LOGIN_PASSWORD(12자 이상)를 넣었을 때만 켜진다.
+// 이 계정의 사용자 id 는 'review:' 로 시작한다. 심사가 끝나면 두 환경변수를 지우면 꺼진다.
+export const REVIEW_PREFIX = 'review:';
+export function reviewLoginEnabled(): boolean {
+  return Boolean(process.env.REVIEW_LOGIN_ID && (process.env.REVIEW_LOGIN_PASSWORD || '').length >= 12 && (process.env.SESSION_SECRET || '').length >= 16);
+}
+/** 카카오 로그인 또는 심사용 로그인 중 하나라도 켜져 있으면 로그인 쿠키를 읽는다 */
+export function authEnabled(): boolean {
+  return loginEnabled() || reviewLoginEnabled();
+}
+/** 베타 모드(운영 기본값) 동안에는 심사용 계정만 결제할 수 있다 — 결제를 정식으로 열 때 VITE_BETA_NO_AUTH=false */
+export function canPay(userId: string): boolean {
+  return process.env.VITE_BETA_NO_AUTH === 'false' || userId.startsWith(REVIEW_PREFIX);
+}
+
 export function siteOrigin(request: Request): string {
   const url = new URL(request.url);
   const host = request.headers.get('x-forwarded-host') || url.host;

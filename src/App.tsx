@@ -6,7 +6,7 @@ import { Footer } from './components/Footer';
 import { AdSidebar, setAdFree } from './components/AdSlot';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomeScreen } from './screens/HomeScreen';
-import { PricingScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, sqloUsage, Sheet } from './screens/PricingScreen';
+import { PricingScreen, ReviewLoginScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, sqloUsage, Sheet } from './screens/PricingScreen';
 import { ToastHost, toast, takeToastAfterReload } from './components/Toast';
 import { Btn } from './components/Atoms';
 import { PlanScreen } from './screens/PlanScreen';
@@ -25,6 +25,9 @@ import { Analytics } from '@vercel/analytics/react';
 // 🚧 베타 모드: 로그인/결제 기능 숨김. 기본은 켜짐(true) — 빌드 환경변수 VITE_BETA_NO_AUTH=false 일 때만 꺼진다.
 // 결제 시험용 미리보기 배포(pay-preview 브랜치)에만 false 를 넣고, 운영(Production)에는 넣지 않는다.
 export const BETA_NO_AUTH = import.meta.env.VITE_BETA_NO_AUTH !== 'false';
+// 요금제·결제 화면만 먼저 연다 (결제대행사 사전심사용). 무료 한도·최신 기출 잠금은 BETA_NO_AUTH 를 따라 꺼진 채로 둔다.
+// 이 동안 서버는 심사용 계정(/review-login)만 결제를 받는다 (api/_lib/session.ts canPay).
+export const PRICING_OPEN = !BETA_NO_AUTH || import.meta.env.VITE_PRICING_OPEN === 'true';
 // 로그인(카카오)은 결제와 따로 켠다 — Vercel 서버 환경변수가 있으면 /api/auth/me 가 enabled=true 를 주고
 // 마이페이지·로그인이 보인다(useSession). 요금제·결제·무료 한도는 여전히 BETA_NO_AUTH 로 꺼 둔다.
 
@@ -72,7 +75,7 @@ export const App = () => {
   const [route, setRoute] = React.useState(() => {
     try {
       const fromPath = parsePath(window.location.pathname);
-      if (fromPath) return fromPath.route;
+      if (fromPath) return !PRICING_OPEN && fromPath.route === 'pricing' ? 'home' : fromPath.route;
       const sp = new URLSearchParams(window.location.search);
       const cbtId = sp.get('cbt');
       if (cbtId && /^round-\d+$/.test(cbtId)) return 'cbt';
@@ -156,6 +159,7 @@ export const App = () => {
       home: `${base} — SQLD 3주 합격 루틴`,
       login: `로그인 · ${base}`,
       pricing: `프리미엄 · ${base}`,
+      'review-login': `로그인 · ${base}`,
       subscribe: `결제 · ${base}`,
       plan: `3주 공부계획 · ${base}`,
       theory: `이론 · ${base}`,
@@ -190,8 +194,8 @@ export const App = () => {
 
     // 로그인 화면은 마이페이지(로그인 카드)로 합쳤다
     if (to === 'login') to = loginEnabled ? 'mypage' : 'home';
-    // 베타 모드: 요금제·결제 화면은 아직 닫아 둔다
-    if (BETA_NO_AUTH && (to === 'pricing' || to === 'subscribe')) {
+    // 베타 모드: 요금제·결제 화면은 아직 닫아 둔다 (사전심사 동안은 PRICING_OPEN 으로 연다)
+    if (!PRICING_OPEN && (to === 'pricing' || to === 'subscribe')) {
       to = 'home';
       p = null;
     }
@@ -331,7 +335,8 @@ export const App = () => {
   switch (route) {
     case 'home':          screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'mypage':        screen = <MyPageScreen user={user} loading={sessionLoading} onLogout={handleLogout} onNavigate={navigate}/>; break;
-    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} onSubscribe={() => navigate('subscribe')}/>; break;
+    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} loginEnabled={loginEnabled} onSubscribe={() => navigate('subscribe')}/>; break;
+    case 'review-login':  screen = <ReviewLoginScreen user={user} onDone={() => navigate('pricing')}/>; break;
     case 'subscribe':     screen = user
       ? <SubscribeFlow user={user} onComplete={(t: any) => navigate(t?.route || 'home', t?.params ?? null, { skipConfirm: true })} onCancel={() => navigate('pricing')}/>
       : <MyPageScreen user={null} loading={sessionLoading} onLogout={handleLogout} onNavigate={navigate}/>; break;
@@ -388,7 +393,7 @@ export const App = () => {
         </Sheet>
       )}
       <ToastHost/>
-      {!hideTopBar && <Footer/>}
+      {!hideTopBar && <Footer pricingOpen={PRICING_OPEN}/>}
       {!hideTopBar && <MobileNav route={route} onNavigate={navigate}/>}
       {/* 사이드 광고 — PC 와이드 화면 전용 (≥1280px). 시험 중·로그인 화면 제외 */}
       {!hideTopBar && <AdSidebar slot="1114532773"/>}

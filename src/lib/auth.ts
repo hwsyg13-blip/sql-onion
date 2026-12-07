@@ -52,6 +52,21 @@ export function signInWithKakao() {
   window.location.href = '/api/auth/kakao/start';
 }
 
+/** 결제대행사 심사용 아이디·비밀번호 로그인. 성공하면 true */
+export async function signInWithPassword(id: string, password: string): Promise<boolean> {
+  try {
+    const res = await fetch('/api/auth/review', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, password }),
+    });
+    if (!res.ok) return false;
+    window.dispatchEvent(new Event(AUTH_EVENT));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function signOut() {
   try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); } catch {}
   window.dispatchEvent(new Event(AUTH_EVENT));
