@@ -11,6 +11,7 @@ import { ToastHost, toast, takeToastAfterReload } from './components/Toast';
 import { Btn } from './components/Atoms';
 import { PlanScreen } from './screens/PlanScreen';
 import { TheoryListScreen, TheoryDetailScreen, findChapter } from './screens/TheoryScreens';
+import { isPremiumRound } from './lib/gating';
 import { MockLanding, EndlessScreen } from './screens/MockScreens';
 import { ExamListScreen, CBTExam, CBTResult } from './screens/CBTScreens';
 import { CheatSheetScreen } from './screens/CheatSheetScreen';
@@ -47,6 +48,7 @@ function gateFor(to: string, p: any, user: any) {
     const id = p || 'round-60';
     if (!user && id === 'round-60') return null; // 로그인 전 맛보기 회차
     const n = String(id).match(/round-(\d+)/)?.[1];
+    if (isPremiumRound(id)) return { kind: 'premium', id, needLogin: true, target: { route: 'cbt', params: id, title: `제${n}회 기출`, label: `제${n}회 기출 풀기` } };
     return { kind: 'exam', id, needLogin: true, target: { route: 'cbt', params: id, title: n ? `제${n}회 기출` : '기출', label: n ? `제${n}회 기출 풀기` : '기출 풀기' } };
   }
   if (to === 'mock-exam') return { kind: 'mock', id: 'mock', needLogin: true, target: { route: 'mock-exam', title: '실전 모의고사', label: '모의고사 풀기' } };
@@ -198,7 +200,11 @@ export const App = () => {
       const gate = gateFor(to, p, user);
       if (gate) {
         if (gate.needLogin && !user) { setPaywall({ kind: gate.kind, variant: 'not-logged-in', target: gate.target }); return; }
-        const chk = sqloUsage.checkLimit(gate.kind, user, gate.id);
+        if (gate.kind === 'premium') {
+          if (user?.plan !== 'pro') { setPaywall({ kind: 'premium', variant: 'premium', target: gate.target }); return; }
+          gate.kind = ''; // 프리미엄이면 한도 없이 연다
+        }
+        const chk = gate.kind ? sqloUsage.checkLimit(gate.kind, user, gate.id) : { canUse: true };
         if (!chk.canUse) { setPaywall({ kind: gate.kind, variant: 'free-limit', info: chk, target: gate.target }); return; }
         if (chk.needsConfirm) {
           setPaywall({ kind: gate.kind, variant: 'confirm', info: chk, target: gate.target,
@@ -301,7 +307,7 @@ export const App = () => {
     bootGateDone.current = true;
     const gate = gateFor(route, params, user);
     if (!gate) return;
-    const chk = sqloUsage.checkLimit(gate.kind, user, gate.id);
+    const chk = gate.kind === 'premium' ? { canUse: user?.plan === 'pro' } : sqloUsage.checkLimit(gate.kind, user, gate.id);
     if ((gate.needLogin && !user) || !chk.canUse || chk.needsConfirm) {
       const r = route, pp = params;
       setRoute('home'); setParams(null);

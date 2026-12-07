@@ -119,6 +119,7 @@ const Label = ({ children, hint }) => (
 // ---------- 무료·프리미엄 비교 (11-17 시안 표) -----------------------------
 export const COMPARE = [
   { t: "기출·모의고사", free: "하루 1회", pro: "제한 없음" },
+  { t: "지난 연도 기출", free: "—", pro: "모두" },
   { t: "이론", free: "하루 3챕터", pro: "제한 없음" },
   { t: "랜덤 퀴즈", free: "하루 30문제", pro: "제한 없음" },
   { t: "광고", free: "있음", pro: "없음" },
@@ -517,6 +518,15 @@ const SheetTitle = ({ children }) => <h2 style={{ fontSize: 20, fontWeight: 800,
 const SheetText = ({ children }) => <p style={{ fontSize: 14.5, color: "var(--fg-3)", lineHeight: 1.65, margin: 0, wordBreak: "keep-all" }}>{children}</p>;
 
 // ---------- 무료 한도 시트 (11-17 시안 ④-1·⑤·⑥·⑥-1) ----------------------
+/** 프리미엄 전용 표시 (지난 연도 기출 등) */
+export const DiamondIcon = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>
+);
+export const PremiumTag = () => (
+  <span style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 8px", borderRadius: 999, background: "var(--info-bg, #E9F0F6)", color: "var(--info-fg, #2F5D80)", fontSize: 11, fontWeight: 700 }}>
+    <DiamondIcon size={12}/>프리미엄
+  </span>
+);
 const TicketIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" strokeDasharray="2 2"/></svg>
 );
@@ -554,6 +564,17 @@ export const Paywall = ({ variant, kind, info, target, onOpen, onClose, onNaviga
     </Sheet>
   );
   const two = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 };
+  if (variant === "premium") return (
+    <Sheet onClose={onClose} label="프리미엄 전용">
+      <span style={{ alignSelf: "center", width: 56, height: 56, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--info-bg, #E9F0F6)", color: "var(--info-fg, #2F5D80)" }}><DiamondIcon size={28}/></span>
+      <CenterTitle>{target?.title || "프리미엄 전용"}</CenterTitle>
+      <div style={{ display: "flex", justifyContent: "center" }}><PremiumTag/></div>
+      <div style={two}>
+        <Btn variant="ghost" size="lg" onClick={onClose}>닫기</Btn>
+        <Btn size="lg" onClick={toPremium}>프리미엄으로 열기</Btn>
+      </div>
+    </Sheet>
+  );
   if (variant === "confirm") {
     const left = info?.left ?? 1;
     return (
