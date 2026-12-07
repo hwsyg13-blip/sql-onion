@@ -11,7 +11,7 @@ import { ToastHost, toast, takeToastAfterReload } from './components/Toast';
 import { Btn } from './components/Atoms';
 import { PlanScreen } from './screens/PlanScreen';
 import { TheoryListScreen, TheoryDetailScreen, findChapter } from './screens/TheoryScreens';
-import { isPremiumRound } from './lib/gating';
+import { isPremiumRound, SAMPLE_ROUND } from './lib/gating';
 import { MockLanding, EndlessScreen } from './screens/MockScreens';
 import { ExamListScreen, CBTExam, CBTResult } from './screens/CBTScreens';
 import { CheatSheetScreen } from './screens/CheatSheetScreen';
@@ -45,8 +45,8 @@ const ACCENT_PRESETS: any = {
 // 무료 한도가 걸리는 화면 — {kind, id, needLogin, target}. 아니면 null
 function gateFor(to: string, p: any, user: any) {
   if (to === 'cbt') {
-    const id = p || 'round-60';
-    if (!user && id === 'round-60') return null; // 로그인 전 맛보기 회차
+    const id = p || SAMPLE_ROUND;
+    if (!user && id === SAMPLE_ROUND) return null; // 로그인 전 맛보기 회차 (무료 회차 중 최신)
     const n = String(id).match(/round-(\d+)/)?.[1];
     if (isPremiumRound(id)) return { kind: 'premium', id, needLogin: true, target: { route: 'cbt', params: id, title: `제${n}회 기출`, label: `제${n}회 기출 풀기` } };
     return { kind: 'exam', id, needLogin: true, target: { route: 'cbt', params: id, title: n ? `제${n}회 기출` : '기출', label: n ? `제${n}회 기출 풀기` : '기출 풀기' } };
@@ -342,7 +342,7 @@ export const App = () => {
     case 'endless':       screen = <EndlessScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user} limits={!BETA_NO_AUTH}/>; break;
     case 'mock-exam':     screen = <CBTExam examId="AI-MOCK-1" mockMode={true} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
     case 'exams':         screen = <ExamListScreen onNavigate={navigate} user={freeUser}/>; break;
-    case 'cbt':           screen = <CBTExam examId={params || 'round-60'} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
+    case 'cbt':           screen = <CBTExam examId={params || SAMPLE_ROUND} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
     case 'cbt-result':    screen = cbtResult ? <CBTResult result={cbtResult} onNavigate={navigate}/> : <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'final-cheatsheet': screen = <CheatSheetScreen onNavigate={navigate}/>; break;
     default:              screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>;
