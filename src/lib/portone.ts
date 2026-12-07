@@ -1,44 +1,73 @@
 // @ts-nocheck
+// 포트원 V2 카카오페이 결제 (브라우저 쪽).
+// 1) /api/payments/prepare — 서버가 주문 번호·금액을 정함 (브라우저가 금액을 정하지 않는다)
+// 2) 포트원 결제창 — PC 는 팝업으로 결과가 바로 오고, 모바일은 redirectUrl 로 페이지가 돌아온다
+// 3) /api/payments/complete — 서버가 포트원에 다시 조회해 금액·상태를 확인한 뒤 Pro 기간을 연다
+// 결제창 연결용 값(상점 ID·채널 키)은 공개돼도 되는 값이라 VITE_ 로 둔다. API Secret 은 서버에만 있다.
 import PortOne from '@portone/browser-sdk/v2';
-import { supabase, hasSupabase } from './supabase';
 
 const STORE_ID = import.meta.env.VITE_PORTONE_STORE_ID as string | undefined;
 const CHANNEL_KAKAO = import.meta.env.VITE_PORTONE_CHANNEL_KEY_KAKAO as string | undefined;
+const PAY_RETURN_PARAM = 'payReturn';
 
 export const portoneConfigured = Boolean(STORE_ID && CHANNEL_KAKAO);
 
-export async function payProWithKakao(opts: { userId: string; email: string }) {
-  if (!portoneConfigured) {
-    throw new Error('PortOne 환경변수가 설정되지 않았습니다. .env.local 의 VITE_PORTONE_* 를 채워주세요.');
-  }
-  const paymentId = (crypto as any).randomUUID();
+async function post(path: string, body?: any) {
+  const res = await fetch(path, {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let data: any = null;
+  try { data = await res.json(); } catch {}
+  return { status: res.status, data };
+}
+
+async function complete(paymentId: string) {
+  const { status, data } = await post('/api/payments/complete', { paymentId });
+  if (status === 200 && data?.ok) return { paymentId, proEnds: data.proEnds as number };
+  if (status === 401) throw new Error('로그인이 풀렸어요. 다시 로그인한 뒤 마이페이지에서 결제 상태를 확인해 주세요.');
+  throw new Error('결제 확인이 아직 안 됐어요. 결제가 됐다면 잠시 뒤 자동으로 반영돼요. 계속 안 되면 문의해 주세요.');
+}
+
+export async function payProWithKakao() {
+  if (!portoneConfigured) throw new Error('결제 설정이 아직 없어요.');
+  const { status, data } = await post('/api/payments/prepare');
+  if (status === 401) throw new Error('결제하려면 먼저 카카오로 로그인해 주세요.');
+  if (status !== 200 || !data?.paymentId) throw new Error('결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+
+  const back = new URL(window.location.href);
+  back.searchParams.set(PAY_RETURN_PARAM, '1');
   const result = await PortOne.requestPayment({
     storeId: STORE_ID!,
     channelKey: CHANNEL_KAKAO!,
-    paymentId,
-    orderName: 'SQLD양파 Pro (1개월)',
-    totalAmount: 9900,
-    currency: 'KRW',
+    paymentId: data.paymentId,
+    orderName: data.orderName,
+    totalAmount: data.totalAmount,
+    currency: 'CURRENCY_KRW',
     payMethod: 'EASY_PAY',
-    easyPay: { easyPayProvider: 'KAKAOPAY' },
-    customer: {
-      customerId: opts.userId,
-      email: opts.email,
-    },
+    customer: { customerId: data.customerId },
+    redirectUrl: back.toString(), // 모바일: 결제 후 이 주소로 돌아옴 (?paymentId=...&code=...)
   });
+  if (!result) throw new Error('결제창을 열지 못했어요.');
+  if (result.code) throw new Error(result.message || '결제가 취소되었어요.');
+  return complete(data.paymentId);
+}
 
-  if (!result || result.code) {
-    throw new Error(result?.message || '결제가 취소되었거나 실패했어요.');
+/** 모바일 결제 후 돌아온 페이지에서 한 번 부른다. 돌아온 경우가 아니면 null. */
+export async function finishRedirectPayment(): Promise<null | { ok: true; proEnds: number } | { ok: false; message: string }> {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get(PAY_RETURN_PARAM) !== '1') return null;
+  const paymentId = url.searchParams.get('paymentId') || '';
+  const code = url.searchParams.get('code');
+  const message = url.searchParams.get('message');
+  for (const k of [PAY_RETURN_PARAM, 'paymentId', 'code', 'message', 'pgCode', 'pgMessage', 'transactionType', 'txId']) url.searchParams.delete(k);
+  window.history.replaceState(window.history.state, '', url.toString());
+  if (code) return { ok: false, message: message || '결제가 취소되었어요.' };
+  try {
+    const r = await complete(paymentId);
+    return { ok: true, proEnds: r.proEnds };
+  } catch (e: any) {
+    return { ok: false, message: e.message };
   }
-
-  // MVP: RPC 가 서버측에서 PortOne API 로 금액/상태 검증 후 subscriptions insert
-  if (hasSupabase) {
-    const { error } = await supabase.rpc('upgrade_to_pro', {
-      p_payment_id: paymentId,
-      p_amount: 9900,
-    });
-    if (error) throw error;
-  }
-
-  return { paymentId };
 }

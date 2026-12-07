@@ -235,9 +235,9 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
     try {
       const { payProWithKakao, portoneConfigured } = await import('../lib/portone');
       if (!portoneConfigured) {
-        throw new Error('결제가 아직 연결되지 않았어요. .env.local 의 VITE_PORTONE_* 값을 채워주세요.');
+        throw new Error('결제가 아직 연결되지 않았어요.');
       }
-      await payProWithKakao({ userId: user.id, email: user.email });
+      await payProWithKakao();
       setStep("success");
     } catch (err: any) {
       console.error(err);
