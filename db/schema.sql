@@ -22,3 +22,7 @@ create index if not exists payments_user_idx on payments (user_id, status, pro_e
 -- 예전에 만든 테이블에 나중 칸 추가 (자동 생성 코드도 같은 일을 함)
 alter table payments add column if not exists method text;
 alter table payments add column if not exists receipt_url text;
+
+-- 마이페이지 환불 (일할 계산) — 2026-12-07
+alter table payments add column if not exists refund_amount integer;
+alter table payments add column if not exists refund_requested_at timestamptz;

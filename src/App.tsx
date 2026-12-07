@@ -6,7 +6,9 @@ import { Footer } from './components/Footer';
 import { AdSidebar, setAdFree } from './components/AdSlot';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomeScreen } from './screens/HomeScreen';
-import { PricingScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, sqloUsage } from './screens/PricingScreen';
+import { PricingScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, sqloUsage, Sheet } from './screens/PricingScreen';
+import { ToastHost, toast, takeToastAfterReload } from './components/Toast';
+import { Btn } from './components/Atoms';
 import { PlanScreen } from './screens/PlanScreen';
 import { TheoryListScreen, TheoryDetailScreen } from './screens/TheoryScreens';
 import { MockLanding, EndlessScreen } from './screens/MockScreens';
@@ -82,7 +84,15 @@ export const App = () => {
     try { return sessionStorage.getItem('sqlo_exit_return') || 'home'; } catch { return 'home'; }
   });
 
-  const handleLogout = async () => { await signOut(); navigate('home'); };
+  // 로그아웃은 한 번 묻고 → 끝나면 토스트
+  const [askLogout, setAskLogout] = React.useState(false);
+  const handleLogout = () => setAskLogout(true);
+  const confirmLogout = async () => {
+    setAskLogout(false);
+    await signOut();
+    navigate('home', null, { skipConfirm: true });
+    toast('로그아웃했어요');
+  };
 
   React.useEffect(() => { localStorage.setItem('sqlo_tweaks', JSON.stringify(tweaks)); }, [tweaks]);
   // 라우트는 sessionStorage 에만 — 새 탭/새 창에서 열면 홈으로 시작
@@ -256,7 +266,11 @@ export const App = () => {
 
   // 카카오 로그인은 늘 /my 로 돌아온다 — 로그인 전에 하려던 화면(결제·막힌 회차)이 있으면 그리로 옮긴다
   React.useEffect(() => {
-    if (sessionLoading || !user) return;
+    if (sessionLoading) return;
+    // 카카오 로그인·결제사에서 돌아온 뒤 보여줄 한 줄 알림 (로그인에 실패했으면 버림)
+    const msg = takeToastAfterReload();
+    if (msg && user) toast(msg);
+    if (!user) return;
     let target: any = null;
     try { target = JSON.parse(sessionStorage.getItem(AFTER_LOGIN_KEY) || 'null'); sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch {}
     if (target?.route && target.route !== route) navigate(target.route, target.params ?? null, { skipConfirm: true });
@@ -320,6 +334,21 @@ export const App = () => {
         />
       )}
       {!BETA_NO_AUTH && user && route === 'home' && !paywall && <PremiumNotice user={user} onNavigate={navigate}/>}
+      {askLogout && (
+        <Sheet onClose={() => setAskLogout(false)} label="로그아웃 확인">
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--fg-1)', margin: '0 36px 0 0' }}>로그아웃할까요?</h2>
+          <p style={{ fontSize: 14.5, color: 'var(--fg-3)', lineHeight: 1.65, margin: 0, wordBreak: 'keep-all' }}>
+            {user?.plan === 'pro'
+              ? '다시 카카오로 로그인하면 프리미엄 이용권을 그대로 이어서 쓸 수 있어요.'
+              : '이 기기에서 푼 기록은 그대로 남아 있어요.'}
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 6 }}>
+            <Btn variant="ghost" size="lg" onClick={() => setAskLogout(false)}>취소</Btn>
+            <Btn size="lg" onClick={confirmLogout}>로그아웃</Btn>
+          </div>
+        </Sheet>
+      )}
+      <ToastHost/>
       {!hideTopBar && <Footer/>}
       {!hideTopBar && <MobileNav route={route} onNavigate={navigate}/>}
       {/* 사이드 광고 — PC 와이드 화면 전용 (≥1280px). 시험 중·로그인 화면 제외 */}

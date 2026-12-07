@@ -160,10 +160,10 @@ export const EndlessScreen = ({onNavigate}) => {
       {limitHit && (
         <div style={{marginTop:20,padding:"18px 20px",background:"var(--bg-card)",border:"1px solid var(--border-default)",borderRadius:14,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
           <div style={{flex:1,minWidth:200}}>
-            <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",marginBottom:4}}>오늘 무료 {sqloUsage.LIMITS.mockDaily}문제를 다 풀었어요</div>
-            <div style={{fontSize:13.5,color:"var(--fg-3)",lineHeight:1.55}}>0시에 다시 채워져요. 지금 더 풀려면 프리미엄 7일권을 쓰면 돼요.</div>
+            <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",marginBottom:4}}>오늘 학습 한도에 도달했어요</div>
+            <div style={{fontSize:13.5,color:"var(--fg-3)",lineHeight:1.55}}>오늘 무료 {sqloUsage.LIMITS.mockDaily}문제를 모두 풀었어요. 0시에 다시 생겨요.</div>
           </div>
-          <Btn onClick={()=>{ setSelectedPass("week"); setPayReturn({ route: "endless", label: "랜덤 퀴즈 이어서 풀기" }); onNavigate("pricing"); }}>7일권 5,500원 보기</Btn>
+          <Btn onClick={()=>{ setSelectedPass("week"); setPayReturn({ route: "endless", label: "랜덤 퀴즈 이어서 풀기" }); onNavigate("pricing"); }}>한도 없이 계속하기</Btn>
         </div>
       )}
 

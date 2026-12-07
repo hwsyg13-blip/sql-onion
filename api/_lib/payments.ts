@@ -57,12 +57,98 @@ async function ensureSchema(db: Sql): Promise<void> {
   // 결제 내역·영수증 화면용 (나중에 추가한 칸)
   await db`alter table payments add column if not exists method text`;
   await db`alter table payments add column if not exists receipt_url text`;
+  // 마이페이지 환불 (일할 계산)
+  await db`alter table payments add column if not exists refund_amount integer`;
+  await db`alter table payments add column if not exists refund_requested_at timestamptz`;
 }
 
 export type PaymentRow = {
   payment_id: string; user_id: string; plan: string; amount: number; status: string;
   pro_starts: string | null; pro_ends: string | null;
 };
+const ms0 = (v: unknown) => (v ? new Date(v as string).getTime() : null);
+
+// ---- 환불 (일할 계산) ----
+// 이용약관: 이용 기간 안에는 언제든 환불할 수 있고, 결제 금액 ÷ 이용 일수 × 지난 일수를 뺀 금액을 돌려준다.
+// 지난 일수는 이용 시작 시각부터 24시간마다 1일 (그래서 결제 후 24시간 안이면 전액). 아직 시작 전인 이어 붙인 이용권은 전액.
+export type RefundQuote = { refundable: boolean; amount: number; days: number; usedDays: number; deduct: number; refund: number; reason?: string };
+export function refundQuote(row: Pick<PaymentRow, 'amount' | 'plan' | 'status' | 'pro_starts' | 'pro_ends'>, now = Date.now()): RefundQuote {
+  const days = isPlanId(row.plan) ? PLANS[row.plan].days : 0;
+  const base = { amount: row.amount, days, usedDays: 0, deduct: 0, refund: 0 };
+  if (row.status !== 'PAID' || !days) return { ...base, refundable: false, reason: 'state' };
+  const start = ms0(row.pro_starts) ?? now, end = ms0(row.pro_ends) ?? now;
+  if (now >= end) return { ...base, refundable: false, reason: 'ended' };
+  const usedDays = now <= start ? 0 : Math.min(days, Math.floor((now - start) / DAY));
+  const deduct = Math.round((row.amount * usedDays) / days);
+  const refund = row.amount - deduct;
+  if (refund <= 0) return { ...base, usedDays, deduct, refundable: false, reason: 'ended' };
+  return { ...base, usedDays, deduct, refund, refundable: true };
+}
+
+/**
+ * 결제가 취소(환불)됐을 때 DB 반영. 이 이용권으로 열린 기간은 지금 끝나고,
+ * 이 이용권 뒤에 이어 붙어 있던 이용권들은 빠진 만큼 앞으로 당긴다(빈 기간이 생기지 않게).
+ */
+async function markCancelled(row: PaymentRow, now: number, refundAmount: number | null) {
+  const start = ms0(row.pro_starts), end = ms0(row.pro_ends);
+  await sql`update payments set status = 'CANCELLED', cancelled_at = now(),
+      pro_ends = ${new Date(Math.min(now, end ?? now)).toISOString()},
+      refund_amount = coalesce(${refundAmount}, refund_amount), updated_at = now()
+    where payment_id = ${row.payment_id} and status = 'PAID'`;
+  if (start != null && end != null && end > now) {
+    const removedSec = (end - Math.max(now, start)) / 1000;
+    if (removedSec > 0) {
+      await sql`update payments set
+          pro_starts = pro_starts - (${removedSec}::double precision * interval '1 second'),
+          pro_ends = pro_ends - (${removedSec}::double precision * interval '1 second'), updated_at = now()
+        where user_id = ${row.user_id} and status = 'PAID' and payment_id <> ${row.payment_id} and pro_starts >= ${new Date(end).toISOString()}`;
+    }
+  }
+}
+
+/** 포트원에 환불(전액 또는 부분 취소)을 요청한다. 성공하면 true. */
+export async function requestPortOneCancel(paymentId: string, amount: number, cancellable: number, f: typeof fetch = fetch): Promise<boolean> {
+  const res = await f(`https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancel`, {
+    method: 'POST',
+    headers: { Authorization: `PortOne ${process.env.PORTONE_API_SECRET}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...(process.env.PORTONE_STORE_ID ? { storeId: process.env.PORTONE_STORE_ID } : {}),
+      amount, currentCancellableAmount: cancellable, reason: '고객 요청 환불(이용 일수 일할 계산)',
+    }),
+  });
+  if (!res.ok) return false;
+  try {
+    const d: any = await res.json();
+    const st = d?.cancellation?.status;
+    return st === 'SUCCEEDED' || st === 'REQUESTED';
+  } catch { return false; }
+}
+
+/**
+ * 마이페이지 환불. confirm 이 false 면 금액만 계산해서 돌려준다.
+ * 같은 주문에 두 번 눌러도 한 번만 처리되게 refund_requested_at 으로 잠근다.
+ */
+export async function refundPayment(paymentId: string, userId: string, confirm: boolean, f: typeof fetch = fetch, now = Date.now()):
+  Promise<{ status: number; body: any }> {
+  const rows = await sql`select * from payments where payment_id = ${paymentId}`;
+  const row = rows[0] as PaymentRow | undefined;
+  if (!row || row.user_id !== userId) return { status: 404, body: { error: 'not-found' } };
+  const quote = refundQuote(row, now);
+  if (!confirm) return { status: 200, body: { quote } };
+  if (!quote.refundable) return { status: 409, body: { error: quote.reason, quote } };
+  const claimed = await sql`update payments set refund_requested_at = now()
+    where payment_id = ${paymentId} and status = 'PAID'
+      and (refund_requested_at is null or refund_requested_at < now() - interval '2 minutes') returning payment_id`;
+  if (!claimed.length) return { status: 409, body: { error: 'busy', quote } };
+  let ok = false;
+  try { ok = await requestPortOneCancel(paymentId, quote.refund, row.amount, f); } catch { ok = false; }
+  if (!ok) {
+    await sql`update payments set refund_requested_at = null where payment_id = ${paymentId}`;
+    return { status: 502, body: { error: 'portone', quote } };
+  }
+  await markCancelled(row, now, quote.refund);
+  return { status: 200, body: { ok: true, quote } };
+}
 
 /** 현재 Pro 만료 시각(ms). 없으면 null. 취소된 결제는 빼고 가장 늦은 끝 시각. */
 export async function proUntil(userId: string, now = Date.now()): Promise<number | null> {
@@ -74,7 +160,7 @@ export async function proUntil(userId: string, now = Date.now()): Promise<number
 // ---- 포트원 API ----
 export type PortOnePayment = {
   id: string; status: string; storeId?: string;
-  amount?: { total?: number }; currency?: string; paidAt?: string; cancelledAt?: string;
+  amount?: { total?: number; cancelled?: number }; currency?: string; paidAt?: string; cancelledAt?: string;
   method?: { type?: string; provider?: string; card?: { name?: string } };
   receiptUrl?: string;
 };
@@ -102,18 +188,22 @@ export type HistoryItem = {
   paymentId: string; plan: string; amount: number; status: 'PAID' | 'CANCELLED';
   method: string | null; receiptUrl: string | null;
   paidAt: number | null; proStarts: number | null; proEnds: number | null; cancelledAt: number | null;
+  refundAmount: number | null;
+  refund: RefundQuote; // 지금 환불하면 돌려받는 금액 (refundable=false 면 버튼 없음)
 };
 const ms = (v: unknown) => (v ? new Date(v as string).getTime() : null);
 
 /** 마이페이지 결제 내역 — 결제 완료·취소된 것만, 최근 순 */
 export async function paymentHistory(userId: string): Promise<HistoryItem[]> {
-  const rows = await sql`select payment_id, plan, amount, status, method, receipt_url, paid_at, pro_starts, pro_ends, cancelled_at
+  const now = Date.now();
+  const rows = await sql`select payment_id, plan, amount, status, method, receipt_url, paid_at, pro_starts, pro_ends, cancelled_at, refund_amount
     from payments where user_id = ${userId} and status in ('PAID','CANCELLED') and paid_at is not null
     order by paid_at desc limit 50`;
   return rows.map((r: any) => ({
     paymentId: r.payment_id, plan: r.plan, amount: r.amount, status: r.status,
     method: r.method ?? null, receiptUrl: r.receipt_url ?? null,
     paidAt: ms(r.paid_at), proStarts: ms(r.pro_starts), proEnds: ms(r.pro_ends), cancelledAt: ms(r.cancelled_at),
+    refundAmount: r.refund_amount ?? null, refund: refundQuote(r, now),
   }));
 }
 
@@ -153,9 +243,8 @@ export async function syncPayment(paymentId: string, f: typeof fetch = fetch, no
 
   if (p.status === 'CANCELLED' || p.status === 'PARTIAL_CANCELLED') {
     if (row.status === 'PAID') {
-      // 환불(결제 취소)하면 그 시점에 이 결제로 열린 프리미엄이 끝난다
-      const ends = new Date(Math.min(now, row.pro_ends ? new Date(row.pro_ends).getTime() : now));
-      await sql`update payments set status = 'CANCELLED', cancelled_at = now(), pro_ends = ${ends.toISOString()}, updated_at = now() where payment_id = ${paymentId}`;
+      // 환불(결제 취소)하면 그 시점에 이 결제로 열린 프리미엄이 끝난다 (포트원 콘솔에서 취소한 경우도 여기로 온다)
+      await markCancelled(row, now, typeof p.amount?.cancelled === 'number' ? p.amount.cancelled : null);
     } else if (row.status === 'READY') {
       await sql`update payments set status = 'CANCELLED', cancelled_at = now(), updated_at = now() where payment_id = ${paymentId}`;
     }

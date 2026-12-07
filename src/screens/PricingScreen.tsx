@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React from 'react';
-import { Btn, Tag, Ic, Mascot, MascotGuide, OnionMark, Progress, Divider, CodeBlock, highlightSQL } from '../components/Atoms';
+import { Btn, Ic } from '../components/Atoms';
+import { toastAfterReload } from '../components/Toast';
 
 // 프리미엄 안내·결제 흐름·한도 안내 — 화면 흐름은 docs/design/2026-12-07-payment-flow.md (번호 1~15)
 // + 무료 한도 기록 (localStorage)
@@ -99,6 +100,7 @@ export const getPayReturn = () => { try { return JSON.parse(sessionStorage.getIt
 export const AFTER_LOGIN_KEY = "sqlo_after_login";
 export const loginThen = (target) => {
   try { sessionStorage.setItem(AFTER_LOGIN_KEY, JSON.stringify(target)); } catch {}
+  toastAfterReload("카카오 계정으로 로그인했어요");
   import('../lib/auth').then(m => m.signInWithKakao());
 };
 
@@ -206,18 +208,19 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
 
       <div style={{ marginTop: 22 }}>
         {user
-          ? <Btn size="lg" style={{ width: "100%" }} onClick={buy}>{isPro ? `${pass.name}으로 기간 늘리기` : `${pass.name} 결제하기`}</Btn>
+          ? <Btn size="lg" style={{ width: "100%" }} onClick={buy}>{isPro ? `${pass.name}으로 기간 늘리기` : "한도 없이 학습하기"}</Btn>
           : <KakaoBtn onClick={buy}>카카오로 로그인하고 결제</KakaoBtn>}
-        <p style={{ fontSize: 13, color: "var(--fg-3)", textAlign: "center", margin: "10px 0 0" }}>부가세 포함 · 한 번만 결제돼요(자동 결제 없음)</p>
+        <p style={{ fontSize: 13, color: "var(--fg-3)", textAlign: "center", margin: "10px 0 0" }}>{pass.name} {won(pass.price)} · 부가세 포함 · 한 번만 결제돼요</p>
       </div>
 
       <h2 style={{ fontSize: 17, fontWeight: 700, color: "var(--fg-1)", margin: "44px 0 12px" }}>자주 묻는 질문</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {[
-          { q: "자동으로 다시 결제되나요?", a: "아니요. 7일권·30일권은 한 번 결제하면 끝이에요. 기간이 끝나면 무료 한도로 돌아가고, 해지할 것도 없어요." },
-          { q: "이용 중에 또 사면 어떻게 되나요?", a: "남은 기간 뒤에 이어 붙어요. 12월 14일에 끝나는 중에 7일권을 사면 12월 21일까지 써요." },
-          { q: "어떤 결제 수단을 쓸 수 있나요?", a: "카카오페이, 네이버페이, 신용·체크카드를 쓸 수 있어요." },
-          { q: "결제를 취소하고 싶어요", a: "마이페이지의 문의·오류 제보로 주문 날짜와 함께 알려 주세요. 관련 법령에 따라 처리해 드려요." },
+          { q: "결제는 한 번만 되나요?", a: "네, 한 번 결제하면 끝이에요. 기간이 끝나도 다시 결제되지 않으니 따로 해지할 필요가 없어요." },
+          { q: "쓰는 중에 기간을 늘릴 수 있나요?", a: "네. 남은 기간 바로 뒤에 이어져요. 12월 14일까지 쓰는 중에 7일권을 사면 12월 21일까지 쓸 수 있어요." },
+          { q: "어떤 결제 수단을 쓸 수 있나요?", a: "카카오페이, 네이버페이, 신용·체크카드로 결제할 수 있어요." },
+          { q: "중간에 그만두면 환불받을 수 있나요?", a: "네. 마이페이지 결제 내역에서 바로 환불받을 수 있어요. 지난 날만큼만 빼고 돌려드리고, 결제하고 24시간 안이면 전액 돌려드려요." },
+          { q: "기간이 끝나면 푼 기록은 어떻게 되나요?", a: "그대로 남아 있어요. 하루 무료 한도 안에서 이어서 풀 수 있고, 언제든 다시 이용권을 사면 바로 한도 없이 풀 수 있어요." },
         ].map((f, i) => (
           <details key={i} style={{ background: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: "14px 16px", cursor: "pointer" }}>
             <summary style={{ fontSize: 14.5, fontWeight: 600, color: "var(--fg-1)", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
@@ -249,6 +252,29 @@ const Spinner = () => (
 );
 
 const PHONE_RE = /^01[0-9]-?\d{3,4}-?\d{4}$/;
+const formatPhone = (v) => {
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+};
+const maskPhone = (v) => { const d = (v || "").replace(/\D/g, ""); return d.length >= 10 ? `${d.slice(0, 3)}-****-${d.slice(-4)}` : v; };
+// 다음 결제 때 다시 안 적어도 되게 이 기기에만 저장 (서버로 보내지 않음, 결제할 때 결제사에만 전달)
+const BUYER_KEY = "sqlo_buyer";
+const readBuyer = () => { try { return JSON.parse(localStorage.getItem(BUYER_KEY) || "{}") || {}; } catch { return {}; } };
+const saveBuyer = (b) => { try { localStorage.setItem(BUYER_KEY, JSON.stringify({ fullName: b.fullName.trim(), phoneNumber: b.phoneNumber.trim(), email: b.email.trim() })); } catch {} };
+const FALLBACK_METHODS = [{ id: "kakaopay", label: "카카오페이" }, { id: "naverpay", label: "네이버페이" }, { id: "card", label: "카드" }];
+// 결제 수단 표시 (토스 결제창처럼 왼쪽에 작은 표시)
+const PayBadge = ({ id }) => {
+  const box = { width: 40, height: 26, borderRadius: 7, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontWeight: 800, fontSize: 12, letterSpacing: "-0.02em", fontFamily: "inherit" };
+  if (id === "kakaopay") return <span aria-hidden style={{ ...box, background: "#FFEB00", color: "#191919" }}>pay</span>;
+  if (id === "naverpay") return <span aria-hidden style={{ ...box, background: "#03C75A", color: "#fff" }}>N pay</span>;
+  return (
+    <span aria-hidden style={{ ...box, background: "var(--bg-muted)", color: "var(--fg-2)" }}>
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><rect x="0.75" y="0.75" width="18.5" height="12.5" rx="2.25" stroke="currentColor" strokeWidth="1.5"/><path d="M1 4.5h18" stroke="currentColor" strokeWidth="2"/><path d="M4 9.5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+    </span>
+  );
+};
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
@@ -257,7 +283,12 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   const [method, setMethod] = React.useState(() => { try { return localStorage.getItem("sqlo_pay_method") || "kakaopay"; } catch { return "kakaopay"; } });
   const [mod, setMod] = React.useState(null); // ../lib/portone (결제 화면에서만 불러옴)
   const [agreed, setAgreed] = React.useState(false);
-  const [buyer, setBuyer] = React.useState({ fullName: user?.name || "", phoneNumber: "", email: user?.email || "" });
+  const [buyer, setBuyer] = React.useState(() => {
+    const saved = readBuyer();
+    return { fullName: saved.fullName || user?.name || "", phoneNumber: saved.phoneNumber || "", email: saved.email || user?.email || "" };
+  });
+  const savedBuyerOk = (() => { const b = readBuyer(); return Boolean(b.fullName && PHONE_RE.test(b.phoneNumber || "") && EMAIL_RE.test(b.email || "")); })();
+  const [editBuyer, setEditBuyer] = React.useState(!savedBuyerOk);
   const [res, setRes] = React.useState({ proEnds: null, message: "", paymentId: "" });
   const back = getPayReturn();
 
@@ -271,7 +302,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
         const pend = m.readPendingPay();
         if (pend) { const p = PASSES.find(x => x.id === pend.plan); if (p) setPass(p); setMethod(pend.method); }
         setStep("verify");
-        try { const r = await m.finishRedirectPayment(); if (alive && r) { setRes({ proEnds: r.proEnds, message: "", paymentId: r.paymentId }); setStep("done"); window.dispatchEvent(new Event("sqlo_auth_change")); } }
+        try { const r = await m.finishRedirectPayment(); if (alive && r) { setRes({ proEnds: r.proEnds, message: "", paymentId: r.paymentId }); setStep("done"); window.dispatchEvent(new Event("sqlo-auth-changed")); } }
         catch (e) { if (alive) fail(e); }
       }
     });
@@ -293,6 +324,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   };
   const pay = async () => {
     try { localStorage.setItem("sqlo_pay_method", method); } catch {}
+    if (needsBuyer) saveBuyer(buyer);
     setStep("verify");
     try {
       const r = await mod.payPremium(pass.id, method,
@@ -300,7 +332,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
         { onWindow: () => setStep("window"), onVerify: () => setStep("verify") });
       setRes({ proEnds: r.proEnds, message: "", paymentId: r.paymentId });
       setStep("done");
-      window.dispatchEvent(new Event("sqlo_auth_change")); // 상단 칩·마이페이지가 새 기간을 읽게
+      window.dispatchEvent(new Event("sqlo-auth-changed")); // 상단 칩·마이페이지가 새 기간을 읽게
     } catch (e) { console.error(e); fail(e); }
   };
   const goBack = () => { const b = getPayReturn(); setPayReturn(null); onComplete(b || { route: "exams" }); };
@@ -378,47 +410,69 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
       {curEnd && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 2px 0" }}>남은 기간 뒤에 {pass.days}일이 붙어요.</p>}
 
       <Label>결제 수단</Label>
-      <div role="radiogroup" aria-label="결제 수단" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: 8 }}>
-        {(mod?.PAY_METHODS || [{ id: "kakaopay", label: "카카오페이" }, { id: "naverpay", label: "네이버페이" }, { id: "card", label: "카드" }]).map(m => {
+      <div role="radiogroup" aria-label="결제 수단" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {(mod?.PAY_METHODS || FALLBACK_METHODS).map(m => {
           const sel = m.id === method;
           return (
             <button key={m.id} role="radio" aria-checked={sel} onClick={() => setMethod(m.id)} style={{
-              height: 48, borderRadius: 10, fontFamily: "inherit", fontSize: 14, fontWeight: sel ? 700 : 500, cursor: "pointer",
-              background: sel ? "var(--point-100)" : "var(--bg-card)", color: sel ? "var(--point-600)" : "var(--fg-2)",
+              display: "flex", alignItems: "center", gap: 12, minHeight: 58, padding: "0 16px", borderRadius: 14,
+              fontFamily: "inherit", cursor: "pointer", textAlign: "left",
+              background: sel ? "var(--point-050, var(--point-100))" : "var(--bg-card)",
               border: sel ? "2px solid var(--point-600)" : "1px solid var(--border-default)",
-            }}>{m.label}</button>
+              margin: sel ? 0 : "1px 0", // 테두리 두께가 달라도 높이가 흔들리지 않게
+            }}>
+              <PayBadge id={m.id}/>
+              <span style={{ flexGrow: 1, fontSize: 15.5, fontWeight: sel ? 700 : 600, color: "var(--fg-1)" }}>{m.id === "card" ? "신용·체크카드" : m.label}</span>
+              <span aria-hidden style={{
+                width: 22, height: 22, borderRadius: 999, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                background: sel ? "var(--point-600)" : "transparent", border: sel ? 0 : "2px solid var(--border-default)", color: "#fff",
+              }}>{sel && <Ic.Check size={14}/>}</span>
+            </button>
           );
         })}
       </div>
 
-      {needsBuyer && (
+      {needsBuyer && (savedBuyerOk && !editBuyer ? (
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14, padding: "12px 16px", borderRadius: 12, background: "var(--bg-muted)", fontSize: 14 }}>
+          <span style={{ flexGrow: 1, minWidth: 0, color: "var(--fg-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            결제자 · {buyer.fullName} · {maskPhone(buyer.phoneNumber)}
+          </span>
+          <button onClick={() => setEditBuyer(true)} style={{ border: 0, background: "none", color: "var(--fg-1)", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit", minHeight: 40, padding: "0 4px", textDecoration: "underline" }}>바꾸기</button>
+        </div>
+      ) : (
         <>
-          <Label hint="KG이니시스가 결제 확인에 써요">결제자 정보</Label>
+          <Label hint="결제사가 본인 확인과 영수증 발송에 써요">결제자 정보</Label>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
-              { k: "fullName", l: "이름", type: "text", ac: "name", ph: "홍길동", ok: buyer.fullName.trim().length > 0 },
-              { k: "phoneNumber", l: "휴대전화", type: "tel", ac: "tel", ph: "010-0000-0000", ok: PHONE_RE.test(buyer.phoneNumber.trim()) },
-              { k: "email", l: "이메일", type: "email", ac: "email", ph: "you@example.com", ok: EMAIL_RE.test(buyer.email.trim()) },
-            ].map(f => (
-              <label key={f.k} style={{ display: "grid", gridTemplateColumns: "72px 1fr", alignItems: "center", gap: 10, fontSize: 14, color: "var(--fg-2)" }}>
-                {f.l}
-                <input type={f.type} autoComplete={f.ac} placeholder={f.ph} value={buyer[f.k]} onChange={e => setBuyer(b => ({ ...b, [f.k]: e.target.value }))}
-                  aria-invalid={buyer[f.k] !== "" && !f.ok}
-                  style={{ height: 46, padding: "0 12px", borderRadius: 10, border: `1px solid ${buyer[f.k] !== "" && !f.ok ? "var(--wrong-border)" : "var(--border-default)"}`, background: "var(--bg-card)", color: "var(--fg-1)", fontSize: 16, fontFamily: "inherit", width: "100%" }}/>
-              </label>
-            ))}
+              { k: "fullName", l: "이름", type: "text", ac: "name", ph: "홍길동", ok: buyer.fullName.trim().length > 0, err: "이름을 입력해 주세요" },
+              { k: "phoneNumber", l: "휴대폰 번호", type: "tel", ac: "tel", ph: "010-0000-0000", ok: PHONE_RE.test(buyer.phoneNumber.trim()), err: "010-1234-5678 처럼 입력해 주세요" },
+              { k: "email", l: "이메일", type: "email", ac: "email", ph: "you@example.com", ok: EMAIL_RE.test(buyer.email.trim()), err: "이메일 주소를 확인해 주세요" },
+            ].map(f => {
+              const bad = buyer[f.k] !== "" && !f.ok;
+              return (
+                <label key={f.k} style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5, color: "var(--fg-2)", fontWeight: 600 }}>
+                  {f.l}
+                  <input type={f.type} inputMode={f.type === "tel" ? "numeric" : undefined} autoComplete={f.ac} placeholder={f.ph} value={buyer[f.k]}
+                    onChange={e => setBuyer(b => ({ ...b, [f.k]: f.k === "phoneNumber" ? formatPhone(e.target.value) : e.target.value }))}
+                    aria-invalid={bad}
+                    style={{ height: 48, padding: "0 14px", borderRadius: 12, border: `1px solid ${bad ? "var(--wrong-border)" : "var(--border-default)"}`, background: "var(--bg-card)", color: "var(--fg-1)", fontSize: 16, fontFamily: "inherit", fontWeight: 500, width: "100%" }}/>
+                  {bad && <span style={{ fontSize: 12.5, color: "var(--wrong-fg)", fontWeight: 500 }}>{f.err}</span>}
+                </label>
+              );
+            })}
           </div>
         </>
-      )}
+      ))}
 
-      <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 22, fontSize: 13.5, color: "var(--fg-2)", lineHeight: 1.6, cursor: "pointer", wordBreak: "keep-all" }}>
+      <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 22, fontSize: 14, color: "var(--fg-2)", lineHeight: 1.6, cursor: "pointer", wordBreak: "keep-all" }}>
         <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, accentColor: "var(--point-600)", flexShrink: 0 }}/>
-        <span>상품 내용과 <a href="/terms.html" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관</a>을 확인했어요. 이용을 시작하면 청약철회가 제한될 수 있어요. (필수)</span>
+        <span>주문 내용과 <a href="/terms.html#refund" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관·환불 규정</a>을 확인했어요 <span style={{ color: "var(--fg-3)" }}>(필수)</span></span>
       </label>
+      <p style={{ fontSize: 12.5, color: "var(--fg-3)", margin: "6px 0 0 28px", lineHeight: 1.55, wordBreak: "keep-all" }}>결제하면 바로 이용이 시작돼요. 중간에 환불하면 지난 날만큼 빼고 돌려드려요.</p>
 
       <Btn size="lg" style={{ width: "100%", marginTop: 16 }} onClick={pay} disabled={!mod || !agreed || !buyerOk}>{won(pass.price)} 결제하기</Btn>
-      {!buyerOk && agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>결제자 정보를 모두 입력하면 결제할 수 있어요.</p>}
-      <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "10px 0 0", textAlign: "center" }}>한 번만 결제돼요. 자동으로 다시 결제되지 않아요.</p>
+      {!buyerOk && agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>결제자 정보를 채우면 결제할 수 있어요</p>}
+      {buyerOk && !agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>위 내용을 확인하고 체크하면 결제할 수 있어요</p>}
     </div>
   );
 };
@@ -445,7 +499,6 @@ export const Sheet = ({ onClose, children, label }) => {
 };
 const SheetTitle = ({ children }) => <h2 style={{ fontSize: 20, fontWeight: 800, color: "var(--fg-1)", margin: "0 36px 0 0", lineHeight: 1.35, wordBreak: "keep-all" }}>{children}</h2>;
 const SheetText = ({ children }) => <p style={{ fontSize: 14.5, color: "var(--fg-3)", lineHeight: 1.65, margin: 0, wordBreak: "keep-all" }}>{children}</p>;
-const OrangeChip = ({ children }) => <span style={{ alignSelf: "flex-start", fontSize: 12.5, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: "var(--wrong-bg)", color: "var(--wrong-fg)" }}>{children}</span>;
 
 // ---------- 3·4 · 로그인 안내 / 한도 다 씀 ----------------------------------
 // variant: "not-logged-in" | "free-limit", target: 막힌 화면 {route, params, label}
@@ -467,15 +520,15 @@ export const Paywall = ({ variant, kind, info, target, onClose, onNavigate }) =>
   const isMock = kind === "mock";
   return (
     <Sheet onClose={onClose} label="오늘 무료를 다 씀">
-      <OrangeChip>{isMock ? `오늘 무료 ${LIMITS.mockDaily}문항 다 씀` : "오늘 무료 0회"}</OrangeChip>
-      <SheetTitle>{isMock ? `오늘 무료 모의고사 ${LIMITS.mockDaily}문항을 다 풀었어요` : "오늘 무료 기출을 다 풀었어요"}</SheetTitle>
-      <SheetText>0시에 다시 채워져요. 지금 더 풀려면 프리미엄 7일권을 쓰면 돼요.</SheetText>
+      <SheetTitle>오늘 학습 한도에 도달했어요</SheetTitle>
+      <SheetText>{isMock ? `오늘 무료 모의고사 ${LIMITS.mockDaily}문항을 모두 풀었어요. 0시에 다시 ${LIMITS.mockDaily}문항이 생겨요.` : "오늘 무료 기출 1회를 모두 풀었어요. 0시에 다시 1회가 생겨요."}</SheetText>
       <Box style={{ background: "var(--bg-muted)", border: 0 }}>
-        {isMock && <Row k="오늘 푼 문제" v={`${info?.used || LIMITS.mockDaily} / ${LIMITS.mockDaily}`}/>}
-        <Row k="다시 채워지기까지" v={untilMidnight()} last/>
+        <Row k="다시 생기기까지" v={<>{untilMidnight()} <span style={{ color: "var(--point-600)", marginLeft: 4 }}>{isMock ? `+${LIMITS.mockDaily}` : "+1"}</span></>} last/>
       </Box>
-      <Btn size="lg" style={{ width: "100%", marginTop: 4 }} onClick={toPremium}>7일권 5,500원 보기</Btn>
-      <Btn variant="text" size="md" style={{ width: "100%" }} onClick={onClose}>닫기</Btn>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 8, marginTop: 4 }}>
+        <Btn variant="ghost" size="lg" onClick={onClose}>닫기</Btn>
+        <Btn size="lg" onClick={toPremium}>한도 없이 계속하기</Btn>
+      </div>
     </Sheet>
   );
 };
@@ -489,7 +542,7 @@ export const UsageBadge = ({ user, onNavigate }) => {
     window.addEventListener("sqlo_usage_change", h);
     return () => window.removeEventListener("sqlo_usage_change", h);
   }, []);
-  const chip = (bg, fg) => ({ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 32, padding: "4px 12px", background: bg, color: fg, borderRadius: 999, fontSize: 13, fontWeight: 700, border: 0, cursor: "pointer", fontFamily: "inherit" });
+  const chip = (bg, fg) => ({ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 32, whiteSpace: "nowrap", padding: "4px 12px", background: bg, color: fg, borderRadius: 999, fontSize: 13, fontWeight: 700, border: 0, cursor: "pointer", fontFamily: "inherit" });
   if (user?.plan === "pro" && user?.proUntil) {
     return (
       <button onClick={() => onNavigate && onNavigate("mypage")} style={chip("var(--point-100)", "var(--point-600)")} title={`${fmtEnd(user.proUntil)}까지`}>
@@ -513,7 +566,7 @@ export const UsageBadge = ({ user, onNavigate }) => {
             <Row k="모의고사" v={<span style={{ color: mockLeft ? "var(--fg-1)" : "var(--wrong-fg)" }}>{mockLeft} / {LIMITS.mockDaily}문항</span>} last/>
           </Box>
           <SheetText>매일 0시에 다시 채워져요. 다음 충전까지 {untilMidnight()}.</SheetText>
-          {onNavigate && <Btn variant="ghost" size="lg" style={{ width: "100%", marginTop: 4 }} onClick={() => { setOpen(false); onNavigate("pricing"); }}>프리미엄 보기</Btn>}
+          {onNavigate && <Btn variant="ghost" size="lg" style={{ width: "100%", marginTop: 4 }} onClick={() => { setOpen(false); onNavigate("pricing"); }}>한도 없이 학습하기</Btn>}
         </Sheet>
       )}
     </>
