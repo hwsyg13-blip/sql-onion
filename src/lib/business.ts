@@ -6,7 +6,7 @@ export const BUSINESS = {
   regNo: '',         // 사업자등록번호 000-00-00000
   mailOrderNo: '',   // 통신판매업 신고번호 (예: 제2026-서울○○-0000호)
   address: '',       // 사업장 소재지
-  email: '',         // 고객 문의 이메일
+  email: 'sqldyangpa@gmail.com', // 고객 문의 이메일 (개인정보처리방침에 이미 공개된 주소)
   phone: '',         // 고객 문의 전화
 };
 
