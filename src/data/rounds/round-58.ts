@@ -11,16 +11,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 1,
-    "title": "다음 중 키 엔터티(Key Entity, 기본 엔터티)에 해당하지 않는 것은?",
+    "title": "프로젝트 관리 시스템의 엔터티를 아래처럼 정리했다. 기본 엔터티(키 엔터티)에 해당하지 않는 것은?",
     "options": [
       "사원",
-      "프로젝트",
+      "프로젝트투입",
       "회사",
       "고객"
     ],
     "correctIndex": 1,
-    "explanation": "키(기본) 엔터티는 다른 엔터티로부터 발생하지 않고 업무에 원래부터 존재하는 엔터티로, ① 사원·③ 회사·④ 고객이 이에 해당한다. 반면 프로젝트는 업무 수행 과정에서 발생하여 기본 엔터티로부터 파생되는 중심 엔터티이므로 키 엔터티에 해당하지 않는다.",
-    "_source": "authored"
+    "explanation": "기본 엔터티는 다른 엔터티에 기대지 않고 업무에 원래 있는 것으로, 자기 고유의 주식별자를 가진다. 사원·회사·고객은 스스로 생기고 자기 식별자로 구별된다. 프로젝트투입은 사원과 프로젝트가 만나야 생기고, 주식별자도 부모들의 키를 받아 만든다. 이렇게 두 개 이상의 부모에서 생기는 것은 행위 엔터티다. 정답은 ②번이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "사원: 회사에 입사한 사람. 사번으로 구별한다.\n프로젝트투입: 사원이 프로젝트에 들어갈 때마다 생긴다. 사번 + 프로젝트번호 + 투입일로 구별한다.\n회사: 거래하는 회사. 사업자번호로 구별한다.\n고객: 서비스를 쓰는 사람. 고객번호로 구별한다."
+      }
+    ]
   },
   {
     "id": 10101,
@@ -29,16 +35,66 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 2,
-    "title": "제3정규형(3NF)에 대한 설명으로 가장 거리가 먼 것은?",
+    "title": "기본키가 사번인 아래 사원 테이블을 제3정규형으로 바르게 나눈 것은?",
     "options": [
-      "이행 함수 종속성을 배제하지 않는다.",
-      "제1정규형의 정의를 만족해야 한다.",
-      "제2정규형의 정의를 만족해야 한다.",
-      "주식별자를 제외한 일반 속성 간의 함수적 종속성을 제거하는 과정이다."
+      "사원(사번, 이름, 부서코드) + 부서(부서코드, 부서명, 부서위치)",
+      "사원(사번, 이름, 부서명) + 부서(부서명, 부서코드, 부서위치)",
+      "사원(사번, 이름) + 부서(부서코드, 부서명, 부서위치)",
+      "사원(사번, 이름, 부서코드, 부서명) + 부서(부서코드, 부서위치)"
     ],
     "correctIndex": 0,
-    "explanation": "제3정규형은 제1·제2정규형을 만족하면서 주식별자가 아닌 일반 속성 사이의 이행 함수 종속성을 제거한 상태이다. 따라서 이행 함수 종속성을 배제하지 않는다는 ①이 가장 거리가 멀다. ② 와 ③ 처럼 제1·제2정규형을 먼저 만족해야 하고, ④ 일반 속성 사이의 종속을 제거한다는 설명도 옳다.",
-    "_source": "authored"
+    "explanation": "기본키가 칼럼 하나(사번)라 부분 종속은 없고 제2정규형이다. 그런데 부서명과 부서위치는 사번이 아니라 부서코드에 따라 정해진다. D10 이면 언제나 영업부·서울, D20 이면 인사부·부산이라 같은 값이 사원 수만큼 반복된다. 사번 → 부서코드 → 부서명, 부서위치 의 이행 종속이다. 제3정규화는 이 종속을 떼어 내 부서(부서코드, 부서명, 부서위치)를 만들고, 사원에는 연결용 부서코드만 외래키로 남긴다. 정답은 ①번이다. ② 는 부서명을 연결 칼럼으로 삼았다. 부서코드가 부서명을 정하므로 부서명은 부서 테이블의 식별자로 맞지 않다. ③ 은 사원에 부서코드가 없어 어느 사원이 어느 부서인지 알 수 없다(정보 손실). ④ 는 부서명이 여전히 사원에 남아 이행 종속이 그대로다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "이름",
+          "부서코드",
+          "부서명",
+          "부서위치"
+        ],
+        "rows": [
+          [
+            "1001",
+            "민수",
+            "D10",
+            "영업부",
+            "서울"
+          ],
+          [
+            "1002",
+            "영희",
+            "D20",
+            "인사부",
+            "부산"
+          ],
+          [
+            "1003",
+            "철수",
+            "D10",
+            "영업부",
+            "서울"
+          ],
+          [
+            "1004",
+            "최지우",
+            "D30",
+            "기획부",
+            "서울"
+          ],
+          [
+            "1005",
+            "정하늘",
+            "D20",
+            "인사부",
+            "부산"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10102,
@@ -47,16 +103,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 3,
-    "title": "데이터 모델링을 구성하는 세 가지 관점(View)에 해당하지 않는 것은?",
+    "title": "쇼핑몰을 모델링하면서 한 작업 ㉠, ㉡, ㉢ 을 데이터 모델링의 세 관점에 차례대로 짝지은 것으로 옳은 것은?",
     "options": [
-      "데이터 관점 (Data, What)",
-      "프로세스 관점 (Process, How)",
-      "상관 관점 (Interaction)",
-      "기술 관점 (Technical)"
+      "데이터 관점, 상관 관점, 프로세스 관점",
+      "프로세스 관점, 데이터 관점, 상관 관점",
+      "데이터 관점, 프로세스 관점, 기술 관점",
+      "데이터 관점, 프로세스 관점, 상관 관점"
     ],
     "correctIndex": 3,
-    "explanation": "데이터 모델링은 ① 데이터 관점(업무가 어떤 데이터와 관련되는가, What), ② 프로세스 관점(업무가 실제로 어떤 일을 하는가, How), 데이터와 프로세스의 ③ 상관 관점(Interaction) 세 가지로 구성된다. ④ 기술 관점은 여기에 포함되지 않는다.",
-    "_source": "authored"
+    "explanation": "데이터 모델링은 세 관점으로 본다. 데이터 관점(What)은 업무에 필요한 데이터와 그 관계(㉠), 프로세스 관점(How)은 업무가 실제로 하는 일(㉡), 상관 관점(Interaction)은 업무가 데이터에 주는 영향, 즉 어떤 프로세스가 어떤 데이터를 생성·조회·수정·삭제하는지(㉢, CRUD 매트릭스)다. 정답은 ④번이다. ① 과 ② 는 관점을 서로 바꿔 짝지은 것이고, ③ 의 기술 관점은 세 관점에 들어가지 않는다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 고객·주문·상품 엔터티와 속성을 정한다.\n㉡ 주문 접수 → 결제 → 배송으로 이어지는 업무 절차를 정리한다.\n㉢ '주문 등록' 업무가 주문을 생성(C)하고 상품 재고를 수정(U)하는지 표로 정리한다."
+      }
+    ]
   },
   {
     "id": 10103,
@@ -65,16 +127,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 4,
-    "title": "데이터 모델링의 유의점 중 '중복성(Duplication)'에 대한 설명으로 가장 적절한 것은?",
+    "title": "아래 사례 ㉠~㉢ 이 각각 데이터 모델링의 어떤 유의점을 어긴 것인지 바르게 짝지은 것은?",
     "options": [
-      "동일한 정보가 여러 엔터티에 중복 저장되어 데이터의 불일치가 발생할 수 있다.",
-      "비즈니스 프로세스 변화에 따라 모델이 유연하게 대처하지 못하는 상태를 의미한다.",
-      "데이터 모델의 독립성을 확보하여 데이터 품질을 높이는 과정이다.",
-      "데이터의 타입과 길이를 일관되게 유지하여 무결성을 보장하는 것이다."
+      "중복성, 비유연성, 비일관성",
+      "비일관성, 비유연성, 중복성",
+      "중복성, 비일관성, 비유연성",
+      "비유연성, 중복성, 비일관성"
     ],
     "correctIndex": 0,
-    "explanation": "데이터 모델링의 세 가지 유의점은 중복성(Duplication), 비유연성(Inflexibility), 비일관성(Inconsistency)이다. 중복성은 같은 정보가 여러 곳에 저장되어 값이 서로 어긋날 수 있는 문제를 말한다. ②는 비유연성, ④는 일관성 확보에 대한 설명이다.",
-    "_source": "authored"
+    "explanation": "중복성은 같은 정보를 여러 곳에 저장하는 것, 비유연성은 작은 업무 변화에도 모델 구조를 자주 고쳐야 하는 것, 비일관성은 서로 연관된 데이터가 맞지 않게 되는 것이다. ㉠ 은 같은 주소를 세 곳에 둔 중복성, ㉡ 은 결제 수단이 늘 때마다 칼럼을 고쳐야 하는 비유연성, ㉢ 은 중복된 값이 서로 달라진 비일관성이다. 정답은 ①번이다. ㉢ 은 ㉠ 의 중복에서 생긴 결과라 둘을 헷갈리기 쉽다. 저장 방식의 문제가 중복성, 값이 어긋난 상태가 비일관성이다. ② 는 ㉠ 과 ㉢ 을, ③ 은 ㉡ 과 ㉢ 을, ④ 는 ㉠ 과 ㉡ 을 바꿔 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 고객 주소를 고객·배송·청구 세 테이블에 따로 저장했다.\n㉡ 결제 수단이 하나 생길 때마다 '카드결제금액', '계좌결제금액' 처럼 칼럼을 추가하도록 설계했다.\n㉢ 고객 주소를 고객 테이블에서만 고치고 배송 테이블은 그대로 두어 두 값이 달라졌다."
+      }
+    ]
   },
   {
     "id": 10104,
@@ -83,21 +151,21 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 5,
-    "title": "다음 마더보드(Motherboard)와 컴퓨터(Computer) 간의 ERD 관계 해석으로 가장 적절한 것은? (단, 관계선에 'O' 표시가 존재함)",
+    "title": "아래 컴퓨터·마더보드 ERD 에 대한 해석으로 가장 적절한 것은?",
     "options": [
-      "모든 컴퓨터에는 반드시 마더보드가 하나만 존재해야 한다.",
-      "컴퓨터에 마더보드를 장착할 수도 있고, 장착하지 않을 수도 있다.",
-      "마더보드 엔터티는 컴퓨터 엔터티 없이 단독으로 존재할 수 없다.",
-      "식별 관계를 통해 두 엔터티의 생명주기를 완벽히 분리한다."
+      "마더보드는 반드시 어떤 컴퓨터에 장착되어 있어야 한다.",
+      "컴퓨터에 장착되지 않은 마더보드 재고도 저장할 수 있다.",
+      "한 컴퓨터에 마더보드 두 개가 연결될 수 있다.",
+      "컴퓨터를 등록하려면 마더보드가 먼저 등록되어 있어야 한다."
     ],
     "correctIndex": 1,
-    "explanation": "관계선의 'O' 표시는 선택 참여(Optional)를 의미한다. 컴퓨터 쪽에서 마더보드 참여가 선택이므로 마더보드를 장착하지 않은 컴퓨터도 존재할 수 있어 ②가 가장 적절하다. ①은 필수 참여일 때의 해석이고, ③은 마더보드 쪽도 선택 참여라 컴퓨터 없이 존재할 수 있어 틀리며, ④ 식별 관계는 부모의 식별자를 자식이 상속받아 생명주기를 함께 묶는 관계이므로 분리한다는 설명은 옳지 않다.",
+    "explanation": "관계선 양 끝이 모두 |o(0 또는 1)라 컴퓨터도 마더보드도 상대 없이 존재할 수 있다. 외래키는 마더보드 쪽에 있고 NULL 을 허용하므로, 컴퓨터번호를 비워 둔 재고 마더보드를 저장할 수 있다. 정답은 ②번이다. ① 은 FK 가 NULL 허용이고 컴퓨터 쪽이 |o 라 틀렸다. ③ 은 FK 에 UNIQUE 가 걸려 같은 컴퓨터번호를 두 마더보드가 가질 수 없으므로 틀렸다. 그래서 1:1 이 된다. ④ 는 외래키가 컴퓨터가 아니라 마더보드에 있으므로, 컴퓨터는 마더보드 없이 먼저 등록할 수 있다.",
     "_source": "authored",
     "references": [
       {
         "type": "erd",
-        "caption": "컴퓨터-마더보드 ERD (관계선 양쪽에 'O' 선택 표시)",
-        "mermaid": "erDiagram\n    컴퓨터 |o--o| 마더보드 : \"장착\""
+        "caption": "컴퓨터·마더보드 ERD",
+        "mermaid": "erDiagram\n    컴퓨터 |o--o| 마더보드 : \"장착\"\n    컴퓨터 {\n        string 컴퓨터번호 PK\n    }\n    마더보드 {\n        string 시리얼번호 PK\n        string 컴퓨터번호 FK \"UNIQUE, NULL 허용\"\n    }"
       }
     ]
   },
@@ -126,16 +194,72 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 7,
-    "title": "관계형 데이터베이스 정규화 과정 중 '이행적 함수 종속성(Transitive Functional Dependency)'을 제거하는 단계는?",
+    "title": "주식별자가 (학번, 과목)인 아래 수강신청 테이블을 제3정규형까지 만들 때, 각 단계에서 없애는 함수 종속을 바르게 짝지은 것은?",
     "options": [
-      "제1정규화",
-      "제2정규화",
-      "제3정규화",
-      "BCNF"
+      "2정규화: 학과코드 → 학과명 / 3정규화: 학번 → 이름",
+      "2정규화: (학번, 과목) → 성적 / 3정규화: 학번 → 학과코드",
+      "2정규화: 학번 → 이름, 학과코드 / 3정규화: 학과코드 → 학과명",
+      "2정규화: 학과코드 → 학과명 / 3정규화: (학번, 과목) → 성적"
     ],
     "correctIndex": 2,
-    "explanation": "① 제1정규화는 속성의 원자성을 확보하고, ② 제2정규화는 주식별자에 대한 부분 함수 종속을 제거하며, 제3정규화는 주식별자가 아닌 일반 속성 사이의 이행적 함수 종속성을 제거한다. ④ BCNF 는 모든 결정자가 후보키가 되도록 분해하는 단계이다.",
-    "_source": "authored"
+    "explanation": "성적은 같은 학번이라도 과목마다 달라 (학번, 과목) 전체에 종속한다. 이름과 학과코드는 과목와 상관없이 학번만으로 정해진다(2101 은 언제나 민수·CS). 주식별자 일부에만 종속한 부분 종속이므로, 제2정규화에서 학번 → 이름, 학과코드 를 학생 테이블로 떼어 낸다. 학과명은 학번이 아니라 학과코드에 따라 정해진다(CS → 컴공과). 학번 → 학과코드 → 학과명 의 이행 종속이므로, 제3정규화에서 학과코드 → 학과명 을 학과 테이블로 떼어 낸다. 정답은 ③번이다. ① 과 ④ 는 2정규화와 3정규화가 없애는 종속의 종류(부분 종속, 이행 종속)를 바꿔 놓았다. ② 의 (학번, 과목) → 성적 은 완전 종속이라 없앨 대상이 아니다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "수강신청",
+        "headers": [
+          "학번",
+          "과목",
+          "이름",
+          "학과코드",
+          "학과명",
+          "성적"
+        ],
+        "rows": [
+          [
+            "2101",
+            "DB01",
+            "민수",
+            "CS",
+            "컴공과",
+            "A"
+          ],
+          [
+            "2101",
+            "OS02",
+            "민수",
+            "CS",
+            "컴공과",
+            "B+"
+          ],
+          [
+            "2102",
+            "DB01",
+            "영희",
+            "EE",
+            "전자과",
+            "B"
+          ],
+          [
+            "2103",
+            "DB01",
+            "철수",
+            "CS",
+            "컴공과",
+            "A"
+          ],
+          [
+            "2103",
+            "NW03",
+            "철수",
+            "CS",
+            "컴공과",
+            "C"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 10107,
@@ -144,41 +268,21 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 8,
-    "title": "다음 중 상호배타적(Arc) 관계를 표현한 ERD로 가장 적절한 것은?",
+    "title": "'차량의 소유자는 법인 또는 개인 중 정확히 하나' 라는 업무 규칙을 ERD 와 테이블로 나타내는 방법으로 가장 적절한 것은?",
     "options": [
-      "차량과 소유자를 관계선 하나로 1:1 연결한 ERD",
-      "부서와 사원을 관계선 하나로 1:N 연결한 ERD",
-      "사원 엔터티가 관리자 관계로 자기 자신과 연결된 순환 관계 ERD",
-      "차량에서 법인소유자·개인소유자로 갈라지는 두 관계선을 반원(Arc)으로 가로지른 ERD"
+      "차량에 법인번호·개인번호 외래키를 두고 둘 다 NULL 을 허용하며, 다른 제약은 두지 않는다.",
+      "차량-법인, 차량-개인 두 관계를 모두 필수(반드시 있음) 관계로 그린다.",
+      "두 관계선 끝을 원(o)으로 표시하면 상호배타 관계를 뜻한다.",
+      "두 관계선을 반원(Arc)으로 묶어 상호배타 관계로 표시하고, 테이블에서는 두 외래키 중 정확히 하나만 값이 있도록 CHECK 제약을 둔다."
     ],
     "correctIndex": 3,
-    "explanation": "상호배타적(Arc) 관계는 한 엔터티가 여러 엔터티 중 반드시 하나와만 관계를 맺는 것으로, 갈라지는 관계선들을 가로지르는 반원(Arc)으로 표시한다. ④ 는 '차량의 소유자는 법인 또는 개인 중 하나' 라는 뜻이라 정답이다. ① 은 1:1, ② 는 1:N 관계, ③ 은 재귀(순환) 관계다. ※ 복원 자료에는 보기가 그림 번호(①~④)만 남아 있어, 각 그림의 내용을 글로 옮겨 보기를 복원했다.",
+    "explanation": "한 엔터티가 여러 엔터티 중 반드시 하나와만 관계를 맺는 것은 상호배타(Arc) 관계다. ERD 에서는 갈라지는 두 관계선을 반원으로 가로질러 표시한다. 외래키 두 개로 구현하면 DBMS 가 '하나만' 을 알아서 지켜 주지 않으므로 CHECK ((법인번호 IS NULL) <> (개인번호 IS NULL)) 같은 제약으로 보완한다. 정답은 ④번이다. ① 은 둘 다 비었거나 둘 다 채워진 차량을 막지 못한다. ② 는 법인과 개인을 모두 가져야 한다는 뜻이 된다. ③ 원(o)은 관계가 없을 수도 있다는 선택 표시일 뿐이다.",
     "_source": "authored",
-    "optionReferences": [
-      [
-        {
-          "type": "erd",
-          "mermaid": "erDiagram\n    차량 ||--|| 소유자 : \"보유\""
-        }
-      ],
-      [
-        {
-          "type": "erd",
-          "mermaid": "erDiagram\n    부서 ||--o{ 사원 : \"소속\""
-        }
-      ],
-      [
-        {
-          "type": "erd",
-          "mermaid": "erDiagram\n    사원 ||--o{ 사원 : \"관리\""
-        }
-      ],
-      [
-        {
-          "type": "html",
-          "html": "<div style=\"background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:14px 12px;display:flex;justify-content:center\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 280\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" aria-label=\"차량에서 법인소유자·개인소유자로 갈라지는 두 관계선을 반원(Arc)이 가로지르는 ERD\" font-family=\"Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif\"> <g style=\"stroke:var(--point-600);fill:none\" stroke-width=\"1.4\"> <line x1=\"145\" y1=\"76\" x2=\"75\" y2=\"214\"/> <line x1=\"175\" y1=\"76\" x2=\"245\" y2=\"214\"/> <path d=\"M136 76 L137.8 90.3 L154 76\"/> <circle cx=\"134.2\" cy=\"97.4\" r=\"4\" style=\"fill:var(--bg-card)\"/> <path d=\"M166 76 L182.2 90.3 L184 76\"/> <circle cx=\"185.8\" cy=\"97.4\" r=\"4\" style=\"fill:var(--bg-card)\"/> <line x1=\"73.3\" y1=\"201.9\" x2=\"85.7\" y2=\"208.3\"/> <line x1=\"76\" y1=\"196.5\" x2=\"88.4\" y2=\"202.9\"/> <line x1=\"234.3\" y1=\"208.3\" x2=\"246.7\" y2=\"201.9\"/> <line x1=\"231.6\" y1=\"202.9\" x2=\"244\" y2=\"196.5\"/> <path d=\"M108 120 Q160 160 212 120\" stroke-width=\"2\"/> </g> <g style=\"stroke:var(--point-600);fill:var(--point-100)\" stroke-width=\"1.4\"> <rect x=\"110\" y=\"20\" width=\"100\" height=\"56\"/> <rect x=\"15\" y=\"214\" width=\"120\" height=\"50\"/> <rect x=\"185\" y=\"214\" width=\"120\" height=\"50\"/> </g> <g style=\"fill:var(--fg-1)\" font-size=\"15\" text-anchor=\"middle\"> <text x=\"160\" y=\"53\">차량</text> <text x=\"75\" y=\"244\">법인소유자</text> <text x=\"245\" y=\"244\">개인소유자</text> </g> <g style=\"fill:var(--fg-2)\" font-size=\"12\" text-anchor=\"middle\"> <text x=\"88\" y=\"150\">보유</text> <text x=\"232\" y=\"150\">보유</text> </g> </svg></div>"
-        }
-      ]
+    "references": [
+      {
+        "type": "text",
+        "content": "차량(차량번호, 법인번호, 개인번호, ...)\n법인(법인번호, ...)\n개인(개인번호, ...)"
+      }
     ]
   },
   {
@@ -201,7 +305,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "erd",
-        "caption": "학생·수강·과목 ERD — [수강] 교차 엔터티 (학생/과목 측 0..N 선택)",
+        "caption": "학생·수강·과목",
         "mermaid": "erDiagram\n    학생 ||..o{ 수강 : \"수강\"\n    과목 ||..o{ 수강 : \"개설\"\n    수강 {\n        string 수강번호 PK\n        string 학생ID FK\n        string 과목코드 FK\n    }",
         "instanceTable": {
           "of": "수강",
@@ -238,16 +342,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "1과목",
     "number": 10,
-    "title": "트랜잭션의 특성 중 '부분 수정 불가능(All-or-Nothing)'과 관련된 특성은?",
+    "title": "계좌 이체 트랜잭션에서 아래 요구 ㉠~㉣ 이 각각 보장하려는 트랜잭션 특성으로 바르게 짝지은 것은?",
     "options": [
-      "원자성(Atomicity)",
-      "일관성(Consistency)",
-      "고립성(Isolation)",
-      "영속성(Durability)"
+      "원자성, 일관성, 고립성, 영속성",
+      "일관성, 원자성, 고립성, 영속성",
+      "원자성, 일관성, 영속성, 고립성",
+      "원자성, 고립성, 일관성, 영속성"
     ],
     "correctIndex": 0,
-    "explanation": "트랜잭션의 작업이 일부만 반영되지 않고 전부 반영되거나 전부 취소되어야 하는 성질(All or Nothing)은 원자성이다(①). 일관성(②)은 실행 전후 데이터가 규칙에 맞는 상태를 유지하는 것, 고립성(③)은 다른 트랜잭션의 영향을 받지 않는 것, 영속성(④)은 커밋된 결과가 영구히 보존되는 것이다.",
-    "_source": "authored"
+    "explanation": "원자성은 트랜잭션의 작업이 모두 반영되거나 하나도 반영되지 않아야 한다는 것(㉠), 일관성은 트랜잭션 전후로 데이터가 규칙에 맞는 상태여야 한다는 것(㉡)이다. 고립성은 실행 중인 트랜잭션의 중간 결과를 다른 트랜잭션이 볼 수 없다는 것(㉢), 영속성은 COMMIT 된 결과가 장애가 나도 남는다는 것(㉣)이다. 정답은 ①번이다. ② 는 원자성과 일관성을, ③ 은 고립성과 영속성을, ④ 는 일관성과 고립성을 바꿔 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 출금만 되고 입금 전에 서버가 꺼지면, 출금도 없었던 일이 되어야 한다.\n㉡ 이체 전후로 두 계좌 잔액의 합이 같고, 잔액이 음수가 되면 안 된다.\n㉢ 이체가 끝나기 전에는 다른 사용자가 중간 잔액을 볼 수 없어야 한다.\n㉣ COMMIT 이 끝난 뒤 정전이 나도 이체 결과는 남아 있어야 한다."
+      }
+    ]
   },
   {
     "id": 10110,
@@ -256,16 +366,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 11,
-    "title": "아래 함수 호출의 결과 중 나머지와 다른 것은? (표준 SQL 기준)",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "LTRIM('xxSQL', 'x')",
-      "RTRIM('SQLxx', 'x')",
-      "REPLACE('xxSQLxx', 'x', 'Y')",
-      "TRIM('x' FROM 'xxSQLxx')"
+      "'SQL', 'SQL', 'SQL', 'SQL'",
+      "'SQLx', 'xSQL', 'SQL', 'xSQLx'",
+      "'SQLx', 'xSQL', 'SQL', 'SQL'",
+      "'SQL', 'xSQL', 'SQL', 'SQL'"
     ],
     "correctIndex": 2,
-    "explanation": "① `LTRIM('xxSQL','x')` → 왼쪽 'x' 제거 → 'SQL'. ② `RTRIM('SQLxx','x')` → 오른쪽 'x' 제거 → 'SQL'. ③ `REPLACE('xxSQLxx','x','Y')` → 'x' 를 모두 'Y' 로 치환 → 'YYSQLYY'. ④ `TRIM('x' FROM 'xxSQLxx')` → 양쪽 'x' 제거 → 'SQL'. ①②④ 는 'SQL' 반환, ③ 만 'YYSQLYY' 로 결과가 다르다.",
-    "_source": "authored"
+    "explanation": "LTRIM·RTRIM 의 두 번째 인자는 문자열이 아니라 '지울 문자들의 모음' 이다. LTRIM 은 왼쪽에서 x 나 y 가 아닌 문자가 나올 때까지 지워 'SQLx' 가 되고, 오른쪽의 x 는 남는다. RTRIM 은 오른쪽에서 지워 'xSQL' 이다. TRIM('x' FROM …) 은 양쪽의 x 를 모두 지워 'SQL' 이다. REPLACE 에 바꿀 문자열을 주지 않으면 찾은 문자열을 지우므로 D 도 'SQL' 이다. 정답은 ③번이다. ①·④ 는 LTRIM·RTRIM 이 양쪽을 다 지운다고 본 것, ② 는 인자 두 개짜리 REPLACE 가 아무것도 바꾸지 않는다고 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT LTRIM('xyxSQLx', 'xy')    AS A,\n       RTRIM('xSQLyxy', 'xy')    AS B,\n       TRIM('x' FROM 'xxSQLxx')  AS C,\n       REPLACE('xSQLx', 'x')     AS D\nFROM   DUAL;"
+      }
+    ]
   },
   {
     "id": 10111,
@@ -289,26 +405,36 @@ export const ROUND_58: QuizQuestion[] = [
         "type": "table",
         "caption": "T 테이블",
         "headers": [
-          "COL"
+          "ID",
+          "COL",
+          "비고"
         ],
         "rows": [
           [
-            "a_c"
+            "1",
+            "a_c",
+            "가"
           ],
           [
-            "abc"
+            "2",
+            "abc",
+            "나"
           ],
           [
-            "aXc"
+            "3",
+            "aXc",
+            "다"
           ],
           [
-            "a c"
+            "4",
+            "a c",
+            "라"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㉠ SELECT * FROM T WHERE COL LIKE '%a_c%';\n-- ㉡ SELECT * FROM T WHERE COL LIKE '%a\\_c%' ESCAPE '\\';"
+        "code": "-- ㉠\nSELECT * FROM T\nWHERE  COL LIKE '%a_c%';\n-- ㉡\nSELECT * FROM T\nWHERE  COL LIKE '%a\\_c%'\n       ESCAPE '\\';"
       }
     ]
   },
@@ -332,7 +458,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- 각 문자열이 패턴과 일치하면 한 행이 나온다\nSELECT 'ER-123'  FROM DUAL WHERE REGEXP_LIKE('ER-123',  '^\\w*$');\nSELECT 'abcde'   FROM DUAL WHERE REGEXP_LIKE('abcde',   '^\\w*$');\nSELECT 'SQL2025' FROM DUAL WHERE REGEXP_LIKE('SQL2025', '^\\w*$');\nSELECT 'test_01' FROM DUAL WHERE REGEXP_LIKE('test_01', '^\\w*$');"
+        "code": "-- 각 문자열이 패턴과 일치하면\n-- 한 행이 나온다\nSELECT 'ER-123' FROM DUAL\nWHERE REGEXP_LIKE('ER-123', '^\\w*$');\nSELECT 'abcde' FROM DUAL\nWHERE REGEXP_LIKE('abcde', '^\\w*$');\nSELECT 'SQL2025' FROM DUAL\nWHERE REGEXP_LIKE('SQL2025', '^\\w*$');\nSELECT 'test_01' FROM DUAL\nWHERE REGEXP_LIKE('test_01', '^\\w*$');"
       }
     ]
   },
@@ -356,7 +482,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "DBA : GRANT SELECT, INSERT, DELETE ON R TO U1;\nDBA : GRANT SELECT ON R TO U2 WITH GRANT OPTION;\nU2  : GRANT SELECT ON R TO U3;\nDBA : REVOKE SELECT ON R FROM U2 RESTRICT;"
+        "code": "DBA : GRANT SELECT, INSERT, DELETE\n        ON R TO U1;\nDBA : GRANT SELECT ON R TO U2\n        WITH GRANT OPTION;\nU2  : GRANT SELECT ON R TO U3;\nDBA : REVOKE SELECT ON R FROM U2\n        RESTRICT;"
       }
     ]
   },
@@ -367,15 +493,15 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 15,
-    "title": "아래 세 JOIN의 결과 행 개수를 모두 합한 값은? 합산 대상 세 JOIN은 다음과 같다. ㄱ. CROSS JOIN 결과 행 수, ㄴ. INNER JOIN 결과 행 수 (ID 기준), ㄷ. FULL OUTER JOIN 결과 행 수 (ID 기준)",
+    "title": "아래 TAB1, TAB2 에 SQL ㄱ~ㄷ 을 실행했을 때 결과를 차례로 나열한 것은?",
     "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+      "20, 4, 6",
+      "12, 3, 5",
+      "20, 3, 5",
+      "20, 3, 7"
     ],
     "correctIndex": 3,
-    "explanation": "CROSS JOIN은 4×3 = 12건, INNER JOIN은 ID=1 매칭 2건·ID=2 매칭 1건 합계 3건, FULL OUTER JOIN은 매칭 3건·TAB1 미매칭 1건(ID=3)·TAB2 미매칭 1건(ID=4)의 5건이므로 합계는 12 + 3 + 5 = 20이다. ① 17 은 CROSS JOIN 을 3 × 3 = 9 로 본 값, ② 18 은 FULL OUTER JOIN 을 INNER JOIN 과 같은 3건으로 본 값, ③ 19 는 FULL OUTER JOIN 에서 한쪽 미매칭 행을 빠뜨린 값(4건)이다.",
+    "explanation": "ㄱ CROSS JOIN 은 조건 없이 모든 조합을 만든다. ID 가 NULL 인 행도 포함해 5 × 4 = 20 행이다. ㄴ INNER JOIN 은 ID 가 같은 행만 잇는다. ID 1 은 TAB1 의 두 행이 TAB2 의 한 행과 이어져 2 행, ID 2 가 1 행으로 모두 3 행이다. NULL = NULL 은 참이 아니라 NULL 행끼리는 이어지지 않는다. ㄷ FULL OUTER JOIN 은 ㄴ 의 3 행에 짝이 없는 행을 양쪽에서 더한다. TAB1 의 3(라)·NULL(마), TAB2 의 4(Z)·NULL(W) 의 4 행이 더해져 7 행이다. 20, 3, 7 이다. 정답은 ④번이다. ① 은 NULL 끼리 같다고 보고 이었다. ② 는 ID 가 NULL 인 행을 처음부터 빼고 계산했다. ③ 은 FULL OUTER JOIN 에서 ID 가 NULL 인 행이 빠진다고 보았다. PostgreSQL 16 에서 실행한 결과도 20, 3, 7 이다.",
     "_source": "authored",
     "references": [
       {
@@ -401,6 +527,10 @@ export const ROUND_58: QuizQuestion[] = [
           [
             "3",
             "라"
+          ],
+          [
+            "NULL",
+            "마"
           ]
         ]
       },
@@ -423,12 +553,16 @@ export const ROUND_58: QuizQuestion[] = [
           [
             "4",
             "Z"
+          ],
+          [
+            "NULL",
+            "W"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "-- ㄱ. CROSS JOIN\nSELECT COUNT(*) FROM TAB1, TAB2;\n\n-- ㄴ. INNER JOIN\nSELECT COUNT(*) FROM TAB1 A INNER JOIN TAB2 B ON A.ID = B.ID;\n\n-- ㄷ. FULL OUTER JOIN\nSELECT COUNT(*) FROM TAB1 A FULL OUTER JOIN TAB2 B ON A.ID = B.ID;"
+        "code": "-- ㄱ. CROSS JOIN\nSELECT COUNT(*) FROM TAB1, TAB2;\n\n-- ㄴ. INNER JOIN\nSELECT COUNT(*)\nFROM TAB1 A INNER JOIN TAB2 B\n  ON A.ID = B.ID;\n\n-- ㄷ. FULL OUTER JOIN\nSELECT COUNT(*)\nFROM TAB1 A FULL OUTER JOIN TAB2 B\n  ON A.ID = B.ID;"
       }
     ]
   },
@@ -439,20 +573,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 16,
-    "title": "아래 SQL에서 NULL을 처리하는 함수 사용이 가장 옳은 것은?",
+    "title": "SAL·COMM 이 (100, NULL), (200, 50), (300, 0) 인 EMP 테이블에 아래 SQL 을 실행한 결과(A, B, C)로 옳은 것은?",
     "options": [
-      "SELECT SAL + COMM FROM EMP;",
-      "SELECT SAL + NVL(COMM, 0) FROM EMP;",
-      "SELECT SAL + IS NULL(COMM) FROM EMP;",
-      "SELECT SAL + COMM IS NULL FROM EMP;"
+      "650, 650, 650",
+      "550, 650, 650",
+      "550, 550, 650",
+      "NULL, 650, 650"
     ],
     "correctIndex": 1,
-    "explanation": "COMM 이 NULL 이면 SAL + COMM 도 NULL 이 되므로(①), NVL(COMM, 0) 으로 NULL 을 0 으로 바꿔 더해야 한다(②). ③ IS NULL 은 함수가 아니라 조건 연산자라 이렇게 쓸 수 없고, ④ 는 산술식에 IS NULL 조건을 붙인 것이라 SELECT 절 계산식으로 쓸 수 없다.",
+    "explanation": "A 는 행마다 SAL + COMM 을 먼저 계산하는데, 첫 행은 100 + NULL = NULL 이라 SUM 에서 빠지고 250 + 300 = 550 이다. B 는 칼럼별로 먼저 합해 600 + 50 = 650 이다. SUM(COMM) 은 NULL 을 빼고 더하므로 NULL 이 되지 않는다. C 는 NULL 을 0 으로 바꾼 뒤 더해 650 이다. 정답은 ②번이다. ① 은 행 단위 덧셈에서도 NULL 이 0 처럼 처리된다고 본 것, ③ 은 B 도 NULL 행이 빠진다고 본 것, ④ 는 NULL 이 하나라도 있으면 SUM 전체가 NULL 이 된다고 본 것이다. 그래서 NULL 이 있을 수 있는 칼럼을 더할 때는 C 처럼 NVL 로 먼저 처리한다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "-- COMM 컬럼에 NULL이 존재할 때, \n-- NULL을 0으로 대체한 SAL+COMM을 계산한다."
+        "code": "SELECT SUM(SAL + COMM)          AS A,\n       SUM(SAL) + SUM(COMM)     AS B,\n       SUM(SAL + NVL(COMM, 0))  AS C\nFROM   EMP;"
       }
     ]
   },
@@ -463,16 +597,53 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 17,
-    "title": "계층형 질의문에 대한 설명 중 옳지 않은 것은?",
+    "title": "아래 조직 테이블에 대한 계층형 SQL 에서, 리프 여부(LEAF)가 1 인 사람과 D 의 경로(PATH)로 옳은 것은?",
     "options": [
-      "오라클의 계층형 질의에서 PRIOR 키워드는 CONNECT BY 절에만 사용할 수 있으며, 'PRIOR 자식 = 부모' 형태로 사용하면 순방향 및 역방향 전개가 동시에 수행된다.",
-      "WHERE 절은 모든 계층 전개가 진행된 이후의 필터 조건으로서 조건을 만족하는 데이터만을 추출하는 데 활용된다.",
-      "NOCYCLE 옵션을 지정하면 순환(Cycle) 이 발생한 경우에도 무한 루프에 빠지지 않는다.",
-      "SQL Server의 계층형 질의문은 CTE(Common Table Expression)를 재귀 호출함으로써 계층 구조를 전개한다."
+      "C, D / /A/B/D",
+      "D / /A/B/D",
+      "A / /A/B/D",
+      "C, D / A/B/D"
     ],
     "correctIndex": 0,
-    "explanation": "SQL 전문가 가이드 표현으로 'PRIOR 자식 = 부모'(예: CONNECT BY PRIOR EMPNO = MGR, 앞 행의 사번을 관리자로 가진 행을 찾음)는 부모에서 자식으로 내려가는 순방향 전개이고, 'PRIOR 부모 = 자식'(예: CONNECT BY PRIOR MGR = EMPNO)은 자식에서 부모로 올라가는 역방향 전개다. 한 조건으로 두 방향이 동시에 전개되지는 않는다. 또 PRIOR 는 CONNECT BY 뿐 아니라 SELECT 절에서도 쓸 수 있다(예: SELECT PRIOR ENAME). 그래서 ① 이 옳지 않다. ② WHERE 는 전개가 끝난 뒤 거르는 조건이고, ③ NOCYCLE 은 순환이 있어도 무한 루프에 빠지지 않게 하며, ④ SQL Server 는 재귀 CTE 로 계층을 전개한다.",
-    "_source": "authored"
+    "explanation": "A 에서 시작해 자식으로 내려가므로 A(LEVEL 1) 아래 B·C(LEVEL 2), B 아래 D(LEVEL 3)가 펼쳐진다. CONNECT_BY_ISLEAF 는 자식이 없는 행에서 1 이다. 아래에 아무도 없는 C 와 D 가 1 이다. SYS_CONNECT_BY_PATH 는 루트부터 현재 행까지 구분자를 앞에 붙여 이어 붙이므로 D 는 '/A/B/D' 다. 정답은 ①번이다. ② 는 가장 깊은 행만 리프라고 본 것, ③ 은 루트를 리프로 본 것, ④ 는 경로 맨 앞에도 구분자가 붙는다는 것을 놓친 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "조직",
+        "headers": [
+          "ID",
+          "상위ID",
+          "이름"
+        ],
+        "rows": [
+          [
+            "1",
+            "NULL",
+            "A"
+          ],
+          [
+            "2",
+            "1",
+            "B"
+          ],
+          [
+            "3",
+            "1",
+            "C"
+          ],
+          [
+            "4",
+            "2",
+            "D"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 이름, LEVEL,\n       CONNECT_BY_ISLEAF AS LEAF,\n       SYS_CONNECT_BY_PATH(이름, '/')\n         AS PATH\nFROM   조직\nSTART  WITH 상위ID IS NULL\nCONNECT BY PRIOR ID = 상위ID;"
+      }
+    ]
   },
   {
     "id": 10117,
@@ -524,7 +695,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT SUM(VAL), AVG(VAL), AVG(NVL(VAL, 0)) FROM T;"
+        "code": "SELECT SUM(VAL), AVG(VAL),\n       AVG(NVL(VAL, 0))\nFROM T;"
       }
     ]
   },
@@ -535,35 +706,46 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 19,
-    "title": "아래 SQL의 빈칸에 들어갈 조인 연산자로 가장 옳은 것은?",
+    "title": "아래 A, B 테이블로 결과 표를 얻으려 할 때 SQL 의 빈칸에 들어갈 조인으로 옳은 것은?",
     "options": [
       "RIGHT OUTER JOIN",
       "LEFT OUTER JOIN",
-      "INNER JOIN",
-      "CROSS JOIN"
+      "FULL OUTER JOIN",
+      "INNER JOIN"
     ],
     "correctIndex": 0,
-    "explanation": "B 의 모든 행이 결과에 포함되어야 하므로 오른쪽 기준 외부 조인이 필요하다. RIGHT OUTER JOIN 을 쓰면 A 에 매칭이 없는 B.ID=3·4 행까지 결과에 살아남고 그 자리에 A.ID 는 NULL 로 채워진다. ② LEFT OUTER JOIN 은 A 기준이라 B.ID=3·4 행이 사라지고, ③ INNER JOIN 은 매칭만 남으며, ④ CROSS JOIN 은 카티시안 곱이라 의미가 다르다. 정답은 ①.",
+    "explanation": "결과에는 B 의 네 행이 모두 있고, A 에 짝이 없는 B 의 3, 4 행은 A.ID 가 NULL 이다. 반면 A 에만 있는 ID 5 는 결과에 없다. 오른쪽 테이블(B)의 행을 모두 남기는 RIGHT OUTER JOIN 이다. 정답은 ①번이다. ② LEFT OUTER JOIN 은 A 의 1, 2, 5 를 남겨 (5, NULL) 이 나오고 B 의 30, 40 은 빠진다. ③ FULL OUTER JOIN 은 양쪽을 다 남겨 (5, NULL) 까지 5 행이 된다. ④ INNER JOIN 은 짝이 있는 1, 2 의 2 행뿐이다. PostgreSQL 16 에서 RIGHT 는 결과 표와 같은 4 행, FULL 은 (5, NULL) 이 더해진 5 행이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "A 테이블",
+        "caption": "A",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "DEPT"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "김",
+            "영업"
           ],
           [
-            "2"
+            "2",
+            "이",
+            "인사"
+          ],
+          [
+            "5",
+            "박",
+            "기획"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "B 테이블",
+        "caption": "B",
         "headers": [
           "ID",
           "V"
@@ -589,11 +771,11 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT A.ID, B.V\nFROM   A   ( ? )   B\nON     A.ID = B.ID;\n-- A에 없는 B의 행까지 모두 포함되는 결과를 얻어야 한다."
+        "code": "SELECT A.ID, B.V\nFROM   A  (   ?   )  B\nON     A.ID = B.ID\nORDER  BY B.V;"
       },
       {
         "type": "table",
-        "caption": "기대 결과 — A 에 없는 B 의 행까지 모두 포함",
+        "caption": "결과",
         "headers": [
           "A.ID",
           "B.V"
@@ -608,11 +790,11 @@ export const ROUND_58: QuizQuestion[] = [
             "20"
           ],
           [
-            "(NULL)",
+            "NULL",
             "30"
           ],
           [
-            "(NULL)",
+            "NULL",
             "40"
           ]
         ]
@@ -626,20 +808,89 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 20,
-    "title": "아래 SQL 관련 설명 중 옳지 않은 것은?",
+    "title": "아래 부서·사원 테이블에 SQL ㉠~㉣ 을 실행했을 때 결과를 차례로 나열한 것은? (오류가 나면 '오류', 아니면 결과 행 수)",
     "options": [
-      "GROUP BY 절은 SELECT 절보다 먼저 수행된다.",
-      "HAVING 절은 그룹 함수 결과를 조건으로 사용할 수 있다.",
-      "GROUP BY 절에 명시되지 않은 일반 컬럼은 SELECT 절에 자유롭게 사용할 수 있다.",
-      "HAVING 절이 WHERE 절보다 먼저 수행되지는 않는다."
+      "3, 3, 3, 2",
+      "오류, 4, 4, 2",
+      "오류, 오류, 3, 2",
+      "오류, 3, 3, 2"
     ],
-    "correctIndex": 2,
-    "explanation": "SQL 처리 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 라서 GROUP BY 는 SELECT 보다 먼저 수행되고(①), HAVING 은 그룹 함수 결과를 조건으로 쓸 수 있으며(②), WHERE 보다 늦게 수행된다(④). GROUP BY 를 쓰면 SELECT 절에는 GROUP BY 컬럼과 집계 함수만 올 수 있고 그 밖의 일반 컬럼은 오류가 나므로 ③ 이 옳지 않다.",
+    "correctIndex": 3,
+    "explanation": "㉠ 은 GROUP BY 에 D.부서코드만 있는데 SELECT 에 D.부서명을 그대로 썼다. 그룹 함수로 감싸지 않은 칼럼은 GROUP BY 에 있어야 하므로 오류다(Oracle ORA-00979). ㉡ 은 부서명까지 GROUP BY 에 넣어 정상이다. 조인은 짝이 있는 사원만 남기므로 D1(3명), D2(2명), D3(1명)의 3 행이다. 사원이 없는 D4 와 부서코드가 NULL 인 사원 7 은 빠진다. ㉢ 은 부서명을 MAX 로 감싸 오류 없이 ㉡ 과 같은 3 행이다. ㉣ 은 HAVING COUNT(*) >= 2 로 D1, D2 만 남아 2 행이다. 오류, 3, 3, 2 이다. 정답은 ④번이다. ① 은 ㉠ 이 오류가 아니라고 보았다. ② 는 조인 결과에 사원이 없는 D4 도 남는다고 보았다. ③ 은 부서명을 GROUP BY 에 넣어도 오류라고 보았다. PostgreSQL 16 에서 ㉡·㉢ 은 3 행, ㉣ 은 2 행이다.",
     "_source": "authored",
     "references": [
       {
+        "type": "erd",
+        "caption": "부서·사원 ERD",
+        "mermaid": "erDiagram\n    부서 ||..o{ 사원 : \"소속\"\n    부서 {\n        string 부서코드 PK\n        string 부서명\n    }\n    사원 {\n        int 사번 PK\n        string 부서코드 FK\n    }"
+      },
+      {
+        "type": "table",
+        "caption": "부서",
+        "headers": [
+          "부서코드",
+          "부서명"
+        ],
+        "rows": [
+          [
+            "D1",
+            "영업"
+          ],
+          [
+            "D2",
+            "인사"
+          ],
+          [
+            "D3",
+            "기획"
+          ],
+          [
+            "D4",
+            "총무"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "사번",
+          "부서코드"
+        ],
+        "rows": [
+          [
+            "1",
+            "D1"
+          ],
+          [
+            "2",
+            "D1"
+          ],
+          [
+            "3",
+            "D2"
+          ],
+          [
+            "4",
+            "D1"
+          ],
+          [
+            "5",
+            "D2"
+          ],
+          [
+            "6",
+            "D3"
+          ],
+          [
+            "7",
+            "NULL"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT DEPTNO, SUM(SAL)\nFROM   EMP\nGROUP BY DEPTNO\nHAVING SUM(SAL) > 10000;"
+        "code": "-- ㉠\nSELECT D.부서코드, D.부서명,\n       COUNT(*)\nFROM 부서 D, 사원 E\nWHERE E.부서코드 = D.부서코드\nGROUP BY D.부서코드;\n-- ㉡\nSELECT D.부서코드, D.부서명,\n       COUNT(*)\nFROM 부서 D, 사원 E\nWHERE E.부서코드 = D.부서코드\nGROUP BY D.부서코드, D.부서명;\n-- ㉢\nSELECT D.부서코드,\n       MAX(D.부서명), COUNT(*)\nFROM 부서 D, 사원 E\nWHERE E.부서코드 = D.부서코드\nGROUP BY D.부서코드;\n-- ㉣\nSELECT D.부서코드,\n       MAX(D.부서명), COUNT(*)\nFROM 부서 D, 사원 E\nWHERE E.부서코드 = D.부서코드\nGROUP BY D.부서코드\nHAVING COUNT(*) >= 2;"
       }
     ]
   },
@@ -650,15 +901,15 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 21,
-    "title": "아래 EMP 테이블에 대한 SQL 에서 ROLLUP 과 CUBE 사용 차이에 대한 설명으로 옳은 것은?",
+    "title": "아래 EMP 테이블에 SQL 을 실행했을 때 결과 행 수와 SUM(SAL) 값(나오는 순서)으로 옳은 것은?",
     "options": [
-      "롤업(ROLLUP)은 좌측부터 순차 집계를 수행한다.",
-      "ROLLUP 결과에는 모든 조합이 반드시 포함된다.",
-      "CUBE는 인수의 순서에 따라 결과가 달라진다.",
-      "GROUPING 함수는 CUBE 절에서만 사용할 수 있다."
+      "4행: 8000 / 7000 / 2000 / 17000",
+      "5행: 8000 / 7000 / 2000 / 2000 / 17000",
+      "3행: 8000 / 7000 / 17000",
+      "7행: 8000 / 7000 / 2000 / 9500 / 5500 / 2000 / 17000"
     ],
     "correctIndex": 0,
-    "explanation": "`ROLLUP(A, B)` 는 좌측부터 점진적 집계 — (A, B), (A), () 의 세 그룹만 산출. `CUBE(A, B)` 는 모든 부분집합 조합 — (A, B), (A), (B), () 네 그룹. ② ROLLUP 은 일부 조합만 포함, ③ CUBE 는 순서 무관, ④ GROUPING 은 ROLLUP·CUBE·GROUPING SETS 모두에서 사용 가능.",
+    "explanation": "ROLLUP(DEPT, JOB) 은 왼쪽부터 하나씩 줄여 가며 (DEPT, JOB) → (DEPT) → () 순으로 묶는다. HAVING 의 GROUPING 합이 0 보다 큰 행은 JOB 이나 DEPT 가 집계로 지워진 행, 즉 부서 소계와 전체 합계뿐이다. 부서 소계는 10번 8000, 20번 7000, 30번 2000 이고 전체 합계는 17000 이라 4행이 나온다. 정답은 ①번이다. ② 는 30번 부서의 원래 행(JOB 이 실제로 NULL)도 소계로 본 결과다. 이 행은 화면에 NULL 로 보이지만 GROUPING(JOB) 이 0 이라 HAVING 에서 빠진다. ③ 은 JOB 이 NULL 인 30번 부서가 소계에서도 빠진다고 착각했다. ④ 는 CUBE 일 때의 결과로, 직무별 합계 MGR 9500, DEV 5500 과 JOB 이 NULL 인 묶음 2000 이 더 붙는다. PostgreSQL 16 에서 ROLLUP 은 8000, 7000, 2000, 17000 의 4행, CUBE 는 7행이다.",
     "_source": "authored",
     "references": [
       {
@@ -688,13 +939,18 @@ export const ROUND_58: QuizQuestion[] = [
           [
             "20",
             "DEV",
-            "3500"
+            "2500"
+          ],
+          [
+            "30",
+            "NULL",
+            "2000"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT DEPT, JOB, SUM(SAL)\nFROM   EMP\nGROUP BY ROLLUP(DEPT, JOB)\nHAVING GROUPING(DEPT) + GROUPING(JOB) > 0;"
+        "code": "SELECT DEPT, JOB, SUM(SAL)\nFROM   EMP\nGROUP BY ROLLUP(DEPT, JOB)\nHAVING GROUPING(DEPT)\n     + GROUPING(JOB) > 0\nORDER BY GROUPING(DEPT), DEPT;"
       }
     ]
   },
@@ -705,15 +961,15 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 22,
-    "title": "아래 데이터에 대한 NTILE(2) 함수 결과(GRP, 부서·ID 순)로 옳은 것은?",
+    "title": "아래 데이터에 SQL 을 실행했을 때 GRP 값(부서·ID 순)으로 옳은 것은?",
     "options": [
-      "1, 1, 1, 2, 2, 1, 2",
-      "1, 1, 2, 2, 2, 1, 1",
-      "1, 1, 2, 2, 2, 1, 2",
-      "2, 2, 1, 1, 1, 2, 1"
+      "1, 1, 2, 2, 3, 1, 2",
+      "1, 2, 2, 3, 3, 1, 2",
+      "1, 1, 1, 2, 2, 3, 3",
+      "1, 1, 2, 2, 3, 1, 3"
     ],
     "correctIndex": 0,
-    "explanation": "PARTITION BY DEPT 라 부서마다 따로 2개 그룹으로 나눈다. NTILE 은 나누어떨어지지 않으면 앞 그룹에 한 행을 더 준다. A 부서 5행(ID 3~7)은 3 + 2 로 나뉘어 1, 1, 1, 2, 2, B 부서 2행(ID 1, 2)은 1, 2 다. 부서·ID 순으로 1, 1, 1, 2, 2, 1, 2 다(①). ② 는 PARTITION BY 를 무시하고 7행 전체를 ID 순으로 4 + 3 으로 나눈 결과(ID 1~4 가 1), ③ 은 A 부서의 나머지를 뒤 그룹에 준 결과(2 + 3), ④ 는 ID 내림차순으로 나눈 결과다.",
+    "explanation": "NTILE 은 부서마다 따로 행을 세어 나눈다. A 부서는 5행을 3묶음으로 나누면 5 = 2 + 2 + 1 이고, 남는 행은 앞 묶음부터 하나씩 더 받는다. 그래서 ID 3·4 가 1, ID 5·6 이 2, ID 7 이 3 이다. B 부서는 2행뿐이라 묶음 3개를 다 채우지 못하고 ID 1 이 1, ID 2 가 2 로 끝난다. 부서·ID 순으로 늘어놓으면 1, 1, 2, 2, 3, 1, 2 다. 정답은 ①번이다. ② 는 남는 행을 뒤 묶음에 붙였다. ③ 은 PARTITION BY 를 빼고 7행 전체를 3묶음(3 + 2 + 2)으로 나눈 결과다. ④ 는 행이 모자랄 때 첫 묶음과 마지막 묶음에 나눠 준다고 착각했다. PostgreSQL 16 에서 실행한 결과도 1, 1, 2, 2, 3, 1, 2 다.",
     "_source": "authored",
     "references": [
       {
@@ -756,7 +1012,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT DEPT, ID,\n       NTILE(2) OVER (PARTITION BY DEPT ORDER BY ID) AS GRP\nFROM   T\nORDER BY DEPT, ID;"
+        "code": "SELECT DEPT, ID,\n       NTILE(3) OVER (\n         PARTITION BY DEPT\n         ORDER BY ID) AS GRP\nFROM   T\nORDER BY DEPT, ID;"
       }
     ]
   },
@@ -767,47 +1023,76 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 23,
-    "title": "아래 두 테이블 A, B 와 결과 C 가 주어졌을 때 사용된 조인 종류는?",
+    "title": "아래 두 테이블 A, B 로 결과 C 를 얻는 SQL 은?",
     "options": [
-      "LEFT OUTER JOIN",
-      "CROSS JOIN",
-      "INNER JOIN",
-      "SELF JOIN"
+      "SELECT A.A, B.B FROM A LEFT OUTER JOIN B ON A.A + 4 >= B.B;",
+      "SELECT A.A, B.B FROM A CROSS JOIN B WHERE A.A + 4 >= B.B;",
+      "SELECT A.A, B.B FROM A INNER JOIN B ON A.A + 4 = B.B;",
+      "SELECT A.A, B.B FROM A CROSS JOIN B;"
     ],
     "correctIndex": 1,
-    "explanation": "두 집합의 모든 조합(카티션 곱)이 결과로 나왔으므로 CROSS JOIN. |A| × |B| = 3 × 2 = 6 행이 결과 C 에 그대로 나타난다. ① LEFT OUTER 는 왼쪽 기준 모든 행 유지(매칭 + 미매칭 NULL), ③ INNER 는 매칭만, ④ SELF 는 자기 자신과 조인.",
+    "explanation": "결과 C 는 A + 4 >= B 를 만족하는 조합만 모은 5 행이다. A = 2 는 6 하나, 3 과 4 는 6·7 과 이어진다(4 + 4 = 8 은 9 보다 작다). ② 는 모든 조합(5 × 3 = 15 행)을 만든 뒤 WHERE 로 조건을 걸러 이 5 행을 얻는다. 정답은 ②번이다. ① LEFT OUTER JOIN 은 짝이 없는 A 의 1 과 NULL 도 B 를 NULL 로 채워 남기므로 7 행이 된다. ③ 은 A + 4 = B 인 (2, 6), (3, 7) 의 2 행뿐이다. ④ 는 조건 없이 15 행이다. A 가 NULL 인 행은 NULL + 4 가 NULL 이라 어떤 B 와도 조건이 참이 되지 않는다. PostgreSQL 16 에서 ② 는 결과 C 와 같은 5 행, ① 은 7 행, ③ 은 2 행이다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "A 테이블",
+        "caption": "A",
         "headers": [
-          "A"
+          "ID",
+          "A",
+          "NAME"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "1",
+            "가"
           ],
           [
-            "2"
+            "2",
+            "2",
+            "나"
           ],
           [
-            "3"
+            "3",
+            "3",
+            "다"
+          ],
+          [
+            "4",
+            "NULL",
+            "라"
+          ],
+          [
+            "5",
+            "4",
+            "마"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "B 테이블",
+        "caption": "B",
         "headers": [
-          "B"
+          "B",
+          "CODE",
+          "QTY"
         ],
         "rows": [
           [
-            "6"
+            "6",
+            "X",
+            "1"
           ],
           [
-            "7"
+            "7",
+            "Y",
+            "2"
+          ],
+          [
+            "9",
+            "Z",
+            "3"
           ]
         ]
       },
@@ -820,10 +1105,6 @@ export const ROUND_58: QuizQuestion[] = [
         ],
         "rows": [
           [
-            "1",
-            "6"
-          ],
-          [
             "2",
             "6"
           ],
@@ -832,15 +1113,15 @@ export const ROUND_58: QuizQuestion[] = [
             "6"
           ],
           [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "7"
-          ],
-          [
             "3",
+            "7"
+          ],
+          [
+            "4",
+            "6"
+          ],
+          [
+            "4",
             "7"
           ]
         ]
@@ -854,20 +1135,76 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 24,
-    "title": "아래 네 개의 조인/조회 방식 중 나머지와 결과가 다른 하나는? (두 테이블 A, B 모두 ID 외에도 동일 이름 컬럼 NAME 을 추가로 가진다고 가정)",
+    "title": "아래 두 테이블에 대한 SQL ㉠~㉣ 의 결과(COUNT)로 옳은 것은?",
     "options": [
-      "A NATURAL JOIN B (동일 이름 컬럼 모두로 자동 조인)",
-      "A INNER JOIN B USING (ID) (USING 으로 ID 만 명시)",
-      "A JOIN B ON A.ID = B.ID (ON 으로 ID 만 명시)",
-      "SELECT * FROM A WHERE A.ID IN (SELECT ID FROM B) (WHERE IN 서브쿼리)"
+      "3, 4, 3, 1",
+      "2, 4, 3, 2",
+      "2, 3, 3, 1",
+      "2, 4, 3, 1"
     ],
-    "correctIndex": 0,
-    "explanation": "두 테이블에는 ID 말고도 이름이 같은 NAME 컬럼이 있다. ① NATURAL JOIN 은 이름이 같은 컬럼을 모두 조인 조건으로 쓰므로 ID 와 NAME 이 둘 다 같아야 짝이 맞고, ID 가 같아도 NAME 이 다르면 빠진다. ② USING (ID) 와 ③ ON A.ID = B.ID 는 ID 만 비교하므로 NAME 과 상관없고, ④ IN 서브쿼리도 A 의 ID 가 B 에 있는지만 본다. 그래서 NAME 까지 맞아야 하는 ① 만 나머지와 결과가 달라질 수 있다.",
+    "correctIndex": 3,
+    "explanation": "㉠ NATURAL JOIN 은 이름이 같은 칼럼 ID 와 지역이 모두 같아야 잇는다. A 의 (1, 서울) 이 B 의 (1, 서울) 두 행과 이어져 2 행이다. A 의 (2, 부산) 은 지역이 다르고, (4, NULL) 은 NULL = NULL 이 참이 아니라 빠진다. ㉡ USING (ID) 는 ID 만 비교한다. ID 1 이 2 행, ID 2 가 1 행, ID 4 가 1 행으로 4 행이다. ㉢ IN 은 A 의 행을 늘리지 않고 B 에 같은 ID 가 있는지만 본다. ID 1, 2, 4 의 3 행이다. ㉣ EXISTS 는 ID 와 지역이 모두 같은 B 행이 있는지 본다. (1, 서울) 1 행뿐이다. 2, 4, 3, 1 이다. 정답은 ④번이다. ① 은 NATURAL JOIN 에서 NULL 끼리도 같다고 보았다. ② 는 ㉣ 에서 NULL 지역의 ID 4 도 같은 행으로 셌다. ③ 은 USING 에서도 NULL 이 있는 ID 4 가 빠진다고 보았다(ID 는 4 = 4 로 같다). PostgreSQL 16 에서 실행한 결과도 2, 4, 3, 1 이다.",
     "_source": "authored",
     "references": [
       {
-        "type": "text",
-        "content": "전제: 두 테이블 A, B 가 ID 컬럼 외에 동일 이름 NAME 컬럼도 가지며, NAME 값은 행마다 일치하지 않을 수 있다."
+        "type": "table",
+        "caption": "A",
+        "headers": [
+          "ID",
+          "지역"
+        ],
+        "rows": [
+          [
+            "1",
+            "서울"
+          ],
+          [
+            "2",
+            "부산"
+          ],
+          [
+            "3",
+            "서울"
+          ],
+          [
+            "4",
+            "NULL"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B",
+        "headers": [
+          "ID",
+          "지역"
+        ],
+        "rows": [
+          [
+            "1",
+            "서울"
+          ],
+          [
+            "1",
+            "서울"
+          ],
+          [
+            "2",
+            "서울"
+          ],
+          [
+            "4",
+            "NULL"
+          ],
+          [
+            "5",
+            "대구"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT COUNT(*) FROM A NATURAL JOIN B;\n-- ㉡\nSELECT COUNT(*)\nFROM   A JOIN B USING (ID);\n-- ㉢\nSELECT COUNT(*) FROM A\nWHERE  ID IN (SELECT ID FROM B);\n-- ㉣\nSELECT COUNT(*) FROM A\nWHERE  EXISTS\n       (SELECT 1 FROM B\n        WHERE  B.ID = A.ID\n        AND    B.지역 = A.지역);"
       }
     ]
   },
@@ -964,16 +1301,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 26,
-    "title": "다음 중 COLUMN1의 값이 NULL이 아닌 행을 찾는 방법으로 가장 적절한 것은?",
+    "title": "C 값이 'A', NULL, 'X', 'B' 인 T 테이블에 대한 SQL ㉠~㉣ 의 결과 행 수로 옳은 것은?",
     "options": [
-      "SELECT * FROM MYTABLE WHERE COLUMN1 IS NOT NULL;",
-      "SELECT * FROM MYTABLE WHERE COLUMN1 <> NULL;",
-      "SELECT * FROM MYTABLE WHERE COLUMN1 != NULL;",
-      "SELECT * FROM MYTABLE WHERE COLUMN1 NOT NULL;"
+      "3, 0, 2, 3",
+      "3, 3, 3, 3",
+      "3, 0, 3, 3",
+      "3, 1, 2, 2"
     ],
     "correctIndex": 0,
-    "explanation": "NULL 은 비교 연산자(=, <>, !=)로 비교하면 항상 UNKNOWN 이라 어떤 행도 선택되지 않는다(②③). NULL 이 아닌 행은 IS NOT NULL 로 찾는다(①). ④ 는 IS 가 빠져 문법 오류다.",
-    "_source": "authored"
+    "explanation": "NULL 이 아닌 행을 고르는 정확한 방법은 IS NOT NULL 이라 ㉠ 은 3행이다. ㉡ 처럼 <> NULL 로 비교하면 모든 행에서 UNKNOWN 이 되어 0행이다. ㉢ 은 NULL 을 'X' 로 바꿔 빼는데, 원래 값이 'X' 인 행까지 함께 빠져 'A', 'B' 의 2행만 남는다. ㉣ 의 LENGTH(NULL) 은 NULL 이라 비교가 UNKNOWN 이 되어 NULL 행이 빠지고 3행이다. 정답은 ①번이다. ② 는 <> NULL 과 NVL 방식도 정확하다고 본 것, ③ 은 ㉢ 에서 진짜 'X' 행이 빠지는 것을 놓친 것, ④ 는 <> NULL 이 NULL 행을 잡고 LENGTH 가 NULL 행만 뺀다고 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT * FROM T WHERE C IS NOT NULL;\n-- ㉡\nSELECT * FROM T WHERE C <> NULL;\n-- ㉢\nSELECT * FROM T\nWHERE  NVL(C, 'X') <> 'X';\n-- ㉣\nSELECT * FROM T WHERE LENGTH(C) > 0;"
+      }
+    ]
   },
   {
     "id": 10126,
@@ -982,20 +1325,50 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 27,
-    "title": "아래 SQL 수행 결과로 옳은 것은?",
+    "title": "아래 응시 테이블에 SQL 을 실행했을 때 ㉠, ㉡, ㉢ 칼럼의 값(이름 순)으로 옳은 것은?",
     "options": [
-      "N",
-      "Y",
-      "NULL",
-      "오류 발생"
+      "㉠ 미응시, 응시, 우수, 응시, 우수\n㉡ 응시, 응시, 응시, 응시, 응시\n㉢ NULL, 보통, 우수, 보통, 우수",
+      "㉠ 미응시, 응시, 응시, 응시, 응시\n㉡ 미응시, 응시, 응시, 응시, 응시\n㉢ NULL, 보통, 우수, 보통, 우수",
+      "㉠ 미응시, 응시, 응시, 응시, 응시\n㉡ 응시, 응시, 응시, 응시, 응시\n㉢ NULL, 보통, 우수, 보통, 우수",
+      "㉠ 미응시, 응시, 응시, 응시, 응시\n㉡ 응시, 응시, 응시, 응시, 응시\n㉢ 보통, 보통, 우수, 보통, 우수"
     ],
-    "correctIndex": 1,
-    "explanation": "NULL IS NULL 은 NULL 인지를 묻는 조건이라 TRUE 다. CASE 의 첫 조건이 참이므로 'Y' 를 반환한다(②). = NULL 처럼 비교했다면 UNKNOWN 이 되어 ELSE 의 'N' 이 나왔을 것이다. ① N 은 IS NULL 을 = NULL 로 착각한 결과, ③ 조건이 참이면 THEN 의 값을 돌려주므로 NULL 이 아니며, ④ NULL IS NULL 은 정상 문법이다.",
+    "correctIndex": 2,
+    "explanation": "㉠ 검색형 CASE 는 위에서부터 처음 참이 되는 WHEN 에서 멈춘다. A 는 점수 IS NULL 이라 '미응시' 다. 나머지는 모두 점수 >= 0 에서 '응시' 가 되고, 아래의 >= 5 조건까지 가지 않는다. ㉡ 단순형 CASE 점수 WHEN NULL 은 점수 = NULL 로 비교한다. 이 비교는 늘 UNKNOWN 이라 A 도 ELSE 의 '응시' 가 된다. ㉢ A 의 NULL 은 > 3 과 <= 3 어느 쪽도 참이 아니고 ELSE 가 없어 NULL 이다. B(0)·D(3)는 '보통', C(5)·E(8)는 '우수' 다. 정답은 ③번이다. ① 은 ㉠ 에서 가장 잘 맞는 조건을 고른다고 보았다. ② 는 ㉡ 의 WHEN NULL 이 NULL 과 일치한다고 보았다. ④ 는 ㉢ 에서 NULL 이 0 처럼 '보통' 이 된다고 보았다. PostgreSQL 16 에서 실행한 결과도 같다.",
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "응시",
+        "headers": [
+          "이름",
+          "점수"
+        ],
+        "rows": [
+          [
+            "A",
+            "NULL"
+          ],
+          [
+            "B",
+            "0"
+          ],
+          [
+            "C",
+            "5"
+          ],
+          [
+            "D",
+            "3"
+          ],
+          [
+            "E",
+            "8"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT CASE WHEN NULL IS NULL THEN 'Y' ELSE 'N' END\nFROM DUAL;"
+        "code": "SELECT 이름,\n  CASE WHEN 점수 IS NULL\n         THEN '미응시'\n       WHEN 점수 >= 0 THEN '응시'\n       WHEN 점수 >= 5 THEN '우수'\n  END AS ㉠,\n  CASE 점수 WHEN NULL\n         THEN '미응시'\n       ELSE '응시'\n  END AS ㉡,\n  CASE WHEN 점수 > 3 THEN '우수'\n       WHEN 점수 <= 3 THEN '보통'\n  END AS ㉢\nFROM 응시\nORDER BY 이름;"
       }
     ]
   },
@@ -1053,7 +1426,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT EMPNO, DEPTNO\nFROM   EMP\nORDER BY EMPNO DESC NULLS LAST, DEPTNO DESC\nFETCH FIRST 3 ROWS ONLY;"
+        "code": "SELECT EMPNO, DEPTNO\nFROM   EMP\nORDER BY EMPNO DESC NULLS LAST,\n         DEPTNO DESC\nFETCH FIRST 3 ROWS ONLY;"
       }
     ]
   },
@@ -1064,16 +1437,80 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 29,
-    "title": "서브쿼리와 인라인 뷰에 대한 설명 중 옳지 않은 것은?",
+    "title": "아래 두 테이블에 대한 SQL ㉠, ㉡, ㉢ 에서 인사 부서 행의 개수 값으로 옳은 것은?",
     "options": [
-      "서브쿼리는 SELECT, WHERE, FROM 절에 모두 사용할 수 있다.",
-      "인라인 뷰는 FROM 절에 사용하는 서브쿼리이다.",
-      "스칼라 서브쿼리는 반드시 두 개 이상의 행을 반환해야 한다.",
-      "연관 서브쿼리는 외부 쿼리의 컬럼을 참조한다."
+      "0, 0, 0",
+      "1, 1, 0",
+      "1, 0, 0",
+      "0, 0, NULL"
     ],
     "correctIndex": 2,
-    "explanation": "서브쿼리는 SELECT 절(스칼라 서브쿼리), FROM 절(인라인 뷰), WHERE 절 등에 쓸 수 있고(①②), 연관 서브쿼리는 바깥 쿼리의 컬럼을 참조한다(④). 스칼라 서브쿼리는 한 행·한 컬럼(값 하나)만 반환해야 하며 두 행 이상이면 오류가 나므로 ③ 이 옳지 않다.",
-    "_source": "authored"
+    "explanation": "LEFT JOIN 에서 사원이 없는 인사 부서는 사원 칼럼이 모두 NULL 인 1행으로 남는다. ㉠ 의 COUNT(*) 는 그 1행을 그대로 세어 1 이고, ㉡ 의 COUNT(E.이름) 은 NULL 을 빼고 세어 0 이다. ㉢ 의 스칼라 서브쿼리는 인사 부서 사원을 세는데 해당 행이 없으니 COUNT(*) 가 0 을 돌려준다. 정답은 ③번이다. ① 은 외부 조인으로 생긴 NULL 행을 COUNT(*) 가 세지 않는다고 본 것, ② 는 COUNT(칼럼) 도 NULL 행을 센다고 본 것, ④ 는 행이 없는 COUNT 가 NULL 을 돌려준다고 본 것이다. 부서번호가 NULL 인 최는 어느 부서와도 이어지지 않아 세 SQL 결과에 영향이 없다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "부서",
+        "headers": [
+          "부서번호",
+          "부서명"
+        ],
+        "rows": [
+          [
+            "10",
+            "영업"
+          ],
+          [
+            "20",
+            "개발"
+          ],
+          [
+            "30",
+            "인사"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "이름",
+          "부서번호",
+          "직급"
+        ],
+        "rows": [
+          [
+            "김",
+            "10",
+            "대리"
+          ],
+          [
+            "이",
+            "10",
+            "사원"
+          ],
+          [
+            "박",
+            "20",
+            "과장"
+          ],
+          [
+            "최",
+            "NULL",
+            "사원"
+          ],
+          [
+            "정",
+            "10",
+            "부장"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT D.부서명, COUNT(*)\nFROM   부서 D LEFT JOIN 사원 E\n       ON D.부서번호 = E.부서번호\nGROUP  BY D.부서명;\n-- ㉡\nSELECT D.부서명, COUNT(E.이름)\nFROM   부서 D LEFT JOIN 사원 E\n       ON D.부서번호 = E.부서번호\nGROUP  BY D.부서명;\n-- ㉢\nSELECT D.부서명,\n       (SELECT COUNT(*) FROM 사원 E\n        WHERE  E.부서번호 =\n               D.부서번호)\nFROM   부서 D;"
+      }
+    ]
   },
   {
     "id": 10129,
@@ -1095,7 +1532,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "MERGE INTO TGT T\nUSING SRC S ON (T.ID = S.ID)\nWHEN MATCHED THEN UPDATE SET T.V = S.V\nWHEN NOT MATCHED THEN INSERT (ID, V) VALUES (S.ID, S.V);"
+        "code": "MERGE INTO TGT T\nUSING SRC S ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.V = S.V\nWHEN NOT MATCHED THEN\n  INSERT (ID, V) VALUES (S.ID, S.V);"
       }
     ]
   },
@@ -1106,20 +1543,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 31,
-    "title": "아래 SQL의 결과로 옳은 것은?",
+    "title": "행이 있는 EMP 테이블과 DUAL 에 대한 SQL ㉠~㉣ 의 결과로 옳은 것은?",
     "options": [
-      "1",
-      "0",
-      "9999",
-      "공집합"
+      "0, 1, 공집합, 공집합",
+      "공집합, 1, 공집합, NULL",
+      "공집합, 1, 0, 공집합",
+      "공집합, 1, 0, NULL"
     ],
     "correctIndex": 3,
-    "explanation": "DUAL은 한 건만 반환하므로 COUNT(*)는 1이다. HAVING 조건 COUNT(*) > 4 를 만족하지 않아 결과는 공집합이 된다. ① 1 은 HAVING 조건을 무시한 COUNT 값, ② 0 은 조건을 만족하지 않으면 0 이 나온다고 본 값이고, ③ 9999 같은 값은 나올 수 없다. GROUP BY 가 없어도 HAVING 은 전체를 한 그룹으로 보고 거른다.",
+    "explanation": "GROUP BY 없이 HAVING 을 쓰면 테이블 전체가 하나의 그룹이 되고, HAVING 조건이 거짓이면 그 그룹이 빠져 공집합이 된다. ㉠ 은 COUNT(*) 가 1 이라 > 4 가 거짓이어서 공집합, ㉡ 은 참이라 1 이다. WHERE 로 행이 모두 걸러져도 집계 그룹은 하나 남아 COUNT(*) 는 0, MAX(SAL) 은 NULL 이다. 그래서 ㉢ 은 0 = 0 이 참이라 0 이 나오고, ㉣ 도 NULL IS NULL 이 참이라 NULL 이 담긴 1행이다. 정답은 ④번이다. ① 은 HAVING 이 거짓이면 0 이 나온다고 본 것, ②·③ 은 행이 없으면 집계 그룹도 없다고 본 것이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM   DUAL\nHAVING COUNT(*) > 4;"
+        "code": "-- ㉠\nSELECT COUNT(*) FROM DUAL\nHAVING COUNT(*) > 4;\n-- ㉡\nSELECT COUNT(*) FROM DUAL\nHAVING COUNT(*) = 1;\n-- ㉢\nSELECT COUNT(*) FROM EMP\nWHERE  1 = 0\nHAVING COUNT(*) = 0;\n-- ㉣\nSELECT MAX(SAL) FROM EMP\nWHERE  1 = 0\nHAVING MAX(SAL) IS NULL;"
       }
     ]
   },
@@ -1130,7 +1567,7 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 32,
-    "title": "아래 두 SELECT 중 결과가 같은 쌍은?",
+    "title": "아래 SQL ㉠~㉣ 중 결과가 같은 쌍은?",
     "options": [
       "㉠과 ㉡",
       "㉠과 ㉢",
@@ -1143,7 +1580,7 @@ export const ROUND_58: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- ㉠ SELECT NVL(NULL, 'X')\n-- ㉡ SELECT COALESCE(NULL, 'X')\n-- ㉢ SELECT NULLIF('X', 'X')\n-- ㉣ SELECT NVL('Y', 'X')"
+        "code": "-- ㉠\nSELECT NVL(NULL, 'X') FROM DUAL;\n-- ㉡\nSELECT COALESCE(NULL, 'X') FROM DUAL;\n-- ㉢\nSELECT NULLIF('X', 'X') FROM DUAL;\n-- ㉣\nSELECT NVL('Y', 'X') FROM DUAL;"
       }
     ]
   },
@@ -1208,7 +1645,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT ID, TYPE, SUM(AMT)\nFROM   TBL\nGROUP BY ROLLUP(ID, TYPE)\nHAVING GROUPING(ID) + GROUPING(TYPE) != 1;"
+        "code": "SELECT ID, TYPE, SUM(AMT)\nFROM   TBL\nGROUP BY ROLLUP(ID, TYPE)\nHAVING GROUPING(ID)\n     + GROUPING(TYPE) != 1;"
       }
     ]
   },
@@ -1219,16 +1656,48 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 34,
-    "title": "GROUPING SETS에 대한 설명 중 옳지 않은 것은?",
+    "title": "아래 매출 테이블에 대한 SQL 결과에서 '미지정' 행과 '합계' 행의 SUM(금액) 으로 옳은 것은?",
     "options": [
-      "정렬이 필요하면 ORDER BY 를 별도로 명시해야 한다.",
-      "인수 순서가 달라지면 결과도 달라진다.",
-      "개별 집계 조합을 자유롭게 지정할 수 있다.",
-      "UNION ALL + GROUP BY 조합으로 동일한 결과를 만들 수 있다."
+      "미지정 행 없음, 합계 65",
+      "미지정 5, 합계 65",
+      "미지정 5, 합계 60",
+      "미지정 65, 합계 65"
     ],
     "correctIndex": 1,
-    "explanation": "GROUPING SETS 는 정렬을 보장하지 않아 필요하면 ORDER BY 를 쓰고(①), 원하는 집계 조합을 자유롭게 지정하며(③), 각 조합의 GROUP BY 결과를 UNION ALL 한 것과 같다(④). GROUPING SETS 의 인수는 집계 조합을 나열한 것이라 순서를 바꿔도 결과 집합은 같고 출력 순서만 달라질 수 있으므로 ② 가 옳지 않다.",
-    "_source": "authored"
+    "explanation": "GROUPING SETS((지역), ()) 는 지역별 그룹과 전체 합계 그룹을 함께 만든다. 지역이 NULL 인 행도 하나의 지역 그룹이 되는데, 이 행은 GROUPING(지역) 이 0 이라 NVL 에 의해 '미지정' 으로 보이고 합은 5 다. 전체 합계 행은 지역 칸이 집계로 생긴 NULL 이라 GROUPING(지역) 이 1 이 되어 '합계' 로 보이고 10 + 20 + 5 + 30 = 65 다. 정답은 ②번이다. GROUPING 함수는 데이터 자체의 NULL 과 소계·합계 행의 NULL 을 구분할 때 쓴다. ① 은 데이터의 NULL 그룹이 합계 행과 합쳐진다고 본 것, ③ 은 합계에서 NULL 지역의 금액을 뺀 것, ④ 는 '미지정' 을 합계로 착각한 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "매출",
+        "headers": [
+          "지역",
+          "금액"
+        ],
+        "rows": [
+          [
+            "서울",
+            "10"
+          ],
+          [
+            "서울",
+            "20"
+          ],
+          [
+            "NULL",
+            "5"
+          ],
+          [
+            "부산",
+            "30"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT CASE WHEN GROUPING(지역) = 1\n            THEN '합계'\n            ELSE NVL(지역, '미지정')\n       END AS 구분,\n       SUM(금액)\nFROM   매출\nGROUP BY GROUPING SETS ((지역), ());"
+      }
+    ]
   },
   {
     "id": 10134,
@@ -1237,20 +1706,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 35,
-    "title": "아래 SQL(Oracle)의 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "ABCXYZ",
-      "NULL",
-      "ABC NULL XYZ",
-      "오류 발생"
+      "ABCXYZ, A, 1, EMPTY",
+      "NULL, A, 1, (빈 문자열)",
+      "ABCXYZ, NULL, NULL, EMPTY",
+      "ABC NULL XYZ, A, 2, EMPTY"
     ],
     "correctIndex": 0,
-    "explanation": "Oracle 의 문자 연결 연산자 || 는 NULL 을 빈 문자열처럼 취급해 무시한다. 따라서 'ABC' || NULL || 'XYZ' = 'ABCXYZ' 다(①). 산술 연산과 달리 결과가 NULL 이 되지 않고(②), ④ 오류도 나지 않는다. ③ 처럼 'NULL' 이라는 글자가 끼어들지도 않는다.",
+    "explanation": "Oracle 의 || 와 CONCAT 은 NULL 을 빈 문자열처럼 이어 붙여 A 는 'ABCXYZ', B 는 'A' 다. 또 Oracle 은 빈 문자열 '' 을 NULL 로 다룬다. 그래서 C 는 'A' 에 아무것도 붙지 않아 길이 1 이고, D 는 '' 이 NULL 이므로 NVL 이 'EMPTY' 로 바꾼다. 정답은 ①번이다. ② 는 || 가 NULL 을 만나면 NULL 이 된다고 보고 '' 을 값으로 본 것, ③ 은 CONCAT 이 NULL 을 돌려준다고 본 것, ④ 는 NULL 을 글자 그대로 붙인다고 본 것이다. PostgreSQL 에서는 || 에 NULL 이 섞이면 NULL 이고 '' 은 NULL 이 아니라 결과가 다르다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT 'ABC' || NULL || 'XYZ' FROM DUAL;"
+        "code": "SELECT 'ABC' || NULL || 'XYZ' AS A,\n       CONCAT('A', '')          AS B,\n       LENGTH('A' || '')        AS C,\n       NVL('', 'EMPTY')         AS D\nFROM   DUAL;"
       }
     ]
   },
@@ -1261,16 +1730,74 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 36,
-    "title": "다음 중 데이터 조작어(DML)에 해당하지 않는 것은?",
+    "title": "아래 두 테이블에 MERGE 를 실행한 뒤 회원 테이블의 내용으로 옳은 것은? (Oracle 기준, 'ID 포인트' 형식)",
     "options": [
-      "INSERT",
-      "GRANT",
-      "UPDATE",
-      "DELETE"
+      "1 100, 2 250, 4 70",
+      "1 100, 2 250, 3 0, 4 70, 5 0, 6 0",
+      "1 100, 2 250, 4 70, 5 0, 6 0",
+      "1 100, 2 250, 4 70, 6 0"
     ],
-    "correctIndex": 1,
-    "explanation": "DML 은 데이터를 조작하는 INSERT·UPDATE·DELETE(①③④)와 SELECT 다. GRANT 는 권한을 부여하는 DCL 이므로 DML 이 아니다(②).",
-    "_source": "authored"
+    "correctIndex": 2,
+    "explanation": "ID 가 같은 2, 3 이 WHEN MATCHED 로 갱신된다. 2 는 200 + 50 = 250, 3 은 300 - 300 = 0 이다. Oracle 의 UPDATE … DELETE WHERE 는 이번 MERGE 로 갱신된 행에만, 갱신 후 값으로 조건을 검사한다. 3 은 0 이 되어 삭제된다. 적립에만 있는 4, 6 은 WHEN NOT MATCHED 로 들어간다. 6 은 포인트가 0 이지만 새로 넣은 행이라 DELETE WHERE 의 대상이 아니다. 회원에만 있는 1, 5 는 MERGE 대상이 아니라 그대로 남는다. 5 의 포인트가 원래 0 이어도 삭제되지 않는다. 결과는 1 100, 2 250, 4 70, 5 0, 6 0 이다. 정답은 ③번이다. ① 은 포인트가 0 인 행을 모두 지웠다. ② 는 DELETE WHERE 를 무시했다. ④ 는 갱신되지 않은 5 도 조건에 걸려 지워진다고 보았다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "회원",
+        "headers": [
+          "ID",
+          "포인트"
+        ],
+        "rows": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "200"
+          ],
+          [
+            "3",
+            "300"
+          ],
+          [
+            "5",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "적립",
+        "headers": [
+          "ID",
+          "점수"
+        ],
+        "rows": [
+          [
+            "2",
+            "50"
+          ],
+          [
+            "3",
+            "-300"
+          ],
+          [
+            "4",
+            "70"
+          ],
+          [
+            "6",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "MERGE INTO 회원 T\nUSING 적립 S\nON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.포인트 =\n             T.포인트 + S.점수\n  DELETE WHERE T.포인트 = 0\nWHEN NOT MATCHED THEN\n  INSERT (ID, 포인트)\n  VALUES (S.ID, S.점수);"
+      }
+    ]
   },
   {
     "id": 10136,
@@ -1279,20 +1806,42 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 37,
-    "title": "아래 SQL의 실행 결과로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행했을 때 ㉠, ㉡ 칼럼의 값(표의 행 순서)으로 옳은 것은? (Oracle 기준)",
     "options": [
-      "Y",
-      "N",
-      "NULL",
-      "오류 발생"
+      "㉠ one, N, etc\n㉡ one, N, etc",
+      "㉠ one, etc, etc\n㉡ one, etc, etc",
+      "㉠ one, N, etc\n㉡ one, NULL, etc",
+      "㉠ one, N, etc\n㉡ one, etc, etc"
     ],
-    "correctIndex": 0,
-    "explanation": "DECODE 는 일반 비교와 달리 NULL 과 NULL 을 같은 값으로 본다. 첫 인수 NULL 이 비교값 NULL 과 일치하므로 'Y' 를 반환한다(①). ② N 은 CASE WHEN NULL = NULL 처럼 비교했을 때의 결과다(UNKNOWN 이라 ELSE). ③ 일치하면 'Y' 를 돌려주므로 NULL 이 아니고, ④ 오류도 나지 않는다.",
+    "correctIndex": 3,
+    "explanation": "Oracle DECODE 는 NULL 과 NULL 을 같은 값으로 본다. ID 2 의 X 는 NULL 이라 'N', ID 1 은 'one', ID 3 의 2 는 어느 값과도 같지 않아 기본값 'etc' 다. ㉠ 은 one, N, etc 다. 단순형 CASE X WHEN NULL 은 X = NULL 로 비교하는데, 이 비교는 늘 UNKNOWN 이라 참이 되지 않는다. ID 2 는 ELSE 의 'etc' 다. ㉡ 은 one, etc, etc 다. 정답은 ④번이다. ① 은 CASE 도 DECODE 처럼 NULL 을 찾는다고 보았다. ② 는 DECODE 도 NULL 을 찾지 못한다고 보았다. ③ 은 ELSE 가 있는데도 NULL 이 나온다고 보았다. NULL 을 CASE 로 가려내려면 CASE WHEN X IS NULL THEN 'N' … 처럼 검색형으로 써야 한다.",
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID",
+          "X"
+        ],
+        "rows": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "NULL"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT DECODE(NULL, NULL, 'Y', 'N') FROM DUAL;"
+        "code": "SELECT ID,\n  DECODE(X, NULL, 'N',\n            1,    'one',\n                  'etc') AS ㉠,\n  CASE X WHEN NULL THEN 'N'\n         WHEN 1    THEN 'one'\n         ELSE           'etc'\n  END AS ㉡\nFROM T\nORDER BY ID;"
       }
     ]
   },
@@ -1303,20 +1852,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 38,
-    "title": "아래 SQL의 실행 결과(COUNT(*) 값)로 옳은 것은?",
+    "title": "아래 SQL ㉠, ㉡, ㉢ 의 결과로 옳은 것은? (Oracle 기준, T 는 2행짜리 테이블)",
     "options": [
-      "0",
-      "1",
-      "2",
-      "3"
+      "2, 10, 4",
+      "1, 10, 4",
+      "2, 10, 6",
+      "2, 4, 6"
     ],
     "correctIndex": 2,
-    "explanation": "DUAL 은 한 행짜리 테이블이고, CONNECT BY LEVEL <= 2 는 LEVEL 1, 2 인 행을 계층 전개로 만들어 두 행을 생성한다. 따라서 COUNT(*) = 2 다(③). 이는 원하는 개수만큼 행을 만들 때 자주 쓰는 방법이다. ① 0·② 1 은 CONNECT BY 가 행을 늘리지 않는다고 본 값, ④ 3 은 LEVEL 을 0 부터 센다고 본 값이다.",
+    "explanation": "PRIOR 없이 CONNECT BY LEVEL <= n 을 쓰면 행마다 조건을 만족하는 모든 행을 자식으로 붙여 나간다. DUAL 은 1행이라 LEVEL 1, 2, … 가 하나씩 생겨 ㉠ 은 2행이고, ㉡ 은 1 + 2 + 3 + 4 = 10 이다. ㉢ 처럼 행이 2개인 테이블에 쓰면 LEVEL 1 에서 2행, 그 2행이 각각 2행씩을 자식으로 붙여 LEVEL 2 에서 4행이 생겨 모두 6행이다. 정답은 ③번이다. ①·② 는 행이 여러 개여도 LEVEL 마다 한 번씩만 늘어난다고 본 것, ④ 는 SUM 대신 행 수를 센 것이다. 숫자 행을 만들 때는 1행짜리 DUAL 로 쓰는 이유다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM DUAL\nCONNECT BY LEVEL <= 2;"
+        "code": "-- ㉠\nSELECT COUNT(*) FROM DUAL\nCONNECT BY LEVEL <= 2;\n-- ㉡\nSELECT SUM(LEVEL) FROM DUAL\nCONNECT BY LEVEL <= 4;\n-- ㉢\nSELECT COUNT(*) FROM T\nCONNECT BY LEVEL <= 2;"
       }
     ]
   },
@@ -1327,20 +1876,60 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 39,
-    "title": "아래 SQL 수행 결과로 옳은 것은?",
+    "title": "아래 연락처 테이블에 SQL 을 실행했을 때 ㉠, ㉡, ㉢, ㉣ 의 값을 차례로 나열한 것은?",
     "options": [
-      "NULL",
-      "3",
-      "4",
-      "오류 발생"
+      "031-2, 031-2, 3, 1",
+      "031-2, NULL, 3, 1",
+      "031-2, NULL, 4, 1",
+      "031-2, NULL, 3, 3"
     ],
     "correctIndex": 1,
-    "explanation": "COALESCE 는 인수를 왼쪽부터 보며 처음 NULL 이 아닌 값을 반환한다. NULL, NULL 다음의 3 이 처음 NULL 이 아닌 값이므로 3 이다(②). 마지막 4 는 평가하지 않는다. ① 처음으로 NULL 이 아닌 값이 있으므로 NULL 이 아니고, ③ 4 는 마지막 값을 고른 결과, ④ 인수가 여러 개여도 오류는 나지 않는다.",
+    "explanation": "COALESCE 는 인자를 왼쪽부터 보며 처음으로 NULL 이 아닌 값을 돌려주고, 모두 NULL 이면 NULL 이다. 나 는 휴대폰·집이 NULL 이고 회사만 있어 ㉠ 은 '031-2' 다. ㉡ 은 회사를 인자로 넣지 않았으므로 휴대폰·집 모두 NULL 이라 NULL 이다. ㉢ 은 행마다 COALESCE 결과(010-1, 031-2, 02-3, NULL) 중 NULL 이 아닌 것만 세어 3 이다. 라 는 세 칼럼이 모두 NULL 이라 빠진다. ㉣ 의 NVL2(휴대폰, 1, NULL) 은 휴대폰이 있으면 1, 없으면 NULL 이라 가 한 명만 세어져 1 이다. 정답은 ②번이다. ① 은 ㉡ 에 없는 회사 칼럼까지 본 것이고, ③ 은 COUNT 가 NULL 결과도 센다고 본 것, ④ 는 NVL2 의 인자 순서를 반대로 읽어 휴대폰이 없는 3명을 센 것이다.",
     "_source": "authored",
     "references": [
       {
+        "type": "table",
+        "caption": "연락처",
+        "headers": [
+          "이름",
+          "휴대폰",
+          "집",
+          "회사"
+        ],
+        "rows": [
+          [
+            "가",
+            "010-1",
+            "NULL",
+            "02-1"
+          ],
+          [
+            "나",
+            "NULL",
+            "NULL",
+            "031-2"
+          ],
+          [
+            "다",
+            "NULL",
+            "02-3",
+            "NULL"
+          ],
+          [
+            "라",
+            "NULL",
+            "NULL",
+            "NULL"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT COALESCE(NULL, NULL, 3, 4) FROM DUAL;"
+        "code": "-- ㉠\nSELECT COALESCE(휴대폰, 집, 회사)\nFROM   연락처\nWHERE  이름 = '나';\n-- ㉡\nSELECT COALESCE(휴대폰, 집)\nFROM   연락처\nWHERE  이름 = '나';"
+      },
+      {
+        "type": "sql",
+        "code": "-- ㉢, ㉣\nSELECT\n  COUNT(COALESCE(휴대폰, 집, 회사))\n    AS ㉢,\n  COUNT(NVL2(휴대폰, 1, NULL))\n    AS ㉣\nFROM 연락처;"
       }
     ]
   },
@@ -1351,20 +1940,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 40,
-    "title": "아래 SQL의 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "3, 6, 5, 2",
+      "3, 9, 6, 2",
+      "3, 6, 6, 2",
+      "3, 6, 6, 3"
     ],
     "correctIndex": 2,
-    "explanation": "REGEXP_INSTR 은 패턴이 처음 매칭되는 시작 위치를 1 부터 세어 반환한다. '123123123' 에서 3 번째 문자부터 '3', '1', '2' 가 이어져 '312' 와 일치하므로 3 을 반환한다. ① 1 은 패턴 대신 '123' 을 찾은 결과, ② 2 는 위치를 0 부터 센 결과, ④ 4 는 두 번째 '123' 의 시작 위치다.",
+    "explanation": "REGEXP_INSTR 은 패턴이 처음 나오는 위치를 돌려줘 '312' 는 3번째 글자에서 시작하므로 A 는 3 이다. 네 번째 인자는 몇 번째로 나온 것을 찾을지라, B 는 두 번째 '312' 의 시작 위치 6 이다. 다섯 번째 인자가 1 이면 시작 위치 대신 일치한 부분 바로 다음 위치를 돌려줘, 첫 '312'(3~5번째) 다음인 C 는 6 이다. REGEXP_COUNT 는 겹치지 않게 세어 3·6번째의 2번이다(9번째부터는 '3' 한 글자뿐). 정답은 ③번이다. ① 은 C 를 일치한 마지막 글자 위치로 본 것, ② 는 B 를 세 번째 위치로 본 것, ④ 는 끝의 '3' 까지 센 것이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT REGEXP_INSTR('123123123', '312')\nFROM DUAL;"
+        "code": "SELECT\n  REGEXP_INSTR('123123123', '312')\n    AS A,\n  REGEXP_INSTR('123123123', '312',\n               1, 2)      AS B,\n  REGEXP_INSTR('123123123', '312',\n               1, 1, 1)   AS C,\n  REGEXP_COUNT('123123123', '312')\n    AS D\nFROM DUAL;"
       }
     ]
   },
@@ -1419,7 +2008,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT E.EMPNO\nFROM   EMP E\nWHERE  E.SAL > (SELECT AVG(SAL) FROM EMP WHERE DEPTNO = E.DEPTNO);"
+        "code": "SELECT E.EMPNO\nFROM   EMP E\nWHERE  E.SAL >\n       (SELECT AVG(SAL) FROM EMP\n         WHERE DEPTNO = E.DEPTNO);"
       }
     ]
   },
@@ -1430,20 +2019,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 42,
-    "title": "아래 SQL의 출력 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과(A, B, C, D)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "''A''",
-      "'A'",
-      "A",
-      "'''A'''"
+      "It's, ', 1, It's",
+      "It''s, '', 2, [It's]",
+      "It's, ', 3, It's",
+      "It's, '', 2, It's"
     ],
     "correctIndex": 0,
-    "explanation": "Oracle 문자열 리터럴은 양쪽 작은따옴표가 구분자, 내부의 인접한 두 개의 작은따옴표(`''`)는 하나의 작은따옴표 리터럴로 해석된다. `'''''A'''''` 를 분해하면 양 끝 1개씩이 구분자, 내부에는 `''`(=`'`) 2쌍 + `A` + `''`(=`'`) 2쌍 → 결과는 `''A''`. ② 'A' 는 바깥 따옴표 한 쌍씩만 남는다고 본 결과, ③ A 는 따옴표를 모두 구분자로 본 결과, ④ 는 '' 를 ' 하나로 줄이지 않은 결과다.",
+    "explanation": "문자열 안에 작은따옴표를 넣으려면 작은따옴표를 두 번 연달아 쓴다. 'It''s' 는 It's, '''' 는 바깥 따옴표 둘 사이에 '' 가 있어 작은따옴표 한 글자 ' 다. 그래서 LENGTH('''') 는 1 이다. Oracle 의 q'[ … ]' 표기는 대괄호 안의 내용을 그대로 문자열로 쓰는 방법이라, 안의 작은따옴표를 두 번 쓰지 않아도 되고 D 도 It's 다. 정답은 ①번이다. ② 는 두 번 쓴 따옴표가 그대로 남는다고 보고 대괄호까지 출력된다고 본 것, ③ 은 따옴표 4개를 모두 센 것, ④ 는 B 를 따옴표 두 개로 본 것이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT '''''A''''' AS R1 FROM DUAL;"
+        "code": "SELECT 'It''s'       AS A,\n       ''''          AS B,\n       LENGTH('''') AS C,\n       q'[It's]'     AS D\nFROM   DUAL;"
       }
     ]
   },
@@ -1454,53 +2043,67 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 43,
-    "title": "아래 T1, T2 테이블 구조에서 `DROP TABLE T1 CASCADE CONSTRAINTS` 수행 결과로 옳은 것은?",
+    "title": "아래 T1(부모)·T2(자식) 테이블에 ㉠ → ㉣ 을 차례로 실행했을 때 성공한 문장 수와 마지막 T2 의 행 수로 옳은 것은? (Oracle 기준, T1.ID·T2.ID 는 기본키, T2.T1_ID 는 T1.ID 를 참조하는 외래키이며 삭제 옵션 없음)",
     "options": [
-      "부모 테이블이 함께 삭제된다.",
-      "T1 테이블과 T1 테이블을 참조하는 FK 제약 조건을 함께 삭제한다.",
-      "자식 테이블의 기본키가 삭제된다.",
-      "자식 테이블 전체가 삭제된다."
+      "3문장 성공, T2 4행",
+      "2문장 성공, T2 4행",
+      "2문장 성공, T2 1행",
+      "1문장 성공, T2 3행"
     ],
     "correctIndex": 1,
-    "explanation": "`CASCADE CONSTRAINTS` 옵션은 대상 테이블(T1) 을 삭제하면서, T1 을 참조하는 다른 테이블의 외래키(FK) 제약 조건까지 함께 제거한다. 본 케이스에서는 T2 의 FK 제약(REFERENCES T1) 만 삭제되고 T2 테이블 자체는 그대로 남는다. ①, ④ 는 T2 가 삭제되지 않으므로 오답, ③ T2 의 PK 도 그대로.",
+    "explanation": "㉠ 은 T2 의 (10, 1) 이 ID 1 을 참조하고 있고 삭제 옵션이 없으므로 오류가 난다. ㉡ TRUNCATE 는 행 하나하나를 지우는 DELETE 와 달리, 다른 테이블의 외래키가 참조하고 있는 테이블이면 실제 참조 행이 있든 없든 실행되지 않는다. ㉢ 의 CASCADE CONSTRAINTS 는 T1 을 지우면서 T1 을 참조하던 T2 의 외래키 제약조건만 함께 지운다. T2 의 행은 그대로 3행이다. ㉣ 은 외래키가 사라졌으므로 T1 에 없는 99 를 넣어도 성공한다. 성공은 ㉢·㉣ 두 문장, T2 는 4행이라 정답은 ②번이다. ① 은 TRUNCATE 가 외래키와 상관없이 된다고 본 값이다. ③ 은 CASCADE CONSTRAINTS 가 자식 행까지 지운다고 생각하면 나오는 값이다. ④ 는 부모가 없어진 뒤에도 외래키가 남아 ㉣ 이 거부된다고 착각한 결과다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "T1 테이블 (부모, PK = ID)",
+        "caption": "T1",
         "headers": [
-          "ID"
+          "ID",
+          "NAME",
+          "LOC"
         ],
         "rows": [
           [
-            "1"
+            "1",
+            "영업",
+            "서울"
           ],
           [
-            "2"
+            "2",
+            "인사",
+            "부산"
           ]
         ]
       },
       {
         "type": "table",
-        "caption": "T2 테이블 (자식, FK: T1_ID → T1.ID)",
+        "caption": "T2",
         "headers": [
           "ID",
-          "T1_ID"
+          "T1_ID",
+          "QTY"
         ],
         "rows": [
           [
             "10",
-            "1"
+            "1",
+            "5"
           ],
           [
             "20",
-            "2"
+            "2",
+            "3"
+          ],
+          [
+            "30",
+            "NULL",
+            "7"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "DROP TABLE T1 CASCADE CONSTRAINTS;"
+        "code": "-- ㉠\nDELETE FROM T1 WHERE ID = 1;\n-- ㉡\nTRUNCATE TABLE T1;\n-- ㉢\nDROP TABLE T1 CASCADE CONSTRAINTS;\n-- ㉣\nINSERT INTO T2 VALUES (40, 99, 1);"
       }
     ]
   },
@@ -1511,16 +2114,52 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 44,
-    "title": "윈도우 함수에 대한 설명 중 옳은 것은?",
+    "title": "아래 사원 테이블에 대한 SQL 에서 개발 행의 합, 순위, 전체 값으로 옳은 것은?",
     "options": [
-      "윈도우 함수는 GROUP BY 절과 동시에 사용할 수 없다.",
-      "ROW_NUMBER는 동일 값에도 항상 서로 다른 순번을 부여한다.",
-      "RANK와 DENSE_RANK는 동일 값 다음 순위를 건너뛴다는 점이 같다.",
-      "윈도우 함수는 SELECT 절에서만 사용할 수 있다."
+      "600, 2, 2200",
+      "600, 3, 2200",
+      "600, 3, 600",
+      "GROUP BY 와 함께 써서 오류"
     ],
     "correctIndex": 1,
-    "explanation": "ROW_NUMBER 는 값이 같아도 행마다 서로 다른 순번을 준다(②). ① 윈도우 함수는 GROUP BY 와 함께 쓸 수 있고(GROUP BY 결과 위에서 계산), ③ RANK 는 동점 뒤 순위를 건너뛰지만 DENSE_RANK 는 건너뛰지 않으며, ④ 윈도우 함수는 SELECT 절뿐 아니라 ORDER BY 절에서도 쓸 수 있다.",
-    "_source": "authored"
+    "explanation": "윈도우 함수는 GROUP BY 가 끝난 결과에 적용되므로 함께 쓸 수 있다. 부서별 합은 영업 800, 개발 600, 인사 800 이다. RANK 는 합 800 인 영업·인사가 공동 1위이고 다음 순위를 건너뛰므로 개발은 3위다. SUM(SUM(급여)) OVER () 는 부서별 합을 다시 전체에 대해 더해 2200 이다. 정답은 ②번이다. ① 은 RANK 를 DENSE_RANK 처럼 계산한 것, ③ 은 OVER () 가 그 행 하나만 본다고 본 것, ④ 는 GROUP BY 와 윈도우 함수를 함께 쓸 수 없다고 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "사원",
+        "headers": [
+          "부서",
+          "급여"
+        ],
+        "rows": [
+          [
+            "영업",
+            "300"
+          ],
+          [
+            "영업",
+            "500"
+          ],
+          [
+            "개발",
+            "400"
+          ],
+          [
+            "개발",
+            "200"
+          ],
+          [
+            "인사",
+            "800"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT 부서,\n       SUM(급여) AS 합,\n       RANK() OVER (\n         ORDER BY SUM(급여) DESC\n       ) AS 순위,\n       SUM(SUM(급여)) OVER () AS 전체\nFROM   사원\nGROUP  BY 부서;"
+      }
+    ]
   },
   {
     "id": 10144,
@@ -1529,20 +2168,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 45,
-    "title": "아래 SQL의 수행 결과로 옳은 것은?",
+    "title": "아래 SQL 의 결과로 옳은 것은? (A, B, C, D 순서)",
     "options": [
-      "120",
-      "123",
-      "123.4",
-      "130"
+      "120, 123.4, 130, -100",
+      "120, 123.5, 130, -200",
+      "130, 123.4, 120, -100",
+      "120, 123.4, 120, -200"
     ],
     "correctIndex": 0,
-    "explanation": "TRUNC(숫자, -1) 은 소수점 왼쪽 첫째 자리(일의 자리)부터 버린다. 123.456 에서 일의 자리 3 과 소수 부분을 버려 120 이다(①). 123(②)은 TRUNC(123.456, 0), 123.4(③)는 TRUNC(123.456, 1), 130(④)은 십의 자리로 올림해야 나오는 값이며, ROUND(123.456, -1) 로 반올림해도 120 이다.",
+    "explanation": "두 번째 인자는 남길 자리를 뜻한다. 양수면 소수점 아래 그 자리까지, 음수면 정수부의 그 자리(-1 은 일의 자리, -2 는 십의 자리)까지 0 으로 만든다. A 는 일의 자리를 버려 120, B 는 소수 첫째 자리까지 남기고 버려 123.4 다. TRUNC 는 반올림하지 않으므로 123.5 가 되지 않는다. C 는 일의 자리 5 에서 반올림해 130 이다. D 는 십의 자리 아래를 버리는데, TRUNC 는 0 쪽으로 자르므로 음수도 -100 이 된다(-200 이 아님). 정답은 ①번이다. ② 는 B 를 반올림하고 D 를 FLOOR 처럼 내린 것이고, ③ 은 A 와 C 를 바꿔 본 것, ④ 는 ROUND 도 버린다고 보고 D 를 내린 것이다.",
     "_source": "authored",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT TRUNC(123.456, -1) FROM DUAL;"
+        "code": "SELECT TRUNC(123.456, -1)  AS A,\n       TRUNC(123.456, 1)   AS B,\n       ROUND(125, -1)      AS C,\n       TRUNC(-123.456, -2) AS D\nFROM   DUAL;"
       }
     ]
   },
@@ -1553,16 +2192,22 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 46,
-    "title": "아래 네 개의 NULL 관련 함수 호출 중 결과가 NULL 이 아닌 것은?",
+    "title": "C 값이 0, NULL, 5 인 T 테이블에 대한 SQL ㉠~㉣ 의 결과(COUNT)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "COALESCE(NULL, NULL)",
-      "NVL(NULL, 0)",
-      "NVL(NULL, NULL)",
-      "NULLIF(1, 1)"
+      "1, 1, 1, 1",
+      "2, 2, 1, 2",
+      "2, 1, 1, 2",
+      "2, 2, 2, 1"
     ],
     "correctIndex": 1,
-    "explanation": "② `NVL(NULL, 0)` 만 NULL 을 0 으로 치환하여 0 을 반환한다. ① `COALESCE(NULL, NULL)` 은 모든 인자가 NULL 이라 NULL, ③ `NVL(NULL, NULL)` 도 NULL, ④ `NULLIF(1, 1)` 은 두 인자가 같으면 NULL 반환이라 NULL.",
-    "_source": "authored"
+    "explanation": "㉠ 은 NULL 을 0 으로 바꿔 비교하므로 원래 0 인 행과 NULL 행, 2행이다. ㉡ 의 NULLIF(C, 0) 은 C 가 0 이면 NULL 을 돌려주고, C 가 NULL 이면 그대로 NULL 이라 두 행이 IS NULL 에 걸려 2행이다. ㉢ 은 NULL 을 -1 로 바꿔 0 보다 큰 5 만 남아 1행이다. ㉣ 의 NVL2(C, C, 1) 은 C 가 NULL 이 아니면 C, NULL 이면 1 이라 값이 0, 1, 5 가 되고 0 보다 큰 것은 2행이다. 정답은 ②번이다. ① 은 NULL 행이 어디에도 걸리지 않는다고 본 것, ③ 은 NULLIF 가 NULL 행을 잡지 못한다고 본 것, ④ 는 ㉢ 과 ㉣ 을 바꿔 본 것이다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "sql",
+        "code": "-- ㉠\nSELECT COUNT(*) FROM T\nWHERE  NVL(C, 0) = 0;\n-- ㉡\nSELECT COUNT(*) FROM T\nWHERE  NULLIF(C, 0) IS NULL;\n-- ㉢\nSELECT COUNT(*) FROM T\nWHERE  COALESCE(C, -1) > 0;\n-- ㉣\nSELECT COUNT(*) FROM T\nWHERE  NVL2(C, C, 1) > 0;"
+      }
+    ]
   },
   {
     "id": 10146,
@@ -1571,20 +2216,20 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 47,
-    "title": "아래 EMP 테이블에서 특정 노드부터 상위로 올라가는 역방향 계층형 탐색 조건으로 가장 적절한 것은?",
+    "title": "아래 EMP 테이블에 대한 계층형 SQL 의 결과(출력 순서대로 ENAME(LEVEL))로 옳은 것은?",
     "options": [
-      "PRIOR MGR = EMPNO",
-      "PRIOR EMPNO = MGR",
-      "MGR = EMPNO",
-      "PRIOR EMPNO = PRIOR MGR"
+      "SMITH(1), FORD(2), KING(4)",
+      "SMITH(1), FORD(2)",
+      "SMITH(1), FORD(2), KING(3)",
+      "KING(1), FORD(3), SMITH(4)"
     ],
     "correctIndex": 0,
-    "explanation": "`PRIOR MGR = EMPNO` 는 \"이전(자식) 행의 MGR 이 다음(부모) 행의 EMPNO 와 같으면 연결\" 의미. 자식 → 부모 역방향 전개. EMPNO=7902(FORD) 에서 시작하면 MGR=7566(JONES) 으로, 다시 7566 의 MGR=7839(KING) 으로 올라간다. ② 는 정방향, ③ 은 PRIOR 없음, ④ 는 자기 참조.",
+    "explanation": "PRIOR MGR = EMPNO 는 앞 행의 관리자 번호를 가진 사원을 다음 행으로 찾으므로 아래에서 위로 올라간다. SMITH(7369)에서 시작해 FORD(7902) → JONES(7566) → KING(7839) 순으로 LEVEL 1~4 가 매겨진다. WHERE 절은 계층 전개가 끝난 뒤 걸러내는 단계라, JONES 행만 결과에서 빠지고 그 위의 KING 까지 전개는 계속되며 LEVEL 도 그대로 4 다. 정답은 ①번이다. ② 는 WHERE 에 걸린 JONES 에서 전개가 멈춘다고 본 결과다. 전개를 멈추게 하려면 조건을 CONNECT BY 절에 넣어야 한다. ③ 은 JONES 가 빠지면 LEVEL 이 다시 매겨진다고 본 결과다. ④ 는 KING 부터 위에서 아래로 전개된다고 본 결과다.",
     "_source": "authored",
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "EMP",
         "headers": [
           "EMPNO",
           "ENAME",
@@ -1610,12 +2255,22 @@ export const ROUND_58: QuizQuestion[] = [
             "7369",
             "SMITH",
             "7902"
+          ],
+          [
+            "7698",
+            "BLAKE",
+            "7839"
+          ],
+          [
+            "7499",
+            "ALLEN",
+            "7698"
           ]
         ]
       },
       {
         "type": "sql",
-        "code": "SELECT *\nFROM   EMP\nSTART WITH EMPNO = 7902\nCONNECT BY (  ?  );"
+        "code": "SELECT ENAME, LEVEL\nFROM   EMP\nWHERE  ENAME <> 'JONES'\nSTART WITH EMPNO = 7369\nCONNECT BY PRIOR MGR = EMPNO;"
       }
     ]
   },
@@ -1680,16 +2335,58 @@ export const ROUND_58: QuizQuestion[] = [
     "round": 58,
     "subject": "2과목",
     "number": 49,
-    "title": "PIVOT 절에 대한 다음 설명 중 옳지 않은 것은?",
+    "title": "아래 판매 테이블에 대한 PIVOT SQL 의 결과로 옳은 것은? (Oracle)",
     "options": [
-      "PIVOT 절은 행을 열로 변환한다.",
-      "UNPIVOT 절은 열을 행으로 변환한다.",
-      "PIVOT 절은 집계 함수 없이 사용할 수 있다.",
-      "PIVOT 절의 IN 목록에 별칭을 지정할 수 있다."
+      "2025: Q1 15, Q2 20 / 2026: Q1 30, Q2 0",
+      "2025: Q1 10, Q2 20 / 2026: Q1 30, Q2 NULL",
+      "2025: Q1 15, Q2 20 / 2026: Q1 30, Q2 NULL",
+      "2025: Q1 15, Q2 20, Q3 NULL / 2026: Q1 30, Q2 NULL, Q3 40"
     ],
     "correctIndex": 2,
-    "explanation": "PIVOT 은 행을 열로(①), UNPIVOT 은 열을 행으로 바꾸며(②), PIVOT 의 IN 목록 값마다 AS 로 열 별칭을 줄 수 있다(④). ① 과 ② 는 서로 반대 방향을 설명할 뿐 둘 다 옳다. PIVOT 은 새로 만드는 열에 들어갈 값을 집계해야 하므로 SUM·COUNT 같은 집계 함수가 반드시 필요하다. ③ 이 옳지 않다.",
-    "_source": "authored"
+    "explanation": "PIVOT 은 FOR 뒤 칼럼(분기)의 값 중 IN 목록에 적은 'Q1', 'Q2' 만 열로 만들고, 나머지 칼럼(년도)으로 행을 묶어 집계 함수를 적용한다. 2025년 Q1 은 10 + 5 = 15, Q2 는 20 이다. 2026년 Q1 은 30 이고 Q2 에 해당하는 행이 없어 SUM 결과가 NULL 이다. 2026년 Q3 의 40 은 IN 목록에 없어 어떤 열에도 들어가지 않는다. 정답은 ③번이다. ① 은 값이 없는 칸을 0 으로 본 것, ② 는 SUM 없이 첫 행 값만 가져온 것, ④ 는 IN 목록에 없는 값도 열이 생긴다고 본 것이다. PIVOT 에는 SUM 같은 집계 함수가 반드시 들어가야 한다.",
+    "_source": "authored",
+    "references": [
+      {
+        "type": "table",
+        "caption": "판매",
+        "headers": [
+          "년도",
+          "분기",
+          "금액"
+        ],
+        "rows": [
+          [
+            "2025",
+            "Q1",
+            "10"
+          ],
+          [
+            "2025",
+            "Q1",
+            "5"
+          ],
+          [
+            "2025",
+            "Q2",
+            "20"
+          ],
+          [
+            "2026",
+            "Q1",
+            "30"
+          ],
+          [
+            "2026",
+            "Q3",
+            "40"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "code": "SELECT *\nFROM  (SELECT 년도, 분기, 금액\n         FROM 판매)\nPIVOT (SUM(금액)\n       FOR 분기 IN ('Q1' AS Q1,\n                   'Q2' AS Q2))\nORDER BY 년도;"
+      }
+    ]
   },
   {
     "id": 10149,
@@ -1747,7 +2444,7 @@ export const ROUND_58: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT *\nFROM   EMP\nWHERE  SAL > ALL (SELECT SAL FROM EMP WHERE DEPTNO = 10);"
+        "code": "SELECT *\nFROM   EMP\nWHERE  SAL > ALL (SELECT SAL FROM EMP\n                   WHERE DEPTNO = 10);"
       }
     ]
   }

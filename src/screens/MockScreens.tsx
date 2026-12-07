@@ -240,6 +240,7 @@ export const OptionList = ({q, selected, setSelected, checked}) => (
       if (ok) { bg="var(--correct-bg)"; br="2px solid var(--point-600)"; badgeBg="var(--point-600)"; badgeFg="#fff"; optFg="var(--correct-fg)"; }
       if (bad) { bg="var(--wrong-bg)"; br="2px solid var(--wrong-border)"; badgeBg="var(--wrong-fg)"; badgeFg="#fff"; optFg="var(--wrong-fg)"; }
       const optRefs = q.optionReferences?.[i];
+      const imageOnly = !!optRefs?.length && !String(opt ?? '').trim();
       return (
         <li key={i}>
           <div onClick={()=>!checked && setSelected(i)} style={{
@@ -254,9 +255,11 @@ export const OptionList = ({q, selected, setSelected, checked}) => (
                 fontSize:16,fontWeight:700,fontFamily:"var(--font-mono)",
                 display:"inline-flex",alignItems:"center",justifyContent:"center",marginTop:1,
               }}>{i+1}</span>
-              <span style={{fontSize:14.5,color:optFg,fontWeight: (sel || ok || bad) ? 600 : 400,lineHeight:1.65,flex:1}}>{opt}</span>
+              {imageOnly
+                ? <div style={{flex:1,minWidth:0}}><OptionReferences refs={optRefs}/></div>
+                : <span style={{fontSize:14.5,color:optFg,fontWeight: (sel || ok || bad) ? 600 : 400,lineHeight:1.65,flex:1,whiteSpace:"pre-line"}}>{opt}</span>}
             </div>
-            {optRefs && <OptionReferences refs={optRefs}/>}
+            {optRefs && !imageOnly && <OptionReferences refs={optRefs}/>}
           </div>
         </li>
       );

@@ -65,7 +65,7 @@
         {
           "type": "sql",
           "caption": "쿼리 1",
-          "code": "SELECT E.EMPNO, D.DNAME\nFROM EMP E LEFT OUTER JOIN DEPT D\nON E.DEPTNO = D.DEPTNO AND D.LOC = 'SEOUL';"
+          "code": "SELECT E.EMPNO, D.DNAME\nFROM EMP E LEFT OUTER JOIN DEPT D\nON E.DEPTNO = D.DEPTNO\n   AND D.LOC = 'SEOUL';"
         },
         {
           "type": "sql",
@@ -79,15 +79,79 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "다음 중 T1, T2에 어떤 값이 들어 있든 결과가 항상 0건(Empty Set)이 되는 쿼리는? (단, T1과 T2 테이블에는 각각 10건의 데이터가 있고, T1.ID에는 NULL이 없다.)",
+      "title": "아래 회원·탈퇴신청 테이블에 실행했을 때 결과가 0건인 SQL 은?",
       "options": [
-        "SELECT * FROM T1 WHERE ID IN (SELECT ID FROM T2);",
-        "SELECT * FROM T1 WHERE ID NOT IN (SELECT ID FROM T2); (단, T2 테이블의 ID 컬럼에는 NULL 값이 1개 이상 존재한다.)",
-        "SELECT * FROM T1 WHERE EXISTS (SELECT 1 FROM T2 WHERE T1.ID = T2.ID);",
-        "SELECT * FROM T1 WHERE ID <> ALL (SELECT ID FROM T2 WHERE ID IS NOT NULL);"
+        "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID IN\n       (SELECT 회원ID\n        FROM   탈퇴신청);",
+        "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID NOT IN\n       (SELECT 회원ID\n        FROM   탈퇴신청);",
+        "SELECT M.회원ID, M.이름\nFROM   회원 M\nWHERE  EXISTS\n       (SELECT 1\n        FROM   탈퇴신청 T\n        WHERE  T.회원ID = M.회원ID);",
+        "SELECT 회원ID, 이름\nFROM   회원\nWHERE  회원ID <> ALL\n       (SELECT 회원ID\n        FROM   탈퇴신청\n        WHERE  회원ID IS NOT NULL);"
       ],
       "correctIndex": 1,
-      "explanation": "NOT IN 은 '<> 값1 AND <> 값2 AND …' 와 같다. 서브쿼리 결과에 NULL 이 하나라도 있으면 'ID <> NULL' 이 UNKNOWN 이 되어 AND 전체가 TRUE 가 될 수 없으므로, 데이터와 관계없이 한 건도 반환하지 않는다. ①·③ 은 T1 과 T2 에 같은 ID 가 있으면 행이 나오고, ④ 는 서브쿼리에서 NULL 을 제외했으므로 T2 에 없는 T1 행이 반환된다 — 모두 데이터에 따라 결과가 달라진다."
+      "explanation": "NOT IN 은 '<> 값1 AND <> 값2 AND …' 와 같다. 탈퇴신청 2번 행의 회원ID 가 NULL 이라 서브쿼리 결과가 (M02, NULL, M05) 이고, 어떤 회원이든 '회원ID <> NULL' 이 UNKNOWN 이 되어 AND 전체가 TRUE 가 될 수 없다. 그래서 ② 는 0건이다. 정답은 ②번이다. ① IN 은 M02 이서연, M05 정하늘 2건이 나온다(NULL 과의 = 비교는 그냥 거짓으로 빠진다). ③ EXISTS 도 탈퇴신청에 같은 회원ID 가 있는 M02, M05 2건이다. ④ 는 서브쿼리에서 NULL 을 뺐으므로 M01 김민수, M03 박지훈, M04 최유진 3건이 나온다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "회원",
+          "headers": [
+            "회원ID",
+            "이름",
+            "등급"
+          ],
+          "rows": [
+            [
+              "M01",
+              "김민수",
+              "VIP"
+            ],
+            [
+              "M02",
+              "이서연",
+              "일반"
+            ],
+            [
+              "M03",
+              "박지훈",
+              "일반"
+            ],
+            [
+              "M04",
+              "최유진",
+              "VIP"
+            ],
+            [
+              "M05",
+              "정하늘",
+              "일반"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "탈퇴신청",
+          "headers": [
+            "신청번호",
+            "회원ID",
+            "신청일"
+          ],
+          "rows": [
+            [
+              "1",
+              "M02",
+              "03-02"
+            ],
+            [
+              "2",
+              "NULL",
+              "03-03"
+            ],
+            [
+              "3",
+              "M05",
+              "03-05"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-003",
@@ -136,7 +200,7 @@
       "references": [
         {
           "type": "sql",
-          "code": "SELECT NULLIF(COALESCE(NULL, 'A', 'B'), 'A') FROM DUAL;"
+          "code": "SELECT NULLIF(COALESCE(NULL, 'A', 'B'),\n              'A')\nFROM DUAL;"
         }
       ]
     },
@@ -160,15 +224,59 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "집합 연산자(Set Operator)를 사용한 쿼리의 특징으로 옳지 않은 것은?",
+      "title": "아래 재직자(이름 VARCHAR2, 급여 NUMBER), 퇴직자(성명 VARCHAR2, 입사일 DATE) 테이블에 대해 오류 없이 실행되는 SQL 은?",
       "options": [
-        "UNION ALL은 두 질의의 결과를 중복 제거 없이 단순히 더하므로 정렬 작업이 발생하지 않아 UNION보다 성능상 유리하다.",
-        "INTERSECT 연산자는 두 질의의 결과에 모두 존재하는 교집합을 반환하며 중복된 행은 하나만 출력한다.",
-        "UNION은 두 질의의 결과를 합치면서 중복된 행을 제거하며, 이 과정에서 내부적으로 정렬(Sort) 작업이 발생할 수 있다.",
-        "MINUS(또는 EXCEPT) 연산자를 사용할 때, 첫 번째 쿼리의 컬럼 수와 데이터 타입은 두 번째 쿼리와 달라도 무방하다."
+        "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자;",
+        "SELECT 이름, 급여 FROM 재직자\nUNION\nSELECT 성명, 입사일 FROM 퇴직자;",
+        "SELECT 이름 FROM 재직자\nORDER BY 이름\nUNION\nSELECT 성명 FROM 퇴직자;",
+        "SELECT 이름 AS NM FROM 재직자\nUNION\nSELECT 성명 FROM 퇴직자\nORDER BY NM;"
       ],
       "correctIndex": 3,
-      "explanation": "집합 연산자는 MINUS 를 포함해 모두 위·아래 SELECT 의 컬럼 수가 같고, 같은 자리끼리 타입이 맞아야 실행된다. 달라도 된다는 ④가 틀렸다."
+      "explanation": "집합 연산자로 위아래 결과를 합치려면 칼럼 수가 같고, 같은 자리 칼럼의 데이터 타입이 서로 맞아야 한다. 결과 칼럼 이름은 첫 번째 SELECT 를 따르고, ORDER BY 는 맨 끝에 한 번만 쓴다. ④ 는 칼럼 수(1개)와 타입(문자)이 맞고, 끝의 ORDER BY 에서 첫 SELECT 의 별칭 NM 을 썼으므로 실행되어 김민수, 박지훈, 이서연, 최유진 순으로 나온다. 정답은 ④번이다. ① 은 칼럼 수가 2개와 1개로 달라 오류다. ② 는 두 번째 칼럼이 급여(NUMBER) 와 입사일(DATE) 로 타입이 맞지 않아 오류다. ③ 은 집합 연산 중간의 SELECT 에 ORDER BY 를 써서 오류다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "재직자",
+          "headers": [
+            "사번",
+            "이름",
+            "급여"
+          ],
+          "rows": [
+            [
+              "101",
+              "김민수",
+              "420"
+            ],
+            [
+              "102",
+              "이서연",
+              "380"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "퇴직자",
+          "headers": [
+            "사번",
+            "성명",
+            "입사일"
+          ],
+          "rows": [
+            [
+              "201",
+              "박지훈",
+              "2019-03-02"
+            ],
+            [
+              "202",
+              "최유진",
+              "2015-07-01"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-010",
@@ -190,105 +298,361 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "계층형 질의",
-      "title": "계층형 질의에서 순방향 전개(Top-Down)를 수행하기 위한 CONNECT BY 절의 올바른 조건은 무엇인가? (단, 부모 컬럼은 PARENT_ID, 자식 컬럼은 CHILD_ID이다.)",
+      "title": "아래 조직 테이블을 [결과]처럼 대표부터 아래로(순방향) 전개하려 한다. ㉠ 에 들어갈 조건은?",
       "options": [
-        "CONNECT BY PRIOR CHILD_ID = PARENT_ID",
-        "CONNECT BY PARENT_ID = CHILD_ID",
-        "CONNECT BY PRIOR PARENT_ID = CHILD_ID",
-        "CONNECT BY PRIOR CHILD_ID = PRIOR PARENT_ID"
+        "PRIOR 사원ID = 상사ID",
+        "상사ID = 사원ID",
+        "PRIOR 상사ID = 사원ID",
+        "PRIOR 사원ID = PRIOR 상사ID"
       ],
       "correctIndex": 0,
-      "explanation": "PRIOR는 직전(부모) 행의 값을 가리킨다. 부모에서 자식 방향(순방향)으로 전개하려면 직전 행의 CHILD_ID(방금 읽은 노드)가 다음 행의 PARENT_ID와 같아야 하므로 CONNECT BY PRIOR CHILD_ID = PARENT_ID 가 순방향 조건이다(가이드: 'PRIOR 자식 = 부모' → 순방향). ③ PRIOR PARENT_ID = CHILD_ID 는 자식에서 부모로 올라가는 역방향 전개이다."
+      "explanation": "PRIOR 는 직전에 읽은(부모) 행의 칼럼을 가리킨다. 대표(사원ID 1) 를 읽은 뒤, 상사ID 가 1 인 영업이사·개발이사를 찾아 내려가야 하므로 '직전 행의 사원ID = 다음 행의 상사ID', 즉 PRIOR 사원ID = 상사ID 다. 정답은 ①번이다. ② 는 PRIOR 가 없어 부모와 자식을 잇는 조건이 되지 않는다. ③ PRIOR 상사ID = 사원ID 는 직전 행의 상사를 찾아 위로 올라가는 역방향 전개라, 대표에서 시작하면 상사가 없어 대표 1행만 나온다. ④ 는 양쪽 모두 직전 행의 값이라 다음에 읽을 행의 칼럼과 비교하는 부분이 없어, 부모와 자식을 잇는 조건이 되지 못한다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "조직",
+          "headers": [
+            "사원ID",
+            "이름",
+            "상사ID"
+          ],
+          "rows": [
+            [
+              "1",
+              "대표",
+              "NULL"
+            ],
+            [
+              "2",
+              "영업이사",
+              "1"
+            ],
+            [
+              "3",
+              "개발이사",
+              "1"
+            ],
+            [
+              "4",
+              "영업팀장",
+              "2"
+            ],
+            [
+              "5",
+              "개발팀장",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT LEVEL, 이름\nFROM   조직\nSTART  WITH 상사ID IS NULL\nCONNECT BY ㉠\nORDER  SIBLINGS BY 사원ID;"
+        },
+        {
+          "type": "table",
+          "caption": "[결과]",
+          "headers": [
+            "LEVEL",
+            "이름"
+          ],
+          "rows": [
+            [
+              "1",
+              "대표"
+            ],
+            [
+              "2",
+              "영업이사"
+            ],
+            [
+              "3",
+              "영업팀장"
+            ],
+            [
+              "2",
+              "개발이사"
+            ],
+            [
+              "3",
+              "개발팀장"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-012",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "계층형 질의",
-      "title": "계층형 질의의 가상 컬럼인 CONNECT_BY_ISLEAF가 반환하는 값의 의미로 올바른 것은?",
+      "title": "아래 EMP 를 KING 부터 순방향으로 전개할 때 CONNECT_BY_ISLEAF 가 1 인 사원은? (Oracle)",
       "options": [
-        "현재 행에서 순환(Cycle)이 발생했으면 1, 아니면 0",
-        "현재 행이 최상위 루트 노드이면 1, 아니면 0",
-        "현재 행이 단말 노드(자식이 없는 노드)이면 1, 아니면 0",
-        "현재 노드의 전체 하위 자식 노드 개수"
+        "KING",
+        "KING, JONES",
+        "SCOTT, BLAKE",
+        "JONES"
       ],
       "correctIndex": 2,
-      "explanation": "CONNECT_BY_ISLEAF 는 더 내려갈 자식이 없는 행(리프)이면 1, 아니면 0 이다. 순환 여부를 알려 주는 건 CONNECT_BY_ISCYCLE, 루트 값은 CONNECT_BY_ROOT 다."
+      "explanation": "CONNECT_BY_ISLEAF 는 그 행 아래에 더 전개되는 자식이 없으면(단말 노드) 1, 있으면 0 이다. KING 아래 JONES·BLAKE, JONES 아래 SCOTT 이 있으므로 자식이 없는 SCOTT 과 BLAKE 가 1 이다. 정답은 ③번이다. KING 은 루트라 CONNECT_BY_ROOT 나 LEVEL = 1 로 알 수 있는 행이고, JONES 는 SCOTT 이 있어 0 이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "EMPNO",
+            "ENAME",
+            "MGR"
+          ],
+          "rows": [
+            [
+              "1",
+              "KING",
+              "NULL"
+            ],
+            [
+              "2",
+              "JONES",
+              "1"
+            ],
+            [
+              "3",
+              "SCOTT",
+              "2"
+            ],
+            [
+              "4",
+              "BLAKE",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT ENAME, CONNECT_BY_ISLEAF\nFROM   EMP\nSTART  WITH MGR IS NULL\nCONNECT BY PRIOR EMPNO = MGR;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-013",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "다음 중 서브쿼리 결과에 NULL이 포함되어 있을 때, 메인 쿼리의 결과가 항상 0건(Empty)이 되는 연산자는 무엇인가?",
+      "title": "아래 E, X 에 대해 결과가 0건이 되는 SQL 은? (X.DEPTNO 에 10 과 NULL 이 있다)",
       "options": [
-        "NOT EXISTS",
-        "NOT IN",
-        "IN",
-        "EXISTS"
+        "SELECT * FROM E WHERE NOT EXISTS (SELECT 1 FROM X WHERE X.DEPTNO = E.DEPTNO);",
+        "SELECT * FROM E WHERE DEPTNO NOT IN (SELECT DEPTNO FROM X);",
+        "SELECT * FROM E WHERE DEPTNO IN (SELECT DEPTNO FROM X);",
+        "SELECT * FROM E WHERE EXISTS (SELECT 1 FROM X WHERE X.DEPTNO = E.DEPTNO);"
       ],
       "correctIndex": 1,
-      "explanation": "NOT IN (1, NULL) 은 '1 이 아니고 AND NULL 도 아니다' 와 같다. NULL 과의 비교는 참·거짓을 알 수 없으니 전체가 참이 될 수 없어 0건이 된다. NOT EXISTS 는 행이 있는지만 보므로 NULL 의 영향을 받지 않는다."
+      "explanation": "NOT IN (10, NULL) 은 DEPTNO <> 10 AND DEPTNO <> NULL 과 같다. DEPTNO <> NULL 이 늘 UNKNOWN 이라 어떤 행도 참이 되지 않아 0건이다. 정답은 ②번이다. ① NOT EXISTS 는 짝이 없는 행을 찾으므로 20, 30 두 건이다(NULL 과는 짝이 되지 않는다). ③ IN 과 ④ EXISTS 는 10 한 건이다. 서브쿼리에 NULL 이 섞일 수 있으면 NOT IN 대신 NOT EXISTS 를 쓰거나 NULL 을 걸러야 한다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "E",
+          "headers": [
+            "EMPNO",
+            "DEPTNO"
+          ],
+          "rows": [
+            [
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "20"
+            ],
+            [
+              "3",
+              "30"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "X",
+          "headers": [
+            "DEPTNO"
+          ],
+          "rows": [
+            [
+              "10"
+            ],
+            [
+              "NULL"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-015",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "GROUPING SETS(A, B, C)를 사용하여 집계를 수행할 때, 생성되는 그룹핑 결과의 조합 수는?",
+      "title": "아래 T 에 대해 GROUP BY GROUPING SETS(A, B, C) 로 SUM(V) 를 구할 때, 만들어지는 그룹핑 묶음 수와 결과 행 수로 옳은 것은?",
       "options": [
-        "1개",
-        "4개",
-        "8개",
-        "3개"
+        "1개 묶음, 2행",
+        "4개 묶음, 6행",
+        "8개 묶음, 12행",
+        "3개 묶음, 5행"
       ],
       "correctIndex": 3,
-      "explanation": "GROUPING SETS 는 적은 것만큼 따로 집계한다 → (A), (B), (C) 3개. 같은 컬럼이라도 ROLLUP(A, B, C) 이면 4개, CUBE(A, B, C) 이면 2³ = 8개다."
+      "explanation": "GROUPING SETS(A, B, C) 는 괄호 안에 적은 A, B, C 를 각각 하나의 묶음으로 따로 집계한다. 묶음은 3개이고, 총계는 () 를 적지 않았으므로 없다. A 로 묶으면 a1, a2 두 행, B 로 묶으면 b1 한 행, C 로 묶으면 c1, c2 두 행이라 모두 5행이다. 정답은 ④번이다. ② 4개는 ROLLUP(A, B, C)(3 + 총계 1), ③ 8개는 CUBE(A, B, C)(2³)의 묶음 수다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "A",
+            "B",
+            "C",
+            "V"
+          ],
+          "rows": [
+            [
+              "a1",
+              "b1",
+              "c1",
+              "10"
+            ],
+            [
+              "a2",
+              "b1",
+              "c2",
+              "20"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-016",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음 중 NULLIF(A, B) 함수의 올바른 동작을 설명한 것은?",
+      "title": "아래 T 에 대해 SELECT NULLIF(A, B) FROM T; 의 결과(행 순)로 옳은 것은?",
       "options": [
-        "A와 B가 같으면 A를, 다르면 NULL을 반환한다.",
-        "A와 B가 같으면 NULL을, 다르면 A를 반환한다.",
-        "A가 NULL이면 B를 반환한다.",
-        "A와 B 중 NULL이 아닌 첫 번째 값을 반환한다."
+        "1, NULL, NULL",
+        "NULL, 1, NULL",
+        "NULL, 1, 1",
+        "1, 2, 1"
       ],
       "correctIndex": 1,
-      "explanation": "NULLIF(A, B) 는 두 값이 같으면 NULL, 다르면 A 를 돌려준다. ③(A 가 NULL 이면 B)은 NVL, ④(처음 만나는 NULL 아닌 값)는 COALESCE 의 동작이다."
+      "explanation": "NULLIF(A, B) 는 A 와 B 가 같으면 NULL, 다르면 A 를 돌려준다. 1행은 1 = 1 이라 NULL, 2행은 1 ≠ 2 라 A 인 1, 3행은 A 가 NULL 이라 비교가 참이 아니므로 A 인 NULL 이다. 정답은 ②번이다. ③ 은 3행에서 B 를 돌려준다고 본 것이고(그것은 NVL·COALESCE 류), ① 은 같을 때 A, 다를 때 NULL 로 거꾸로 본 것이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "NULL",
+              "1"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-017",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "윈도우 함수 중 동일한 값에 대해 같은 순위를 부여하고, 중복된 순위만큼 다음 순위를 건너뛰어 부여하는 함수는? (예: 1등, 1등, 3등)",
+      "title": "아래 EMP 에 대해 함수(...) OVER (ORDER BY SAL DESC) 의 결과가 1, 2, 2, 4 가 되는 함수는?",
       "options": [
-        "NTILE",
-        "RANK",
-        "DENSE_RANK",
-        "ROW_NUMBER"
+        "NTILE(3)",
+        "RANK()",
+        "DENSE_RANK()",
+        "ROW_NUMBER()"
       ],
       "correctIndex": 1,
-      "explanation": "동점에 같은 순위를 주고 그 수만큼 다음 순위를 건너뛰는 것(1, 1, 3)은 RANK 다. DENSE_RANK 는 건너뛰지 않고(1, 1, 2), ROW_NUMBER 는 동점이어도 1, 2, 3 으로 번호를 다르게 준다."
+      "explanation": "RANK 는 같은 값에 같은 순위를 주고, 그 수만큼 다음 순위를 건너뛴다. 400 이 둘이라 둘 다 2위, 다음 300 은 4위다. 정답은 ②번이다. ③ DENSE_RANK 는 건너뛰지 않아 1, 2, 2, 3 이다. ④ ROW_NUMBER 는 1, 2, 3, 4 처럼 모두 다른 번호를 준다. ① NTILE(3) 은 네 행을 세 묶음으로 나눠 1, 1, 2, 3 이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "SAL"
+          ],
+          "rows": [
+            [
+              "500"
+            ],
+            [
+              "400"
+            ],
+            [
+              "400"
+            ],
+            [
+              "300"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-018",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "집합 연산자 MINUS(또는 EXCEPT)에 대한 설명으로 틀린 것은?",
+      "title": "아래 A, B 에 대해 SELECT V FROM A MINUS SELECT V FROM B 를 실행할 때 설명으로 틀린 것은? (Oracle 기준)",
       "options": [
-        "두 쿼리의 SELECT 절에 있는 컬럼의 개수와 데이터 타입이 일치해야 한다.",
-        "결과집합에서 중복된 행은 제거하지 않고 모두 출력한다.",
-        "첫 번째 쿼리 결과에는 존재하지만 두 번째 쿼리 결과에는 없는 차집합을 반환한다.",
-        "쿼리의 순서가 바뀌면 결과도 달라질 수 있다."
+        "두 SELECT 의 칼럼 수와 타입 계열이 맞아야 실행된다.",
+        "결과는 1, 1, 2 처럼 A 의 중복이 그대로 남는다.",
+        "결과는 A 에만 있는 1, 2 두 행이다.",
+        "순서를 바꿔 B MINUS A 로 실행하면 결과는 한 행도 없다."
       ],
       "correctIndex": 1,
-      "explanation": "MINUS 도 UNION·INTERSECT 처럼 결과에서 중복을 지운다. 중복을 그대로 두는 건 UNION ALL 하나뿐이다. 그래서 ②가 틀렸다."
+      "explanation": "MINUS(표준 SQL 의 EXCEPT)는 첫 번째 결과에서 두 번째 결과에 있는 행을 빼고, 남은 결과의 중복도 없앤다. 그래서 1 은 한 번만 나와 결과는 1, 2 두 행이다. 중복이 남는다는 ② 가 틀렸다. 정답은 ②번이다. ④ B 의 3 은 A 에도 있으므로 B MINUS A 는 공집합이다. 순서에 따라 결과가 달라지는 것이 MINUS 의 특징이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "A",
+          "headers": [
+            "V"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "B",
+          "headers": [
+            "V"
+          ],
+          "rows": [
+            [
+              "3"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-020",
@@ -310,15 +674,51 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "윈도우 함수에서 누적 합계를 구할 때 사용하는 프레임(Frame) 지정 구문 중, 현재 파티션의 첫 번째 행부터 현재 행까지를 의미하는 올바른 구문은?",
+      "title": "아래 T 테이블에 대한 SQL 결과에서 (D = 1 행의 A, D = 1 행의 B, D = 3 행의 C) 로 옳은 것은?",
       "options": [
-        "ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING",
-        "ROWS CURRENT ROW ONLY",
-        "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
-        "ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING"
+        "(30, 0, 20)",
+        "(60, NULL, 20)",
+        "(30, NULL, 20)",
+        "(30, NULL, 25)"
       ],
       "correctIndex": 2,
-      "explanation": "누계는 '파티션 첫 행부터 지금 행까지' 더하면 된다 → ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. ①은 앞뒤 한 행씩, ④는 지금 행부터 끝까지다."
+      "explanation": "A 는 앞 행 하나·현재 행·뒤 행 하나를 더한다. D = 1 은 앞 행이 없어 10 + 20 = 30 이다. B 는 처음부터 바로 앞 행까지인데, D = 1 은 앞 행이 하나도 없어 창이 비어 있으므로 SUM 이 NULL 이다. C 의 ROWS 2 PRECEDING 은 'BETWEEN 2 PRECEDING AND CURRENT ROW' 를 줄여 쓴 것이다. D = 3 은 10, 20, 30 세 행의 평균 20 이다. 정답은 ③번이다. ① 은 빈 창의 SUM 이 0 이라고 본 값이다. ② 는 창이 항상 세 행을 채운다고 보고 D = 1 에 다른 행까지 더한 값이다. ④ 는 ROWS 2 PRECEDING 을 현재 행을 포함한 두 행(20, 30)으로 보고 평균을 25 로 계산한 값이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "D",
+            "AMT"
+          ],
+          "rows": [
+            [
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "20"
+            ],
+            [
+              "3",
+              "30"
+            ],
+            [
+              "4",
+              "40"
+            ],
+            [
+              "5",
+              "50"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT D,\n  SUM(AMT) OVER (ORDER BY D\n    ROWS BETWEEN 1 PRECEDING\n             AND 1 FOLLOWING) AS A,\n  SUM(AMT) OVER (ORDER BY D\n    ROWS BETWEEN UNBOUNDED PRECEDING\n             AND 1 PRECEDING) AS B,\n  AVG(AMT) OVER (ORDER BY D\n    ROWS 2 PRECEDING) AS C\nFROM   T;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-023",
@@ -340,7 +740,7 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "단일 행 서브쿼리(Single Row Subquery)에 대한 설명으로 틀린 것은?",
+      "title": "아래 사원 테이블에 SQL ㉠·㉡ 을 실행한다. 단일 행 서브쿼리에 대한 설명으로 틀린 것은?",
       "options": [
         "비교 연산자로 =, <, >, <=, >=, <> 등을 사용한다.",
         "서브쿼리는 메인 쿼리보다 먼저 실행되는 것이 일반적이다(비상관 서브쿼리의 경우).",
@@ -348,7 +748,49 @@
         "서브쿼리의 결과가 0건(Empty)이면 메인 쿼리도 오류를 발생시킨다."
       ],
       "correctIndex": 3,
-      "explanation": "단일 행 서브쿼리 결과가 0건이면 비교값이 NULL 이 되어 조건이 참이 되지 않을 뿐, 오류는 나지 않는다(결과가 0건). 오류가 나는 건 2건 이상이 돌아올 때다. 그래서 ④가 틀렸다."
+      "explanation": "㉠ 의 서브쿼리는 홍길동이 없어 0건이다. 이때 비교값이 NULL 이 되어 '급여 > NULL' 이 UNKNOWN 이므로 메인 쿼리 결과가 0건일 뿐, 오류는 나지 않는다. 그래서 ④ 가 틀렸다. ㉡ 의 서브쿼리는 영업부 급여 420, 380 두 건을 돌려주므로 단일 행 비교 연산자 > 와 함께 쓸 수 없어 실행 중 오류가 난다(Oracle ORA-01427). 이것이 ③ 의 설명이다. ① 단일 행 서브쿼리는 =, <, >, <=, >=, <> 같은 단일 행 비교 연산자와 쓴다. ② ㉠·㉡ 처럼 메인 쿼리 칼럼을 참조하지 않는 비상관 서브쿼리는 보통 먼저 한 번 실행된다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "이름",
+            "부서",
+            "급여"
+          ],
+          "rows": [
+            [
+              "101",
+              "김민수",
+              "영업",
+              "420"
+            ],
+            [
+              "102",
+              "이서연",
+              "영업",
+              "380"
+            ],
+            [
+              "103",
+              "박지훈",
+              "개발",
+              "510"
+            ],
+            [
+              "104",
+              "최유진",
+              "개발",
+              "450"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "-- ㉠\nSELECT 이름\nFROM   사원\nWHERE  급여 > (SELECT 급여\n               FROM   사원\n               WHERE  이름 = '홍길동');\n\n-- ㉡\nSELECT 이름\nFROM   사원\nWHERE  급여 > (SELECT 급여\n               FROM   사원\n               WHERE  부서 = '영업');"
+        }
+      ]
     },
     {
       "_id": "ai-mock-025",
@@ -370,30 +812,92 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음 함수 중 성격이 다른 하나는 무엇인가?",
+      "title": "아래 T 의 COL 이 NULL, 0, 5 일 때 결과(행 순)가 나머지 셋과 다른 식은?",
       "options": [
-        "NVL (또는 ISNULL)",
-        "COALESCE",
-        "NULLIF",
-        "NVL2"
+        "NVL(COL, 0)",
+        "COALESCE(COL, 0)",
+        "NULLIF(COL, 0)",
+        "NVL2(COL, COL, 0)"
       ],
       "correctIndex": 2,
-      "explanation": "NVL·COALESCE·NVL2 는 NULL 을 다른 값으로 바꿔 주는 함수다. NULLIF 는 두 값이 같으면 NULL 을 '만드는' 함수라 성격이 반대다."
+      "explanation": "①·②·④ 는 모두 NULL 을 0 으로 바꾸는 함수라 0, 0, 5 가 나온다(NVL2(a, b, c) 는 a 가 NULL 이 아니면 b, NULL 이면 c). NULLIF(COL, 0) 은 반대로 COL 이 0 이면 NULL 로 바꾸는 함수다. NULL 은 그대로 NULL, 0 은 NULL, 5 는 5 라서 NULL, NULL, 5 가 된다. 정답은 ③번이다. 0 으로 나누기를 피할 때 분모에 NULLIF(분모, 0) 을 쓰는 것이 대표적인 쓰임이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "COL"
+          ],
+          "rows": [
+            [
+              "NULL"
+            ],
+            [
+              "0"
+            ],
+            [
+              "5"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-027",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "다중 컬럼 서브쿼리(Multi-Column Subquery)에 대한 설명 중 적절하지 않은 것은?",
+      "title": "아래 사원 테이블에 (가), (나) 를 실행한 결과로 옳은 것은?",
       "options": [
-        "주로 IN 연산자와 결합하여 (컬럼1, 컬럼2) IN (서브쿼리) 형태로 사용된다.",
-        "서브쿼리의 결과가 여러 컬럼으로 반환되며, 메인 쿼리 조건절과 동시에 비교된다.",
-        "오라클(Oracle) 등 일부 DBMS에서는 지원하지만, 모든 DBMS가 지원하는 표준 문법은 아니다.",
-        "메인 쿼리에서 비교할 컬럼의 순서와 서브쿼리에서 반환하는 컬럼의 순서는 달라도 이름만 같으면 무방하다."
+        "(가) 가, 다, 마 / (나) 가, 다, 마",
+        "(가) 가, 나, 다, 마 / (나) 가, 나, 다, 마",
+        "(가) 가, 다, 마 / (나) 가, 나, 다, 마",
+        "(가) 가, 나, 다, 마 / (나) 가, 다, 마"
       ],
       "correctIndex": 3,
-      "explanation": "(컬럼1, 컬럼2) IN (SELECT …) 는 이름이 아니라 적은 순서대로 짝지어 비교한다. 순서가 다르면 엉뚱한 컬럼끼리 비교된다. 이름만 같으면 된다는 ④가 틀렸다."
+      "explanation": "부서별 최고 급여는 A 300, B 200, C 300 이다. (가) 는 급여만 비교하므로 300 이나 200 이면 부서와 상관없이 뽑힌다. A 부서의 '나' 는 자기 부서 최고가 아닌데도 B 부서 최고 급여 200 과 같아 함께 나와 가, 나, 다, 마 4명이다. (나) 는 (부서, 급여) 쌍을 한꺼번에 비교하는 다중 칼럼 서브쿼리라 (A, 300), (B, 200), (C, 300) 과 정확히 같은 가, 다, 마만 나온다. 비교 칼럼의 순서와 개수는 서브쿼리의 SELECT 목록과 맞아야 한다. 정답은 ④번이다. ① 은 (가) 도 부서별로 비교된다고 착각했다. ② 는 (나) 도 급여만 맞으면 된다고 보았다. ③ 은 두 결과를 바꾸었다. PostgreSQL 16 에서도 (가) 4명, (나) 3명이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "이름",
+            "부서",
+            "급여"
+          ],
+          "rows": [
+            [
+              "가",
+              "A",
+              "300"
+            ],
+            [
+              "나",
+              "A",
+              "200"
+            ],
+            [
+              "다",
+              "B",
+              "200"
+            ],
+            [
+              "라",
+              "B",
+              "100"
+            ],
+            [
+              "마",
+              "C",
+              "300"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "-- (가)\nSELECT 이름 FROM 사원\nWHERE  급여 IN\n       (SELECT MAX(급여) FROM 사원\n        GROUP  BY 부서);\n\n-- (나)\nSELECT 이름 FROM 사원\nWHERE  (부서, 급여) IN\n       (SELECT 부서, MAX(급여)\n        FROM   사원\n        GROUP  BY 부서);"
+        }
+      ]
     },
     {
       "_id": "ai-mock-028",
@@ -490,30 +994,69 @@
       "_source": "gemini-mock-1",
       "subject": "1과목",
       "chapter": "정규화",
-      "title": "데이터베이스 설계 중 반정규화(De-normalization)를 수행하는 주요 목적으로 가장 거리가 먼 것은?",
+      "title": "주문 목록 화면을 빠르게 하려고 주문 테이블에 고객명을 중복해 두는 반정규화를 했다. 이 결정의 영향으로 틀린 것은?",
       "options": [
-        "복잡한 조인(Join) 경로를 단축하여 시스템 조회 성능을 높이기 위해",
-        "데이터의 무결성과 일관성을 완벽하게 보장하기 위해",
-        "특정 테이블에 접근하는 디스크 I/O가 과도할 때 데이터를 분산시키거나 합치기 위해",
-        "집계 혹은 요약 데이터를 미리 계산해 두어 리포팅 조회 속도를 개선하기 위해"
+        "주문 목록에 고객명을 보여 줄 때 고객 테이블과 조인하지 않아도 된다.",
+        "고객명이 바뀌면 주문의 고객명도 자동으로 같이 바뀌므로 무결성이 더 좋아진다.",
+        "고객명이 바뀔 때 주문의 고객명을 맞춰 줄 방법(트리거·배치 등)이 필요하다.",
+        "같은 고객명이 주문마다 저장되어 저장 공간이 늘어난다."
       ],
       "correctIndex": 1,
-      "explanation": "반정규화는 조회를 빠르게 하려고 일부러 중복을 허용하는 것이라, 무결성은 오히려 지키기 어려워진다. 무결성을 지키는 건 정규화의 목적이다. 그래서 ②가 거리가 멀다."
+      "explanation": "반정규화는 조회 성능을 위해 일부러 중복을 허용하는 것이다. 조인이 줄어 조회는 빨라지지만(①), 같은 값이 여러 곳에 저장되어 공간이 늘고(④), 원본이 바뀌면 중복 값을 따로 맞춰야 한다(③). 중복 칼럼은 저절로 바뀌지 않으므로 맞추지 않으면 고객 테이블과 주문의 고객명이 달라진다. 무결성이 좋아진다는 ② 가 틀렸다. 정답은 ②번이다. 반정규화는 무결성을 지키는 부담을 감수하고 성능을 얻는 선택이다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "변경 전: 주문(주문번호, 고객번호, 주문일자)\n변경 후: 주문(주문번호, 고객번호, 고객명, 주문일자)"
+        }
+      ]
     },
     {
       "_id": "ai-mock-035",
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "다음 제약조건(Constraint) 중 테이블의 특정 컬럼에 NULL 값이 들어가는 것은 허용하되, 입력되는 값들은 서로 중복되지 않아야 함을 보장하는 것은?",
+      "title": "회원의 이메일은 비워 둘 수 있지만, 입력한 이메일은 다른 회원과 겹치면 안 된다. 아래처럼 이메일이 NULL 인 회원이 이미 둘 있을 때, 알맞은 제약조건과 그 동작으로 옳은 것은? (Oracle 기준)",
       "options": [
-        "UNIQUE",
-        "FOREIGN KEY",
-        "CHECK",
-        "PRIMARY KEY"
+        "UNIQUE — 이메일이 NULL 인 회원이 여러 명이어도 입력되고, 같은 이메일을 두 번 넣으면 오류가 난다.",
+        "PRIMARY KEY — 이메일이 NULL 인 회원은 한 명까지만 입력된다.",
+        "CHECK — 새로 넣는 값이 다른 행의 값과 겹치는지 검사해 막는다.",
+        "FOREIGN KEY — 이메일 칼럼의 중복을 막고 NULL 도 허용한다."
       ],
       "correctIndex": 0,
-      "explanation": "UNIQUE 는 같은 값이 두 번 들어가는 것만 막고 NULL 은 허용한다(NULL 끼리는 같다고 보지 않아 여러 개도 가능). PRIMARY KEY 는 UNIQUE + NOT NULL 이라 NULL 을 넣을 수 없다."
+      "explanation": "UNIQUE 는 값이 있으면 서로 달라야 하지만 NULL 은 허용한다. NULL 끼리는 같은 값으로 보지 않으므로 표의 M02·M03 처럼 이메일이 NULL 인 회원이 여러 명이어도 되고, 새 회원이 ms@a.com 을 넣으면 M01 과 겹쳐 오류가 난다. 정답은 ①번이다. ② PRIMARY KEY 는 NULL 을 하나도 허용하지 않으므로 M02 부터 들어갈 수 없다. ③ CHECK 는 한 행 안의 값이 조건(예: 나이 >= 0)에 맞는지만 보고 다른 행과 비교하지 않는다. ④ FOREIGN KEY 는 다른 테이블의 값을 참조하는지 검사할 뿐 중복을 막지 않는다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "회원",
+          "headers": [
+            "회원번호",
+            "이름",
+            "이메일"
+          ],
+          "rows": [
+            [
+              "M01",
+              "김민수",
+              "ms@a.com"
+            ],
+            [
+              "M02",
+              "이서연",
+              "NULL"
+            ],
+            [
+              "M03",
+              "박지훈",
+              "NULL"
+            ],
+            [
+              "M04",
+              "최유진",
+              "yj@c.com"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "ai-mock-036",
@@ -571,15 +1114,21 @@
       "_source": "gemini-mock-1",
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "오라클(Oracle) DBMS에서 시퀀스(Sequence)를 사용할 때 발생하는 현상으로 틀린 것은?",
+      "title": "아래 SQL 을 한 세션에서 차례로 실행했을 때 마지막 SELECT 의 결과 (COUNT(*), MAX(ID), CURRVAL) 로 옳은 것은? (Oracle 기준, T 는 빈 테이블)",
       "options": [
-        "ROLLBACK이 발생하면 추출되었던 시퀀스 번호도 다시 원래 번호로 되돌아간다.",
-        "NEXTVAL은 호출할 때마다 설정된 증가치(INCREMENT BY)만큼 새로운 값을 생성한다.",
-        "CURRVAL은 현재 세션에서 NEXTVAL을 한 번이라도 호출한 후에만 참조할 수 있다.",
-        "CACHE 옵션을 사용하면 메모리에 미리 번호를 할당하여 속도를 높일 수 있지만, 인스턴스 비정상 종료 시 번호 결번이 생길 수 있다."
+        "(1, 3, 3)",
+        "(1, 1, 1)",
+        "(3, 3, 3)",
+        "(1, 1, 3)"
       ],
       "correctIndex": 0,
-      "explanation": "시퀀스는 트랜잭션과 따로 움직인다. 한 번 NEXTVAL 로 꺼낸 번호는 ROLLBACK 해도 돌아오지 않아 번호가 비게(결번) 된다. 그래서 ①이 틀렸다."
+      "explanation": "시퀀스는 트랜잭션과 따로 움직여서, NEXTVAL 로 한 번 꺼낸 번호는 ROLLBACK 해도 되돌아가지 않는다. 앞의 두 INSERT 가 1, 2 를 쓰고 ROLLBACK 으로 행은 사라지지만 시퀀스는 2 까지 진행된 상태다. 다음 INSERT 가 3 을 받아 커밋된다. 테이블에는 3 한 행이 있고 CURRVAL 은 이 세션에서 마지막으로 꺼낸 3 이다. 정답은 ①번이다. ② 는 ROLLBACK 이 시퀀스 번호까지 되돌린다고 본 값이다. ③ 은 ROLLBACK 을 무시하고 세 행이 남는다고 본 값이다. ④ 는 행 값과 시퀀스 값이 따로 논다고 보고 MAX(ID) 를 1 로 본 값이다. 그래서 시퀀스로 만든 번호에는 빈 번호가 생길 수 있다.",
+      "references": [
+        {
+          "type": "sql",
+          "code": "CREATE SEQUENCE SQ\n  START WITH 1 INCREMENT BY 1;\n\nINSERT INTO T VALUES (SQ.NEXTVAL);\nINSERT INTO T VALUES (SQ.NEXTVAL);\nROLLBACK;\nINSERT INTO T VALUES (SQ.NEXTVAL);\nCOMMIT;\n\nSELECT COUNT(*), MAX(ID), SQ.CURRVAL\nFROM   T;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-040",
@@ -613,7 +1162,7 @@
       "references": [
         {
           "type": "sql",
-          "code": "SELECT * FROM EMP WHERE DEPTNO NOT IN (SELECT DEPTNO FROM DEPT WHERE LOC = 'SEOUL');"
+          "code": "SELECT * FROM EMP\nWHERE DEPTNO NOT IN\n      (SELECT DEPTNO FROM DEPT\n        WHERE LOC = 'SEOUL');"
         }
       ]
     },
@@ -622,90 +1171,322 @@
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "계층형 질의",
-      "title": "다음 계층형 질의(Hierarchical Query)에 대한 설명 중 틀린 것은?",
+      "title": "아래 메뉴 테이블(가 → 나 → 다 → 가 로 순환)에 SQL 을 실행했을 때 결과 행 수와 CONNECT_BY_ISCYCLE 이 1 인 행으로 옳은 것은? (Oracle 기준)",
       "options": [
-        "CONNECT_BY_ROOT 연산자를 사용하면 계층 구조상 최상위(루트) 노드의 해당 컬럼 값을 반환할 수 있다.",
-        "SYS_CONNECT_BY_PATH 함수는 루트 노드부터 현재 노드까지의 경로를 지정한 구분자와 함께 문자열로 반환한다.",
-        "ORDER SIBLINGS BY 절을 사용하면 계층 구조의 형태(트리)를 훼손하지 않고, 동일한 부모를 가진 형제 노드 사이에서만 정렬을 수행한다.",
-        "CONNECT_BY_ISCYCLE 가상 컬럼은 현재 행이 자식 노드를 가지고 있는지(단말 노드가 아닌지) 여부를 1과 0으로 반환한다."
+        "순환 때문에 오류가 난다.",
+        "4행, CY = 1 인 행은 가",
+        "3행, CY = 1 인 행은 가",
+        "3행, CY = 1 인 행은 다"
       ],
       "correctIndex": 3,
-      "explanation": "자식이 없는 행(리프)인지 알려 주는 건 CONNECT_BY_ISLEAF 다. CONNECT_BY_ISCYCLE 은 데이터가 빙글빙글 순환하는지(NOCYCLE 과 함께) 알려 준다. 그래서 ④가 틀렸다."
+      "explanation": "가(1) 에서 시작해 나(2), 다(3) 순으로 내려간다. 다의 자식은 상위ID = 3 인 가인데, 가는 이미 지나온 조상이라 다시 내려가면 끝없이 돈다. NOCYCLE 을 쓰면 이 지점에서 전개를 멈추므로 가, 나, 다 3행만 나온다. CONNECT_BY_ISCYCLE 은 자식 중에 조상이 있어 순환을 일으키는 행에 1 을 붙이므로 다가 1 이다. 정답은 ④번이다. ① NOCYCLE 이 없으면 순환 오류(ORA-01436)가 나지만 여기서는 NOCYCLE 을 썼다. ② 순환을 만든 가를 한 번 더 출력하지 않는다. ③ 은 순환이 다시 돌아간 가에 표시된다고 착각한 결과다. 자식이 있는지(단말 여부)를 보는 것은 CONNECT_BY_ISLEAF 다. PostgreSQL 16 의 재귀 CTE CYCLE 절로 실행하면 가, 나, 다 다음에 가가 순환 표시와 함께 한 번 더 나오는데, 이 마지막 가로 가는 길을 연 행이 바로 다다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "메뉴",
+          "headers": [
+            "ID",
+            "상위ID",
+            "이름"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "가"
+            ],
+            [
+              "2",
+              "1",
+              "나"
+            ],
+            [
+              "3",
+              "2",
+              "다"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT 이름, LEVEL,\n       CONNECT_BY_ISCYCLE AS CY\nFROM   메뉴\nSTART  WITH ID = 1\nCONNECT BY NOCYCLE\n       PRIOR ID = 상위ID;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-043",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "다음 윈도우 함수의 프레임(Frame) 지정 방식 중 그 결과가 나머지 셋과 다를 가능성이 가장 높은 것은? (단, SALARY 컬럼에는 중복된 값이 존재하며 오름차순 정렬한다.)",
+      "title": "아래 사원 테이블에 SQL 을 실행한다. ㉠ 에 넣었을 때 누적 칼럼 결과가 나머지 셋과 다른 것은?",
       "options": [
-        "ORDER BY SALARY RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
-        "ORDER BY SALARY",
-        "ORDER BY SALARY ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
-        "ORDER BY SALARY RANGE UNBOUNDED PRECEDING"
+        "ORDER BY 급여\nRANGE BETWEEN UNBOUNDED PRECEDING\n      AND CURRENT ROW",
+        "ORDER BY 급여",
+        "ORDER BY 급여\nROWS BETWEEN UNBOUNDED PRECEDING\n     AND CURRENT ROW",
+        "ORDER BY 급여\nRANGE UNBOUNDED PRECEDING"
       ],
       "correctIndex": 2,
-      "explanation": "ORDER BY 만 쓰거나 RANGE 를 쓰면 정렬 값이 같은 행을 한꺼번에 더한다. ROWS 는 행을 하나씩 차례로 더한다. 같은 SALARY 가 있으면 ③(ROWS)만 결과가 달라지고, ①·②(기본값이 RANGE)·④는 같다."
+      "explanation": "ORDER BY 만 쓰면 기본 프레임이 RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW 이고, RANGE UNBOUNDED PRECEDING 도 같은 뜻이다. RANGE 는 정렬 값이 같은 행을 한꺼번에 더하므로 급여 300 인 김민수·이서연이 둘 다 600, 박지훈 1000, 최유진 1500 이 된다(①·②·④). ROWS 는 행을 하나씩 차례로 더하므로 김민수·이서연 중 먼저 읽힌 행이 300, 다음 행이 600 이 되어 결과가 다르다. 정답은 ③번이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "사번",
+            "이름",
+            "급여"
+          ],
+          "rows": [
+            [
+              "101",
+              "김민수",
+              "300"
+            ],
+            [
+              "102",
+              "이서연",
+              "300"
+            ],
+            [
+              "103",
+              "박지훈",
+              "400"
+            ],
+            [
+              "104",
+              "최유진",
+              "500"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT 이름, 급여,\n       SUM(급여) OVER (\n         ㉠\n       ) AS 누적\nFROM   사원;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-045",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "다음 중 GROUPING_ID 함수에 대한 설명으로 가장 적절한 것은?",
+      "title": "아래 T 테이블에 대한 SQL 결과에서 (SUM(V) 가 40 인 행의 G, G 가 1 인 행 수, G 의 최댓값) 으로 옳은 것은? (Oracle 기준)",
       "options": [
-        "GROUP BY 절에 명시된 컬럼들의 고유한 식별자(Primary Key) 값을 추출한다.",
-        "데이터 집합에서 무작위로 그룹 아이디를 부여하여 데이터를 분할할 때 사용한다.",
-        "ROLLUP이나 CUBE에 의해 소계가 계산된 행인지 판별하여 0 또는 1을 반환한다.",
-        "여러 개의 인자를 받아 각 컬럼의 GROUPING 함수 반환값(0 또는 1)을 연결한 이진수를 십진수로 변환하여 반환한다."
+        "(1, 2, 3)",
+        "(2, 2, 2)",
+        "(2, 1, 3)",
+        "(2, 2, 3)"
       ],
       "correctIndex": 3,
-      "explanation": "GROUPING_ID(A, B) 는 GROUPING(A), GROUPING(B) 의 0/1 을 이어 붙인 이진수를 십진수로 바꾼 값이다. 예: A 소계 행이면 GROUPING 값이 (0, 1) → 이진수 01 → 1. ③(0 또는 1)은 컬럼 하나짜리 GROUPING 함수의 설명이다."
+      "explanation": "GROUPING_ID(A, B) 는 GROUPING(A) 와 GROUPING(B) 를 이어 붙인 2진수를 10진수로 바꾼 값이다. A 가 높은 자리, B 가 낮은 자리다. 상세 행은 00 = 0, A 별 소계(B 가 묶임)는 01 = 1, B 별 소계(A 가 묶임)는 10 = 2, 총계는 11 = 3 이다. SUM(V) 가 40 인 행은 b1 의 B 별 소계(10 + 30)라 G = 2 다. G = 1 인 A 별 소계는 a1, a2 두 행이고, 최댓값은 총계의 3 이다. 정답은 ④번이다. ① 은 A 를 낮은 자리로 보고 B 별 소계를 1 로 계산한 값이다. ② 는 최댓값을 인자 개수(2)로 본 값이다. ③ 은 G = 1 을 총계 한 행으로 본 값이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T",
+          "headers": [
+            "A",
+            "B",
+            "V"
+          ],
+          "rows": [
+            [
+              "a1",
+              "b1",
+              "10"
+            ],
+            [
+              "a1",
+              "b2",
+              "20"
+            ],
+            [
+              "a2",
+              "b1",
+              "30"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT A, B, SUM(V),\n       GROUPING_ID(A, B) AS G\nFROM   T\nGROUP BY CUBE(A, B);"
+        }
+      ]
     },
     {
       "_id": "ai-mock-046",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "스칼라 서브쿼리(Scalar Subquery) 실행 시 런타임 오류(에러)가 발생하는 경우는?",
+      "title": "아래 두 테이블(부서 테이블에 B 가 두 번 들어 있다)에 SQL 을 실행한 결과로 옳은 것은?",
       "options": [
-        "서브쿼리의 실행 결과가 0건(Empty Set)일 때",
-        "서브쿼리의 실행 결과가 2건 이상의 행(Row)을 반환할 때",
-        "서브쿼리의 결과 값이 메인 쿼리의 출력 데이터 타입과 자동으로 호환될 때",
-        "서브쿼리 내부에서 메인 쿼리의 컬럼을 참조하는 상관 서브쿼리 형태로 작성되었을 때"
+        "3행이 나오고, '나' 의 부서명은 NULL 이다.",
+        "오류가 나서 아무 행도 나오지 않는다.",
+        "'나' 행만 빠지고 2행이 나온다.",
+        "3행이 나오고, '나' 의 부서명은 '개발', '연구' 중 하나다."
       ],
       "correctIndex": 1,
-      "explanation": "스칼라 서브쿼리는 값 하나만 돌려줘야 한다. 2건 이상이 나오면 어느 값을 넣을지 몰라 오류가 난다. 0건이면 NULL 로 처리될 뿐 오류가 아니다."
+      "explanation": "SELECT 절의 스칼라 서브쿼리는 바깥 행마다 값을 하나만 돌려줘야 한다. '나' 의 부서 B 는 부서 테이블에 두 행이 있어 서브쿼리가 2행을 돌려주므로 실행 중 오류(ORA-01427)가 나고, 문장 전체가 실패해 결과가 나오지 않는다. 정답은 ②번이다. ① 맞는 행이 0개일 때가 NULL 이고, 여기서는 '다'(부서 C)가 그 경우다. ③ 문제가 된 행만 빼고 보여 주지 않는다. ④ 여러 값 중 하나를 골라 주지 않는다. 부서명을 하나로 정해야 한다면 MAX(D.부서명) 처럼 집계하거나, 부서 테이블의 부서에 PK·UNIQUE 를 걸어 중복을 막는다. PostgreSQL 16 에서도 more than one row returned by a subquery 오류가 난다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "사원",
+          "headers": [
+            "이름",
+            "부서"
+          ],
+          "rows": [
+            [
+              "가",
+              "A"
+            ],
+            [
+              "나",
+              "B"
+            ],
+            [
+              "다",
+              "C"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "부서",
+          "headers": [
+            "부서",
+            "부서명"
+          ],
+          "rows": [
+            [
+              "A",
+              "영업"
+            ],
+            [
+              "B",
+              "개발"
+            ],
+            [
+              "B",
+              "연구"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT E.이름,\n       (SELECT D.부서명\n        FROM   부서 D\n        WHERE  D.부서 = E.부서)\n         AS 부서명\nFROM   사원 E;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-047",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "집합 연산자(Set Operator) UNION과 UNION ALL의 차이점에 대한 설명으로 올바른 것은?",
+      "title": "아래 두 테이블에 대해 (가) UNION 결과 행 수, (나) UNION ALL 결과 행 수, (다) (가) 결과의 칼럼 이름으로 옳은 것은?",
       "options": [
-        "UNION은 중복된 행을 하나로 합쳐서 출력하지만, UNION ALL은 두 질의의 결과를 중복 제거 없이 단순히 이어붙여 출력한다.",
-        "집합 연산자를 사용할 때는 양쪽 쿼리의 SELECT 절 컬럼 개수가 달라도 데이터 타입만 같으면 정상 실행된다.",
-        "출력되는 컬럼의 헤더명(Alias)은 두 번째(아래쪽) 쿼리에 명시된 컬럼명을 따른다.",
-        "UNION ALL은 중복 데이터를 제거하기 위해 내부적으로 Sort 작업을 수행하므로 UNION보다 성능이 떨어진다."
+        "(가) 4 / (나) 7 / (다) X",
+        "(가) 3 / (나) 7 / (다) X",
+        "(가) 4 / (나) 7 / (다) Y",
+        "(가) 5 / (나) 7 / (다) X"
       ],
       "correctIndex": 0,
-      "explanation": "UNION은 중복 제거를 위해 내부 정렬·중복 제거 단계가 있어 일반적으로 UNION ALL보다 느리다. 컬럼 개수와 위치별 데이터 타입은 양쪽 쿼리가 일치해야 하며, 결과 컬럼명은 첫 번째(위쪽) 쿼리의 컬럼명을 따른다."
+      "explanation": "UNION 은 두 결과를 합친 뒤 중복을 없앤다. 이때 A 안에서 겹친 1 도 하나로 줄고, NULL 끼리도 같은 값으로 보아 하나만 남아 1, 2, 3, NULL 4행이다. UNION ALL 은 중복을 그대로 두고 이어 붙여 4 + 3 = 7행이다. 결과 칼럼 이름은 첫 번째 SELECT 의 X 를 따른다. 정답은 ①번이다. ② 는 NULL 이 결과에서 빠진다고 착각한 결과다. ③ 은 칼럼 이름이 아래쪽 SELECT 를 따른다고 보았다. ④ 는 A 안의 중복(1, 1)이 남는다고 착각한 결과다. UNION 은 중복 제거를 위해 정렬·해시 작업이 들어가므로, 중복이 없다는 것을 알면 UNION ALL 이 더 가볍다. PostgreSQL 16 에서도 4행, 7행, 칼럼 이름 x 다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "A",
+          "headers": [
+            "V"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "NULL"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "B",
+          "headers": [
+            "V"
+          ],
+          "rows": [
+            [
+              "2"
+            ],
+            [
+              "NULL"
+            ],
+            [
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT V AS X FROM A\nUNION          -- (나)는 UNION ALL\nSELECT V AS Y FROM B;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-049",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "NULL 데이터가 포함된 그룹 함수 연산의 결과에 대한 설명으로 틀린 것은? (단, T1 테이블의 COL1 값은 [10, 20, NULL, 30] 이다.)",
+      "title": "아래 T1 테이블에 SQL 을 실행했을 때 결과 행 수와 GRP 가 'B' 인 행의 C1, C2, S 값으로 옳은 것은?",
       "options": [
-        "COUNT(*)의 결과는 4이다.",
-        "AVG(COL1)의 결과는 15이다.",
-        "COUNT(COL1)의 결과는 3이다.",
-        "SUM(COL1)의 결과는 60이다."
+        "2행 / B: 1, 0, NULL",
+        "3행 / B: 1, 0, NULL",
+        "3행 / B: 1, 0, 0",
+        "4행 / B: 1, 1, NULL"
       ],
       "correctIndex": 1,
-      "explanation": "AVG 는 NULL 을 빼고 계산한다. 10 + 20 + 30 = 60 을 NULL 이 아닌 3개로 나누니 20 이다. 4로 나눈 15 라는 ②가 틀렸다. COUNT(*) 4, COUNT(COL1) 3, SUM 60 은 맞다."
+      "explanation": "GROUP BY 에서는 GRP 가 NULL 인 행들도 버리지 않고 하나의 그룹으로 묶는다. 그래서 A, B, NULL 세 그룹이 나와 3행이다. B 그룹은 행이 1개라 COUNT(*) 는 1, COL1 이 NULL 이라 COUNT(COL1) 은 0, 더할 값이 하나도 없어 SUM 은 0 이 아니라 NULL 이다. 정답은 ②번이다. ① 은 GRP 가 NULL 인 행이 결과에서 빠진다고 착각한 결과다. ③ 은 값이 없는 SUM 을 0 으로 보았다(0 이 필요하면 NVL(SUM(COL1), 0)). ④ 는 NULL 행이 각각 다른 그룹이 된다고 보고, COUNT(COL1) 이 NULL 도 센다고 착각했다. NULL 그룹의 합계는 50 이다. PostgreSQL 16 에서도 3행, B 는 1, 0, NULL 이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T1",
+          "headers": [
+            "GRP",
+            "COL1"
+          ],
+          "rows": [
+            [
+              "A",
+              "10"
+            ],
+            [
+              "A",
+              "NULL"
+            ],
+            [
+              "NULL",
+              "20"
+            ],
+            [
+              "NULL",
+              "30"
+            ],
+            [
+              "B",
+              "NULL"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT GRP,\n       COUNT(*)    AS C1,\n       COUNT(COL1) AS C2,\n       SUM(COL1)   AS S\nFROM   T1\nGROUP  BY GRP;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-050",
@@ -727,15 +1508,69 @@
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "DML",
-      "title": "다음 중 MERGE 구문의 특징으로 틀린 것은?",
+      "title": "아래 두 테이블에 MERGE 를 실행한 뒤 목표 테이블의 행 수와 금액 합계로 옳은 것은? (Oracle 기준)",
       "options": [
-        "여러 번 테이블을 조회하고 처리해야 하는 기존의 절차적 로직을 단순화하여 성능 향상에 도움을 준다.",
-        "ON 절에 사용된 조인 조건 컬럼은 MATCHED (UPDATE) 절에서 그 값을 변경할 수 있다.",
-        "조건에 따라 데이터를 삽입(INSERT)하거나 수정(UPDATE)하는 단일 SQL 문장이다.",
-        "필요에 따라 WHEN MATCHED 절이나 WHEN NOT MATCHED 절 중 하나만 선택적으로 사용할 수 있다."
+        "4행, 합계 850",
+        "3행, 합계 850",
+        "5행, 합계 850",
+        "2행, 합계 550"
       ],
       "correctIndex": 1,
-      "explanation": "MERGE 의 ON 절 조인 키는 같은 행을 찾는 기준이라 UPDATE 로 바꿀 수 없다(오라클은 오류). 바꿀 수 있다는 ②가 틀렸다."
+      "explanation": "ID 1 은 짝이 있어 150 으로 바뀐다. ID 2 도 짝이 있어 0 으로 바뀐 뒤, UPDATE 다음에 붙은 DELETE WHERE T.금액 = 0 을 만족해 지워진다. DELETE WHERE 는 바뀐 뒤의 값으로 판단한다. ID 3 은 원본에 없어 그대로 300 이다. ID 4 는 짝이 없고 금액이 0 보다 커 들어가고, ID 5 는 INSERT 의 WHERE S.금액 > 0 을 만족하지 못해 들어가지 않는다. 결과는 150, 300, 400 의 3행, 합계 850 이다. 정답은 ②번이다. ① 은 DELETE WHERE 를 빠뜨렸다(ID 2 가 0 으로 남음). ③ 은 INSERT 의 WHERE 까지 빠뜨렸다. ④ 는 원본에 없는 ID 3 까지 지워진다고 착각한 결과다. ON 절의 조인 칼럼(ID)은 UPDATE SET 에서 바꿀 수 없다. PostgreSQL 16 의 MERGE(WHEN MATCHED AND … THEN DELETE)로 옮겨 실행해도 3행, 850 이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "목표",
+          "headers": [
+            "ID",
+            "금액"
+          ],
+          "rows": [
+            [
+              "1",
+              "100"
+            ],
+            [
+              "2",
+              "200"
+            ],
+            [
+              "3",
+              "300"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "원본",
+          "headers": [
+            "ID",
+            "금액"
+          ],
+          "rows": [
+            [
+              "1",
+              "150"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              "4",
+              "400"
+            ],
+            [
+              "5",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "MERGE INTO 목표 T\nUSING 원본 S\nON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.금액 = S.금액\n  DELETE WHERE T.금액 = 0\nWHEN NOT MATCHED THEN\n  INSERT (ID, 금액)\n  VALUES (S.ID, S.금액)\n  WHERE S.금액 > 0;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-053",
@@ -757,30 +1592,84 @@
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "분석 함수 중 KEEP (DENSE_RANK FIRST/LAST ORDER BY ...) 구문의 용도로 올바른 것은?",
+      "title": "아래 EMP 테이블에 대한 SQL 결과에서 (10번 부서의 F, 10번 부서의 L, 20번 부서의 F) 로 옳은 것은? (Oracle 기준)",
       "options": [
-        "동일한 값을 가진 데이터 간에 고유한 일련번호를 무작위로 부여하기 위해 사용된다.",
-        "데이터의 백분위수(Percentile)를 구하여 상위 N% 에 해당하는 값을 계산한다.",
-        "정렬된 데이터를 기반으로 현재 행의 앞선 행(LAG)이나 뒤따르는 행(LEAD)의 데이터를 가져온다.",
-        "전체 집합을 그룹으로 나눈 뒤, 그룹 내에서 정렬 기준에 따라 가장 처음(또는 마지막) 행의 특정 컬럼 값을 추출한다."
+        "(3000, 5000, 2500)",
+        "(5000, 3000, 2500)",
+        "(4000, 3000, 2500)",
+        "(4000, 5000, 2500)"
       ],
       "correctIndex": 3,
-      "explanation": "KEEP (DENSE_RANK FIRST ORDER BY …) 는 그룹마다 정렬했을 때 맨 앞(LAST 면 맨 뒤) 행의 다른 컬럼 값을 꺼낸다. 예: 부서별로 급여가 가장 높은 사원의 이름 — MAX(ENAME) KEEP (DENSE_RANK FIRST ORDER BY SAL DESC)."
+      "explanation": "KEEP (DENSE_RANK FIRST ORDER BY HIRE) 는 그룹 안에서 HIRE 가 가장 이른 행들만 남긴 뒤 앞의 집계 함수를 적용한다. 10번 부서에서 가장 이른 2020-01-01 에 입사한 사람은 A(3000)·B(4000) 둘이라 MAX 를 적용해 F = 4000 이다. LAST 는 가장 늦은 2021-03-01 의 C(5000) 만 남아 L = 5000 이다. 20번 부서의 F 는 2019-05-01 의 D(2500)다. 정답은 ④번이다. ① 은 동점인 두 행 중 첫 행만 고른다고 보고 MAX 를 무시한 값이다. ② 는 KEEP 을 무시하고 부서 전체의 MAX·MIN 을 구한 값이다. ③ 은 LAST 를 내림차순의 첫 번째로 오해해 가장 이른 입사자 쪽에서 MIN 을 고른 값이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "DEPT",
+            "ENAME",
+            "SAL",
+            "HIRE"
+          ],
+          "rows": [
+            [
+              "10",
+              "A",
+              "3000",
+              "2020-01-01"
+            ],
+            [
+              "10",
+              "B",
+              "4000",
+              "2020-01-01"
+            ],
+            [
+              "10",
+              "C",
+              "5000",
+              "2021-03-01"
+            ],
+            [
+              "20",
+              "D",
+              "2500",
+              "2019-05-01"
+            ],
+            [
+              "20",
+              "E",
+              "2800",
+              "2022-01-01"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "code": "SELECT DEPT,\n  MAX(SAL) KEEP (DENSE_RANK FIRST\n                 ORDER BY HIRE) AS F,\n  MIN(SAL) KEEP (DENSE_RANK LAST\n                 ORDER BY HIRE) AS L\nFROM   EMP\nGROUP BY DEPT;"
+        }
+      ]
     },
     {
       "_id": "ai-mock-055",
       "_source": "gemini-mock-2",
       "subject": "1과목",
       "chapter": "정규화",
-      "title": "정규화(Normalization) 과정과 관련된 설명 중 틀린 것은?",
+      "title": "아래 [주문상세] 테이블을 제2정규화해 주문상세(주문번호, 상품코드, 수량)와 상품(상품코드, 상품명)으로 나눴다. 이 변경의 영향으로 틀린 것은?",
       "options": [
-        "제2정규형(2NF)은 복합키로 구성된 주식별자에 대해 일부 속성에만 종속되는 부분 함수 종속을 제거하는 것이다.",
-        "제3정규형(3NF)은 식별자가 아닌 일반 속성 간에 발생하는 이행적 함수 종속(A->B, B->C일 때 A->C)을 제거하는 것이다.",
-        "제1정규형(1NF)은 모든 속성이 원자값(더 이상 분해되지 않는 단위)을 가져야 한다는 원칙이다.",
-        "정규화가 진행될수록 테이블이 잘게 쪼개져 항상 데이터 조회(SELECT) 성능이 향상된다."
+        "상품명을 바꿀 때 상품 테이블의 한 행만 고치면 된다.",
+        "아직 주문되지 않은 상품도 상품 테이블에 등록할 수 있다.",
+        "주문 내역과 상품명을 함께 보려면 두 테이블을 조인해야 한다.",
+        "테이블이 나뉘었으므로 어떤 조회든 항상 더 빨라진다."
       ],
       "correctIndex": 3,
-      "explanation": "테이블이 잘게 나뉘면 조회할 때 조인이 늘어나 오히려 느려질 수 있다. '항상 빨라진다'는 ④가 틀렸다. 그래서 필요하면 반정규화로 중복을 일부 허용한다."
+      "explanation": "상품명은 상품코드에만 종속되는 부분 종속이라 제2정규화로 떼어 냈다. 그 결과 같은 상품명이 반복되지 않아 수정은 한 곳에서 끝나고(①), 주문 없이도 상품을 넣을 수 있어 삽입 이상이 사라진다(②). 대신 주문 내역에 상품명을 붙여 보려면 조인이 필요하다(③). 조인이 늘어나면 조회가 오히려 느려질 수 있으므로 '항상 빨라진다' 는 ④ 가 틀렸다. 정답은 ④번이다. 조회가 너무 느리면 반정규화로 일부 중복을 허용하기도 한다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "주문상세(주문번호, 상품코드, 상품명, 수량)\n주식별자: (주문번호, 상품코드)"
+        }
+      ]
     },
     {
       "_id": "ai-mock-057",
@@ -817,30 +1706,42 @@
       "_source": "gemini-mock-2",
       "subject": "1과목",
       "chapter": "트랜잭션과 Null",
-      "title": "트랜잭션의 특징 중 일관성(Consistency)에 대한 설명으로 올바른 것은?",
+      "title": "계좌 테이블에 '잔액은 0 이상' 이라는 CHECK 제약이 있다. 잔액이 5만 원인 계좌에서 아래 출금 문장을 실행했을 때, 관련된 트랜잭션 특성과 결과로 옳은 것은?",
       "options": [
-        "트랜잭션이 성공적으로 완료되면, 그 결과는 영구적으로 데이터베이스에 보존되어야 한다.",
-        "트랜잭션을 구성하는 연산들은 모두 정상적으로 실행되거나 아예 하나도 실행되지 않아야 한다.",
-        "트랜잭션 실행 전후의 데이터베이스 상태는 명시된 모든 무결성 제약조건을 항상 만족해야 한다.",
-        "여러 트랜잭션이 동시에 수행될 때, 서로의 연산에 끼어들거나 영향을 주어서는 안 된다."
+        "영속성 — 출금이 반영되어 잔액이 -5만 원으로 남는다.",
+        "고립성 — 다른 트랜잭션이 끝날 때까지 출금이 계속 대기한다.",
+        "일관성 — 제약을 어기는 결과라 문장이 실패하고 잔액은 5만 원 그대로다.",
+        "원자성 — 가능한 금액인 5만 원만 출금되어 잔액이 0 원이 된다."
       ],
       "correctIndex": 2,
-      "explanation": "일관성은 트랜잭션 전후에 제약조건 같은 규칙이 항상 지켜지는 성질이다 → ③. ①은 지속성, ②는 원자성, ④는 고립성의 설명이다."
+      "explanation": "일관성은 트랜잭션 전후에 데이터가 정해 둔 규칙(무결성 제약)을 만족하는 상태여야 한다는 특성이다. 결과 잔액 -5만 원은 CHECK 제약을 어기므로 문장이 오류로 실패하고 잔액은 바뀌지 않는다. 정답은 ③번이다. ① 제약을 어긴 결과는 저장되지 않는다. ② 고립성은 다른 트랜잭션과의 간섭 문제로 이 상황과 관계없다. ④ 일부만 반영하는 일은 없고, 원자성은 오히려 전부 반영되거나 전부 취소되어야 한다는 뜻이다.",
+      "references": [
+        {
+          "type": "sql",
+          "code": "UPDATE 계좌\nSET    잔액 = 잔액 - 100000\nWHERE  계좌번호 = 'A1';"
+        }
+      ]
     },
     {
       "_id": "ai-mock-060",
       "_source": "gemini-mock-2",
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "UNIQUE 제약조건에 대한 설명 중 틀린 것은?",
+      "title": "아래 T 테이블에 ㉠~㉤ 을 순서대로 하나씩 실행할 때 성공하는 INSERT 만 모두 고른 것은? (오류가 난 문장만 실패한다)",
       "options": [
-        "UNIQUE 제약조건이 설정된 컬럼은 자동으로 NOT NULL 제약조건이 부여된다.",
-        "해당 컬럼에 동일한 값이 중복되어 저장되는 것을 방지한다.",
-        "NULL 값은 비교 대상이 아니므로 하나의 테이블 내에 여러 개의 NULL 값이 삽입되는 것을 허용한다.",
-        "테이블 내에서 여러 개의 컬럼을 조합하여(Composite) 하나의 UNIQUE 제약을 생성할 수 있다."
+        "㉠, ㉡, ㉢",
+        "㉠, ㉡",
+        "㉠, ㉡, ㉢, ㉣",
+        "㉠, ㉡, ㉣"
       ],
       "correctIndex": 0,
-      "explanation": "UNIQUE 는 NULL 을 허용하므로 NOT NULL 이 자동으로 붙지 않는다. UNIQUE 와 NOT NULL 을 합친 것이 PRIMARY KEY 다. 그래서 ①이 틀렸다."
+      "explanation": "UNIQUE 는 같은 값이 두 번 들어오는 것만 막고 NULL 은 허용한다. NULL 끼리는 같은 값으로 비교되지 않으므로 ㉡ 과 ㉢ 처럼 NULL 을 여러 번 넣어도 된다. PRIMARY KEY 는 UNIQUE 에 NOT NULL 이 더해진 것이라 ㉣ 처럼 ID 에 NULL 을 넣으면 오류다. ㉤ 은 이미 있는 'a@x' 와 겹쳐 UNIQUE 위반이다. 정답은 ①번이다. ② 는 UNIQUE 칼럼에 NULL 을 한 번만 넣을 수 있다고 착각한 결과다. ③ 과 ④ 는 PRIMARY KEY 도 NULL 을 받아 준다고 보았다. PostgreSQL 16 에서도 ㉣·㉤ 만 실패하고 ID 1, 2, 3 이 남는다.",
+      "references": [
+        {
+          "type": "sql",
+          "code": "CREATE TABLE T (\n  ID    NUMBER PRIMARY KEY,\n  EMAIL VARCHAR2(20) UNIQUE\n);\n㉠ INSERT INTO T VALUES (1, 'a@x');\n㉡ INSERT INTO T VALUES (2, NULL);\n㉢ INSERT INTO T VALUES (3, NULL);\n㉣ INSERT INTO T VALUES (NULL, 'b@x');\n㉤ INSERT INTO T VALUES (4, 'a@x');"
+        }
+      ]
     }
   ]
 }
