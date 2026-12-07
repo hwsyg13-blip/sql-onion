@@ -54,6 +54,9 @@ async function ensureSchema(db: Sql): Promise<void> {
     pro_starts timestamptz, pro_ends timestamptz, paid_at timestamptz, cancelled_at timestamptz,
     created_at timestamptz not null default now(), updated_at timestamptz not null default now())`;
   await db`create index if not exists payments_user_idx on payments (user_id, status, pro_ends desc)`;
+  // 결제 내역·영수증 화면용 (나중에 추가한 칸)
+  await db`alter table payments add column if not exists method text`;
+  await db`alter table payments add column if not exists receipt_url text`;
 }
 
 export type PaymentRow = {
@@ -72,7 +75,47 @@ export async function proUntil(userId: string, now = Date.now()): Promise<number
 export type PortOnePayment = {
   id: string; status: string; storeId?: string;
   amount?: { total?: number }; currency?: string; paidAt?: string; cancelledAt?: string;
+  method?: { type?: string; provider?: string; card?: { name?: string } };
+  receiptUrl?: string;
 };
+
+const EASY_PAY_NAMES: Record<string, string> = {
+  KAKAOPAY: '카카오페이', NAVERPAY: '네이버페이', TOSSPAY: '토스페이', PAYCO: '페이코', SAMSUNGPAY: '삼성페이', APPLEPAY: '애플페이',
+};
+
+/** 결제 내역에 보여줄 결제 수단 이름 (예: 카카오페이, 신한카드). 모르면 null. */
+export function methodLabel(p: PortOnePayment): string | null {
+  const m = p.method;
+  if (!m?.type) return null;
+  if (m.type === 'PaymentMethodEasyPay') return EASY_PAY_NAMES[m.provider || ''] || '간편결제';
+  if (m.type === 'PaymentMethodCard') return m.card?.name || '카드';
+  if (m.type === 'PaymentMethodTransfer') return '계좌이체';
+  return null;
+}
+
+/** receiptUrl 은 결제사 영수증 페이지만 받는다 (https 아닌 값은 버림) */
+function safeReceipt(u: unknown): string | null {
+  return typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+}
+
+export type HistoryItem = {
+  paymentId: string; plan: string; amount: number; status: 'PAID' | 'CANCELLED';
+  method: string | null; receiptUrl: string | null;
+  paidAt: number | null; proStarts: number | null; proEnds: number | null; cancelledAt: number | null;
+};
+const ms = (v: unknown) => (v ? new Date(v as string).getTime() : null);
+
+/** 마이페이지 결제 내역 — 결제 완료·취소된 것만, 최근 순 */
+export async function paymentHistory(userId: string): Promise<HistoryItem[]> {
+  const rows = await sql`select payment_id, plan, amount, status, method, receipt_url, paid_at, pro_starts, pro_ends, cancelled_at
+    from payments where user_id = ${userId} and status in ('PAID','CANCELLED') and paid_at is not null
+    order by paid_at desc limit 50`;
+  return rows.map((r: any) => ({
+    paymentId: r.payment_id, plan: r.plan, amount: r.amount, status: r.status,
+    method: r.method ?? null, receiptUrl: r.receipt_url ?? null,
+    paidAt: ms(r.paid_at), proStarts: ms(r.pro_starts), proEnds: ms(r.pro_ends), cancelledAt: ms(r.cancelled_at),
+  }));
+}
 
 export async function fetchPortOnePayment(paymentId: string, f: typeof fetch = fetch): Promise<PortOnePayment | null> {
   const res = await f(`https://api.portone.io/payments/${encodeURIComponent(paymentId)}`, {
@@ -136,7 +179,8 @@ export async function syncPayment(paymentId: string, f: typeof fetch = fetch, no
   const ends = starts + PLANS[row.plan as PlanId].days * DAY;
   const updated = await sql`
     update payments set status = 'PAID', paid_at = now(),
-      pro_starts = ${new Date(starts).toISOString()}, pro_ends = ${new Date(ends).toISOString()}, updated_at = now()
+      pro_starts = ${new Date(starts).toISOString()}, pro_ends = ${new Date(ends).toISOString()},
+      method = ${methodLabel(p)}, receipt_url = ${safeReceipt(p.receiptUrl)}, updated_at = now()
     where payment_id = ${paymentId} and status = 'READY' returning pro_ends`;
   if (!updated.length) {
     // complete 와 webhook 이 동시에 들어와 다른 쪽이 먼저 반영함

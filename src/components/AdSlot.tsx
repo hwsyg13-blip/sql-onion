@@ -9,6 +9,25 @@ import React from 'react';
 // 게시자 ID 는 공개값(index.html 의 google-adsense-account 메타, ads.txt 와 같음). 환경변수가 비어 있어도 광고가 나오게 기본값으로 둔다.
 const CLIENT = (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined) || 'ca-pub-4723950729614149';
 
+// 프리미엄 이용 중에는 광고를 숨긴다 (App 이 로그인 정보를 보고 setAdFree 를 부른다)
+let adFree = false;
+const AD_FREE_EVENT = 'sqlo_adfree';
+export function setAdFree(v: boolean) {
+  if (adFree === v) return;
+  adFree = v;
+  try { window.dispatchEvent(new Event(AD_FREE_EVENT)); } catch {}
+}
+function useAdFree() {
+  const [v, setV] = React.useState(adFree);
+  React.useEffect(() => {
+    const h = () => setV(adFree);
+    h();
+    window.addEventListener(AD_FREE_EVENT, h);
+    return () => window.removeEventListener(AD_FREE_EVENT, h);
+  }, []);
+  return v;
+}
+
 let scriptLoaded = false;
 function ensureScript() {
   if (scriptLoaded || !CLIENT || typeof document === 'undefined') return;
@@ -34,7 +53,8 @@ function debugMode(): boolean {
 // layoutKey: 인피드 광고(format='fluid') 의 data-ad-layout-key — AdSense 가 광고 단위 코드에 같이 준다
 export const AdSlot = ({ slot, format = 'auto', layoutKey, style }: { slot: string; format?: 'auto' | 'fluid' | 'rectangle' | 'horizontal' | 'vertical'; layoutKey?: string; style?: React.CSSProperties }) => {
   const pushedRef = React.useRef(false);
-  const isLive = Boolean(CLIENT && isRealSlotId(slot));
+  const hidden = useAdFree();
+  const isLive = Boolean(CLIENT && isRealSlotId(slot)) && !hidden;
 
   React.useEffect(() => {
     if (!isLive) return;
@@ -53,6 +73,7 @@ export const AdSlot = ({ slot, format = 'auto', layoutKey, style }: { slot: stri
 
   // 실제 광고 슬롯 ID 가 없으면 사용자에게는 안 보이게 처리
   // (?adsdebug=1 쿼리로 우리만 확인 가능한 점선 박스 표시)
+  if (hidden) return null;
   if (!isLive) {
     if (!debugMode()) return null;
     return (
@@ -100,7 +121,8 @@ export const AdSlot = ({ slot, format = 'auto', layoutKey, style }: { slot: stri
  */
 export const AdSidebar = ({ slot }: { slot: string }) => {
   const pushedRef = React.useRef(false);
-  const isLive = Boolean(CLIENT && isRealSlotId(slot));
+  const hidden = useAdFree();
+  const isLive = Boolean(CLIENT && isRealSlotId(slot)) && !hidden;
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
@@ -122,7 +144,7 @@ export const AdSidebar = ({ slot }: { slot: string }) => {
     } catch {}
   }, [isLive, show]);
 
-  if (!show) return null;
+  if (!show || hidden) return null;
 
   if (!isLive) {
     if (!debugMode()) return null;

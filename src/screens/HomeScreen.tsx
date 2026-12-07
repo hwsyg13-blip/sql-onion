@@ -31,15 +31,12 @@ export const HomeScreen = ({onNavigate, user}) => {
           fontSize:15, fontWeight:700, flexShrink:0,
         }}>{user.avatar || user.name?.[0]}</div>
         <div style={{flex:1, minWidth:0}}>
-          <div style={{fontSize:14,fontWeight:700,color:"var(--fg-1)",display:"flex",alignItems:"center",gap:8}}>
-            <span>환영합니다, <span style={{color:"var(--point-600)"}}>{user.name}</span>님 👋</span>
-            {user.plan === "pro" && <span style={{fontSize:10,background:"var(--point-600)",color:"#fff",padding:"2px 7px",borderRadius:999,fontWeight:700,letterSpacing:"0.04em"}}>PRO</span>}
-          </div>
-          <div style={{fontSize:12,color:"var(--fg-3)",marginTop:4}}>
-            <UsageBadge user={user}/>
+          <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.name}님</div>
+          <div style={{marginTop:6}}>
+            <UsageBadge user={user} onNavigate={onNavigate}/>
           </div>
         </div>
-        {user.plan !== "pro" && <Btn size="sm" variant="soft" onClick={()=>onNavigate("pricing")}>Pro 보기</Btn>}
+        {user.plan !== "pro" && <Btn size="sm" variant="soft" onClick={()=>onNavigate("pricing")}>프리미엄 보기</Btn>}
         {user.plan === "pro" && <Btn size="sm" variant="soft" onClick={()=>onNavigate("plan")}>오늘의 학습</Btn>}
       </section>
     )}

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Btn, Tag, Ic, CodeBlock, Mascot, MascotGuide, OnionMark, Progress, Divider, highlightSQL } from '../components/Atoms';
 import { QUIZ_BANK } from '../data/quizBank';
-import { sqloUsage } from './PricingScreen';
+import { sqloUsage, setSelectedPass, setPayReturn } from './PricingScreen';
 import { BETA_NO_AUTH } from '../App';
 import { QuestionReferences, OptionReferences, renderInlineMd } from '../components/QuestionReferences';
 import { BugReportModal } from '../components/BugReportModal';
@@ -158,15 +158,12 @@ export const EndlessScreen = ({onNavigate}) => {
       )}
 
       {limitHit && (
-        <div style={{marginTop:20,padding:"20px 22px",background:"var(--point-050)",border:"1.5px solid var(--point-500)",borderRadius:14,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
-          <div style={{width:44,height:44,borderRadius:"50%",background:"var(--point-600)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-            <Ic.Sparkles size={22}/>
+        <div style={{marginTop:20,padding:"18px 20px",background:"var(--bg-card)",border:"1px solid var(--border-default)",borderRadius:14,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
+          <div style={{flex:1,minWidth:200}}>
+            <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",marginBottom:4}}>오늘 무료 {sqloUsage.LIMITS.mockDaily}문제를 다 풀었어요</div>
+            <div style={{fontSize:13.5,color:"var(--fg-3)",lineHeight:1.55}}>0시에 다시 채워져요. 지금 더 풀려면 프리미엄 7일권을 쓰면 돼요.</div>
           </div>
-          <div style={{flex:1,minWidth:180}}>
-            <div style={{fontSize:14,fontWeight:700,color:"var(--fg-1)",marginBottom:2}}>오늘의 무료 10문제를 다 풀었어요</div>
-            <div style={{fontSize:12.5,color:"var(--fg-3)"}}>프리미엄으로 한도 없이 계속 풀 수 있어요.</div>
-          </div>
-          <Btn onClick={()=>onNavigate("pricing")} iconRight={<Ic.ArrowRight size={14}/>}>Pro 보기</Btn>
+          <Btn onClick={()=>{ setSelectedPass("week"); setPayReturn({ route: "endless", label: "랜덤 퀴즈 이어서 풀기" }); onNavigate("pricing"); }}>7일권 5,500원 보기</Btn>
         </div>
       )}
 

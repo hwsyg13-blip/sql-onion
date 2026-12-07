@@ -3,10 +3,10 @@ import React from 'react';
 import { OnionMark, Ic } from './components/Atoms';
 import { TopNav, MobileNav } from './components/TopNav';
 import { Footer } from './components/Footer';
-import { AdSidebar } from './components/AdSlot';
+import { AdSidebar, setAdFree } from './components/AdSlot';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomeScreen } from './screens/HomeScreen';
-import { PricingScreen, SubscribeFlow, Paywall, sqloUsage } from './screens/PricingScreen';
+import { PricingScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, sqloUsage } from './screens/PricingScreen';
 import { PlanScreen } from './screens/PlanScreen';
 import { TheoryListScreen, TheoryDetailScreen } from './screens/TheoryScreens';
 import { MockLanding, EndlessScreen } from './screens/MockScreens';
@@ -57,6 +57,8 @@ export const App = () => {
       if (cbtId && /^round-\d+$/.test(cbtId)) return 'cbt';
       const mock = sp.get('mock');
       if (mock === '1') return 'mock-exam';
+      // 모바일 결제창에서 돌아온 주소 (?payReturn=1&paymentId=…) — 결제 확인 화면으로
+      if (sp.get('payReturn') === '1') return 'subscribe';
       const saved = sessionStorage.getItem('sqlo_route');
       if (saved === 'login' || saved === 'subscribe') return 'home';
       return saved || 'home';
@@ -124,7 +126,7 @@ export const App = () => {
     const names: Record<string, string> = {
       home: `${base} — SQLD 3주 합격 루틴`,
       login: `로그인 · ${base}`,
-      pricing: `요금제 · ${base}`,
+      pricing: `프리미엄 · ${base}`,
       subscribe: `결제 · ${base}`,
       plan: `3주 공부계획 · ${base}`,
       theory: `이론 · ${base}`,
@@ -166,16 +168,19 @@ export const App = () => {
     }
     if (!BETA_NO_AUTH) {
       if (to === 'mock-exam' || to === 'endless') {
-        if (!user) { setPaywall({ kind: 'mock', variant: 'not-logged-in' }); return; }
+        const target = to === 'endless' ? { route: 'endless', label: '랜덤 퀴즈 이어서 풀기' } : { route: 'mock-exam', label: '모의고사 풀기' };
+        if (!user) { setPaywall({ kind: 'mock', variant: 'not-logged-in', target }); return; }
         const chk = sqloUsage.checkLimit('mock', user);
-        if (!chk.canUse) { setPaywall({ kind: 'mock', variant: 'free-limit', info: chk }); return; }
+        if (!chk.canUse) { setPaywall({ kind: 'mock', variant: 'free-limit', info: chk, target }); return; }
       }
       if (to === 'cbt') {
         const chk = sqloUsage.checkLimit('exam', user, p);
-        if (!user && !(user?.plan === 'pro')) {
-          if (p !== 'round-60') { setPaywall({ kind: 'exam', variant: 'not-logged-in' }); return; }
+        const n = String(p || '').match(/round-(\d+)/)?.[1];
+        const target = { route: 'cbt', params: p, label: n ? `제${n}회 기출 풀기` : '기출 풀기' };
+        if (!user) {
+          if (p !== 'round-60') { setPaywall({ kind: 'exam', variant: 'not-logged-in', target }); return; }
         } else if (!chk.canUse) {
-          setPaywall({ kind: 'exam', variant: 'free-limit', info: chk }); return;
+          setPaywall({ kind: 'exam', variant: 'free-limit', info: chk, target }); return;
         }
       }
     }
@@ -249,6 +254,19 @@ export const App = () => {
     return () => window.removeEventListener('popstate', onPop);
   }, [route, params]);
 
+  // 카카오 로그인은 늘 /my 로 돌아온다 — 로그인 전에 하려던 화면(결제·막힌 회차)이 있으면 그리로 옮긴다
+  React.useEffect(() => {
+    if (sessionLoading || !user) return;
+    let target: any = null;
+    try { target = JSON.parse(sessionStorage.getItem(AFTER_LOGIN_KEY) || 'null'); sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch {}
+    if (target?.route && target.route !== route) navigate(target.route, target.params ?? null, { skipConfirm: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionLoading, user?.id]);
+
+  // 프리미엄 이용 중이면 광고를 숨긴다
+  const isPro = !BETA_NO_AUTH && user?.plan === 'pro';
+  React.useEffect(() => { setAdFree(Boolean(isPro)); }, [isPro]);
+
   // 로그인 기능이 꺼진 배포에서 /my 로 들어오면 홈으로
   React.useEffect(() => {
     if (!sessionLoading && !loginEnabled && route === 'mypage') navigate('home', null, { skipConfirm: true });
@@ -260,11 +278,11 @@ export const App = () => {
   let screen: any = null;
   switch (route) {
     case 'home':          screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
-    case 'mypage':        screen = <MyPageScreen user={user} loading={sessionLoading} onLogout={handleLogout}/>; break;
-    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} onSubscribe={() => navigate('subscribe')} onCancel={() => navigate('home')}/>; break;
+    case 'mypage':        screen = <MyPageScreen user={user} loading={sessionLoading} onLogout={handleLogout} onNavigate={navigate}/>; break;
+    case 'pricing':       screen = <PricingScreen onNavigate={navigate} user={user} onSubscribe={() => navigate('subscribe')}/>; break;
     case 'subscribe':     screen = user
-      ? <SubscribeFlow user={user} onComplete={() => navigate('home')} onCancel={() => navigate('pricing')}/>
-      : <MyPageScreen user={null} loading={sessionLoading} onLogout={handleLogout}/>; break;
+      ? <SubscribeFlow user={user} onComplete={(t: any) => navigate(t?.route || 'home', t?.params ?? null, { skipConfirm: true })} onCancel={() => navigate('pricing')}/>
+      : <MyPageScreen user={null} loading={sessionLoading} onLogout={handleLogout} onNavigate={navigate}/>; break;
     case 'plan':          screen = <PlanScreen onNavigate={navigate} planViz={tweaks.planViz} setPlanViz={(v: any) => setTweaks((t: any) => ({ ...t, planViz: v }))}/>; break;
     case 'theory':        screen = <TheoryListScreen onNavigate={navigate}/>; break;
     case 'theory-detail': screen = <TheoryDetailScreen chapterId={params || 'c23'} onNavigate={navigate}/>; break;
@@ -295,11 +313,13 @@ export const App = () => {
           kind={paywall.kind}
           variant={paywall.variant}
           info={paywall.info}
+          target={paywall.target}
           user={user}
           onClose={() => setPaywall(null)}
           onNavigate={(to: string) => { setPaywall(null); navigate(to); }}
         />
       )}
+      {!BETA_NO_AUTH && user && route === 'home' && !paywall && <PremiumNotice user={user} onNavigate={navigate}/>}
       {!hideTopBar && <Footer/>}
       {!hideTopBar && <MobileNav route={route} onNavigate={navigate}/>}
       {/* 사이드 광고 — PC 와이드 화면 전용 (≥1280px). 시험 중·로그인 화면 제외 */}

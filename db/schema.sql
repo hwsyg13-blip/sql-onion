@@ -13,7 +13,12 @@ create table if not exists payments (
   pro_ends     timestamptz,
   paid_at      timestamptz,
   cancelled_at timestamptz,
+  method       text,                             -- 결제 수단 이름 (카카오페이, 신한카드 …) — 결제 내역 표시용
+  receipt_url  text,                             -- 결제사 영수증 주소
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
 create index if not exists payments_user_idx on payments (user_id, status, pro_ends desc);
+-- 예전에 만든 테이블에 나중 칸 추가 (자동 생성 코드도 같은 일을 함)
+alter table payments add column if not exists method text;
+alter table payments add column if not exists receipt_url text;
