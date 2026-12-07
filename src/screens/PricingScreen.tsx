@@ -177,8 +177,7 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
 
       {isPro && (
         <div style={{ background: "var(--point-100)", color: "var(--point-600)", borderRadius: 12, padding: "12px 16px", fontSize: 14, fontWeight: 600, marginBottom: 18, lineHeight: 1.55 }}>
-          지금 프리미엄을 이용 중이에요 · {fmtEnd(user.proUntil)}까지 ({daysLeft(user.proUntil)}일 남음)<br/>
-          <span style={{ fontWeight: 500 }}>더 사면 남은 기간 뒤에 이어 붙어요.</span>
+          지금 프리미엄을 이용 중이에요 · {fmtEnd(user.proUntil)}까지 ({daysLeft(user.proUntil)}일 남음)
         </div>
       )}
 
@@ -204,7 +203,6 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: 12.5, color: "var(--fg-3)", margin: "8px 2px 0" }}>무료 한도는 매일 0시에 다시 채워져요.</p>
 
       <div style={{ marginTop: 22 }}>
         {user
@@ -255,12 +253,11 @@ const Spinner = () => (
 // 결제가 됐으면 웹훅으로도 반영되므로 화면을 떠나도 된다.
 const PendingView = ({ paymentId, recheck, onDone, onFail, onMyPage }) => {
   const [busy, setBusy] = React.useState(false);
-  const [tried, setTried] = React.useState(false);
   const check = React.useCallback(async (manual) => {
     if (!recheck || !paymentId) return;
     if (manual) setBusy(true);
     try { onDone(await recheck(paymentId)); }
-    catch (e) { if (e?.kind && e.kind !== "pending") onFail(e); else if (manual) setTried(true); }
+    catch (e) { if (e?.kind && e.kind !== "pending") onFail(e); }
     finally { if (manual) setBusy(false); }
   }, [recheck, paymentId]);
   React.useEffect(() => {
@@ -272,7 +269,6 @@ const PendingView = ({ paymentId, recheck, onDone, onFail, onMyPage }) => {
     <Center>
       <Spinner/>
       <Title center>결제 확인이 늦어지고 있어요</Title>
-      <Sub center>결제사 응답이 오는 대로 바로 반영할게요.</Sub>
       {paymentId && (
         <Box style={{ padding: "14px 18px" }}>
           <div style={{ fontSize: 13, color: "var(--fg-3)" }}>주문번호</div>
@@ -284,7 +280,7 @@ const PendingView = ({ paymentId, recheck, onDone, onFail, onMyPage }) => {
         <Btn size="lg" disabled={busy} onClick={() => check(true)}>{busy ? "확인하는 중" : "다시 확인"}</Btn>
       </div>
       <p role="status" style={{ fontSize: 13, color: "var(--fg-3)", margin: 0, textAlign: "center", wordBreak: "keep-all" }}>
-        {tried ? "아직 결과가 오지 않았어요. 10분이 지나도 그대로면 주문번호로 문의해 주세요." : "10분이 지나도 그대로면 주문번호로 문의해 주세요."}
+        10분이 지나도 그대로면 주문번호로 문의해 주세요.
       </p>
     </Center>
   );
@@ -379,14 +375,12 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   if (step === "window") return (
     <Center>
       <Title>결제창에서 결제를 마쳐 주세요</Title>
-      <Sub>{methodLabel} 결제창이 열려 있어요. 결제를 마치면 이 화면으로 돌아와요.</Sub>
     </Center>
   );
   if (step === "verify") return (
     <Center>
       <Spinner/>
       <Title center>결제를 확인하고 있어요</Title>
-      <Sub center>몇 초면 끝나요. 이 화면을 닫지 마세요.</Sub>
     </Center>
   );
   if (step === "done") return (
@@ -440,7 +434,6 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
         <Row k="이용 기간" v={curEnd ? `${fmtEnd(curEnd)} → ${fmtEnd(newEnd)}` : `지금 ~ ${fmtEnd(newEnd)}`}/>
         <Row k="금액" v={<>{won(pass.price)} <span style={{ fontSize: 12.5, color: "var(--fg-3)", fontWeight: 500 }}>부가세 포함</span></>} strong last/>
       </Box>
-      {curEnd && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 2px 0" }}>남은 기간 뒤에 {pass.days}일이 붙어요.</p>}
 
       <Label>결제 수단</Label>
       <div role="radiogroup" aria-label="결제 수단" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -474,7 +467,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
         </div>
       ) : (
         <>
-          <Label hint="결제사가 본인 확인과 영수증 발송에 써요">결제자 정보</Label>
+          <Label>결제자 정보</Label>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
               { k: "fullName", l: "이름", type: "text", ac: "name", ph: "홍길동", ok: buyer.fullName.trim().length > 0, err: "이름을 입력해 주세요" },
@@ -499,13 +492,10 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
 
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 22, fontSize: 14, color: "var(--fg-2)", lineHeight: 1.6, cursor: "pointer", wordBreak: "keep-all" }}>
         <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, accentColor: "var(--point-600)", flexShrink: 0 }}/>
-        <span>주문 내용과 <a href="/terms.html#premium" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관</a>을 확인했어요 <span style={{ color: "var(--fg-3)" }}>(필수)</span></span>
+        <span>주문 내용과 <a href="/terms.html#premium" target="_blank" rel="noopener" style={{ color: "var(--fg-1)" }}>이용약관</a>, 청약철회 제한을 확인했어요 <span style={{ color: "var(--fg-3)" }}>(필수)</span></span>
       </label>
-      <p style={{ fontSize: 12.5, color: "var(--fg-3)", margin: "6px 0 0 28px", lineHeight: 1.55, wordBreak: "keep-all" }}>결제하면 바로 이용이 시작되어 청약철회가 제한돼요.</p>
 
       <Btn size="lg" style={{ width: "100%", marginTop: 16 }} onClick={pay} disabled={!mod || !agreed || !buyerOk}>{won(pass.price)} 결제하기</Btn>
-      {!buyerOk && agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>결제자 정보를 채우면 결제할 수 있어요</p>}
-      {buyerOk && !agreed && <p style={{ fontSize: 13, color: "var(--fg-3)", margin: "8px 0 0", textAlign: "center" }}>위 내용을 확인하고 체크하면 결제할 수 있어요</p>}
     </div>
   );
 };
@@ -598,7 +588,7 @@ export const UsageBadge = ({ user, onNavigate }) => {
             <Row k="기출" v={<span style={{ color: examLeft ? "var(--fg-1)" : "var(--wrong-fg)" }}>{examLeft} / {LIMITS.examDaily}회</span>}/>
             <Row k="모의고사" v={<span style={{ color: mockLeft ? "var(--fg-1)" : "var(--wrong-fg)" }}>{mockLeft} / {LIMITS.mockDaily}문항</span>} last/>
           </Box>
-          <SheetText>매일 0시에 다시 채워져요. 다음 충전까지 {untilMidnight()}.</SheetText>
+          <SheetText>{untilMidnight()} 뒤에 다시 채워져요.</SheetText>
           {onNavigate && <Btn variant="ghost" size="lg" style={{ width: "100%", marginTop: 4 }} onClick={() => { setOpen(false); onNavigate("pricing"); }}>한도 없이 학습하기</Btn>}
         </Sheet>
       )}
@@ -631,7 +621,6 @@ export const PremiumNotice = ({ user, onNavigate }) => {
   if (notice.type === "soon") return (
     <Sheet onClose={close} label="프리미엄 끝나는 날 안내">
       <SheetTitle>프리미엄이 {fmtDayLong(notice.until)}에 끝나요</SheetTitle>
-      <SheetText>{fmtEnd(notice.until)}까지 쓸 수 있어요. 지금 늘리면 남은 기간 뒤에 이어져요.</SheetText>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <Btn variant="ghost" size="lg" onClick={close}>닫기</Btn>
         <Btn size="lg" onClick={extend}>기간 늘리기</Btn>
@@ -641,7 +630,7 @@ export const PremiumNotice = ({ user, onNavigate }) => {
   return (
     <Sheet onClose={close} label="프리미엄 종료 안내">
       <SheetTitle>프리미엄 기간이 끝났어요</SheetTitle>
-      <SheetText>지금부터는 하루 무료 한도로 풀 수 있어요. 푼 기록과 오답은 그대로 있어요.</SheetText>
+      <SheetText>지금부터는 하루 무료 한도로 풀 수 있어요.</SheetText>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <Btn variant="ghost" size="lg" onClick={close}>확인</Btn>
         <Btn size="lg" onClick={extend}>다시 이용하기</Btn>
