@@ -10,7 +10,7 @@ import { PricingScreen, SubscribeFlow, Paywall, PremiumNotice, AFTER_LOGIN_KEY, 
 import { ToastHost, toast, takeToastAfterReload } from './components/Toast';
 import { Btn } from './components/Atoms';
 import { PlanScreen } from './screens/PlanScreen';
-import { TheoryListScreen, TheoryDetailScreen } from './screens/TheoryScreens';
+import { TheoryListScreen, TheoryDetailScreen, findChapter } from './screens/TheoryScreens';
 import { MockLanding, EndlessScreen } from './screens/MockScreens';
 import { ExamListScreen, CBTExam, CBTResult } from './screens/CBTScreens';
 import { CheatSheetScreen } from './screens/CheatSheetScreen';
@@ -40,6 +40,23 @@ const ACCENT_PRESETS: any = {
   teal:  { '--point-600': '#0F766E', '--point-500': '#14B8A6', '--point-100': '#CCFBF1', '--point-050': '#F0FDFA', '--correct-fg': '#115E59', '--correct-bg': '#CCFBF1', '--correct-border': '#99F6E4' },
   warm:  { '--point-600': '#B45309', '--point-500': '#D97706', '--point-100': '#FEF3C7', '--point-050': '#FFFBEB', '--correct-fg': '#92400E', '--correct-bg': '#FEF3C7', '--correct-border': '#FDE68A' },
 };
+
+// 무료 한도가 걸리는 화면 — {kind, id, needLogin, target}. 아니면 null
+function gateFor(to: string, p: any, user: any) {
+  if (to === 'cbt') {
+    const id = p || 'round-60';
+    if (!user && id === 'round-60') return null; // 로그인 전 맛보기 회차
+    const n = String(id).match(/round-(\d+)/)?.[1];
+    return { kind: 'exam', id, needLogin: true, target: { route: 'cbt', params: id, title: n ? `제${n}회 기출` : '기출', label: n ? `제${n}회 기출 풀기` : '기출 풀기' } };
+  }
+  if (to === 'mock-exam') return { kind: 'mock', id: 'mock', needLogin: true, target: { route: 'mock-exam', title: '실전 모의고사', label: '모의고사 풀기' } };
+  if (to === 'endless') return { kind: 'quiz', id: '', needLogin: true, target: { route: 'endless', title: '랜덤 퀴즈', label: '랜덤 퀴즈 이어서 풀기' } };
+  if (to === 'theory-detail' && p) {
+    const ch = findChapter(p)?.ch;
+    return { kind: 'theory', id: p, needLogin: false, target: { route: 'theory-detail', params: p, title: ch?.title || '이론', label: '이론 이어서 보기' } };
+  }
+  return null;
+}
 
 export const App = () => {
   const { user, loading: sessionLoading, enabled: loginEnabled } = useSession();
@@ -156,7 +173,7 @@ export const App = () => {
   // 브라우저 히스토리와 동기화 — popstate 로 돌아올 때는 pushState 하지 않도록 플래그
   const isPoppingRef = React.useRef(false);
 
-  const navigate = (to: string, p: any = null, opts?: { skipConfirm?: boolean }) => {
+  const navigate = (to: string, p: any = null, opts?: { skipConfirm?: boolean; freeOk?: boolean }) => {
     // 시험 중 이탈 방지 — cbt/mock-exam 화면에서 다른 화면으로 갈 때 확인
     const inExam = (route === 'cbt' || route === 'mock-exam');
     const naturalExits = new Set(['cbt', 'mock-exam', 'cbt-result']);
@@ -176,21 +193,17 @@ export const App = () => {
       to = 'home';
       p = null;
     }
-    if (!BETA_NO_AUTH) {
-      if (to === 'mock-exam' || to === 'endless') {
-        const target = to === 'endless' ? { route: 'endless', label: '랜덤 퀴즈 이어서 풀기' } : { route: 'mock-exam', label: '모의고사 풀기' };
-        if (!user) { setPaywall({ kind: 'mock', variant: 'not-logged-in', target }); return; }
-        const chk = sqloUsage.checkLimit('mock', user);
-        if (!chk.canUse) { setPaywall({ kind: 'mock', variant: 'free-limit', info: chk, target }); return; }
-      }
-      if (to === 'cbt') {
-        const chk = sqloUsage.checkLimit('exam', user, p);
-        const n = String(p || '').match(/round-(\d+)/)?.[1];
-        const target = { route: 'cbt', params: p, label: n ? `제${n}회 기출 풀기` : '기출 풀기' };
-        if (!user) {
-          if (p !== 'round-60') { setPaywall({ kind: 'exam', variant: 'not-logged-in', target }); return; }
-        } else if (!chk.canUse) {
-          setPaywall({ kind: 'exam', variant: 'free-limit', info: chk, target }); return;
+    // 무료 한도 (베타 동안은 꺼 둠): 로그인 → 오늘 한도 → 처음 여는 회차·챕터면 '열기' 확인
+    if (!BETA_NO_AUTH && !opts?.freeOk) {
+      const gate = gateFor(to, p, user);
+      if (gate) {
+        if (gate.needLogin && !user) { setPaywall({ kind: gate.kind, variant: 'not-logged-in', target: gate.target }); return; }
+        const chk = sqloUsage.checkLimit(gate.kind, user, gate.id);
+        if (!chk.canUse) { setPaywall({ kind: gate.kind, variant: 'free-limit', info: chk, target: gate.target }); return; }
+        if (chk.needsConfirm) {
+          setPaywall({ kind: gate.kind, variant: 'confirm', info: chk, target: gate.target,
+            onOpen: () => { sqloUsage.useFree(gate.kind, gate.id); navigate(to, p, { ...opts, freeOk: true }); } });
+          return;
         }
       }
     }
@@ -281,6 +294,23 @@ export const App = () => {
   const isPro = !BETA_NO_AUTH && user?.plan === 'pro';
   React.useEffect(() => { setAdFree(Boolean(isPro)); }, [isPro]);
 
+  // 주소로 바로 들어온 경우(새로고침·공유 링크)도 무료 한도를 거친다: 막히면 홈에서 안내 시트를 띄움
+  const bootGateDone = React.useRef(false);
+  React.useEffect(() => {
+    if (BETA_NO_AUTH || sessionLoading || bootGateDone.current) return;
+    bootGateDone.current = true;
+    const gate = gateFor(route, params, user);
+    if (!gate) return;
+    const chk = sqloUsage.checkLimit(gate.kind, user, gate.id);
+    if ((gate.needLogin && !user) || !chk.canUse || chk.needsConfirm) {
+      const r = route, pp = params;
+      setRoute('home'); setParams(null);
+      try { window.history.replaceState({ sqlo: true, route: 'home', params: null }, '', pathFor('home', null) ?? '/'); } catch {}
+      navigate(r, pp, { skipConfirm: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionLoading]);
+
   // 로그인 기능이 꺼진 배포에서 /my 로 들어오면 홈으로
   React.useEffect(() => {
     if (!sessionLoading && !loginEnabled && route === 'mypage') navigate('home', null, { skipConfirm: true });
@@ -289,6 +319,8 @@ export const App = () => {
 
   const toggleDark = () => setTweaks((t: any) => ({ ...t, theme: t.theme === 'dark' ? 'light' : 'dark' }));
 
+  // 무료 배지를 보여 줄 사용자 (베타·로그아웃이면 null)
+  const freeUser = BETA_NO_AUTH ? null : user;
   let screen: any = null;
   switch (route) {
     case 'home':          screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
@@ -298,12 +330,12 @@ export const App = () => {
       ? <SubscribeFlow user={user} onComplete={(t: any) => navigate(t?.route || 'home', t?.params ?? null, { skipConfirm: true })} onCancel={() => navigate('pricing')}/>
       : <MyPageScreen user={null} loading={sessionLoading} onLogout={handleLogout} onNavigate={navigate}/>; break;
     case 'plan':          screen = <PlanScreen onNavigate={navigate} planViz={tweaks.planViz} setPlanViz={(v: any) => setTweaks((t: any) => ({ ...t, planViz: v }))}/>; break;
-    case 'theory':        screen = <TheoryListScreen onNavigate={navigate}/>; break;
+    case 'theory':        screen = <TheoryListScreen onNavigate={navigate} user={freeUser}/>; break;
     case 'theory-detail': screen = <TheoryDetailScreen chapterId={params || 'c23'} onNavigate={navigate}/>; break;
-    case 'mock':          screen = <MockLanding onNavigate={navigate}/>; break;
-    case 'endless':       screen = <EndlessScreen onNavigate={navigate}/>; break;
+    case 'mock':          screen = <MockLanding onNavigate={navigate} user={freeUser}/>; break;
+    case 'endless':       screen = <EndlessScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user} limits={!BETA_NO_AUTH}/>; break;
     case 'mock-exam':     screen = <CBTExam examId="AI-MOCK-1" mockMode={true} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
-    case 'exams':         screen = <ExamListScreen onNavigate={navigate}/>; break;
+    case 'exams':         screen = <ExamListScreen onNavigate={navigate} user={freeUser}/>; break;
     case 'cbt':           screen = <CBTExam examId={params || 'round-60'} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
     case 'cbt-result':    screen = cbtResult ? <CBTResult result={cbtResult} onNavigate={navigate}/> : <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'final-cheatsheet': screen = <CheatSheetScreen onNavigate={navigate}/>; break;
@@ -328,6 +360,7 @@ export const App = () => {
           variant={paywall.variant}
           info={paywall.info}
           target={paywall.target}
+          onOpen={paywall.onOpen}
           user={user}
           onClose={() => setPaywall(null)}
           onNavigate={(to: string) => { setPaywall(null); navigate(to); }}

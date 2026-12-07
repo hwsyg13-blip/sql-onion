@@ -2,8 +2,7 @@
 import React from 'react';
 import { Btn, Tag, Ic, CodeBlock, Mascot, MascotGuide, OnionMark, Progress, Divider, highlightSQL } from '../components/Atoms';
 import { QUIZ_BANK } from '../data/quizBank';
-import { sqloUsage, setSelectedPass, setPayReturn } from './PricingScreen';
-import { BETA_NO_AUTH } from '../App';
+import { sqloUsage, Paywall, UsageBadge } from './PricingScreen';
 import { QuestionReferences, OptionReferences, renderInlineMd } from '../components/QuestionReferences';
 import { BugReportModal } from '../components/BugReportModal';
 import { trackEvent, trackAnswer } from '../lib/analytics';
@@ -13,10 +12,13 @@ import { recordQuizAttempt } from '../lib/progress';
 // Endless Quiz — flashcard-esque: single question → grade → explanation → next
 // Also hosts Mock landing & Mock exam full 50-item timer mode
 
-export const MockLanding = ({onNavigate}) => (
+export const MockLanding = ({onNavigate, user}) => (
   <div style={{maxWidth:820,margin:"0 auto",padding:"32px 28px 80px"}}>
-    <div style={{display:"flex",alignItems:"center",gap:8,color:"var(--point-600)",fontSize:12,fontWeight:700,letterSpacing:"0.04em"}}>
-      <Ic.Sparkles size={14}/> 실전 모의고사
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
+      <div style={{display:"flex",alignItems:"center",gap:8,color:"var(--point-600)",fontSize:12,fontWeight:700,letterSpacing:"0.04em"}}>
+        <Ic.Sparkles size={14}/> 실전 모의고사
+      </div>
+      {user && <UsageBadge user={user} onNavigate={onNavigate}/>}
     </div>
     <h1 style={{fontSize:32,fontWeight:800,color:"var(--fg-1)",margin:"6px 0 6px",letterSpacing:"-0.02em"}}>모의고사</h1>
     <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 28px"}}>검수한 문제 은행에서 실제 시험 출제 비율(1과목 10 · 2과목 40)대로 문제를 골라 구성해요.</p>
@@ -51,7 +53,9 @@ export const MockLanding = ({onNavigate}) => (
 );
 
 // Endless — flashcard loop through QUIZ_BANK (shuffled)
-export const EndlessScreen = ({onNavigate}) => {
+export const EndlessScreen = ({onNavigate, user, limits}) => {
+  // 무료 한도: 랜덤 퀴즈 하루 30문제 (limits=false 면 베타라 안 셈)
+  const counted = Boolean(limits) && user?.plan !== "pro";
   const [order, setOrder] = React.useState(() => [...QUIZ_BANK].sort(()=>Math.random()-0.5));
   const [idx, setIdx] = React.useState(0);
   const [selected, setSelected] = React.useState(null);
@@ -60,7 +64,8 @@ export const EndlessScreen = ({onNavigate}) => {
   const [stats, setStats] = React.useState({correct:0, wrong:0});
   // 연속 정답 수 — 오답이면 0 으로 초기화 (stats.correct 는 누적 정답 수)
   const [streak, setStreak] = React.useState(0);
-  const [limitHit, setLimitHit] = React.useState(false);
+  const [limitHit, setLimitHit] = React.useState(() => counted && sqloUsage.freeLeft().quiz === 0);
+  const [limitSheet, setLimitSheet] = React.useState(false);
 
   // GA 이벤트: 랜덤(엔드리스) 퀴즈 시작
   React.useEffect(() => {
@@ -85,21 +90,10 @@ export const EndlessScreen = ({onNavigate}) => {
       context: 'endless',
     });
     trackAnswer(q, selected, isCorrect, 'endless');
-    // Track daily mock usage (skip in beta — no plans, no limits)
-    if (!BETA_NO_AUTH) {
-      try {
-        const user = JSON.parse(localStorage.getItem("sqlo_user") || "null");
-        if (user?.plan !== "pro") {
-          const newCount = sqloUsage.incMock(1);
-          if (newCount >= sqloUsage.LIMITS.mockDaily) setLimitHit(true);
-        }
-      } catch(e){
-        console.warn('[endless] mock usage tracking failed', e);
-      }
-    }
+    if (counted && sqloUsage.incQuiz() >= sqloUsage.LIMITS.quizDaily) setLimitHit(true);
   };
   const next = () => {
-    if (limitHit) { onNavigate("pricing"); return; }
+    if (limitHit) { setLimitSheet(true); return; }
     setSelected(null); setChecked(false); setOpen(false);
     if (idx + 1 >= order.length) setOrder([...QUIZ_BANK].sort(()=>Math.random()-0.5));
     setIdx((idx + 1) % order.length);
@@ -157,14 +151,10 @@ export const EndlessScreen = ({onNavigate}) => {
         </div>
       )}
 
-      {limitHit && (
-        <div style={{marginTop:20,padding:"18px 20px",background:"var(--bg-card)",border:"1px solid var(--border-default)",borderRadius:14,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
-          <div style={{flex:1,minWidth:200}}>
-            <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",marginBottom:4}}>오늘 학습 한도에 도달했어요</div>
-            <div style={{fontSize:13.5,color:"var(--fg-3)",lineHeight:1.55}}>오늘 무료 {sqloUsage.LIMITS.mockDaily}문제를 모두 풀었어요. 0시에 다시 생겨요.</div>
-          </div>
-          <Btn onClick={()=>{ setSelectedPass("week"); setPayReturn({ route: "endless", label: "랜덤 퀴즈 이어서 풀기" }); onNavigate("pricing"); }}>한도 없이 계속하기</Btn>
-        </div>
+      {limitSheet && (
+        <Paywall kind="quiz" variant="free-limit" info={{ used: sqloUsage.getUsage().quizToday }}
+          target={{ route: "endless", label: "랜덤 퀴즈 이어서 풀기" }}
+          onClose={() => setLimitSheet(false)} onNavigate={onNavigate}/>
       )}
 
       {/* 광고 — 랜덤 퀴즈 하단 (사용자 지시 11-15). 확인·다음 버튼과 간격을 둔다 */}

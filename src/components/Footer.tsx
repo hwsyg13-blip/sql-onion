@@ -33,10 +33,16 @@ const BusinessInfo = () => {
     BUSINESS.mailOrderNo && `통신판매업 신고 ${BUSINESS.mailOrderNo}`,
   ].filter(Boolean);
   const parts2 = [`주소 ${BUSINESS.address}`, BUSINESS.phone && `전화 ${BUSINESS.phone}`, `이메일 ${BUSINESS.email}`].filter(Boolean);
+  // 항목 하나는 한 줄에 붙여 두고, 줄바꿈은 항목 사이에서만 일어나게 한다 (줄 끝에 · 가 남지 않게 점 대신 간격)
+  const line = (items) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 12 }}>
+      {items.map((t, i) => <span key={i} style={{ whiteSpace: 'nowrap' }}>{t}</span>)}
+    </div>
+  );
   return (
-    <address style={{ fontStyle: 'normal', color: 'var(--fg-4)', fontSize: 11.5, lineHeight: 1.75, wordBreak: 'keep-all' }}>
-      <div>{parts.join(' · ')}</div>
-      <div>{parts2.join(' · ')}</div>
+    <address style={{ fontStyle: 'normal', color: 'var(--fg-4)', fontSize: 11.5, lineHeight: 1.75 }}>
+      {line(parts)}
+      {line(parts2)}
     </address>
   );
 };

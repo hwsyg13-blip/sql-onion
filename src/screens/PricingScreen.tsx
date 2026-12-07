@@ -6,43 +6,53 @@ import { toastAfterReload } from '../components/Toast';
 // 프리미엄 안내·결제 흐름·한도 안내 — 화면 흐름은 docs/design/2026-12-07-payment-flow.md (번호 1~15)
 // + 무료 한도 기록 (localStorage)
 
-// ---------- Usage helpers (localStorage-backed) ---------------------------
+// ---------- 무료 한도 기록 (이 기기 localStorage, 매일 0시 = 기기 시간 기준 초기화) ----------
+// 11-17 디자인 시안: 기출·모의고사 합쳐 하루 1회 · 이론 하루 3챕터 · 랜덤 퀴즈 하루 30문제
+// 회차·챕터는 '여는 순간' 1회를 쓴다. 오늘 이미 연 회차·챕터는 다시 들어가도 안 센다.
 export const USAGE_KEY = "sqlo_usage";
-const todayStr = () => new Date().toISOString().slice(0,10);
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+
+export const LIMITS = {
+  examDaily: 1,    // 기출·모의고사 합쳐 하루에 새로 여는 수
+  theoryDaily: 3,  // 이론 하루 챕터 수
+  quizDaily: 30,   // 랜덤 퀴즈 하루 문제 수
+};
 
 export const getUsage = () => {
   try {
     const u = JSON.parse(localStorage.getItem(USAGE_KEY)) || {};
-    // Reset daily counter if day changed
-    if (u.day !== todayStr()) {
-      u.day = todayStr();
-      u.mockToday = 0;
-      u.examsToday = [];
-    }
-    u.examsDone = u.examsDone || [];
-    u.examsToday = u.examsToday || [];
-    return u;
-  } catch { return {day: todayStr(), mockToday: 0, examsDone: [], examsToday: []}; }
+    if (u.day !== todayStr()) return { day: todayStr(), examsToday: [], theoryToday: [], quizToday: 0 };
+    return { day: u.day, examsToday: u.examsToday || [], theoryToday: u.theoryToday || [], quizToday: u.quizToday || 0 };
+  } catch { return { day: todayStr(), examsToday: [], theoryToday: [], quizToday: 0 }; }
 };
 export const setUsage = (u) => {
-  localStorage.setItem(USAGE_KEY, JSON.stringify(u));
-  try { window.dispatchEvent(new Event("sqlo_usage_change")); } catch(e){ console.warn('[usage] event dispatch failed', e); }
+  try { localStorage.setItem(USAGE_KEY, JSON.stringify(u)); } catch {}
+  try { window.dispatchEvent(new Event("sqlo_usage_change")); } catch {}
 };
-export const incMock = (n = 1) => { const u = getUsage(); u.mockToday = (u.mockToday||0) + n; setUsage(u); return u.mockToday; };
-export const markExamDone = (id) => {
+// kind: "exam"(id=round-NN) | "mock" | "theory"(id=챕터) | "quiz"
+const poolOf = (kind) => kind === "theory" ? { field: "theoryToday", total: LIMITS.theoryDaily } : { field: "examsToday", total: LIMITS.examDaily };
+const keyOf = (kind, id) => kind === "mock" ? "mock" : String(id || "");
+export const freeLeft = (u = getUsage()) => ({
+  exam: Math.max(0, LIMITS.examDaily - u.examsToday.length),
+  theory: Math.max(0, LIMITS.theoryDaily - u.theoryToday.length),
+  quiz: Math.max(0, LIMITS.quizDaily - u.quizToday),
+});
+/** {canUse, left, total, opened?, needsConfirm?} — 프리미엄이면 늘 canUse */
+export const checkLimit = (kind, user, id) => {
+  if (user?.plan === "pro") return { canUse: true };
   const u = getUsage();
-  if (!u.examsDone.includes(id)) u.examsDone.push(id);
-  if (!u.examsToday.includes(id)) u.examsToday.push(id);
+  if (kind === "quiz") { const left = freeLeft(u).quiz; return { canUse: left > 0, left, total: LIMITS.quizDaily, used: u.quizToday }; }
+  const { field, total } = poolOf(kind);
+  if (u[field].includes(keyOf(kind, id))) return { canUse: true, opened: true };
+  const left = Math.max(0, total - u[field].length);
+  return { canUse: left > 0, left, total, needsConfirm: left > 0 };
+};
+export const useFree = (kind, id) => {
+  const u = getUsage(); const { field } = poolOf(kind); const k = keyOf(kind, id);
+  if (!u[field].includes(k)) u[field].push(k);
   setUsage(u);
 };
-
-// 무료 플랜 하루 한도 (11-17 디자인 시안 기준, 매일 00:00 충전)
-export const LIMITS = {
-  mockDaily: 10,     // 모의고사 하루 문항 수 (현재 화면 기준 — 시안의 '하루 1회'로 바꾸는 작업은 남음)
-  examDaily: 1,      // 기출 하루 새로 여는 회차 수
-  theoryDaily: 3,    // 이론 하루 챕터 수 (적용 작업 남음)
-  quizDaily: 30,     // 랜덤 퀴즈 하루 문제 수 (적용 작업 남음)
-};
+export const incQuiz = () => { const u = getUsage(); u.quizToday += 1; setUsage(u); return u.quizToday; };
 
 // 프리미엄 이용권 (부가세 포함). 서버 api/_lib/payments.ts PLANS 와 같아야 한다 — 실제 금액은 서버가 정함.
 export const PASSES = [
@@ -55,25 +65,6 @@ export const getSelectedPass = () => {
 };
 export const setSelectedPass = (id) => { try { sessionStorage.setItem(PASS_KEY, id); } catch {} };
 
-// Returns {canUse, reason, remaining}
-export const checkLimit = (kind, user, examId) => {
-  const isPro = user?.plan === "pro";
-  if (isPro) return {canUse: true};
-  const u = getUsage();
-  if (kind === "mock") {
-    const used = u.mockToday || 0;
-    const remaining = Math.max(0, LIMITS.mockDaily - used);
-    return {canUse: remaining > 0, remaining, used, reason: "daily-mock"};
-  }
-  if (kind === "exam") {
-    const today = u.examsToday || [];
-    if (today.includes(examId)) return {canUse: true, resuming: true};
-    return {canUse: today.length < LIMITS.examDaily, remaining: LIMITS.examDaily - today.length, reason: "exam-set"};
-  }
-  return {canUse: true};
-};
-
-
 // ---------- 날짜·결제 도우미 ----------------------------------------------
 const WD = ["일","월","화","수","목","금","토"];
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -85,12 +76,6 @@ export const fmtDayLong = (ms) => { const d = new Date(ms); return `${d.getMonth
 export const daysLeft = (ms, now = Date.now()) => Math.max(0, Math.ceil((ms - now) / 864e5));
 const won = (n) => `${n.toLocaleString()}원`;
 /** 0시까지 남은 시간 — "3시간 12분" */
-const untilMidnight = () => {
-  const now = new Date(); const m = new Date(now); m.setHours(24, 0, 0, 0);
-  const min = Math.max(1, Math.round((m.getTime() - now.getTime()) / 60000));
-  const h = Math.floor(min / 60);
-  return h ? `${h}시간 ${min % 60}분` : `${min}분`;
-};
 
 // 결제를 마친 뒤 돌아갈 곳 (한도 안내에서 결제로 넘어왔으면 그 회차로) — 같은 탭에서만
 const PAY_RETURN_KEY = "sqlo_pay_return";
@@ -531,9 +516,29 @@ export const Sheet = ({ onClose, children, label }) => {
 const SheetTitle = ({ children }) => <h2 style={{ fontSize: 20, fontWeight: 800, color: "var(--fg-1)", margin: "0 36px 0 0", lineHeight: 1.35, wordBreak: "keep-all" }}>{children}</h2>;
 const SheetText = ({ children }) => <p style={{ fontSize: 14.5, color: "var(--fg-3)", lineHeight: 1.65, margin: 0, wordBreak: "keep-all" }}>{children}</p>;
 
-// ---------- 3·4 · 로그인 안내 / 한도 다 씀 ----------------------------------
-// variant: "not-logged-in" | "free-limit", target: 막힌 화면 {route, params, label}
-export const Paywall = ({ variant, kind, info, target, onClose, onNavigate }) => {
+// ---------- 무료 한도 시트 (11-17 시안 ④-1·⑤·⑥·⑥-1) ----------------------
+const TicketIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" strokeDasharray="2 2"/></svg>
+);
+const KIND_ICON = {
+  exam: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>,
+  theory: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>,
+  quiz: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>,
+};
+KIND_ICON.mock = KIND_ICON.exam;
+const IconDot = ({ tone, children }) => (
+  <span style={{ alignSelf: "center", width: 56, height: 56, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center",
+    background: tone === "warn" ? "var(--wrong-bg)" : "var(--point-050)", color: tone === "warn" ? "var(--wrong-fg)" : "var(--point-600)" }}>{children}</span>
+);
+const Pill = ({ children, label }) => (
+  <span aria-label={label} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 16px", borderRadius: 999, background: "var(--bg-muted)", fontSize: 15, color: "var(--fg-1)" }}>{children}</span>
+);
+const CenterTitle = ({ children }) => <h2 style={{ fontSize: 20, fontWeight: 800, color: "var(--fg-1)", margin: 0, textAlign: "center", wordBreak: "keep-all" }}>{children}</h2>;
+const REFILL = { exam: LIMITS.examDaily, mock: LIMITS.examDaily, theory: LIMITS.theoryDaily, quiz: LIMITS.quizDaily };
+
+// variant: "not-logged-in" | "confirm"(무료 1회를 써서 열기) | "free-limit"
+// kind: "exam" | "mock" | "theory" | "quiz", target: 막힌 화면 {route, params, label}
+export const Paywall = ({ variant, kind, info, target, onOpen, onClose, onNavigate }) => {
   const toPremium = () => {
     const week = PASSES.find(p => p.id === "week");
     if (week) setSelectedPass(week.id);
@@ -543,20 +548,45 @@ export const Paywall = ({ variant, kind, info, target, onClose, onNavigate }) =>
   if (variant === "not-logged-in") return (
     <Sheet onClose={onClose} label="로그인 안내">
       <SheetTitle>로그인하면 매일 무료로 풀 수 있어요</SheetTitle>
-      <SheetText>기출·모의고사 하루 1회, 랜덤 퀴즈 30문제, 이론 3챕터. 푼 기록도 계정에 남아요.</SheetText>
+      <SheetText>기출·모의고사 하루 1회, 이론 3챕터, 랜덤 퀴즈 30문제</SheetText>
       <div style={{ marginTop: 6 }}><KakaoBtn onClick={() => loginThen(target || { route: "home" })}>카카오로 로그인</KakaoBtn></div>
       <Btn variant="text" size="md" style={{ width: "100%" }} onClick={onClose}>다음에</Btn>
     </Sheet>
   );
-  const isMock = kind === "mock";
+  const two = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 };
+  if (variant === "confirm") {
+    const left = info?.left ?? 1;
+    return (
+      <Sheet onClose={onClose} label="무료로 열기">
+        <IconDot>{KIND_ICON[kind] || KIND_ICON.exam}</IconDot>
+        <CenterTitle>{target?.title || target?.label}</CenterTitle>
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <Pill label={`무료 ${left}회에서 ${left - 1}회로`}>
+            <span style={{ color: "var(--point-600)", display: "inline-flex" }}><TicketIcon/></span>
+            <span style={{ color: "var(--fg-3)" }}>무료</span><strong>{left}</strong>
+            <span aria-hidden style={{ color: "var(--fg-4)" }}>→</span>
+            <strong style={{ color: "var(--wrong-fg)" }}>{left - 1}</strong>
+          </Pill>
+        </div>
+        <div style={two}>
+          <Btn variant="ghost" size="lg" onClick={toPremium}>한도 없이 학습하기</Btn>
+          <Btn size="lg" onClick={() => { onClose(); onOpen && onOpen(); }}>열기</Btn>
+        </div>
+      </Sheet>
+    );
+  }
   return (
-    <Sheet onClose={onClose} label="오늘 무료를 다 씀">
-      <SheetTitle>오늘 학습 한도에 도달했어요</SheetTitle>
-      <SheetText>{isMock ? `오늘 무료 모의고사 ${LIMITS.mockDaily}문항을 모두 풀었어요. 0시에 다시 ${LIMITS.mockDaily}문항이 생겨요.` : "오늘 무료 기출 1회를 모두 풀었어요. 0시에 다시 1회가 생겨요."}</SheetText>
-      <Box style={{ background: "var(--bg-muted)", border: 0 }}>
-        <Row k="다시 생기기까지" v={<>{untilMidnight()} <span style={{ color: "var(--point-600)", marginLeft: 4 }}>{isMock ? `+${LIMITS.mockDaily}` : "+1"}</span></>} last/>
-      </Box>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 8, marginTop: 4 }}>
+    <Sheet onClose={onClose} label="오늘 학습 한도 도달">
+      <IconDot tone="warn">{kind === "quiz" ? KIND_ICON.quiz : <Ic.Clock size={28}/>}</IconDot>
+      <CenterTitle>오늘 학습 한도에 도달했어요</CenterTitle>
+      <div style={{ display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap" }}>
+        {kind === "quiz" && <Pill><span style={{ color: "var(--fg-3)" }}>오늘 푼 문제</span><strong>{info?.used ?? LIMITS.quizDaily}</strong></Pill>}
+        <Pill label={`0시에 ${REFILL[kind] || 1} 충전`}>
+          <span style={{ color: "var(--point-600)", display: "inline-flex" }}><Ic.Clock size={18}/></span>
+          <span style={{ color: "var(--fg-3)" }}>00:00</span><strong>+{REFILL[kind] || 1}</strong>
+        </Pill>
+      </div>
+      <div style={two}>
         <Btn variant="ghost" size="lg" onClick={onClose}>닫기</Btn>
         <Btn size="lg" onClick={toPremium}>한도 없이 계속하기</Btn>
       </div>
@@ -564,40 +594,50 @@ export const Paywall = ({ variant, kind, info, target, onClose, onNavigate }) =>
   );
 };
 
-// ---------- 1·12 · 상단 칩 (오늘 남은 무료 / 프리미엄 D-day) ------------------
+// ---------- 무료 배지 + 오늘 무료 시트 / 프리미엄 D-day ------------------------
 export const UsageBadge = ({ user, onNavigate }) => {
-  const [u, setU] = React.useState(getUsage());
+  const [u, setU] = React.useState(getUsage);
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
     const h = () => setU(getUsage());
     window.addEventListener("sqlo_usage_change", h);
     return () => window.removeEventListener("sqlo_usage_change", h);
   }, []);
-  const chip = (bg, fg) => ({ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 32, whiteSpace: "nowrap", padding: "4px 12px", background: bg, color: fg, borderRadius: 999, fontSize: 13, fontWeight: 700, border: 0, cursor: "pointer", fontFamily: "inherit" });
+  const chip = { display: "inline-flex", alignItems: "center", gap: 5, minHeight: 32, whiteSpace: "nowrap", padding: "4px 12px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: "1px solid transparent", cursor: "pointer", fontFamily: "inherit" };
   if (user?.plan === "pro" && user?.proUntil) {
     return (
-      <button onClick={() => onNavigate && onNavigate("mypage")} style={chip("var(--point-100)", "var(--point-600)")} title={`${fmtEnd(user.proUntil)}까지`}>
+      <button onClick={() => onNavigate && onNavigate("mypage")} style={{ ...chip, background: "var(--point-100)", color: "var(--point-600)" }} title={`${fmtEnd(user.proUntil)}까지`}>
         프리미엄 D-{daysLeft(user.proUntil)}
       </button>
     );
   }
-  const examLeft = Math.max(0, LIMITS.examDaily - (u.examsToday || []).length);
-  const mockLeft = Math.max(0, LIMITS.mockDaily - (u.mockToday || 0));
-  const empty = examLeft === 0 && mockLeft === 0;
+  const left = freeLeft(u);
+  const rows = [
+    { k: "기출·모의고사", icon: KIND_ICON.exam, n: left.exam, total: LIMITS.examDaily },
+    { k: "이론", icon: KIND_ICON.theory, n: left.theory, total: LIMITS.theoryDaily },
+    { k: "랜덤 퀴즈", icon: KIND_ICON.quiz, n: left.quiz, total: LIMITS.quizDaily },
+  ];
   return (
     <>
-      <button onClick={() => setOpen(true)} style={chip(empty ? "var(--wrong-bg)" : "var(--bg-muted)", empty ? "var(--wrong-fg)" : "var(--fg-2)")}>
-        <Ic.Clock size={14}/> 오늘 무료 기출 {examLeft}회
+      <button onClick={() => setOpen(true)} aria-label={`오늘 무료 ${left.exam}회, 자세히 보기`} style={{ ...chip, background: "var(--wrong-bg)", color: "var(--wrong-fg)", borderColor: "var(--wrong-border, transparent)" }}>
+        <TicketIcon size={16}/>무료 {left.exam}
       </button>
       {open && (
-        <Sheet onClose={() => setOpen(false)} label="오늘 남은 무료">
-          <SheetTitle>오늘 남은 무료</SheetTitle>
-          <Box style={{ background: "var(--bg-muted)", border: 0 }}>
-            <Row k="기출" v={<span style={{ color: examLeft ? "var(--fg-1)" : "var(--wrong-fg)" }}>{examLeft} / {LIMITS.examDaily}회</span>}/>
-            <Row k="모의고사" v={<span style={{ color: mockLeft ? "var(--fg-1)" : "var(--wrong-fg)" }}>{mockLeft} / {LIMITS.mockDaily}문항</span>} last/>
-          </Box>
-          <SheetText>{untilMidnight()} 뒤에 다시 채워져요.</SheetText>
-          {onNavigate && <Btn variant="ghost" size="lg" style={{ width: "100%", marginTop: 4 }} onClick={() => { setOpen(false); onNavigate("pricing"); }}>한도 없이 학습하기</Btn>}
+        <Sheet onClose={() => setOpen(false)} label="오늘 무료">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginRight: 36 }}>
+            <SheetTitle>오늘 무료</SheetTitle>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, color: "var(--fg-3)" }}><Ic.Clock size={15}/>00:00 충전</span>
+          </div>
+          <div style={{ background: "var(--bg-muted)", borderRadius: 12, overflow: "hidden" }}>
+            {rows.map((r, i) => (
+              <div key={r.k} style={{ minHeight: 56, padding: "0 16px", display: "flex", alignItems: "center", gap: 12, borderTop: i ? "1px solid var(--border-subtle)" : 0 }}>
+                <span style={{ display: "inline-flex", color: r.n ? "var(--point-600)" : "var(--wrong-fg)", transform: "scale(0.72)", margin: "-4px" }}>{r.icon}</span>
+                <span style={{ flexGrow: 1, fontSize: 15, color: "var(--fg-1)" }}>{r.k}</span>
+                <span style={{ fontSize: 16, fontWeight: 700, color: r.n ? "var(--fg-1)" : "var(--wrong-fg)" }}>{r.n}<span style={{ fontSize: 13, fontWeight: 500, color: "var(--fg-4)" }}> / {r.total}</span></span>
+              </div>
+            ))}
+          </div>
+          {onNavigate && <Btn size="lg" style={{ width: "100%", marginTop: 4 }} onClick={() => { setOpen(false); onNavigate("pricing"); }}>한도 없이 학습하기</Btn>}
         </Sheet>
       )}
     </>
@@ -647,4 +687,4 @@ export const PremiumNotice = ({ user, onNavigate }) => {
   );
 };
 
-export const sqloUsage = { getUsage, setUsage, incMock, markExamDone, checkLimit, LIMITS };
+export const sqloUsage = { getUsage, setUsage, checkLimit, useFree, incQuiz, freeLeft, LIMITS };

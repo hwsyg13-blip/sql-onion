@@ -18,6 +18,7 @@ import { EXAM_MAPPING } from '../data/miniTest/examMapping';
 import { THEORY_HTML } from '../data/theoryHtml';
 import { trackEvent } from '../lib/analytics';
 import { BugReportModal } from '../components/BugReportModal';
+import { UsageBadge } from './PricingScreen';
 
 // highlight.js 등록 — SQL 위주
 hljs.registerLanguage('sql', sql);
@@ -52,9 +53,12 @@ function labelToClass(label) {
 // ─────────────────────────────────────────────────────────────
 // 이론 목록 화면 (과목 → 서브섹션 → 챕터)
 // ─────────────────────────────────────────────────────────────
-export const TheoryListScreen = ({ onNavigate }) => (
+export const TheoryListScreen = ({ onNavigate, user }) => (
   <div style={{ maxWidth: 960, margin: '0 auto', padding: '32px 28px 80px' }}>
-    <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 6px', letterSpacing: '-0.02em' }}>이론</h1>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+      <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 6px', letterSpacing: '-0.02em' }}>이론</h1>
+      {user && <UsageBadge user={user} onNavigate={onNavigate}/>}
+    </div>
     <p style={{ fontSize: 14, color: 'var(--fg-3)', margin: '0 0 28px' }}>과목 → 장 → 절 단위로 개념을 차근차근 익혀봐요</p>
 
     {THEORY.subjects.map((sub, sIdx) => (
@@ -108,7 +112,7 @@ export const TheoryListScreen = ({ onNavigate }) => (
 // ─────────────────────────────────────────────────────────────
 // 이론 상세 화면 — 마크다운 본문 렌더링
 // ─────────────────────────────────────────────────────────────
-function findChapter(chapterId) {
+export function findChapter(chapterId) {
   for (const sub of THEORY.subjects) {
     for (const sec of sub.sections) {
       const ch = sec.chapters.find((c) => c.id === chapterId);

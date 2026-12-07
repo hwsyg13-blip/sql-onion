@@ -8,11 +8,12 @@ import { recordExamComplete, recordQuizAttempt } from '../lib/progress';
 import { trackEvent, trackAnswer } from '../lib/analytics';
 import { loadMermaid } from '../lib/loadMermaid';
 import { AdSlot } from '../components/AdSlot';
+import { UsageBadge } from './PricingScreen';
 
 // CBT — Exam list, CBT exam screen (sticky OMR), and result.
 // Also Mock Exam full mode (50-item with timer) reusing pieces.
 
-export const ExamListScreen = ({onNavigate}) => {
+export const ExamListScreen = ({onNavigate, user}) => {
   // Group EXAM_SETS by year (parsed from `date` field "2026년 3월" → "2026")
   const byYear: Record<string, typeof EXAM_SETS> = {};
   for (const set of EXAM_SETS) {
@@ -24,11 +25,14 @@ export const ExamListScreen = ({onNavigate}) => {
 
   return (
     <div style={{maxWidth:1080,margin:"0 auto",padding:"32px 28px 80px"}}>
-      <div style={{display:"flex",alignItems:"center",gap:8,color:"var(--point-600)",fontSize:12,fontWeight:700,letterSpacing:"0.04em"}}>
-        <Ic.ListChecks size={14}/> SQLD 기출복원 · CBT
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
+        <div style={{display:"flex",alignItems:"center",gap:8,color:"var(--point-600)",fontSize:12,fontWeight:700,letterSpacing:"0.04em"}}>
+          <Ic.ListChecks size={14}/> SQLD 기출복원 · CBT
+        </div>
+        {user && <UsageBadge user={user} onNavigate={onNavigate}/>}
       </div>
       <h1 style={{fontSize:32,fontWeight:800,color:"var(--fg-1)",margin:"6px 0 6px",letterSpacing:"-0.02em"}}>기출문제</h1>
-      <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 28px"}}>2022년부터 2026년 최신 기출을 4지선다형으로 복원했어요.</p>
+      <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 28px",wordBreak:"keep-all"}}>2022년부터 2026년 최신 기출을 4지선다형으로 복원했어요.</p>
 
       {years.map((yr, yi) => (
         <React.Fragment key={yr}>

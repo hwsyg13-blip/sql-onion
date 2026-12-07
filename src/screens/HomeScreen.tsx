@@ -36,7 +36,6 @@ export const HomeScreen = ({onNavigate, user}) => {
             <UsageBadge user={user} onNavigate={onNavigate}/>
           </div>
         </div>
-        {user.plan !== "pro" && <Btn size="sm" variant="soft" style={{flexShrink:0}} onClick={()=>onNavigate("pricing")}>한도 없이 학습하기</Btn>}
         {user.plan === "pro" && <Btn size="sm" variant="soft" onClick={()=>onNavigate("plan")}>오늘의 학습</Btn>}
       </section>
     )}
