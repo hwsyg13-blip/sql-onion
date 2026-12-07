@@ -391,21 +391,20 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   );
   if (step === "done") return (
     <Center>
-      <Title>프리미엄이 시작됐어요</Title>
+      <Title>결제가 완료됐어요</Title>
       <Box>
         <Row k="이용권" v={pass.name}/>
         <Row k="이용 기간" v={res.proEnds ? `${fmtEnd(res.proEnds)}까지` : "마이페이지에서 확인"}/>
         <Row k="결제" v={`${won(pass.price)} · ${methodLabel}`} last/>
       </Box>
-      <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={goBack}>{back?.label || "기출 풀러 가기"}</Btn>
+      <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={goBack}>학습 이어가기</Btn>
       <Btn variant="ghost" size="lg" style={{ width: "100%" }} onClick={() => { setPayReturn(null); onComplete({ route: "mypage" }); }}>결제 내역·영수증 보기</Btn>
     </Center>
   );
   if (step === "cancel" || step === "fail") return (
     <Center>
-      <Title>{step === "cancel" ? "결제를 취소했어요" : "결제가 완료되지 않았어요"}</Title>
+      <Title>결제가 완료되지 않았어요</Title>
       {step === "fail" && res.message && <Sub>{res.message}</Sub>}
-      {(step === "cancel" || !res.message) && <Sub>결제된 금액은 없어요.</Sub>}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
         <Btn variant="ghost" size="lg" onClick={onCancel}>닫기</Btn>
         <Btn size="lg" onClick={() => setStep("checkout")}>다시 결제</Btn>
