@@ -3,7 +3,7 @@
 //
 // - 로그인 상태는 서버가 발급한 HttpOnly 쿠키(sqlo_session)에 있고, 브라우저 코드는 /api/auth/me 로만 확인한다.
 // - 서버 환경변수(KAKAO_REST_API_KEY·KAKAO_CLIENT_SECRET·SESSION_SECRET)가 없으면 enabled=false 라 화면에 로그인 기능이 안 보인다.
-// - 요금제·결제·무료 한도는 아직 없음(App.tsx BETA_NO_AUTH). user.plan 은 늘 'free'.
+// - user.plan 은 서버가 준 proUntil 로 정한다. 무료 한도·결제 화면은 App.tsx BETA_NO_AUTH 가 false 일 때만 켜진다.
 import React from 'react';
 
 export type SessionUser = {
@@ -15,6 +15,7 @@ export type SessionUser = {
   provider: 'kakao';
   plan: 'free' | 'pro';
   subscribedAt?: number | null;
+  proUntil?: number | null;   // Pro 만료 시각(ms)
 };
 
 type AuthState = { enabled: boolean; user: SessionUser | null; loading: boolean };
@@ -29,7 +30,9 @@ function readEnabledCache(): boolean {
 function toUser(u: any): SessionUser | null {
   if (!u || !u.id) return null;
   const name = u.name || '양파학습자';
-  return { id: String(u.id), name, email: u.email || '', avatar: name[0] || '?', avatarUrl: u.avatarUrl || '', provider: 'kakao', plan: 'free', subscribedAt: null };
+  // Pro 여부는 서버(/api/auth/me 의 proUntil, 결제 DB 기준)만 믿는다
+  const proUntil = typeof u.proUntil === 'number' && u.proUntil > Date.now() ? u.proUntil : null;
+  return { id: String(u.id), name, email: u.email || '', avatar: name[0] || '?', avatarUrl: u.avatarUrl || '', provider: 'kakao', plan: proUntil ? 'pro' : 'free', subscribedAt: null, proUntil };
 }
 
 async function fetchMe(): Promise<{ enabled: boolean; user: SessionUser | null }> {

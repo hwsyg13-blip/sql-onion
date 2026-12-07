@@ -32,8 +32,9 @@ export const markExamDone = (id) => { const u = getUsage(); if (!u.examsDone.inc
 
 export const LIMITS = {
   mockDaily: 10,   // 무료 플랜 하루 모의고사 문항 수
-  examSets: 1,     // 무료 플랜 기출 세트 수
 };
+// 무료로 여는 기출 회차 — 가장 최근 2개 회차. 새 회차를 추가하면 여기만 바꾼다.
+export const FREE_ROUNDS = ['round-62', 'round-63'];
 
 // Returns {canUse, reason, remaining}
 export const checkLimit = (kind, user, examId) => {
@@ -46,10 +47,7 @@ export const checkLimit = (kind, user, examId) => {
     return {canUse: remaining > 0, remaining, used, reason: "daily-mock"};
   }
   if (kind === "exam") {
-    // Allow first exam; block subsequent new ones.
-    const done = u.examsDone || [];
-    if (done.includes(examId)) return {canUse: true, resuming: true};
-    return {canUse: done.length < LIMITS.examSets, remaining: LIMITS.examSets - done.length, reason: "exam-set"};
+    return {canUse: FREE_ROUNDS.includes(examId), reason: "exam-set"};
   }
   return {canUse: true};
 };
@@ -66,11 +64,9 @@ export const PLANS = [
     features: [
       {t: "이론 전 챕터 열람", on: true},
       {t: "오늘 모의고사 10문제", on: true, hint: "하루 10문제 제한"},
-      {t: "기출문제 1세트", on: true, hint: "제60회(최신) 한정"},
-      {t: "무한 퀴즈", on: false},
-      {t: "풀이 기록 저장", on: false},
-      {t: "3주 합격 플랜 커스텀", on: false},
-      {t: "모바일 · 오프라인 풀이", on: false},
+      {t: "기출문제 최신 2회차", on: true, hint: "제62·63회"},
+      {t: "기출문제 전 회차", on: false},
+      {t: "모의고사 무제한", on: false},
     ],
     ctaHint: "현재 플랜",
   },
@@ -78,17 +74,14 @@ export const PLANS = [
     id: "pro",
     name: "Pro",
     price: 9900,
-    priceNote: "월 · 언제든 해지",
+    priceNote: "30일 이용권 · 자동 연장 없음",
     tagline: "합격할 때까지 무제한",
     badge: "추천",
     features: [
       {t: "이론 전 챕터 열람", on: true},
+      {t: "기출문제 최신 2회차", on: true},
+      {t: "기출문제 전 회차", on: true, hint: "제45~63회 · 19회차"},
       {t: "모의고사 무제한", on: true},
-      {t: "기출문제 전 회차 (제45~60회 · 16회차)", on: true},
-      {t: "무한 퀴즈 무제한", on: true},
-      {t: "풀이 기록 영구 저장", on: true},
-      {t: "3주 합격 플랜 커스텀", on: true},
-      {t: "모바일 · 오프라인 풀이", on: true},
     ],
     ctaHint: "시작하기",
   },
@@ -193,10 +186,10 @@ export const PricingScreen = ({onNavigate, user, onSubscribe, onCancel}) => {
         <h3 style={{fontSize:18,fontWeight:700,color:"var(--fg-1)",margin:"0 0 16px",textAlign:"center"}}>자주 묻는 질문</h3>
         <div style={{display:"flex",flexDirection:"column",gap:10}}>
           {[
-            {q:"언제든 해지할 수 있나요?", a:"네, 구독 페이지에서 한 번의 클릭으로 해지할 수 있어요. 해지해도 결제일까지는 Pro 혜택이 유지됩니다."},
-            {q:"합격 후에도 계속 결제되나요?", a:"아니요. 합격하셨다면 해지를 권장드려요. 언제든 다시 가입할 수 있어요."},
+            {q:"자동으로 다시 결제되나요?", a:"아니요. Pro 는 30일 이용권이라 기간이 끝나면 무료 플랜으로 돌아가고, 추가 결제는 없어요. 더 필요하면 그때 다시 구매하면 남은 기간 뒤로 30일이 이어져요."},
+            {q:"합격 후에도 계속 결제되나요?", a:"아니요. 자동 결제가 없어서 따로 해지할 필요가 없어요."},
             {q:"무료 플랜으로도 합격할 수 있나요?", a:"이론은 모두 무료로 열람할 수 있어요. 다만 실전 연습이 제한되어 기출과 모의고사를 충분히 풀기엔 부족할 수 있어요."},
-            {q:"환불은 되나요?", a:"결제 후 7일 이내, 문항을 10개 미만으로 푸셨다면 전액 환불 가능합니다."},
+            {q:"환불은 되나요?", a:"결제 후 7일 이내이고 Pro 기능을 쓰지 않았다면 전액 환불해요. 쓰기 시작한 뒤에는 남은 기간만큼 일할 환불해요. 자세한 기준은 환불정책을 확인해 주세요."},
           ].map((f,i)=>(
             <details key={i} style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:12,padding:"14px 18px",cursor:"pointer"}}>
               <summary style={{fontSize:14,fontWeight:600,color:"var(--fg-1)",listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
@@ -229,6 +222,8 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
   const [card, setCard] = React.useState({number:"", name:"", expiry:"", cvc:""});
   const [method, setMethod] = React.useState("kakao");
   const [errorMsg, setErrorMsg] = React.useState("");
+  const [agreed, setAgreed] = React.useState(false);
+  const [proEnds, setProEnds] = React.useState(null);
 
   const pay = async () => {
     setStep("processing");
@@ -237,7 +232,8 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
       if (!portoneConfigured) {
         throw new Error('결제가 아직 연결되지 않았어요.');
       }
-      await payProWithKakao();
+      const r = await payProWithKakao();
+      setProEnds(r?.proEnds || null);
       setStep("success");
     } catch (err: any) {
       console.error(err);
@@ -269,7 +265,7 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
         <h1 style={{fontSize:30,fontWeight:800,color:"var(--fg-1)",margin:"0 0 10px",letterSpacing:"-0.02em"}}>Pro 시작!</h1>
         <p style={{fontSize:15,color:"var(--fg-3)",lineHeight:1.7,margin:"0 0 28px"}}>
           환영해요, {user?.name}님. 이제 모든 기출과 모의고사를 무제한으로 풀 수 있어요.<br/>
-          다음 결제일은 <b style={{color:"var(--fg-1)"}}>{new Date(Date.now()+30*864e5).toLocaleDateString("ko")}</b>
+          {proEnds && <>이용 기간: <b style={{color:"var(--fg-1)"}}>{new Date(proEnds).toLocaleDateString("ko")}</b>까지 · 자동으로 다시 결제되지 않아요</>}
         </p>
         <Btn size="lg" onClick={onComplete} iconRight={<Ic.ArrowRight size={14}/>}>학습 계속하기</Btn>
       </div>
@@ -293,12 +289,12 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
           <Ic.ArrowLeft size={14}/> 요금제로 돌아가기
         </button>
         <h1 style={{fontSize:28,fontWeight:800,color:"var(--fg-1)",margin:"0 0 8px",letterSpacing:"-0.02em"}}>결제 정보</h1>
-        <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 24px"}}>첫 결제 후 자동으로 갱신됩니다. 언제든 해지 가능.</p>
+        <p style={{fontSize:14,color:"var(--fg-3)",margin:"0 0 24px"}}>결제일로부터 30일 동안 Pro 를 이용해요. 기간이 끝나도 자동으로 다시 결제되지 않아요.</p>
 
         <div style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:14,padding:"20px 22px",marginBottom:18}}>
           <div style={{fontSize:13,fontWeight:700,color:"var(--fg-2)",marginBottom:12}}>결제 수단</div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
-            {[{id:"kakao",l:"카카오페이"},{id:"naver",l:"네이버페이 (곧)"},{id:"card",l:"카드 (곧)"}].map(m=>(
+          <div style={{display:"grid",gridTemplateColumns:"1fr",gap:8}}>
+            {[{id:"kakao",l:"카카오페이"}].map(m=>(
               <button key={m.id} disabled={m.id !== "kakao"} onClick={()=>m.id === "kakao" && setMethod(m.id)} style={{
                 padding:"12px 0",borderRadius:10,fontFamily:"inherit",fontSize:13,fontWeight:600,cursor:"pointer",
                 background: method===m.id ? "var(--point-100)" : "var(--bg-muted)",
@@ -320,21 +316,22 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",padding:"12px 0",borderBottom:"1px solid var(--border-subtle)"}}>
             <div>
               <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)"}}>SQLD양파 Pro</div>
-              <div style={{fontSize:12,color:"var(--fg-3)",marginTop:2}}>월 구독 · 자동 갱신</div>
+              <div style={{fontSize:12,color:"var(--fg-3)",marginTop:2}}>30일 이용권 · 자동 연장 없음</div>
             </div>
             <div style={{fontSize:15,fontWeight:700,color:"var(--fg-1)",fontFamily:"var(--font-mono)"}}>₩9,900</div>
           </div>
-          <div style={{display:"flex",justifyContent:"space-between",padding:"12px 0",fontSize:13,color:"var(--fg-3)"}}>
-            <span>부가세</span><span style={{fontFamily:"var(--font-mono)"}}>₩0</span>
-          </div>
           <div style={{display:"flex",justifyContent:"space-between",padding:"14px 0 6px",borderTop:"1px solid var(--border-subtle)"}}>
-            <span style={{fontSize:14,fontWeight:700,color:"var(--fg-1)"}}>총 결제액</span>
+            <span style={{fontSize:14,fontWeight:700,color:"var(--fg-1)"}}>총 결제액 <span style={{fontSize:11.5,fontWeight:500,color:"var(--fg-3)"}}>부가세 포함</span></span>
             <span style={{fontSize:20,fontWeight:800,color:"var(--point-600)",fontFamily:"var(--font-mono)"}}>₩9,900</span>
           </div>
-          <Btn size="lg" style={{width:"100%",marginTop:14}} onClick={pay}>₩9,900 결제하기</Btn>
-          <p style={{fontSize:11,color:"var(--fg-4)",marginTop:12,lineHeight:1.6,textAlign:"center"}}>
-            결제 진행 시 <span style={{textDecoration:"underline"}}>결제 약관</span> 및 <span style={{textDecoration:"underline"}}>정기결제 동의</span>에 동의합니다.
-          </p>
+          <label style={{display:"flex",gap:8,alignItems:"flex-start",marginTop:14,fontSize:12,color:"var(--fg-2)",lineHeight:1.6,cursor:"pointer"}}>
+            <input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} style={{marginTop:3,accentColor:"var(--point-600)"}}/>
+            <span>
+              <a href="/terms.html" target="_blank" rel="noopener" style={{color:"var(--fg-2)"}}>이용약관</a>과 <a href="/refund.html" target="_blank" rel="noopener" style={{color:"var(--fg-2)"}}>환불정책</a>에 동의해요.
+              Pro 기능을 쓰기 시작하면 전액 환불(청약철회)은 제한되고, 남은 기간만큼 일할 환불돼요.
+            </span>
+          </label>
+          <Btn size="lg" style={{width:"100%",marginTop:12}} onClick={pay} disabled={!agreed}>₩9,900 결제하기</Btn>
         </div>
       </aside>
 
@@ -380,15 +377,15 @@ export const Paywall = ({variant, kind, user, info, onClose, onNavigate, onLogin
 
   const titles = {
     "mock": isAnon ? "로그인하고 오늘의 학습을 저장하세요" : "오늘의 모의고사 10문제를 다 푸셨어요",
-    "exam": isAnon ? "기출문제는 로그인 후 이용할 수 있어요" : "무료 플랜은 기출 1세트까지 풀 수 있어요",
+    "exam": isAnon ? "기출문제는 로그인 후 이용할 수 있어요" : "무료 플랜은 최신 2개 회차(제62·63회)를 풀 수 있어요",
   };
   const bodies = {
     "mock": isAnon
       ? "로그인하면 풀이 기록이 자동 저장되고, 매일 10문제까지 무료로 풀 수 있어요. Pro로 업그레이드하면 무제한."
       : "무료 플랜은 하루 10문제까지 제공해요. 내일 다시 오시거나, Pro로 업그레이드하면 무제한으로 풀 수 있어요.",
     "exam": isAnon
-      ? "로그인하면 최신 기출 1세트(제60회)를 무료로 풀 수 있어요. Pro는 제45~60회 전 회차 무제한."
-      : "이미 1세트를 완료하셨어요. Pro로 업그레이드하면 제45~60회 전 회차를 모두 이용할 수 있어요.",
+      ? "로그인하면 최신 기출 2회차(제62·63회)를 무료로 풀 수 있어요. Pro는 제45~63회 전 회차를 모두 풀 수 있어요."
+      : "이 회차는 Pro 전용이에요. Pro 30일 이용권으로 제45~63회 전 회차를 모두 풀 수 있어요.",
   };
 
   return (
@@ -439,7 +436,7 @@ export const Paywall = ({variant, kind, user, info, onClose, onNavigate, onLogin
           ) : (
             <>
               <Btn size="lg" style={{width:"100%"}} onClick={()=>{onClose(); onNavigate("pricing");}} iconRight={<Ic.ArrowRight size={14}/>}>
-                Pro로 업그레이드 · ₩9,900/월
+                Pro 30일 이용권 · ₩9,900
               </Btn>
               <Btn variant="ghost" size="lg" style={{width:"100%"}} onClick={onClose}>나중에</Btn>
             </>
@@ -447,7 +444,7 @@ export const Paywall = ({variant, kind, user, info, onClose, onNavigate, onLogin
         </div>
 
         <div style={{display:"flex",gap:18,justifyContent:"center",marginTop:18,fontSize:11.5,color:"var(--fg-4)"}}>
-          <span style={{display:"inline-flex",alignItems:"center",gap:4}}><Ic.Check size={12}/> 언제든 해지</span>
+          <span style={{display:"inline-flex",alignItems:"center",gap:4}}><Ic.Check size={12}/> 자동 결제 없음</span>
           <span style={{display:"inline-flex",alignItems:"center",gap:4}}><Ic.Check size={12}/> 7일 환불</span>
         </div>
       </div>
@@ -471,12 +468,11 @@ export const UsageBadge = ({user}) => {
     );
   }
   const mockUsed = u.mockToday || 0;
-  const examUsed = (u.examsDone || []).length;
   return (
     <div style={{display:"inline-flex",alignItems:"center",gap:10,fontSize:11.5,color:"var(--fg-3)"}}>
       <span>오늘 모의고사 <b style={{color:"var(--fg-1)",fontFamily:"var(--font-mono)"}}>{mockUsed}/{LIMITS.mockDaily}</b></span>
       <span style={{width:1,height:10,background:"var(--border-default)"}}/>
-      <span>기출 <b style={{color:"var(--fg-1)",fontFamily:"var(--font-mono)"}}>{examUsed}/{LIMITS.examSets}</b></span>
+      <span>무료 기출 <b style={{color:"var(--fg-1)",fontFamily:"var(--font-mono)"}}>제62·63회</b></span>
     </div>
   );
 };
