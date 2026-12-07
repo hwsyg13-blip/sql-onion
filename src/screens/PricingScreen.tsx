@@ -566,6 +566,7 @@ export const Paywall = ({ variant, kind, info, target, onOpen, onClose, onNaviga
   const two = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 };
   if (variant === "premium") return (
     <Sheet onClose={onClose} label="최신 기출 안내">
+      <IconDot><DiamondIcon size={28}/></IconDot>
       <CenterTitle>최신 기출은 이용권을 구매해<br/>풀어볼 수 있어요</CenterTitle>
       <Btn size="lg" style={{ width: "100%", marginTop: 6 }} onClick={toPremium}>구매하기</Btn>
     </Sheet>
