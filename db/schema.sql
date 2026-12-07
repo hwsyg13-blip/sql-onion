@@ -1,5 +1,5 @@
 -- 결제·이용권 기록 (Vercel Marketplace Postgres = Neon). Supabase 는 쓰지 않는다.
--- 적용: Vercel 대시보드 → Storage → 연결한 DB → SQL Editor 에 붙여 넣고 실행 (한 번만, 다시 실행해도 안전).
+-- 서버 함수가 처음 DB 를 쓸 때 같은 내용으로 자동 생성한다(api/_lib/payments.ts ensureSchema). 손으로 만들 때는 SQL Editor 에 붙여 넣어도 안전.
 -- 브라우저는 이 DB 에 직접 접근하지 않는다. 서버 함수(api/payments/*, api/auth/me)만 DATABASE_URL 로 읽고 쓴다.
 
 create table if not exists payments (

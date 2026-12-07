@@ -12,7 +12,11 @@ export const STATE_COOKIE = 'sqlo_kakao_state';
 const SESSION_DAYS = 30;
 
 // 카카오 콘솔에 Redirect URI 로 등록한 주소와 정확히 같아야 하므로 호스트를 아래 목록으로 제한한다
-const ALLOWED_HOSTS = ['sqldyangpa.com', 'www.sqldyangpa.com', 'localhost:3000'];
+// 미리보기 배포(VERCEL_ENV=preview)에서는 그 배포의 브랜치 주소도 허용한다 (결제·로그인 시험용, 운영에는 영향 없음)
+const PREVIEW_HOSTS = process.env.VERCEL_ENV === 'preview'
+  ? [process.env.VERCEL_BRANCH_URL, process.env.VERCEL_URL].filter((h): h is string => Boolean(h))
+  : [];
+const ALLOWED_HOSTS = ['sqldyangpa.com', 'www.sqldyangpa.com', 'localhost:3000', ...PREVIEW_HOSTS];
 
 export type SessionUser = { id: string; name: string; avatarUrl: string; email: string };
 

@@ -33,12 +33,27 @@ export function newPaymentId(): string {
 export type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]>;
 let sqlImpl: Sql | null = null;
 export function setSql(fake: Sql | null) { sqlImpl = fake; }
+let schemaReady: Promise<void> | null = null;
 export async function sql(strings: TemplateStringsArray, ...values: unknown[]): Promise<any[]> {
   if (!sqlImpl) {
     const { neon } = await import('@neondatabase/serverless');
-    sqlImpl = neon(process.env.DATABASE_URL as string) as unknown as Sql;
+    const db = neon(process.env.DATABASE_URL as string) as unknown as Sql;
+    sqlImpl = db;
+    // 테이블이 없으면 만든다 (db/schema.sql 과 같은 내용, 여러 번 실행해도 안전) — 인스턴스마다 한 번
+    schemaReady = ensureSchema(db);
   }
+  if (schemaReady) await schemaReady;
   return sqlImpl(strings, ...values);
+}
+
+async function ensureSchema(db: Sql): Promise<void> {
+  await db`create table if not exists payments (
+    payment_id text primary key, user_id text not null,
+    plan text not null check (plan in ('week','month')), amount integer not null,
+    status text not null default 'READY' check (status in ('READY','PAID','CANCELLED','FAILED')),
+    pro_starts timestamptz, pro_ends timestamptz, paid_at timestamptz, cancelled_at timestamptz,
+    created_at timestamptz not null default now(), updated_at timestamptz not null default now())`;
+  await db`create index if not exists payments_user_idx on payments (user_id, status, pro_ends desc)`;
 }
 
 export type PaymentRow = {

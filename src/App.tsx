@@ -19,8 +19,9 @@ import { trackPageView } from './lib/analytics';
 import { pathFor, parsePath, routePattern, canonicalFor } from './lib/routeUrl';
 import { Analytics } from '@vercel/analytics/react';
 
-// 🚧 베타 모드: 로그인/결제 기능 숨김 (나중에 켤 때 false 로만 바꾸면 됨)
-export const BETA_NO_AUTH = true;
+// 🚧 베타 모드: 로그인/결제 기능 숨김. 기본은 켜짐(true) — 빌드 환경변수 VITE_BETA_NO_AUTH=false 일 때만 꺼진다.
+// 결제 시험용 미리보기 배포(pay-preview 브랜치)에만 false 를 넣고, 운영(Production)에는 넣지 않는다.
+export const BETA_NO_AUTH = import.meta.env.VITE_BETA_NO_AUTH !== 'false';
 // 로그인(카카오)은 결제와 따로 켠다 — Vercel 서버 환경변수가 있으면 /api/auth/me 가 enabled=true 를 주고
 // 마이페이지·로그인이 보인다(useSession). 요금제·결제·무료 한도는 여전히 BETA_NO_AUTH 로 꺼 둔다.
 
