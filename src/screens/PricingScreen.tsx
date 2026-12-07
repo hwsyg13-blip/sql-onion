@@ -109,6 +109,12 @@ export const PricingScreen = ({onNavigate, user, onSubscribe, onCancel}) => {
   const currentPlan = user?.plan || "free";
   const [showCancel, setShowCancel] = React.useState(false);
   const [pass, setPass] = React.useState(getSelectedPass);
+  const [pg, setPg] = React.useState({ needsBuyerInfo: false, label: "카카오페이" });
+  const [buyer, setBuyer] = React.useState({ fullName: user?.name || "", phoneNumber: "", email: user?.email || "" });
+  React.useEffect(() => {
+    import('../lib/portone').then(m => setPg({ needsBuyerInfo: m.needsBuyerInfo, label: m.PG === 'inicis' ? "카드 · 간편결제" : "카카오페이" }));
+  }, []);
+  const buyerOk = !pg.needsBuyerInfo || Boolean(buyer.fullName.trim() && /^01[0-9]-?\d{3,4}-?\d{4}$/.test(buyer.phoneNumber.trim()) && /^\S+@\S+\.\S+$/.test(buyer.email.trim()));
   const choosePass = (p) => { setPass(p); setSelectedPass(p.id); };
 
   return (
@@ -257,6 +263,12 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
   const [errorMsg, setErrorMsg] = React.useState("");
   const [agreed, setAgreed] = React.useState(false);
   const [pass, setPass] = React.useState(getSelectedPass);
+  const [pg, setPg] = React.useState({ needsBuyerInfo: false, label: "카카오페이" });
+  const [buyer, setBuyer] = React.useState({ fullName: user?.name || "", phoneNumber: "", email: user?.email || "" });
+  React.useEffect(() => {
+    import('../lib/portone').then(m => setPg({ needsBuyerInfo: m.needsBuyerInfo, label: m.PG === 'inicis' ? "카드 · 간편결제" : "카카오페이" }));
+  }, []);
+  const buyerOk = !pg.needsBuyerInfo || Boolean(buyer.fullName.trim() && /^01[0-9]-?\d{3,4}-?\d{4}$/.test(buyer.phoneNumber.trim()) && /^\S+@\S+\.\S+$/.test(buyer.email.trim()));
   const [proEnds, setProEnds] = React.useState(null);
 
   const pay = async () => {
@@ -266,7 +278,7 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
       if (!portoneConfigured) {
         throw new Error('결제가 아직 연결되지 않았어요.');
       }
-      const r = await payProWithKakao(pass.id);
+      const r = await payProWithKakao(pass.id, pg.needsBuyerInfo ? { fullName: buyer.fullName.trim(), phoneNumber: buyer.phoneNumber.trim().replace(/-/g, ""), email: buyer.email.trim() } : undefined);
       setProEnds(r?.proEnds || null);
       setStep("success");
     } catch (err: any) {
@@ -328,7 +340,7 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
         <div style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:14,padding:"20px 22px",marginBottom:18}}>
           <div style={{fontSize:13,fontWeight:700,color:"var(--fg-2)",marginBottom:12}}>결제 수단</div>
           <div style={{display:"grid",gridTemplateColumns:"1fr",gap:8}}>
-            {[{id:"kakao",l:"카카오페이"}].map(m=>(
+            {[{id:"kakao",l:pg.label}].map(m=>(
               <button key={m.id} disabled={m.id !== "kakao"} onClick={()=>m.id === "kakao" && setMethod(m.id)} style={{
                 padding:"12px 0",borderRadius:10,fontFamily:"inherit",fontSize:13,fontWeight:600,cursor:"pointer",
                 background: method===m.id ? "var(--point-100)" : "var(--bg-muted)",
@@ -339,9 +351,26 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
           </div>
         </div>
 
-        <div style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:14,padding:"32px 22px",textAlign:"center",color:"var(--fg-3)",fontSize:13.5}}>
-          결제하기를 누르면 카카오페이 앱 또는 웹 결제창이 열려요.
-        </div>
+        {pg.needsBuyerInfo ? (
+          <div style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:14,padding:"20px 22px",display:"flex",flexDirection:"column",gap:12}}>
+            <div style={{fontSize:13,fontWeight:700,color:"var(--fg-2)"}}>구매자 정보 <span style={{fontWeight:500,color:"var(--fg-3)"}}>· 결제대행사(KG이니시스) 필수 항목</span></div>
+            {[
+              {k:"fullName", l:"이름", type:"text", ac:"name", ph:"홍길동"},
+              {k:"phoneNumber", l:"휴대전화", type:"tel", ac:"tel", ph:"010-0000-0000"},
+              {k:"email", l:"이메일", type:"email", ac:"email", ph:"you@example.com"},
+            ].map(f => (
+              <label key={f.k} style={{display:"flex",flexDirection:"column",gap:6,fontSize:12.5,color:"var(--fg-3)"}}>
+                {f.l}
+                <input type={f.type} autoComplete={f.ac} placeholder={f.ph} value={buyer[f.k]} onChange={e=>setBuyer(b=>({...b,[f.k]:e.target.value}))}
+                  style={{height:44,padding:"0 12px",borderRadius:10,border:"1px solid var(--border-default)",background:"var(--bg-page)",color:"var(--fg-1)",fontSize:14,fontFamily:"inherit"}}/>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <div style={{background:"var(--bg-card)",border:"1px solid var(--border-subtle)",borderRadius:14,padding:"32px 22px",textAlign:"center",color:"var(--fg-3)",fontSize:13.5}}>
+            결제하기를 누르면 카카오페이 앱 또는 웹 결제창이 열려요.
+          </div>
+        )}
       </div>
 
       <aside style={{alignSelf:"start",position:"sticky",top:88}}>
@@ -365,7 +394,7 @@ export const SubscribeFlow = ({user, onComplete, onCancel}) => {
               프리미엄을 쓰기 시작하면 디지털콘텐츠 특성상 청약철회가 제한될 수 있어요.
             </span>
           </label>
-          <Btn size="lg" style={{width:"100%",marginTop:12}} onClick={pay} disabled={!agreed}>카카오페이로 ₩{pass.price.toLocaleString()} 결제</Btn>
+          <Btn size="lg" style={{width:"100%",marginTop:12}} onClick={pay} disabled={!agreed || !buyerOk}>{pg.needsBuyerInfo ? "" : "카카오페이로 "}₩{pass.price.toLocaleString()} 결제</Btn>
         </div>
       </aside>
 
