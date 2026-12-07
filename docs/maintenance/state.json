@@ -8,7 +8,9 @@
   "current_mission": null,
   "my_prs": [
     195,
-    324
+    324,
+    406,
+    407
   ],
   "merged_prs": [
     197,
@@ -512,5 +514,15 @@
     ],
     "tools": "shipx.sh(라운드 외 파일, scan 생략·SQL 39칸 직접 확인)",
     "sqld1140_sql_candidates": "44개 중 4개 완료(0072·0251·0229·0371)"
+  },
+  "payment_launch": {
+    "started": "2026-12-07",
+    "checklist": "docs/specs/2026-12-07-payment-launch-checklist.md (PR #406)",
+    "prs": {
+      "406": "환불정책·약관·개인정보·푸터 — 사용자 문구 검토 후 머지",
+      "324": "카카오 로그인 — main 합침(12-07), 카카오 콘솔·env 후 머지",
+      "407": "결제 서버 함수 — #324 다음, 포트원 테스트 채널·Neon·env 후 머지"
+    },
+    "next": "C6 요금제·결제 화면(B1~B3 결정 반영), C8 테스트 채널 E2E, C9 BETA_NO_AUTH 전환"
   }
 }
