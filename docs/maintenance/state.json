@@ -10,10 +10,7 @@
   "my_prs": [
     195,
     324,
-    406,
-    413,
-    414,
-    415
+    406
   ],
   "merged_prs": [
     197,
@@ -403,7 +400,7 @@
     "db_plan": "결제 붙일 때 Vercel Storage(Marketplace) Postgres(Neon) 추가, DATABASE_URL 하나로 접속 — 이관 쉽게 일반 SQL. 카카오 앱(1656582) 바꾸지 말 것(회원번호가 앱별)",
     "icons_pr": "#325 예전 동그라미 양파 아이콘 → 메인 로고 양파(파비콘·홈 화면·검색 로고). 예전 아이콘 사용 금지(사용자 11-18)"
   },
-  "last_merge": "#405 squash 866ba83",
+  "last_merge": "#415 merge 8abde4a (#413 #414) + #412 squash 9b38f12 — 사용자 \"머지\" 12-08 15:28, 운영 READY",
   "develop_all_rounds": {
     "order": "62 → 45",
     "done": [
@@ -536,6 +533,6 @@
     ],
     "prod_env": "Production 에 Kakao·SESSION_SECRET·Neon DB(사용자) + PORTONE_API_SECRET(사용자) + VITE_PRICING_OPEN·VITE_PORTONE_PG/STORE_ID/CHANNEL_KEY(이니시스 테스트 채널)·PORTONE_STORE_ID·REVIEW_LOGIN_ID/PASSWORD(에이전트, 사용자 승인)",
     "review_account": "inicis-review (비밀번호는 대화에만, 저장소에 적지 않음)",
-    "pending": "#412 푸터 간소화 머지 승인 대기, 대표자 전자서명 → 카드사 심사, 이후 실 MID·베타 해제"
+    "pending": "대표자 전자서명 → 카드사 심사, 이후 실 MID·베타 해제. 푸터는 상호 + 사업자 정보 링크(#412 머지)"
   }
 }
