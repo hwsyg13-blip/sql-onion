@@ -23666,20 +23666,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 643,
-    "title": "다음 중 SQL 명령어가 올바르지 않은 것은?",
+    "title": "아래 명령어 ㉠~㉥ 중 DDL 만 모두 고른 것은?",
     "options": [
-      "DML : RENAME",
-      "DCL : REVOKE",
-      "DDL : ALTER",
-      "DDL : TRUNCATE"
+      "㉡, ㉤",
+      "㉠, ㉡, ㉤",
+      "㉠, ㉡, ㉢, ㉤",
+      "㉡, ㉣, ㉤"
     ],
-    "correctIndex": 0,
-    "explanation": "RENAME 은 테이블 이름을 바꾸는 명령이라 DML 이 아니라 DDL 이다(① 이 틀림). DDL 은 CREATE·ALTER·DROP·RENAME·TRUNCATE, DML 은 SELECT·INSERT·UPDATE·DELETE·MERGE, DCL 은 GRANT·REVOKE, TCL 은 COMMIT·ROLLBACK·SAVEPOINT 다.",
+    "correctIndex": 1,
+    "explanation": "DDL 은 구조를 정의하는 CREATE, ALTER, DROP, RENAME, TRUNCATE 다. ㉠ RENAME, ㉡ TRUNCATE, ㉤ ALTER 가 DDL 이라 정답은 ②번이다. ㉢ MERGE 는 행을 넣거나 고치는 DML, ㉣ REVOKE 는 권한을 회수하는 DCL, ㉥ SAVEPOINT 는 트랜잭션 저장점을 만드는 TCL 이다. 테이블 이름만 바꾸는 RENAME 과 데이터를 지우는 TRUNCATE 를 DML 로 착각하기 쉽다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0493",
     "_category": "DDL",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ RENAME　㉡ TRUNCATE　㉢ MERGE　㉣ REVOKE　㉤ ALTER　㉥ SAVEPOINT"
+      }
+    ]
   },
   {
     "id": 11443,
@@ -30673,20 +30679,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 848,
-    "title": "다음 중 SQL 분류로 적절하지 않은 것은?",
+    "title": "SQL 명령어 분류에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "DML - UPDATE",
-      "DCL - COMMIT",
-      "TCL - ROLLBACK",
-      "DDL - ALTER"
+      "㉡, ㉢",
+      "㉠, ㉡, ㉣",
+      "㉡, ㉢, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 1,
-    "explanation": "COMMIT 은 트랜잭션을 확정하는 TCL 이다. DCL 로 분류한 ② 가 틀렸다. DCL 은 권한을 다루는 GRANT·REVOKE 이고, ① UPDATE 는 DML, ③ ROLLBACK 은 TCL, ④ ALTER 는 DDL 이 맞다.",
+    "correctIndex": 2,
+    "explanation": "㉡ TRUNCATE 는 DDL 이라 Oracle 에서 자동 COMMIT 되어 되돌릴 수 없다. ㉢ MERGE 는 DML, ㉣ GRANT·REVOKE 는 DCL 이다. 정답은 ③번이다. ㉠ 은 틀렸다. COMMIT·ROLLBACK·SAVEPOINT 는 트랜잭션을 제어하는 TCL 이다. DCL 은 권한을 다루는 GRANT·REVOKE 만 해당한다.",
     "chapter": "DCL·TCL",
     "_source": "sqld-1140",
     "_origId": "sqld-0783",
     "_category": "DCL",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ COMMIT 과 ROLLBACK 은 권한을 다루는 DCL 이다.\n㉡ TRUNCATE 는 DDL 이라 Oracle 에서 실행하면 자동으로 COMMIT 되어 ROLLBACK 으로 되돌릴 수 없다.\n㉢ MERGE 는 조건에 따라 INSERT 나 UPDATE 를 하는 DML 이다.\n㉣ GRANT 와 REVOKE 는 DCL 이다."
+      }
+    ]
   },
   {
     "id": 11648,
@@ -31281,20 +31293,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 863,
-    "title": "다음 중 관계형 데이터베이스의 특징이 아닌 것은?",
+    "title": "관계형 데이터베이스에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "테이블 기반 구조",
-      "관계를 통해 데이터 연결",
-      "절차적 데이터 저장",
-      "SQL 사용"
+      "㉡, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉡, ㉢, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
     "correctIndex": 2,
-    "explanation": "관계형 DB 는 데이터를 표(테이블)에 담고, 무엇을 원하는지만 적는 비절차적 언어 SQL 로 다룬다. '절차적 데이터 저장'은 관계형 DB 의 특징이 아니다.",
+    "explanation": "관계형 DB 는 데이터를 테이블에 담고(㉡), 테이블 사이를 키 값으로 연결하며(㉢), 릴레이션의 행과 열에는 순서가 없다(㉣). 정답은 ③번이다. ㉠ 은 틀렸다. SQL 은 '무엇을' 원하는지만 적고 처리 절차는 DBMS(옵티마이저)가 정하는 비절차적 언어다. 포인터로 레코드를 따라가는 방식은 계층형·네트워크형 DB 의 특징이다.",
     "chapter": "데이터 모델 개념",
     "_source": "sqld-1140",
     "_origId": "sqld-0804",
     "_category": "데이터베이스 개념",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ SQL 은 데이터를 '어떻게' 찾을지 처리 절차를 하나하나 적는 절차적 언어다.\n㉡ 데이터를 행과 열로 이루어진 테이블(릴레이션)에 저장한다.\n㉢ 테이블 사이는 기본키·외래키의 값으로 연결하며, 포인터로 물리적 위치를 따라가지 않는다.\n㉣ 릴레이션에서 행(튜플)의 순서와 열의 순서에는 의미가 없다."
+      }
+    ]
   },
   {
     "id": 11663,
@@ -31378,20 +31396,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 869,
-    "title": "정규형(Normal Form)의 올바른 순서는?",
+    "title": "아래 정규화 작업 ㉠~㉢ 을 진행해야 하는 순서대로 나열한 것은?",
     "options": [
-      "2NF → 1NF → 3NF",
-      "1NF → 2NF → 3NF",
-      "3NF → 2NF → 1NF",
-      "1NF → 3NF → 2NF"
+      "㉠ → ㉢ → ㉡",
+      "㉢ → ㉠ → ㉡",
+      "㉢ → ㉡ → ㉠",
+      "㉡ → ㉠ → ㉢"
     ],
     "correctIndex": 1,
-    "explanation": "정규화는 낮은 단계부터 차례로 진행한다. 1NF(원자값) → 2NF(부분 함수 종속 제거) → 3NF(이행 함수 종속 제거) 순서이며, 앞 단계를 만족해야 다음 단계로 갈 수 있다.",
+    "explanation": "㉢ 은 원자값으로 만드는 제1정규화, ㉠ 은 복합 기본키 일부에만 종속된 속성(부분 함수 종속)을 없애는 제2정규화, ㉡ 은 일반 속성 사이의 이행 함수 종속을 없애는 제3정규화다. 정규화는 1NF → 2NF → 3NF 순서로 앞 단계를 만족해야 다음 단계로 가므로 ㉢ → ㉠ → ㉡ 이다. 정답은 ②번이다. ㉠ 과 ㉡ 의 종속 종류(부분·이행)를 바꿔 보면 ③ 을 고르게 된다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0812",
     "_category": "정규화",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ (학번, 과목코드) 가 기본키인 수강 테이블에서, 학번만으로 정해지는 학생이름을 별도 테이블로 분리한다.\n㉡ 학생 테이블에서 일반 속성인 학과코드가 결정하는 학과명을 별도 테이블로 분리한다.\n㉢ 한 칸에 '자료구조, DB' 처럼 여러 과목이 들어 있던 칼럼을 한 칸에 한 값만 있도록 행으로 나눈다."
+      }
+    ]
   },
   {
     "id": 11669,
@@ -31470,20 +31494,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 872,
-    "title": "도메인이란 무엇을 의미하는가?",
+    "title": "성적 엔터티의 점수 속성 도메인을 '0 이상 100 이하의 정수' 로 정의했다. 입력값 ㉠~㉣ 중 이 도메인을 위반하는 것만 모두 고른 것은?",
     "options": [
-      "속성의 이름",
-      "속성 값의 유효 범위",
-      "관계 유형",
-      "외래 키 목록"
+      "㉡",
+      "㉡, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉡, ㉢, ㉣"
     ],
     "correctIndex": 1,
-    "explanation": "도메인은 속성이 가질 수 있는 값의 범위다(②). 예: 성별은 '남'·'여', 점수는 0 ~ 100 사이 정수. 데이터 타입·길이·허용 값을 정해 두면 여러 엔터티에서 같은 기준으로 쓸 수 있다.",
+    "explanation": "도메인은 속성이 가질 수 있는 값의 범위(데이터 타입·길이·허용 값)다. ㉡ -5 는 0 보다 작아 범위를 벗어나고, ㉢ 95.5 는 정수가 아니라 위반이다. 정답은 ②번이다. ㉠ 100 과 ㉣ 0 은 '이상', '이하' 라 경계값까지 포함되므로 허용된다. 경계값을 빼면 ③·④ 를 고르게 된다. 실제 테이블에서는 NUMBER(3) 와 CHECK (점수 BETWEEN 0 AND 100) 같은 제약으로 도메인을 구현한다.",
     "chapter": "데이터 모델 개념",
     "_source": "sqld-1140",
     "_origId": "sqld-0816",
     "_category": "데이터베이스 개념",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 100　㉡ -5　㉢ 95.5　㉣ 0"
+      }
+    ]
   },
   {
     "id": 11672,
@@ -31491,20 +31521,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 873,
-    "title": "비즈니스 룰(Business Rule)의 역할은?",
+    "title": "아래 비즈니스 룰을 데이터 모델의 관계로 옮긴 것으로 옳은 것은?",
     "options": [
-      "하드웨어 선택 기준 제공",
-      "UI 설계 기준",
-      "데이터 모델 작성 기준 제공",
-      "서버 트래픽 분석"
+      "고객 : 주문 = 1 : N, 양쪽 모두 필수 참여",
+      "고객 : 주문 = 1 : N, 주문 쪽에서 고객은 필수, 고객 쪽에서 주문은 선택",
+      "고객 : 주문 = N : 1, 고객 쪽에서 주문은 필수",
+      "고객 : 주문 = M : N, 양쪽 모두 선택 참여"
     ],
-    "correctIndex": 2,
-    "explanation": "비즈니스 룰은 '고객은 여러 번 주문할 수 있다' 같은 회사의 업무 규칙이다. 이것을 보고 엔터티·관계·제약조건을 정하므로 데이터 모델 작성의 기준이 된다(③).",
+    "correctIndex": 1,
+    "explanation": "비즈니스 룰(업무 규칙)은 엔터티·관계·제약을 정하는 데이터 모델 작성의 기준이다. '여러 번 주문' 은 고객 1 : 주문 N, '주문은 반드시 한 고객' 은 주문 쪽에서 고객이 필수, '주문 없는 고객도 등록' 은 고객 쪽에서 주문이 선택이라는 뜻이다. 정답은 ②번이다. 마지막 규칙을 놓치면 ① 을 고르게 된다. 관계의 차수(1:N)와 선택성(필수·선택)을 따로 읽어야 한다.",
     "chapter": "데이터 모델 개념",
     "_source": "sqld-1140",
     "_origId": "sqld-0817",
     "_category": "데이터베이스 개념",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "고객은 주문을 여러 번 할 수 있다. 주문은 반드시 한 명의 고객이 한다. 아직 한 번도 주문하지 않은 고객도 회원으로 등록할 수 있다."
+      }
+    ]
   },
   {
     "id": 11673,
@@ -31512,20 +31548,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 874,
-    "title": "SQL의 주요 기능이 아닌 것은?",
+    "title": "아래 작업 ㉠~㉣ 에 쓰는 SQL 명령어의 분류를 바르게 짝지은 것은?",
     "options": [
-      "데이터 정의(DDL)",
-      "데이터 조작(DML)",
-      "데이터 제어(DCL)",
-      "사용자 인터페이스 디자인"
+      "㉠ DDL, ㉡ DDL, ㉢ DML, ㉣ DCL",
+      "㉠ DCL, ㉡ DML, ㉢ DML, ㉣ TCL",
+      "㉠ DCL, ㉡ DDL, ㉢ DDL, ㉣ TCL",
+      "㉠ DCL, ㉡ DDL, ㉢ DML, ㉣ TCL"
     ],
     "correctIndex": 3,
-    "explanation": "SQL 의 기능은 데이터 정의(DDL), 조작(DML), 제어(DCL)와 트랜잭션 제어(TCL)다. 화면을 꾸미는 사용자 인터페이스 디자인은 SQL 의 기능이 아니다.",
+    "explanation": "㉠ 권한 부여는 GRANT(DCL), ㉡ 칼럼 추가는 ALTER TABLE(DDL), ㉢ 행 삭제는 DELETE(DML), ㉣ 변경 확정은 COMMIT(TCL)이다. 정답은 ④번이다. 칼럼 추가를 데이터를 바꾸는 일로 보면 ②, 행 삭제를 TRUNCATE·DROP 처럼 보면 ③ 을 고르게 된다. SQL 의 기능은 정의(DDL)·조작(DML)·제어(DCL)·트랜잭션 제어(TCL)이고, 화면 설계 같은 일은 SQL 의 기능이 아니다.",
     "chapter": "데이터 모델 개념",
     "_source": "sqld-1140",
     "_origId": "sqld-0819",
     "_category": "데이터베이스 개념",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 신입 사원 계정에 EMP 테이블 조회 권한을 준다.\n㉡ EMP 테이블에 EMAIL 칼럼을 추가한다.\n㉢ EMP 테이블에서 퇴사자 행을 지운다.\n㉣ 지금까지의 변경을 확정한다."
+      }
+    ]
   },
   {
     "id": 11676,
