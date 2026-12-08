@@ -2812,7 +2812,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "테이블의 EMP_NAME이 A 또는 a로 끝나는 모든 ROW"
     ],
     "correctIndex": 1,
-    "explanation": "LIKE 'A%' 는 첫 글자가 A 이고 그 뒤는 어떤 문자열이어도 되는 값과 매칭되므로 EMP_NAME 이 A 로 시작하는 행이다(②). Oracle 의 문자 비교는 대소문자를 구분해 a 로 시작하는 값은 포함되지 않으며(①), A 로 끝나는 값을 찾으려면 '%A' 를 써야 한다(③④).",
+    "explanation": "LIKE 'A%' 의 % 는 0개 이상의 아무 문자를 뜻하므로, 첫 글자가 A 이고 뒤는 무엇이든 되는 값, 즉 A 로 시작하는 행을 찾는다. 정답은 2번이다. Oracle 의 문자 비교는 대소문자를 구분해 a 로 시작하는 값은 포함되지 않는다(①). A 로 끝나는 값을 찾으려면 '%A' 를 써야 한다(③④).",
     "chapter": "WHERE",
     "_source": "cbt-mock",
     "_origId": "cbt-031",
@@ -2839,7 +2839,7 @@ export const AI_MOCK: QuizQuestion[] = [
     ],
     "correctIndex": 3,
     "explanation": "고립성은 실행 중인 트랜잭션의 중간 결과를 다른 트랜잭션이 볼 수 없게 하는 특성이다. 세션 A 가 아직 COMMIT 하지 않았으므로 세션 B 는 바뀌기 전 값 100 을 읽는다(Oracle 기본 격리 수준 READ COMMITTED). 정답은 ④번이다. 50 을 읽는다면 커밋되지 않은 값을 읽는 Dirty Read 다. 영속성은 커밋된 결과가 사라지지 않는 것, 원자성은 모두 반영되거나 모두 취소되는 것이라 이 상황과 직접 관계없다.",
-    "chapter": "속성",
+    "chapter": "트랜잭션과 Null",
     "_source": "cbt-mock",
     "_origId": "cbt-032",
     "_cbtOrigNo": 32,
@@ -3443,7 +3443,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "Full Outer Join"
     ],
     "correctIndex": 3,
-    "explanation": "결과에 EMPNO 는 있지만 DEPTNO 가 비어 있는 행(8031)과, DEPTNO 는 있지만 EMPNO 가 비어 있는 행(40)이 함께 있다. 양쪽 테이블에서 짝이 없는 행을 모두 보존한 것이므로 FULL OUTER JOIN 이다(④). LEFT·RIGHT OUTER JOIN 은 한쪽만 보존하고, NATURAL JOIN 은 짝이 있는 행만 남긴다.",
+    "explanation": "결과에 DEPTNO 만 있고 EMPNO 가 빈 행(40)과, EMPNO 만 있고 DEPTNO 가 빈 행(8031)이 함께 있다. 양쪽 테이블에서 짝이 없는 행을 모두 남기는 것은 FULL OUTER JOIN 이다. 정답은 4번이다. ③ LEFT OUTER JOIN 은 왼쪽에만 있는 행, ② RIGHT OUTER JOIN 은 오른쪽에만 있는 행만 남겨 둘 중 한 종류의 빈칸만 생긴다. ① NATURAL JOIN 은 같은 이름 칼럼으로 하는 내부 조인이라 짝이 없는 행이 나오지 않는다.",
     "chapter": "표준 조인",
     "_source": "cbt-mock",
     "_origId": "cbt-050",
@@ -3490,7 +3490,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "SAL의 마지막 행은 급여가 가장 작은 사람이다."
     ],
     "correctIndex": 0,
-    "explanation": "NTILE(4) 는 SAL 내림차순으로 줄 세운 행을 4묶음으로 나눠 1, 2, 3, 4 번호를 준다. 그래서 DATA 값은 1~4 이고 '0~3' 이라는 ① 이 틀렸다. ORDER BY SAL DESC 라 급여가 큰 순서로 나오고(②), 마지막 행은 급여가 가장 작은 사람이다(④).",
+    "explanation": "NTILE(4) 는 정렬된 행을 4개 묶음으로 나눠 1, 2, 3, 4 번호를 준다. 번호는 1 부터 시작하므로 값의 범위가 0~3 이라는 ① 이 올바르지 않다. 정답은 1번이다. ② ④ OVER 절이 SAL 내림차순으로 정렬해 번호를 매기므로 큰 급여부터 나오고 마지막 행은 급여가 가장 작은 사람이다(시험에서는 이렇게 보지만, 출력 순서를 확실히 하려면 바깥에 ORDER BY 를 붙인다). ③ SAL 순서에 따라 4등분한 묶음 번호가 DATA 칼럼으로 나온다. 행 수가 4로 나누어떨어지지 않으면 앞 묶음부터 한 행씩 더 들어간다.",
     "chapter": "윈도우 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-051",
@@ -3658,7 +3658,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "Select Case When Name IS NULL THEN '없음' ELSE '0' END AS USER_NAME From Emp;"
     ],
     "correctIndex": 2,
-    "explanation": "NVL(Name, '없음') 은 Name 이 NULL 이면 '없음', 아니면 Name 을 반환한다. 이와 같은 CASE 식은 CASE WHEN Name IS NULL THEN '없음' ELSE Name END 다(③). ①② 는 대체값이 '0' 이고, ④ 는 NULL 이 아닐 때도 '0' 을 반환해 다르다.",
+    "explanation": "NVL(Name, '없음') 은 Name 이 NULL 이면 '없음' 을, 아니면 Name 값을 그대로 돌려준다. 이를 CASE 로 쓰면 CASE WHEN Name IS NULL THEN '없음' ELSE Name END 인 ③ 다. 정답은 3번이다. ④ 는 NULL 이 아닐 때 이름 대신 '0' 을, ② 는 값이 있을 때 '0' 을 내고 NULL 은 그대로 둔다. ① 은 NULL 을 '없음' 이 아닌 '0' 으로 바꾼다.",
     "chapter": "함수",
     "_source": "cbt-mock",
     "_origId": "cbt-057",
@@ -4349,7 +4349,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "1, 2"
     ],
     "correctIndex": 0,
-    "explanation": "순서대로 따라가면 1, 2 입력 → SV1 → 2 를 7 로 수정 → 9 입력 → SV2(이 시점 1, 7, 9) → 7 삭제 → 11 입력 → SV3 → 9 입력이다. ROLLBACK TO SV2 는 SV2 이후의 삭제·입력을 모두 취소해 1, 7, 9 로 돌아가고, COMMIT 으로 이 상태가 영구 반영된다(①).",
+    "explanation": "ROLLBACK TO SV2 는 저장점 SV2 이후의 작업(7 삭제, 11·9 입력)만 취소하고 그 앞의 작업은 남긴다. SV2 시점의 TAB1 은 1 입력, 2 입력 뒤 2 를 7 로 수정, 9 입력까지 반영된 1, 7, 9 이고, 이어지는 COMMIT 으로 이 상태가 영구 반영된다. 정답은 1번이다. ④ 는 SV1 까지 되돌린 결과, ③ 은 ROLLBACK TO 를 무시하고 모두 커밋한 결과, ② 는 SV3 까지만 되돌린 결과다.",
     "chapter": "DCL·TCL",
     "_source": "cbt-mock",
     "_origId": "cbt-073",
@@ -5028,7 +5028,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "실행 결과로 아무것도 출력되지 않는다."
     ],
     "correctIndex": 2,
-    "explanation": "UNION ALL 로 합치는 두 SELECT 는 같은 위치의 컬럼 데이터 타입이 같아야 한다. 첫 SELECT 는 (문자 'A', 숫자 1), 두 번째는 (숫자 1, 문자 'A') 라 타입이 맞지 않아 Oracle 에서 ORA-01790(대응하는 식과 같은 데이터 유형이어야 한다) 오류가 나고 실행되지 않는다. ② UNION ALL 은 중복을 제거하지 않는다. 정답은 ③ 이다.",
+    "explanation": "집합 연산자는 위아래 SELECT 의 칼럼 수와 각 위치의 데이터 타입이 맞아야 한다. 첫 칼럼이 위는 문자 'A', 아래는 숫자 1 이라 타입이 달라 Oracle 은 오류(ORA-01790)를 낸다. 그래서 ③ 이 옳다. 정답은 3번이다. ④ 는 오류가 아닌 빈 결과로 본 것, ② 의 중복 제거는 UNION 의 동작이며 UNION ALL 은 중복을 남긴다. ① 은 타입 검사 없이 값을 그대로 붙인다고 본 것이다. PostgreSQL 16 은 첫 칼럼을 정수로 맞추려다 'A' 를 정수로 바꿀 수 없다는 오류(invalid input syntax for type integer)를 낸다.",
     "chapter": "집합 연산자",
     "_source": "cbt-mock",
     "_origId": "cbt-099",
@@ -6510,7 +6510,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "ㄱ : 8, ㄴ : 8"
     ],
     "correctIndex": 1,
-    "explanation": "COUNT(*) 는 NULL 여부와 관계없이 전체 행 수를 세므로 10 이고(ㄱ), COUNT(NUM2) 는 NUM2 가 NULL 인 2행을 빼고 세므로 8 이다(ㄴ). 따라서 ② 이다.",
+    "explanation": "COUNT(*) 는 NULL 여부와 관계없이 행 수를 세고, COUNT(칼럼) 은 그 칼럼이 NULL 인 행을 빼고 센다. ㄱ 은 전체 10, ㄴ 은 NULL 2개를 뺀 8 이다. 정답은 ②번이다. ④ 는 COUNT(*) 도 NULL 을 뺀다고 본 결과, ③ 은 두 함수를 반대로 본 결과, ① 은 COUNT(칼럼) 도 NULL 을 센다고 본 결과다. PostgreSQL 16 에서도 10, 8 이다.",
     "chapter": "그룹 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-137",
@@ -7249,7 +7249,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "GROUP BY GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ());"
     ],
     "correctIndex": 3,
-    "explanation": "CUBE(DEPTNO, JOB) 은 가능한 모든 조합 (DEPTNO, JOB), (DEPTNO), (JOB), () 를 집계한다. 이를 직접 나열한 GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ()) 가 같은 결과다(④). ROLLUP(DEPTNO, JOB)(①)은 (JOB) 단독 집계가 없고, ② 는 문법에 맞지 않으며, ③ 은 전체 합계 () 가 빠졌다.",
+    "explanation": "CUBE(DEPTNO, JOB) 은 칼럼의 모든 조합, 즉 (DEPTNO, JOB)·DEPTNO·JOB·전체 합계를 구한다. 이를 GROUPING SETS 로 그대로 적은 ④ 와 결과가 같다. 정답은 ④번이다. ③ 은 GROUP BY 끼리 UNION ALL 로 이을 수 없어 문법 오류이고, 전체 합계도 빠져 있다. ② 는 GROUPING SETS 키워드 없이 괄호만 써 오류가 난다. ① ROLLUP(DEPTNO, JOB) 은 (DEPTNO, JOB)·DEPTNO·전체 합계만 구하고 JOB 별 소계가 없다. PostgreSQL 16 도 CUBE·ROLLUP·GROUPING SETS 를 같은 의미로 지원한다.",
     "chapter": "GROUP BY·HAVING",
     "_source": "cbt-mock",
     "_origId": "cbt-158",
@@ -7403,13 +7403,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 206,
     "title": "다음 SQL 실행 결과로 가장 알맞은 것은?",
     "options": [
-      "ITEM A",
-      "ITEM B",
-      "ITEM C",
-      "오류 발생"
+      "(A, 100)",
+      "(C, 200)",
+      "(C, 200), (B, 150), (A, 100)",
+      "인라인 뷰 안의 ORDER BY 를 허용하지 않아 실행되지 않는다."
     ],
-    "correctIndex": 2,
-    "explanation": "Oracle 11g 버전에서의 상위 n개 데이터를 가져오려면 먼저 인라인 뷰로 내림차순 정렬된 가상의 테이블을 만든 후 ROWNUM으로 필터링한다. 즉, PRICE 기준 내림차순 정렬해서 가격이 가장 높은 금액 중 하나를 ROWNUM = 1로 추출하는 쿼리이다. 따라서 답은 ITEM C이다.",
+    "correctIndex": 1,
+    "explanation": "인라인 뷰가 먼저 PRICE 내림차순으로 정렬된 결과(C 200, B 150, A 100)를 만들고, 바깥 쿼리가 그 순서대로 ROWNUM 을 붙인 뒤 ROWNUM = 1 인 첫 행만 남긴다. 그래서 (C, 200) 한 행이 나온다. 정답은 ②번이다. ① 은 정렬 전 입력 순서로 ROWNUM 이 붙는다고 본 결과로, ORDER BY 를 인라인 뷰 없이 같은 SELECT 에 썼을 때 생기는 함정이다. ③ 은 ROWNUM = 1 조건을 무시하고 정렬만 한 결과다. ④ Oracle 은 FROM 절 인라인 뷰 안의 ORDER BY 를 허용하며, Top-N 을 구하는 대표 방법이 바로 이 형태다. PostgreSQL 16 에는 ROWNUM 이 없어 ORDER BY PRICE DESC LIMIT 1 또는 FETCH FIRST 1 ROWS ONLY 로 같은 결과를 얻는다.",
     "chapter": "ORDER BY",
     "_source": "cbt-mock",
     "_origId": "cbt-164",
@@ -13355,7 +13355,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "반드시 해당 업무에서 필요하고 관리하고자 하는 정보이어야 한다."
     ],
     "correctIndex": 1,
-    "explanation": "엔터티는 속성을 2개 이상 가지고 있어야 한다.",
+    "explanation": "엔터티는 그 엔터티의 성질을 설명하는 속성을 2개 이상 가져야 한다. 속성이 없어도 된다는 ② 가 엔터티의 특징이 아니다. 정답은 ②번이다. ① 업무 프로세스가 쓰지 않는 엔터티는 잘못 설계된 것이다. ③ 인스턴스마다 유일한 식별자로 구별할 수 있어야 한다. ④ 업무에 필요하고 관리하려는 정보여야 한다. 이 밖에 인스턴스가 2개 이상이어야 하고, 다른 엔터티와 관계를 하나 이상 가져야 한다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0146",
@@ -13547,7 +13547,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "이력모델의 조정, 기본키/외래키 조정, 슈퍼타입/서브타입 조정 등을 수행한다."
     ],
     "correctIndex": 0,
-    "explanation": "성능을 고려한 데이터 모델링을 할 때 첫 번째 단계는 정규화를 적용한 데이터 모델을 만드는 것이다.",
+    "explanation": "성능을 고려한 모델링은 먼저 정규화를 정확히 한 모델을 만들고, 트랜잭션 유형 파악 → 용량 산정 → 반정규화 → 이력·키·슈퍼/서브타입 조정 → 성능 검증 순으로 진행한다. 분석 단계에서부터 반정규화를 한다는 ① 이 절차에 맞지 않는다. 정답은 1번이다. 반정규화는 정규화된 모델에서 성능 문제가 확인된 뒤에 적용한다. ② 트랜잭션 유형, ③ 용량 산정, ④ 이력 모델·PK/FK·슈퍼/서브타입 조정은 모두 이 절차에 들어간다.",
     "chapter": "데이터 모델링 기법",
     "_source": "sqld-1140",
     "_origId": "sqld-0162",
@@ -15117,7 +15117,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "RANK 함수는 동일한 값에 대해서는 동일한 순위를 부여한다."
     ],
     "correctIndex": 1,
-    "explanation": "RCUMM_RANK는 존재하지 않는 함수이다.",
+    "explanation": "순위 함수는 RANK, DENSE_RANK, ROW_NUMBER 세 가지이고, RCUMM_RANK 라는 함수는 없다. 그래서 ② 가 올바르지 않다. 정답은 ②번이다. ① ROW_NUMBER 는 값이 같아도 1, 2, 3 처럼 서로 다른 번호를 준다. ③ DENSE_RANK 는 같은 순위를 한 건으로 쳐서 1, 1, 2 처럼 순위를 건너뛰지 않는다. ④ RANK 는 같은 값에 같은 순위를 주고 다음 순위를 건너뛴다(1, 1, 3). 누적 비율이 필요하면 CUME_DIST 를 쓴다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0223",
@@ -21630,7 +21630,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "45"
     ],
     "correctIndex": 0,
-    "explanation": "substr 함수의 입력값에 음수를 주면 뒤에서 시작하게 된다. 즉, 뒤에서 4번째 자릿값인 6부터 두 개의 글자인 67이 반환된다.",
+    "explanation": "SUBSTR 의 시작 위치가 음수이면 문자열 끝에서부터 센다. 18글자 '123456789123456789' 에서 뒤에서 4번째는 앞에서 15번째 글자 6 이고, 여기서 2글자를 잘라 '67' 이다. 정답은 1번이다. ② 65 는 뒤에서 거꾸로 두 글자를 읽은 것, ③ 43 과 ④ 45 는 음수 위치를 앞에서 4번째(4)부터 센 것으로 착각한 값이다. PostgreSQL 16 의 SUBSTR 는 음수 위치를 뒤에서 세지 않으므로 RIGHT('…', 4) 로 끝 4글자를 먼저 자른 뒤 앞 2글자를 가져온다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0426",
@@ -27049,7 +27049,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "조인(Join)이란 식별자를 상속하고, 상속된 속성을 매핑키로 활용하여 데이터를 결합하는 것을 의미한다."
     ],
     "correctIndex": 2,
-    "explanation": "부모의 식별자를 자식의 일반속성으로 상속하면 비식별 관계, 부모의 식별자를 자식의 식별자에 포함하면 식별관계라고 할 수 있다.",
+    "explanation": "부모의 식별자를 자식의 식별자(주식별자)에 포함하면 식별 관계, 자식의 일반 속성으로만 받으면 비식별 관계다. ③ 은 두 관계를 반대로 설명해 적절하지 않다. 정답은 3번이다. ① 관계는 엔터티 사이의 논리적인 연관이다. ② 관계로 연결해 두면 같은 데이터를 한 곳에만 저장해 중복과 관리 부담이 줄어든다. ④ 조인은 관계로 상속된 식별자(외래키)를 연결 고리로 삼아 두 엔터티의 데이터를 합치는 것이다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0627",
@@ -29605,7 +29605,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "DATE_FORMAT('2024-01-01','%Y-%m-%d') : 2024-01-01"
     ],
     "correctIndex": 1,
-    "explanation": "POWER 는 거듭제곱을 출력하는 함수이다. 따라서 POWER(3,3) 는 3의 3 거듭제곱, 27이 리턴된다. LAST_DAY는 지정된 날짜가 속한 달의 마지막 날짜를 리턴한다.",
+    "explanation": "POWER(m, n) 은 m 의 n 제곱이라 POWER(3, 3) 은 3 × 3 × 3 = 27 이다. 9 는 3 의 제곱(POWER(3, 2))으로 착각한 값이라 ② 가 적절하지 않다. 정답은 ②번이다. ① LAST_DAY 는 그 날짜가 속한 달의 마지막 날을 돌려줘 2024-01-31 이다. ③ FLOOR 는 그 수보다 작거나 같은 가장 큰 정수라 3.5 는 3 이다(반올림인 ROUND 라면 4). ④ DATE_FORMAT 은 MySQL 의 날짜 서식 함수로, '%Y-%m-%d' 서식이면 2024-01-01 그대로 나온다. Oracle 에서는 TO_CHAR 를 쓴다. PostgreSQL 16 에서 POWER(3, 3) 은 27, FLOOR(3.5) 는 3 이고, LAST_DAY·DATE_FORMAT 은 없어 날짜 계산과 TO_CHAR 로 대신한다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0735",
@@ -30446,7 +30446,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "PIVOT은 교차표 형태의 데이터를 TIDY 데이터로 변경하는 문법이다."
     ],
     "correctIndex": 0,
-    "explanation": "PIVOT 시에는 IN절에 나열한 값들을 갖는 행들이 결합되어 출력되므로 반드시 FOR 앞에는 집계함수 형태로 전달 되어야 한다.",
+    "explanation": "PIVOT 은 FOR 칼럼의 IN 목록 값마다 칼럼을 하나씩 만들고, 같은 칸에 들어가는 여러 행을 하나로 합친다. 그래서 FOR 앞에는 SUM·AVG·MAX 같은 집계 함수를 반드시 써야 한다. 정답은 1번이다. ② UNPIVOT 은 FOR 뒤 IN 목록에 아래로 쌓을 칼럼을 직접 지정한다. ③ UNPIVOT 은 반대로 옆으로 펼쳐진 WIDE 데이터를 세로로 쌓는 LONG 데이터로 바꾼다. ④ PIVOT 은 행 데이터(LONG, TIDY)를 교차표(WIDE)로 바꾸는 문법이라 방향이 거꾸로다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0762",
@@ -31082,7 +31082,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "GROUP BY 절에는 컬럼 별칭을 사용할 수 없다."
     ],
     "correctIndex": 2,
-    "explanation": "GROUP BY 뒤의 컬럼 순서는 그룹을 결정하는데 영향을 주지 않는다. 결과적으로 GROUP BY에 나열되는 컬럼들의 값들이 모두 같으면 하나의 그룹이 되기 때문에 GROUP BY A, B 나 GROUP BY B,A이나 두 컬럼의 값이 같은 그룹 은 동일하다.",
+    "explanation": "GROUP BY 는 나열한 칼럼 값의 조합이 같은 행을 한 그룹으로 묶을 뿐이라, GROUP BY A, B 와 GROUP BY B, A 의 그룹 수는 같다(출력 순서만 다를 수 있다). 그래서 ③ 이 적절하지 않다. 정답은 ③번이다. ① GROUP BY 에 없는 칼럼도 SUM(칼럼) 처럼 집계 함수 안에서는 쓸 수 있다. ② 첫 칼럼이 이미 행마다 다르면 칼럼을 더 붙여도 행 하나가 그룹 하나라 그룹 수가 그대로다. ④ Oracle 은 SELECT 절보다 GROUP BY 를 먼저 처리해 별칭을 쓸 수 없다. PostgreSQL 16 은 GROUP BY 에 SELECT 별칭을 허용해 ④ 의 제약이 없다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0792",
@@ -31304,7 +31304,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "SELECT * FROM TAB1, TAB2, TAB3 WHERE TAB1.COL1 = TAB2.COL1 AND TAB1.COL2 = TAB3.COL2;"
     ],
     "correctIndex": 1,
-    "explanation": "TAB1과 LEFT OUTER JOIN인 테이블은 TAB3이므로 TAB1과 TAB3의 관계에만 TAB3의 컬럼에 (+)를 붙여주면 된다.",
+    "explanation": "TAB1 과 TAB2 는 일반(내부) 조인이고, TAB3 만 LEFT OUTER JOIN 이다. Oracle 의 (+) 는 짝이 없어도 NULL 로 채워질 쪽, 즉 LEFT OUTER JOIN 의 오른쪽 테이블 칼럼에 붙인다. 그래서 TAB1.COL2 = TAB3.COL2(+) 에만 (+) 가 있는 ② 가 같다. 정답은 2번이다. ① 은 TAB2 까지 외부 조인으로 바꿔 짝 없는 TAB1 행이 더 나온다. ③ 은 외부 조인 대상을 TAB3 이 아닌 TAB2 로 바꿨다. ④ 는 모두 내부 조인이라 TAB3 에 짝이 없는 행이 빠진다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0796",
@@ -32084,7 +32084,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "오류가 발생한다."
     ],
     "correctIndex": 0,
-    "explanation": "COALESCE는 왼쪽부터 차례로 NULL이 아닌 값을 찾는다. 'S'는 첫 번째로 만나는 NULL이 아닌 값이므로 그 값이 반환된다.",
+    "explanation": "COALESCE 는 인수를 왼쪽부터 보며 처음 나온 NULL 이 아닌 값을 돌려준다. 세 번째 인수 'S' 가 첫 번째 NULL 아닌 값이라 결과는 'S' 다. 정답은 1번이다. ② 는 NULL 이 아닌 값들을 이어 붙인다고 본 것, ③ 은 NULL 이 섞이면 결과도 NULL 이라고 본 것(연산식의 성질)이다. ④ 인수가 여러 개여도, NULL 이 여러 번 나와도 오류가 아니다. PostgreSQL 16 에서도 'S' 다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0836",
@@ -32748,7 +32748,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "SELECT *  \n   FROM HR.EMPLOYEES A  \n   NATURAL JOIN HR.DEPARTMENTS B  \n   WHERE DEPARTMENT_ID = 90;"
     ],
     "correctIndex": 0,
-    "explanation": "ON (DEPARTMENT_ID) → 컬럼명만 쓰면 오류, 비교식 필요 (A.DEPARTMENT_ID = B.DEPARTMENT_ID)",
+    "explanation": "ON 절에는 A.DEPARTMENT_ID = B.DEPARTMENT_ID 처럼 조인 조건식이 와야 한다. ① 처럼 ON (DEPARTMENT_ID) 로 칼럼 이름만 쓰면 조건식이 아니어서 구문 오류가 난다. 정답은 1번이다. 칼럼 이름만 괄호로 쓰는 형식은 USING 절이다. ② ON 에 비교식을 쓴 정상 조인이다. ③ USING (DEPARTMENT_ID) 로 조인하면 그 칼럼에는 별칭 없이 DEPARTMENT_ID 로 써야 하며, 이 SQL 은 그렇게 써서 정상이다. ④ NATURAL JOIN 도 공통 칼럼을 별칭 없이 써서 정상이다(HR 스키마에서는 MANAGER_ID 도 공통이라 두 칼럼으로 조인된다).",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0856",
@@ -35713,7 +35713,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "INCHEON, B, 80"
     ],
     "correctIndex": 1,
-    "explanation": "조건을 만족하는 행을 category 오름차순, amount 내림차순으로 정렬하면 가장 먼저 오는 행은 SEOUL, A, 150이다.",
+    "explanation": "WHERE amount >= 100 으로 INCHEON(80) 이 빠지고 SEOUL·A·150, BUSAN·A·100, SEOUL·B·100 이 남는다. 이를 category 오름차순(A 먼저), 같은 A 안에서는 amount 내림차순으로 정렬하면 SEOUL·A·150 이 첫 행이라 rn = 1 이다. 정답은 2번이다. ① BUSAN·A·100 은 같은 A 에서 amount 가 작아 rn = 2 다. ③ SEOUL·B·100 은 category B 라 3 번째다. ④ INCHEON 은 WHERE 에서 이미 빠졌다. PostgreSQL 16 에서도 같다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0916",
@@ -35770,7 +35770,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "5"
     ],
     "correctIndex": 1,
-    "explanation": "조건을 만족하는 (region, category) 조합은 (SEOUL,A), (BUSAN,A), (SEOUL,B) 세 가지다.",
+    "explanation": "WHERE amount >= 100 으로 INCHEON(80) 행이 빠지고 SEOUL·A, BUSAN·A, SEOUL·B 세 행이 남는다. DISTINCT 는 (region, category) 조합 단위로 중복을 없애는데 세 조합이 모두 달라 3행이 그대로 남고, 바깥 COUNT(*) 는 3 이다. 정답은 2번이다. ① 2 는 region 만으로 중복을 없앤 결과(SEOUL, BUSAN), ③ 4 는 WHERE 를 무시한 결과, ④ 5 는 행 수를 잘못 센 것이다. PostgreSQL 16 에서도 3 이다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0917",
@@ -45331,7 +45331,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "결과가 없다(공집합)."
     ],
     "correctIndex": 1,
-    "explanation": "FROM 절의 인라인 뷰가 먼저 고객별 합계를 만든다: A 7000, B 1000, C 11000, D 1000. WHERE 절의 서브쿼리 AVG(AMOUNT) 는 주문 6건의 평균이라 20000 / 6 ≈ 3333.3 이다. TOTAL 이 이보다 큰 A(7000)와 C(11000)가 출력된다(②). ① 은 A(7000)까지 기준 이하로 잘못 본 결과, ③ 은 WHERE 조건을 무시한 결과다. ※ 원본의 보기(결과 표 그림)가 누락되어, 같은 개념을 묻는 모의고사 형태로 보기를 재구성했다.",
+    "explanation": "FROM 절의 인라인 뷰가 먼저 고객별 합계를 만든다: A 7000, B 1000, C 11000, D 1000. WHERE 절의 서브쿼리 AVG(AMOUNT) 는 주문 6건의 평균이라 20000 / 6 ≈ 3333.3 이다. TOTAL 이 이보다 큰 A(7000)와 C(11000)가 출력된다(②). ① 은 A(7000)까지 기준 이하로 잘못 본 결과, ③ 은 WHERE 조건을 무시한 결과다. ④ 공집합이 되려면 기준값이 11000 이상이어야 한다. 서브쿼리의 AVG 를 고객별 합계의 평균(20000 / 4 = 5000)으로 착각해도 A, C 가 나오는 것은 같다. ※ 원본의 보기(결과 표 그림)가 누락되어, 같은 개념을 묻는 모의고사 형태로 보기를 재구성했다.",
     "chapter": "GROUP BY·HAVING",
     "_source": "cbt-mock",
     "_origId": "cbt-066",
