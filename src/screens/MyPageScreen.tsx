@@ -127,7 +127,7 @@ const PremiumCard = ({ user, items, onNavigate }: any) => {
   const left = daysLeft(until, now);
   return (
     <section aria-label="이용권" style={{ ...card, padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--point-600)' }}>프리미엄 이용 중</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--point-600)' }}>이용권 사용 중</div>
       <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--fg-1)' }}>{fmtEnd(until)}까지</div>
       <div style={{ fontSize: 14, color: left <= 2 ? 'var(--wrong-fg)' : 'var(--fg-3)' }}>{left > 0 ? `${left}일 남았어요` : '오늘 끝나요'}</div>
       {pct != null && (
