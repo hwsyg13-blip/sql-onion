@@ -7539,15 +7539,56 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "다음 중에서 집합 연산자의 종류에 해당되지 않은 것을 고르시오.",
+      "title": "아래 T1, T2 테이블에 집합 연산자를 쓴 SQL(SELECT C FROM T1 [연산자] SELECT C FROM T2)의 결과 행 수를 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "Except",
-        "Project",
-        "Union",
-        "Union all"
+        "UNION ALL — 7행",
+        "UNION — 4행",
+        "INTERSECT — 3행",
+        "MINUS — 1행"
       ],
-      "correctIndex": 1,
-      "explanation": "집합 연산자는 두 개 이상의 테이블에서 조인을 하지 않고 관련된 데이터를 조회한다.\r"
+      "correctIndex": 2,
+      "explanation": "UNION ALL 은 중복을 그대로 두어 4 + 3 = 7행, UNION 은 중복을 없애 {1, 2, 3, 4} 4행이다. INTERSECT 는 양쪽에 다 있는 값을 중복 없이 돌려주므로 {2, 3} 2행이다. 3행이라고 한 ③ 이 틀렸다. 정답은 ③번이다. MINUS(표준 EXCEPT)는 T1 에만 있는 {1} 1행이다. PostgreSQL 16 에서도 7·4·2·1 행이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T1",
+          "headers": [
+            "C"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ],
+            [
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "T2",
+          "headers": [
+            "C"
+          ],
+          "rows": [
+            [
+              "2"
+            ],
+            [
+              "3"
+            ],
+            [
+              "4"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "sqld-0232",
@@ -8243,19 +8284,23 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "다음의 PREV_SAL은 어떤 윈도우 함수를 사용해야 하는가?",
+      "title": "아래 SQL 의 빈칸에 넣어 [결과]의 PREV_SAL 을 얻을 수 있는 식은?",
       "options": [
-        "LAST_VALUE",
-        "NTILE",
-        "LAG",
-        "LEAD"
+        "LEAD(SAL) OVER (ORDER BY HIREDATE)",
+        "LAG(SAL) OVER (ORDER BY HIREDATE)",
+        "LAG(SAL) OVER (ORDER BY SAL)",
+        "FIRST_VALUE(SAL) OVER (ORDER BY HIREDATE)"
       ],
-      "correctIndex": 2,
-      "explanation": "PREV_SAL 은 바로 앞 행(입사일 순)의 SAL 값이고 첫 행은 앞 행이 없어 비어 있다. 이전 행 값을 가져오는 함수는 LAG 이다(③). LEAD 는 다음 행 값, LAST_VALUE 는 윈도우의 마지막 값, NTILE 은 N 등분 번호를 돌려준다.",
+      "correctIndex": 1,
+      "explanation": "PREV_SAL 은 입사일 순으로 바로 앞 사원의 SAL 이다(ALLEN 은 앞 행이 없어 NULL, WARD 는 ALLEN 의 1600). 앞 행의 값을 가져오는 LAG 를 입사일 순으로 쓴 ② 가 맞다. 정답은 ②번이다. ① LEAD 는 다음 행 값이라 ALLEN 이 1250 이 된다. ③ 급여 순으로 정렬하면 ALLEN 앞이 TURNER(1500)가 된다. ④ FIRST_VALUE 는 모든 행이 1600 이다. PostgreSQL 16 으로 같은 결과를 확인했다.",
       "references": [
         {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "SELECT ENAME, HIREDATE, SAL,\n       (        ) AS PREV_SAL\nFROM   EMP;"
+        },
+        {
           "type": "table",
-          "caption": "[결과]",
           "headers": [
             "ENAME",
             "HIREDATE",
@@ -8267,7 +8312,7 @@
               "ALLEN",
               "20-FEB-81",
               "1600",
-              ""
+              "NULL"
             ],
             [
               "WARD",
@@ -8287,7 +8332,8 @@
               "1250",
               "1500"
             ]
-          ]
+          ],
+          "caption": "[결과]"
         }
       ]
     },

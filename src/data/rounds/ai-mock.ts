@@ -3204,15 +3204,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 93,
-    "title": "다음 설명에 해당하는 속성의 종류는 무엇인가?",
+    "title": "아래 고객 엔터티의 속성 ㉠~㉤ 중 파생 속성만 모두 고른 것은?",
     "options": [
-      "연관 속성",
-      "기본 속성",
-      "설계 속성",
-      "파생 속성"
+      "㉢",
+      "㉢, ㉣",
+      "㉠, ㉢, ㉣",
+      "㉢, ㉣, ㉤"
     ],
-    "correctIndex": 3,
-    "explanation": "다른 속성으로부터 계산이나 변형이 되어 생성되는 속성을 파생 속성(Derived Attribute)이라고 한다. 속성의 종류 1) 기본 속성 업무로부터 추출한 모든 속성이 여기에 해당하며 엔터티에 가장 일반적이고 많은 속성을 차지한다. 코드성 데이터, 엔터티를 식별하기 위해 부여된 일련번호와 같은 설계 속성이나 다른 속성을 계산하거나 영향을 받아 생성된 속성인 파생 속성을 제외한 모든 속성은 기본 속성이다. 2) 설계 속성 업무상 필요한 데이터 이외에 데이터 모델링을 위해, 업무를 규칙화하기 위해 속성을 새로 만들거나 변형하여 정의하는 속성이다. 원래 속성을 업무상 필요에 의해 변형하여 만든 코드성 속성이 이에 해당하고 일련번호와 같은 속성은 단일(Unique)한 식별자를 부여하기 위해 모델상에서 새로 정의하는 속성이다. 3) 파생 속성 다른 속성에 영향을 받아 발생하는 속성으로서 보통 계산된 값들이 이에 해당된다. 다른 속성에 영향을 받기 때문에 프로세스 설계 시 데이터 정합성을 유지하기 위해 유의해야 할 점이 많으며 가급적 적게 정의하는 것이 좋다.",
+    "correctIndex": 1,
+    "explanation": "파생 속성은 다른 속성 값으로 계산하거나 변형해 만든 속성이다. ㉢ 나이(생년월일로 계산)와 ㉣ 누적구매금액(주문 금액의 합)이 해당한다. 정답은 ②번이다. ㉠ 일련번호와 ㉤ 코드는 모델링하면서 새로 만든 설계 속성, ㉡ 생년월일은 업무에서 원래 생기는 기본 속성이다. 파생 속성은 원본이 바뀔 때마다 함께 고쳐야 하므로 꼭 필요한 것만 둔다.",
     "chapter": "속성",
     "_source": "cbt-mock",
     "_origId": "cbt-046",
@@ -3220,7 +3220,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "text",
-        "content": "• 다른 속성에 영향을 받아 발생하는 속성으로서 보통 계산된 값들이 이에 해당된다. • 다른 속성에 영향을 받기 때문에 프로세스 설계 시 데이터 정합성을 유지하기 위해 유의해야 할 점이 많다. • 가급적 속성을 적게 정의하는 것이 좋다."
+        "content": "㉠ 고객번호(가입할 때 시스템이 붙이는 일련번호)\n㉡ 생년월일\n㉢ 나이(생년월일과 오늘 날짜로 계산해 저장)\n㉣ 누적구매금액(그 고객 주문 금액의 합을 저장)\n㉤ 등급코드(01 일반 · 02 VIP 로 정한 코드)"
       }
     ]
   },
@@ -3555,25 +3555,19 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 103,
-    "title": "다음의 SQL문을 사용할 때, 날짜형 변수를 문자형으로 바꿀 수 있는 것은?",
+    "title": "Oracle 에서 SYSDATE 가 2026년 3월 7일 오후 2시 5분 9초일 때, 결과가 문자열 '2026-03-07 14:05' 인 것은?",
     "options": [
-      "TO_NUMBER",
-      "TO_DATE",
-      "TO_CHAR",
-      "CONVERT"
+      "TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI')",
+      "TO_CHAR(SYSDATE, 'YYYY-MM-DD HH:MM')",
+      "TO_DATE(SYSDATE, 'YYYY-MM-DD HH24:MI')",
+      "TO_NUMBER(SYSDATE, 'YYYY-MM-DD HH24:MI')"
     ],
-    "correctIndex": 2,
-    "explanation": "날짜형을 문자형으로 바꾸는 함수는 TO_CHAR 다(③, 예: TO_CHAR(SYSDATE, 'YYYY-MM-DD')). TO_NUMBER(①)는 문자를 숫자로, TO_DATE(②)는 문자를 날짜로 바꾸고, CONVERT(④)는 SQL Server 의 변환 함수다.",
+    "correctIndex": 0,
+    "explanation": "날짜를 원하는 모양의 문자로 바꾸는 함수는 TO_CHAR 다. HH24 는 24시간제 시(14), MI 는 분(05)이므로 ① 이 '2026-03-07 14:05' 다. 정답은 ①번이다. ② HH 는 12시간제라 02, MM 은 월이라 03 이 되어 '2026-03-07 02:03' 이 나온다. ③ TO_DATE 는 문자를 날짜로 바꾸는 함수라 결과가 문자열이 아니다. ④ TO_NUMBER 는 숫자로 바꾸는 함수라 날짜에 쓰면 오류가 난다.",
     "chapter": "함수",
     "_source": "cbt-mock",
     "_origId": "cbt-056",
-    "_cbtOrigNo": 56,
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT SYSDATE FROM DUAL;"
-      }
-    ]
+    "_cbtOrigNo": 56
   },
   {
     "id": 10903,
@@ -4252,15 +4246,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 117,
-    "title": "다음 중 ERD(Entity Relationship Diagram)에서 관계(Relationship)의 구성 요소가 아닌 것은?",
+    "title": "ERD 로 '사원은 반드시 한 부서에 소속되고, 부서에는 사원이 한 명도 없을 수 있다' 를 표현하려 한다. 관계의 구성 요소와 그 값을 짝지은 것 중 옳지 않은 것은?",
     "options": [
-      "Membership",
-      "Optionality",
-      "Attribute",
-      "Cardinality"
+      "관계명(Membership) — 소속된다 / 소속시킨다",
+      "관계차수(Cardinality) — 부서 1 : 사원 N",
+      "관계선택사양(Optionality) — 사원 쪽에서 본 부서와의 관계는 선택 참여",
+      "관계선택사양(Optionality) — 부서 쪽에서 본 사원과의 관계는 선택 참여"
     ],
     "correctIndex": 2,
-    "explanation": "속성(Attribute)은 엔터티에 속하는 요소이며, 관계는 이름(Membership), 관계선택성(Optionality), 관계차수(Cardinality, 1:1, 1:N, M:N)로 구성된다.",
+    "explanation": "관계는 관계명, 관계차수(1:1·1:N·M:N), 관계선택사양(필수·선택)으로 이루어진다. 사원은 반드시 한 부서에 소속되므로 사원 쪽에서 본 관계는 필수 참여다. 선택 참여라고 한 ③ 이 틀렸다. 정답은 ③번이다. 부서에는 사원이 없을 수 있으므로 부서 쪽은 선택 참여(④)이고, 한 부서에 여러 사원이 속하므로 1:N(②)이다. 속성(Attribute)은 엔터티의 구성 요소이지 관계의 구성 요소가 아니다.",
     "chapter": "엔터티",
     "_source": "cbt-mock",
     "_origId": "cbt-072",
@@ -5097,15 +5091,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 149,
-    "title": "다음 중에서 DDL(Data Definition Language)에 해당되지 않는 것은?",
+    "title": "작업과 그 작업에 쓰는 명령어·분류를 짝지은 것 중 옳지 않은 것은?",
     "options": [
-      "REVOKE",
-      "CREATE INDEX",
-      "DROP TABLE",
-      "ALTER TABLE"
+      "EMP 에 인덱스를 추가한다 — CREATE INDEX (DDL)",
+      "U1 의 EMP 조회 권한을 회수한다 — REVOKE (DDL)",
+      "EMP 테이블 이름을 EMP_OLD 로 바꾼다 — RENAME (DDL)",
+      "EMP 에 BONUS 칼럼을 추가한다 — ALTER TABLE (DDL)"
     ],
-    "correctIndex": 0,
-    "explanation": "• DDL(Data Definition Language)은 SQL문 중에서 생성에 관련된 것으로 CREATE TABLE, ALTER TABLE, DROP TABLE, CREATE VIEW, DROP VIEW가 있다. • REVOKE는 권한을 삭제하는 것으로 DCL(Data Control Language)이다.",
+    "correctIndex": 1,
+    "explanation": "REVOKE 는 권한을 회수하는 명령으로 GRANT 와 함께 DCL 에 속한다. DDL 이라고 한 ② 가 틀렸다. 정답은 ②번이다. CREATE INDEX·RENAME·ALTER TABLE 은 객체를 만들고 이름·구조를 바꾸는 DDL 이다.",
     "chapter": "DCL·TCL",
     "_source": "cbt-mock",
     "_origId": "cbt-106",
@@ -5692,7 +5686,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "title": "다음 주어진 테이블에서 아래와 같은 결괏값을 반환하도록 아래의 SQL문의 빈칸에 들어갈 올바른 것을 고르시오.",
     "options": [
       "RANK()",
-      "NTILE()",
+      "NTILE(3)",
       "ROW_NUMBER()",
       "DENSE_RANK()"
     ],
@@ -6126,19 +6120,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 173,
-    "title": "다음 중 트랜잭션 제어문에 해당하는 명령어는?",
+    "title": "COMMIT 된 3행이 있는 EMP 테이블에 Oracle 에서 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과는?",
     "options": [
-      "SELECT",
-      "COMMIT",
-      "CREATE",
-      "GRANT"
+      "3",
+      "4",
+      "5",
+      "6"
     ],
     "correctIndex": 1,
-    "explanation": "트랜잭션 제어문(TCL)은 COMMIT, ROLLBACK, SAVEPOINT 다(②). SELECT(①)는 DML(또는 DQL), CREATE(③)는 DDL, GRANT(④)는 DCL 이다.",
+    "explanation": "ROLLBACK TO A 는 저장점 A 이후(5번 행)만 되돌려 EMP 는 4행이 된다. Oracle 에서 CREATE TABLE 같은 DDL 은 실행 전에 자동으로 COMMIT 하므로 4행이 확정된다. 그 뒤 넣은 6번 행은 마지막 ROLLBACK 으로 취소되어 결과는 4 다. 정답은 ②번이다. DDL 의 자동 COMMIT 을 놓치면 ① 3 을 고르게 된다. (PostgreSQL 은 DDL 도 트랜잭션 안에서 되돌리므로 결과가 다르다.)",
     "chapter": "DCL·TCL",
     "_source": "cbt-mock",
     "_origId": "cbt-131",
-    "_cbtOrigNo": 131
+    "_cbtOrigNo": 131,
+    "references": [
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "INSERT INTO EMP VALUES (4, 'D');\nSAVEPOINT A;\nINSERT INTO EMP VALUES (5, 'E');\nROLLBACK TO A;\nCREATE TABLE T2 (C NUMBER);\nINSERT INTO EMP VALUES (6, 'F');\nROLLBACK;\nSELECT COUNT(*) FROM EMP;"
+      }
+    ]
   },
   {
     "id": 10973,
@@ -7298,19 +7299,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 207,
-    "title": "다음 중 DML에 해당하지 않는 것은?",
+    "title": "Oracle 에서 아래 ㉠~㉤ 을 실행한 직후 ROLLBACK 하면 실행 전으로 되돌릴 수 있는 것만 모두 고른 것은?",
     "options": [
-      "INSERT",
-      "DELETE",
-      "MERGE",
-      "TRUNCATE"
+      "㉠, ㉤",
+      "㉠, ㉢, ㉤",
+      "㉠, ㉡, ㉢, ㉤",
+      "㉠, ㉡, ㉤"
     ],
-    "correctIndex": 3,
-    "explanation": "DML 은 데이터를 조작하는 INSERT(①), DELETE(②), MERGE(③), UPDATE, SELECT 다. TRUNCATE 는 테이블 데이터를 통째로 지우고 저장 공간을 초기화하는 DDL 이라 자동 커밋되며 DML 이 아니다(④).",
+    "correctIndex": 1,
+    "explanation": "ROLLBACK 으로 되돌릴 수 있는 것은 DML(INSERT·UPDATE·DELETE·MERGE) 이다. ㉠ DELETE, ㉢ MERGE, ㉤ UPDATE 가 해당한다. 정답은 ②번이다. ㉡ TRUNCATE 와 ㉣ DROP 은 DDL 이라 실행하면서 자동으로 COMMIT 되어 되돌릴 수 없다. 행을 모두 지운다는 점만 보고 TRUNCATE 를 DELETE 와 같게 보면 ③ 을 고르게 된다.",
     "chapter": "DDL",
     "_source": "cbt-mock",
     "_origId": "cbt-165",
-    "_cbtOrigNo": 165
+    "_cbtOrigNo": 165,
+    "references": [
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "-- ㉠\nDELETE FROM EMP;\n-- ㉡\nTRUNCATE TABLE EMP;\n-- ㉢\nMERGE INTO EMP T USING EMP_NEW S\nON (T.EMPNO = S.EMPNO)\nWHEN MATCHED THEN\n  UPDATE SET T.SAL = S.SAL;\n-- ㉣\nDROP TABLE EMP_LOG;\n-- ㉤\nUPDATE EMP SET SAL = 0;"
+      }
+    ]
   },
   {
     "id": 11007,
@@ -8148,19 +8156,60 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 235,
-    "title": "다음 중에서 집합 연산자의 종류에 해당되지 않은 것을 고르시오.",
+    "title": "아래 T1, T2 테이블에 집합 연산자를 쓴 SQL(SELECT C FROM T1 [연산자] SELECT C FROM T2)의 결과 행 수를 짝지은 것 중 옳지 않은 것은?",
     "options": [
-      "Union all",
-      "Union",
-      "Project",
-      "Except"
+      "UNION ALL — 7행",
+      "UNION — 4행",
+      "INTERSECT — 3행",
+      "MINUS — 1행"
     ],
     "correctIndex": 2,
-    "explanation": "집합 연산자는 UNION ALL(①), UNION(②), EXCEPT(MINUS)(④), INTERSECT 처럼 두 SELECT 결과를 집합으로 결합한다. PROJECT 는 원하는 컬럼만 고르는 순수 관계 연산자이므로 집합 연산자가 아니다(③).",
+    "explanation": "UNION ALL 은 중복을 그대로 두어 4 + 3 = 7행, UNION 은 중복을 없애 {1, 2, 3, 4} 4행이다. INTERSECT 는 양쪽에 다 있는 값을 중복 없이 돌려주므로 {2, 3} 2행이다. 3행이라고 한 ③ 이 틀렸다. 정답은 ③번이다. MINUS(표준 EXCEPT)는 T1 에만 있는 {1} 1행이다. PostgreSQL 16 에서도 7·4·2·1 행이다.",
     "chapter": "집합 연산자",
     "_source": "cbt-mock",
     "_origId": "cbt-194",
-    "_cbtOrigNo": 194
+    "_cbtOrigNo": 194,
+    "references": [
+      {
+        "type": "table",
+        "caption": "T1",
+        "headers": [
+          "C"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "T2",
+        "headers": [
+          "C"
+        ],
+        "rows": [
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11035,
@@ -8434,20 +8483,25 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 243,
-    "title": "다음의 PREV_SAL은 어떤 윈도우 함수를 사용해야 하는가?",
+    "title": "아래 SQL 의 빈칸에 넣어 [결과]의 PREV_SAL 을 얻을 수 있는 식은?",
     "options": [
-      "LEAD",
-      "LAG",
-      "NTILE",
-      "LAST_VALUE"
+      "LEAD(SAL) OVER (ORDER BY HIREDATE)",
+      "LAG(SAL) OVER (ORDER BY HIREDATE)",
+      "LAG(SAL) OVER (ORDER BY SAL)",
+      "FIRST_VALUE(SAL) OVER (ORDER BY HIREDATE)"
     ],
     "correctIndex": 1,
-    "explanation": "PREV_SAL 은 입사일 순으로 바로 앞 사원의 SAL 이다(ALLEN 은 앞 행이 없어 비어 있고, WARD 는 ALLEN 의 1600). 이전 행의 값을 가져오는 함수는 LAG 다(②). LEAD(①)는 다음 행의 값, NTILE(③)은 그룹 번호, LAST_VALUE(④)는 윈도우 마지막 행의 값이다.",
+    "explanation": "PREV_SAL 은 입사일 순으로 바로 앞 사원의 SAL 이다(ALLEN 은 앞 행이 없어 NULL, WARD 는 ALLEN 의 1600). 앞 행의 값을 가져오는 LAG 를 입사일 순으로 쓴 ② 가 맞다. 정답은 ②번이다. ① LEAD 는 다음 행 값이라 ALLEN 이 1250 이 된다. ③ 급여 순으로 정렬하면 ALLEN 앞이 TURNER(1500)가 된다. ④ FIRST_VALUE 는 모든 행이 1600 이다. PostgreSQL 16 으로 같은 결과를 확인했다.",
     "chapter": "윈도우 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-202",
     "_cbtOrigNo": 202,
     "references": [
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT ENAME, HIREDATE, SAL,\n       (        ) AS PREV_SAL\nFROM   EMP;"
+      },
       {
         "type": "table",
         "headers": [
@@ -8461,7 +8515,7 @@ export const AI_MOCK: QuizQuestion[] = [
             "ALLEN",
             "20-FEB-81",
             "1600",
-            ""
+            "NULL"
           ],
           [
             "WARD",
@@ -8481,7 +8535,8 @@ export const AI_MOCK: QuizQuestion[] = [
             "1250",
             "1500"
           ]
-        ]
+        ],
+        "caption": "[결과]"
       }
     ]
   },
