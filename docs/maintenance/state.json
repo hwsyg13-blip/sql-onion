@@ -1,16 +1,19 @@
 {
   "last_processed_row": null,
-  "last_run": "2026-12-08 06:05~ KST 정기 실행",
+  "last_run": "2026-12-08 14:05~ KST 정기 실행",
   "last_gate": {
-    "five_hour": 0.42,
-    "seven_day": 0.86
+    "five_hour": 0.14,
+    "seven_day": 0.71,
+    "read_at": "05:12Z"
   },
   "current_mission": null,
   "my_prs": [
     195,
     324,
     406,
-    407
+    413,
+    414,
+    415
   ],
   "merged_prs": [
     197,
@@ -177,7 +180,7 @@
     404,
     405
   ],
-  "stop_reason": "밤 실행 — 5시간 0.55·7일 0.50 (기준 0.98 미만). 난이도 15차 #317 만들고 멈춤: 사용자 \"머지\" 없이는 반영 안 됨, 다음 우선순위(AdSense·GA4 BigQuery 첫 분석)는 11-16 10:23 적재 뒤에 가능",
+  "stop_reason": "낮 실행 — 5시간 0.14·7일 0.71 (기준 미만). 미션 2개(#413 검사기 오탐, #414 모의고사 풀 5문항) 후 묶음 #415 생성, 머지 명령이 자동 승인 모드 분류기에서 거부되어 사용자 확인 대기. 사용자가 이 대화에서 PG 심사 작업(#412 머지 대기) 중이라 여기서 끊고 22시 실행에 이어감",
   "releases": [
     214,
     217,
@@ -510,10 +513,11 @@
       "#402 cbt-044·cbt-153·ai-mock-009",
       "#403 cbt-082·cbt-170",
       "#404 sqld-0072·0251",
-      "#405 sqld-0229·0371"
+      "#405 sqld-0229·0371",
+      "#414 sqld-0592·0499·0688·0791·0332"
     ],
     "tools": "shipx.sh(라운드 외 파일, scan 생략·SQL 39칸 직접 확인)",
-    "sqld1140_sql_candidates": "44개 중 4개 완료(0072·0251·0229·0371)"
+    "sqld1140_sql_candidates": "44개 중 9개 완료(0072·0251·0229·0371·0592·0499·0688·0791·0332). 0079·0407·0424 는 오류형·개념형이라 표 불필요로 건너뜀. 남은 결과형 후보: 0373·0535·1236(함수 Y/NULL), 0607(ROLLUP/CUBE), 0634·0749(오류 보기)"
   },
   "payment_launch": {
     "started": "2026-12-07",
@@ -524,5 +528,14 @@
       "407": "결제 서버 함수 — #324 다음, 포트원 테스트 채널·Neon·env 후 머지"
     },
     "next": "C6 요금제·결제 화면(B1~B3 결정 반영), C8 테스트 채널 E2E, C9 BETA_NO_AUTH 전환"
+  },
+  "payment_launch_12_08": {
+    "merged": [
+      "#410 PG 사전심사 모드(요금제·결제창·심사용 로그인 /review-login)",
+      "#411 /my 심사용 로그인 링크·간이과세자 표기·소개 페이지 이용권"
+    ],
+    "prod_env": "Production 에 Kakao·SESSION_SECRET·Neon DB(사용자) + PORTONE_API_SECRET(사용자) + VITE_PRICING_OPEN·VITE_PORTONE_PG/STORE_ID/CHANNEL_KEY(이니시스 테스트 채널)·PORTONE_STORE_ID·REVIEW_LOGIN_ID/PASSWORD(에이전트, 사용자 승인)",
+    "review_account": "inicis-review (비밀번호는 대화에만, 저장소에 적지 않음)",
+    "pending": "#412 푸터 간소화 머지 승인 대기, 대표자 전자서명 → 카드사 심사, 이후 실 MID·베타 해제"
   }
 }
