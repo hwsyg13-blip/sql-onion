@@ -36147,15 +36147,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 963,
-    "title": "ORDERS와 ORDER_ITEM의 관계로 옳은 것은?",
+    "title": "아래 Sales ERD 로 표현할 수 있는 업무 요구사항만 ㉠~㉣ 에서 모두 고른 것은?",
     "options": [
-      "1:N",
-      "1:1",
-      "N:1",
-      "N:M"
+      "㉠",
+      "㉠, ㉡",
+      "㉠, ㉢",
+      "㉠, ㉡, ㉣"
     ],
-    "correctIndex": 0,
-    "explanation": "주문(ORDERS) 하나에 주문상품(ORDER_ITEM)이 여러 개 들어갈 수 있고, 주문상품 하나는 한 주문에만 속한다. 그래서 ORDERS : ORDER_ITEM 은 1:N 관계이다.",
+    "correctIndex": 1,
+    "explanation": "CUSTOMER : ORDERS 가 1 : N 이라 ㉠ 이 가능하다. ORDER_ITEM 의 PK 는 (order_id, item_seq) 이고 product_id 는 PK 가 아니므로 같은 상품이 순번만 달리해 여러 줄 들어갈 수 있어 ㉡ 도 가능하다. 정답은 ②번이다. ㉢ ORDERS 에는 customer_id FK 가 하나뿐이라 주문 한 건은 고객 한 명에만 연결된다. ㉣ grade 는 CUSTOMER 에만 있어 현재 값만 남고, 주문 시점의 등급을 남기려면 ORDERS 에 별도 속성을 두어야 한다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0937",
@@ -36166,6 +36166,10 @@ export const AI_MOCK: QuizQuestion[] = [
         "src": "/sqld-images/j1115-1.png",
         "alt": "Sales ERD",
         "caption": "Sales ERD"
+      },
+      {
+        "type": "text",
+        "content": "㉠ 한 고객이 여러 번 주문할 수 있다.\n㉡ 한 주문에 같은 상품을 순번을 달리해 두 줄로 담을 수 있다.\n㉢ 한 주문을 여러 고객이 함께 낼 수 있다.\n㉣ 고객 등급(grade)을 주문할 때마다 그 시점의 값으로 남겨 둘 수 있다."
       }
     ]
   },
@@ -36175,15 +36179,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 964,
-    "title": "주문상품 엔터티의 기본키로 가장 적절한 것은?",
+    "title": "아래 Sales ERD 에서 ORDER_ITEM 의 기본키를 (order_id, item_seq) 에서 (order_id, product_id) 로 바꾸면 생기는 변화로 옳은 것은?",
     "options": [
-      "product_id",
-      "customer_id",
-      "order_id + item_seq",
-      "status"
+      "한 주문 안에서 같은 상품을 두 줄로 나눠 담을 수 없게 된다",
+      "한 고객이 여러 번 주문할 수 없게 된다",
+      "ORDERS 와 ORDER_ITEM 이 비식별 관계로 바뀐다",
+      "product_id 는 더 이상 외래키가 될 수 없다"
     ],
-    "correctIndex": 2,
-    "explanation": "주문상품은 한 주문 안에서 여러 상품 행을 가지므로 order_id 하나만으로는 구분할 수 없다. 주문번호(order_id)와 주문 안의 순번(item_seq)을 함께 써야 각 행을 유일하게 구분할 수 있다. product_id 는 다른 주문에서도 반복되고, customer_id·status 는 주문상품을 식별하지 못한다.",
+    "correctIndex": 0,
+    "explanation": "(order_id, product_id) 가 기본키가 되면 같은 주문에 같은 상품은 한 행만 들어갈 수 있다. 같은 상품을 더 사면 행을 추가하지 않고 qty 를 늘려야 한다. 정답은 ①번이다. ② 고객–주문 관계는 바뀌지 않는다. ③ order_id 가 여전히 자식의 PK 에 포함되므로 식별 관계 그대로다. ④ product_id 는 PK 의 일부이면서 동시에 상품을 참조하는 FK 가 될 수 있다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0938",
@@ -36203,15 +36207,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 965,
-    "title": "ERD 설계 관점에서 주문일(order_date)이 속해야 할 엔터티는?",
+    "title": "아래 Sales ERD 에 새 속성 ㉠~㉢ 을 추가하려 한다. 각각 두기에 가장 적절한 엔터티를 바르게 짝지은 것은?",
     "options": [
-      "CUSTOMER",
-      "ORDERS",
-      "ORDER_ITEM",
-      "PRODUCT"
+      "㉠ CUSTOMER, ㉡ ORDER_ITEM, ㉢ CUSTOMER",
+      "㉠ ORDERS, ㉡ ORDERS, ㉢ CUSTOMER",
+      "㉠ ORDERS, ㉡ ORDER_ITEM, ㉢ CUSTOMER",
+      "㉠ ORDER_ITEM, ㉡ ORDER_ITEM, ㉢ ORDERS"
     ],
-    "correctIndex": 1,
-    "explanation": "주문일은 주문 한 건마다 하나씩 정해지는 값이라 개별 주문을 나타내는 ORDERS 의 속성이다(정답 ORDERS). CUSTOMER 는 고객 정보, ORDER_ITEM 은 주문에 포함된 상품 행(수량·단가 등), PRODUCT 는 상품 정보를 담으므로 주문일을 두면 중복되거나 의미가 맞지 않는다.",
+    "correctIndex": 2,
+    "explanation": "속성은 그 값이 하나로 정해지는 엔터티에 둔다. ㉠ 배송지는 주문 한 건마다 하나라 ORDERS, ㉡ 판매 단가는 주문 안의 상품 줄마다 다르고 주문 시점 값을 남겨야 하므로 ORDER_ITEM, ㉢ 가입일은 고객마다 하나라 CUSTOMER 에 둔다. 정답은 ③번이다. ① 처럼 배송지를 CUSTOMER 에 두면 주문마다 다른 주소를 남길 수 없고, ② 처럼 단가를 ORDERS 에 두면 한 주문 안의 여러 상품 단가를 구분할 수 없다. order_date 가 ORDERS 에 있는 것도 같은 이유다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0940",
@@ -36222,6 +36226,10 @@ export const AI_MOCK: QuizQuestion[] = [
         "src": "/sqld-images/j1115-1.png",
         "alt": "Sales ERD",
         "caption": "Sales ERD"
+      },
+      {
+        "type": "text",
+        "content": "㉠ 배송지 주소 (주문할 때마다 다를 수 있다)\n㉡ 주문 당시의 판매 단가 (상품 가격은 나중에 바뀔 수 있다)\n㉢ 고객의 가입일"
       }
     ]
   },
