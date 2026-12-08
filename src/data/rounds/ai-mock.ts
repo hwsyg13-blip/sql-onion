@@ -34199,15 +34199,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 927,
-    "title": "다음 중 HAVING 절에 대한 설명으로 옳은 것은?",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은? (DEPT 오름차순)",
     "options": [
-      "HAVING은 GROUP BY 이전에 행을 제거한다.",
-      "HAVING은 SELECT 절에서만 사용한다.",
-      "HAVING에는 집계 함수를 사용할 수 없다.",
-      "HAVING은 GROUP BY 이후 생성된 그룹에 대해 조건을 적용한다."
+      "DEV 5",
+      "DEV 5, SALES 2",
+      "DEV 5, SALES 4",
+      "DEV 5, HR 0, SALES 2"
     ],
-    "correctIndex": 3,
-    "explanation": "HAVING 은 GROUP BY 로 그룹을 만든 뒤 그룹 단위로 조건을 건다(④). 그래서 COUNT·SUM·AVG 같은 집계 함수를 조건에 쓸 수 있다(③ 오답). 그룹을 만들기 전에 행을 거르는 것은 WHERE 다(① 오답).",
+    "correctIndex": 1,
+    "explanation": "WHERE 는 그룹을 만들기 전에 행을 거르고, HAVING 은 만들어진 그룹을 거른다. 급여 3000 이상인 행만 남기면 SALES 2행(3000, 3500), DEV 5행, HR 0행이다. HR 은 행이 없어 그룹 자체가 생기지 않고, 남은 두 그룹은 모두 COUNT(*) ≥ 2 라 DEV 5, SALES 2 가 나온다. 정답은 ②번이다. WHERE 를 HAVING 처럼 그룹 뒤에 적용된다고 보면 ③ 의 SALES 4, 행이 없는 그룹도 0 으로 나온다고 보면 ④ 가 된다. PostgreSQL 16 에서도 DEV 5, SALES 2 다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0885",
@@ -34273,6 +34273,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "2800"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT DEPT, COUNT(*) AS CNT\nFROM   EMP\nWHERE  SALARY >= 3000\nGROUP  BY DEPT\nHAVING COUNT(*) >= 2\nORDER  BY DEPT;"
       }
     ]
   },
@@ -34836,15 +34841,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 938,
-    "title": "다음 SQL에서 내부 쿼리의 그룹 기준은?",
+    "title": "아래 SQL 이 바깥 행 E = D(DEV, 3500) 를 처리할 때, 서브쿼리가 돌려주는 값과 D 가 결과에 포함되는지로 옳은 것은?",
     "options": [
-      "외부 행의 dept 값별",
-      "사원별",
-      "전체 테이블 단일 그룹",
-      "salary별"
+      "3375, 포함된다",
+      "4250, 포함되지 않는다",
+      "4250, 포함된다",
+      "3500, 포함되지 않는다"
     ],
-    "correctIndex": 0,
-    "explanation": "내부 쿼리의 WHERE s.dept = e.dept 는 바깥 행 e 의 부서와 같은 부서만 골라 평균을 낸다. 바깥 행이 바뀔 때마다 그 행의 dept 기준으로 다시 계산되는 상관 서브쿼리라 그룹 기준은 '외부 행의 dept 값별' 이다(①).",
+    "correctIndex": 1,
+    "explanation": "상관 서브쿼리는 바깥 행마다 다시 실행되며, 바깥 행의 DEPT 값을 받아 그 부서만으로 평균을 구한다. D 를 처리할 때 서브쿼리는 DEV 행(C 5000, D 3500)의 평균 4250 을 돌려주고, 3500 > 4250 이 거짓이라 D 는 결과에 없다. 정답은 ②번이다. ① 3375 는 부서 조건 없이 전체 평균을 구한 값이다. 이 SQL 의 전체 결과는 A, C 다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0899",
@@ -34852,7 +34857,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "SELECT AVG(salary) FROM emp s\nWHERE s.dept = e.dept"
+        "caption": "[SQL]",
+        "code": "SELECT E.EMP_NAME\nFROM   EMP E\nWHERE  E.SALARY >\n       (SELECT AVG(SALARY)\n        FROM   EMP S\n        WHERE  S.DEPT = E.DEPT);"
       },
       {
         "type": "table",
@@ -35756,15 +35762,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 955,
-    "title": "ROW_NUMBER()와 RANK()의 차이로 옳은 것은?",
+    "title": "아래 판매 데이터에 SQL 을 실행했을 때 CHOI 행의 (RN, RK, DRK) 로 옳은 것은?",
     "options": [
-      "두 함수는 항상 같은 값을 반환한다.",
-      "ROW_NUMBER는 ORDER BY를 사용할 수 없다.",
-      "RANK는 PARTITION BY를 사용할 수 없다.",
-      "ROW_NUMBER는 동점이어도 고유한 순번을 부여한다."
+      "(4, 3, 3)",
+      "(3, 4, 3)",
+      "(4, 4, 3)",
+      "(4, 4, 4)"
     ],
-    "correctIndex": 3,
-    "explanation": "ROW_NUMBER는 동점이어도 각 행에 서로 다른 순번을 부여한다. 반면 RANK는 동점 행에 같은 순위를 주고 다음 순위를 건너뛴다.",
+    "correctIndex": 2,
+    "explanation": "LEE 와 PARK 이 450 으로 공동 2위다. ROW_NUMBER 는 동점이어도 순번을 따로 매겨 LEE 2, PARK 3, CHOI 4 다. RANK 는 공동 순위 뒤의 순위를 건너뛰어 CHOI 가 4, DENSE_RANK 는 건너뛰지 않아 3 이다. 정답은 ③번이다. RANK 도 건너뛰지 않는다고 보면 ①, DENSE_RANK 도 건너뛴다고 보면 ④ 가 된다. PostgreSQL 16 에서도 (4, 4, 3) 이다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0924",
@@ -35772,39 +35778,38 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "판매 데이터",
+        "caption": "판매",
         "headers": [
-          "REGION",
           "SELLER",
           "AMOUNT"
         ],
         "rows": [
           [
-            "SEOUL",
             "KIM",
             "500"
           ],
           [
-            "SEOUL",
             "LEE",
-            "300"
+            "450"
           ],
           [
-            "BUSAN",
             "PARK",
             "450"
           ],
           [
-            "BUSAN",
             "CHOI",
-            "200"
+            "300"
           ],
           [
-            "BUSAN",
             "JUNG",
             "200"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT SELLER,\n  ROW_NUMBER() OVER\n    (ORDER BY AMOUNT DESC,\n              SELLER) RN,\n  RANK() OVER\n    (ORDER BY AMOUNT DESC) RK,\n  DENSE_RANK() OVER\n    (ORDER BY AMOUNT DESC) DRK\nFROM 판매;"
       }
     ]
   },
@@ -36775,19 +36780,25 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 982,
-    "title": "DROP TABLE의 효과로 옳은 것은?",
+    "title": "DELETE, TRUNCATE, DROP 에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은? (Oracle 기준)",
     "options": [
-      "테이블 구조와 데이터를 함께 제거한다.",
-      "컬럼만 삭제한다.",
-      "행만 삭제하고 구조는 유지한다.",
-      "권한만 삭제한다."
+      "㉠, ㉡",
+      "㉠, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 0,
-    "explanation": "DROP TABLE 은 테이블 정의(구조)와 데이터를 함께 삭제하는 DDL 이다. 데이터만 지우고 구조를 남기는 것은 TRUNCATE(또는 DELETE), 컬럼만 지우는 것은 ALTER TABLE ... DROP COLUMN 이다.",
+    "correctIndex": 2,
+    "explanation": "DROP 은 구조와 데이터를 모두 없애고(㉠), TRUNCATE 는 데이터만 지우고 구조는 남긴다(㉡). DELETE 는 DML 이라 COMMIT 전이면 되돌릴 수 있지만, TRUNCATE·DROP 은 DDL 이라 Oracle 에서 자동 COMMIT 된다(㉢). 정답은 ③번이다. ㉣ 은 틀렸다. WHERE 없는 DELETE 는 모든 행을 지울 뿐 테이블 구조는 남는다. 대량 삭제에서 TRUNCATE 가 빠른 이유는 행마다 UNDO 를 남기지 않기 때문이다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0958",
-    "_category": "DDL"
+    "_category": "DDL",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ DROP TABLE 은 테이블 구조와 데이터를 모두 제거한다.\n㉡ TRUNCATE TABLE 은 데이터만 모두 지우고 테이블 구조는 남긴다.\n㉢ DELETE 는 COMMIT 전이면 ROLLBACK 으로 되돌릴 수 있지만, TRUNCATE 와 DROP 은 자동 COMMIT 되어 ROLLBACK 으로 되돌릴 수 없다.\n㉣ WHERE 없이 DELETE FROM 테이블; 을 실행하면 테이블 구조까지 삭제된다."
+      }
+    ]
   },
   {
     "id": 11782,
@@ -37279,15 +37290,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1010,
-    "title": "다음 ERD 기준 ORDERS와 ORDER_ITEM의 관계 특징으로 옳은 것은?",
+    "title": "아래 Sales ERD 의 ORDERS 와 ORDER_ITEM 관계에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "항상 1:1 관계다.",
-      "부모의 식별자가 자식 PK에 포함되는 식별 관계로 해석할 수 있다.",
-      "외래키가 없으므로 관계가 성립하지 않는다.",
-      "양쪽 모두 독립 식별자만 사용한다."
+      "㉠, ㉡",
+      "㉡, ㉣",
+      "㉠, ㉡, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 1,
-    "explanation": "ORDER_ITEM 의 기본키에 부모 ORDERS 의 기본키(주문번호)가 포함되어 있으면 식별 관계다(②). 부모 키를 받아 와도 자식 기본키가 아닌 일반 속성으로만 쓰면 비식별 관계라고 한다.",
+    "correctIndex": 2,
+    "explanation": "ORDER_ITEM 은 부모 ORDERS 의 order_id 를 PK 의 일부로 물려받은 식별 관계이고(㉠), 한 주문에 여러 주문상품이 붙는 1 : N 이다(㉡). item_seq 는 주문마다 1, 2, … 로 다시 시작하므로 order_id 없이 혼자서는 행을 구분하지 못한다(㉣). 정답은 ③번이다. ㉢ 은 틀렸다. order_id 는 PK 의 일부이면서 동시에 ORDERS 를 참조하는 외래키(PK·FK)다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0988",
@@ -37298,6 +37309,10 @@ export const AI_MOCK: QuizQuestion[] = [
         "src": "/sqld-images/j1115-1.png",
         "alt": "Sales ERD",
         "caption": "Sales ERD"
+      },
+      {
+        "type": "text",
+        "content": "㉠ ORDER_ITEM 의 PK (order_id, item_seq) 에 ORDERS 의 PK 가 포함되므로 식별 관계다.\n㉡ 한 주문에 여러 주문상품이 있을 수 있으므로 ORDERS : ORDER_ITEM 은 1 : N 이다.\n㉢ ORDER_ITEM.order_id 는 PK 의 일부이므로 외래키가 될 수 없다.\n㉣ item_seq 만으로는 서로 다른 주문의 주문상품을 구분할 수 없다."
       }
     ]
   },
@@ -38508,23 +38523,54 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1049,
-    "title": "다음 SQL 결과로 옳은 것은?",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은?",
     "options": [
-      "전체 행 수를 센다.",
-      "부서별 합계를 계산한다.",
-      "NULL 행만 센다.",
-      "중복되지 않는 부서 수를 센다."
+      "5, 5, 4",
+      "5, 4, 4",
+      "4, 4, 3",
+      "5, 4, 3"
     ],
     "correctIndex": 3,
-    "explanation": "COUNT(DISTINCT dept) 는 dept 의 서로 다른 값 개수, 즉 부서가 몇 종류인지 센다(④). NULL 은 세지 않는다. 전체 행 수는 COUNT(*), 부서별 합계는 GROUP BY dept 와 SUM 으로 구한다.",
+    "explanation": "COUNT(*) 는 NULL 과 상관없이 모든 행을 세어 5, COUNT(DEPT) 는 DEPT 가 NULL 인 4번을 빼고 4, COUNT(DISTINCT DEPT) 는 NULL 을 빼고 중복을 없앤 SALES, DEV, HR 의 3 이다. 정답은 ④번이다. NULL 을 하나의 부서처럼 세면 ② 의 4 가 된다. PostgreSQL 16 에서도 5, 4, 3 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1035",
     "_category": "집계 함수",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "DEPT"
+        ],
+        "rows": [
+          [
+            "1",
+            "SALES"
+          ],
+          [
+            "2",
+            "SALES"
+          ],
+          [
+            "3",
+            "DEV"
+          ],
+          [
+            "4",
+            "NULL"
+          ],
+          [
+            "5",
+            "HR"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT COUNT(DISTINCT dept) FROM emp;"
+        "caption": "[SQL]",
+        "code": "SELECT COUNT(*),\n       COUNT(DEPT),\n       COUNT(DISTINCT DEPT)\nFROM   EMP;"
       }
     ]
   },
@@ -38901,19 +38947,30 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1060,
-    "title": "집계 함수와 GROUP BY를 포함한 뷰에 대한 설명으로 가장 적절한 것은?",
+    "title": "아래 집계 뷰에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "항상 자유롭게 INSERT, UPDATE가 가능하다.",
-      "뷰 정의에는 COUNT를 사용할 수 없다.",
-      "일반적으로 단순 뷰보다 갱신 제약이 크다.",
-      "집계 뷰는 외래키 역할만 수행한다."
+      "㉠, ㉣",
+      "㉠, ㉡, ㉣",
+      "㉡, ㉢",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 2,
-    "explanation": "GROUP BY 나 집계 함수가 들어간 뷰는 뷰의 한 행이 원본 여러 행을 합친 결과라, 어느 원본 행을 바꿔야 할지 정할 수 없다. 그래서 단순 뷰보다 INSERT·UPDATE·DELETE 제약이 크다(③). 뷰 정의에 COUNT 같은 집계 함수는 쓸 수 있다.",
+    "correctIndex": 0,
+    "explanation": "뷰는 테이블처럼 조건을 걸어 조회할 수 있고(㉠), 뷰를 지워도 기본 테이블의 데이터는 그대로다(㉣). 정답은 ①번이다. ㉡·㉢ 은 틀렸다. GROUP BY 나 집계 함수가 있는 뷰의 한 행은 기본 테이블의 여러 행을 합친 결과라, 어느 행을 어떻게 바꿀지 정할 수 없어 UPDATE·INSERT 가 오류로 거부된다. PostgreSQL 16 에서도 두 문장 모두 'not automatically updatable' 오류가 난다.",
     "chapter": "View",
     "_source": "sqld-1140",
     "_origId": "sqld-1048",
-    "_category": "View"
+    "_category": "View",
+    "references": [
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "CREATE VIEW V_DEPT_SAL AS\nSELECT DEPT, SUM(SAL) AS TOT\nFROM   EMP\nGROUP  BY DEPT;"
+      },
+      {
+        "type": "text",
+        "content": "㉠ SELECT * FROM V_DEPT_SAL WHERE TOT > 1000 처럼 조건을 걸어 조회할 수 있다.\n㉡ UPDATE V_DEPT_SAL SET TOT = 0 WHERE DEPT = 'SALES' 로 SALES 사원들의 급여를 한 번에 0 으로 바꿀 수 있다.\n㉢ INSERT INTO V_DEPT_SAL VALUES ('HR', 100) 을 실행하면 EMP 에 HR 행이 하나 추가된다.\n㉣ DROP VIEW V_DEPT_SAL 을 실행해도 EMP 테이블의 데이터는 그대로 남는다."
+      }
+    ]
   },
   {
     "id": 11860,
@@ -39153,19 +39210,59 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1073,
-    "title": "대체키(Alternate Key)에 대한 설명으로 옳은 것은?",
+    "title": "아래 회원 테이블에서 회원ID 를 기본키로 정했을 때, 대체키와 슈퍼키에 대한 설명으로 옳은 것은?",
     "options": [
-      "기본키와 같은 말이다.",
-      "후보키 중 기본키로 선택되지 않은 키",
-      "반드시 NULL을 허용한다.",
-      "조인에 사용할 수 없는 키다."
+      "대체키는 휴대폰번호, 이메일이고, (회원ID, 이름) 은 슈퍼키다",
+      "대체키는 휴대폰번호, 이메일, (회원ID, 이름) 이다",
+      "대체키는 (이름, 가입일) 이고, (휴대폰번호, 이메일) 은 후보키다",
+      "기본키가 정해지면 나머지 후보키는 없어지므로 대체키는 없다"
     ],
-    "correctIndex": 1,
-    "explanation": "후보키가 여러 개일 때 그중 하나를 기본키로 고르고, 선택되지 않은 나머지를 대체키(보조키)라고 한다(②). 예: 학번과 주민번호가 모두 후보키일 때 학번을 기본키로 정하면 주민번호가 대체키다.",
+    "correctIndex": 0,
+    "explanation": "후보키는 하나만으로 유일한 회원ID, 휴대폰번호, 이메일이다. 그중 회원ID 를 기본키로 고르면 남은 후보키인 휴대폰번호와 이메일이 대체키가 된다. (회원ID, 이름) 은 유일하지만 최소성이 없어 후보키가 아니라 슈퍼키다. 정답은 ①번이다. ② 는 슈퍼키까지 대체키로 셌다. ③ (이름, 가입일) 은 지금 데이터에서는 겹치지 않지만 업무 규칙상 겹칠 수 있어 키가 될 수 없고, (휴대폰번호, 이메일) 은 최소성이 없다. ④ 기본키를 정해도 나머지 후보키는 대체키로 남는다.",
     "chapter": "식별자",
     "_source": "sqld-1140",
     "_origId": "sqld-1063",
-    "_category": "식별자"
+    "_category": "식별자",
+    "references": [
+      {
+        "type": "table",
+        "caption": "회원",
+        "headers": [
+          "회원ID",
+          "휴대폰번호",
+          "이메일",
+          "이름",
+          "가입일"
+        ],
+        "rows": [
+          [
+            "M1",
+            "010-1111",
+            "k@a.kr",
+            "김하늘",
+            "2026-01-02"
+          ],
+          [
+            "M2",
+            "010-2222",
+            "l@a.kr",
+            "이바다",
+            "2026-01-02"
+          ],
+          [
+            "M3",
+            "010-3333",
+            "p@a.kr",
+            "김하늘",
+            "2026-02-10"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "content": "회원ID·휴대폰번호·이메일은 회원마다 서로 다르고 비어 있을 수 없다. 이름과 가입일은 다른 회원과 겹칠 수 있다."
+      }
+    ]
   },
   {
     "id": 11873,
@@ -40357,15 +40454,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1239,
-    "title": "ROLLUP(region, product) 결과에서 가장 마지막 행의 의미는?",
+    "title": "아래 판매 데이터에 SQL 을 실행했을 때 REGION 이 NULL 인 행의 TOTAL 값만 모두 고른 것은?",
     "options": [
-      "중복 제거 결과",
-      "지역별 평균",
-      "상품별 평균",
-      "전체 총계"
+      "300, 200, 500",
+      "500",
+      "250, 250, 500",
+      "300, 200, 250, 250, 500"
     ],
-    "correctIndex": 3,
-    "explanation": "ROLLUP(region, product) 은 (region, product) 별 소계, region 별 소계, 전체 총계 순으로 집계 행을 만든다. 마지막 행은 두 컬럼이 모두 NULL 인 전체 총계(100+200+150+50 = 500)이다. 평균이 아니라 SELECT 의 집계 함수(SUM 등) 결과이다.",
+    "correctIndex": 2,
+    "explanation": "ROLLUP 은 괄호 안 순서대로 오른쪽부터 묶는다. ROLLUP(PRODUCT, REGION) 은 (PRODUCT, REGION) 상세 4행, PRODUCT 별 소계 2행(REGION 이 NULL), 전체 합계 1행(둘 다 NULL)을 만든다. REGION 이 NULL 인 행은 A 소계 250, B 소계 250, 전체 합계 500 이다. 정답은 ③번이다. ① 은 ROLLUP(REGION, PRODUCT) 처럼 지역별 소계를 구한 경우다. ROLLUP 은 칼럼 순서가 바뀌면 결과가 달라진다. PostgreSQL 16 에서도 250, 250, 500 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1264",
@@ -40401,6 +40498,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "50"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT PRODUCT, REGION,\n       SUM(AMOUNT) AS TOTAL\nFROM   판매\nGROUP  BY ROLLUP(PRODUCT, REGION);"
       }
     ]
   },
