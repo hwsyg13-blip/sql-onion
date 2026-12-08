@@ -127,6 +127,10 @@ function detectNtile(q) {
   const m = blob.match(/NTILE\s*\(\s*(\d+)\s*\)/i);
   if (!m) return null;
   const n = Number(m[1]);
+  // 같은 SQL 에 다른 숫자 결과 함수(RANK·DENSE_RANK·집계 등)가 함께 있으면 보기는 (R1, R2, R3) 같은
+  // 여러 값 묶음이라 NTILE 범위 밖 숫자가 정상이다 (예: 51회 2과목 29번 "(6, 4, 3)").
+  const otherNumericFn = /\b(RANK|DENSE_RANK|ROW_NUMBER|PERCENT_RANK|CUME_DIST|COUNT|SUM|AVG|MAX|MIN|LAG|LEAD)\s*\(/i;
+  if (otherNumericFn.test(getReferencesSql(q))) return null;
   // 옵션 텍스트에서 1~N 외 숫자 등장 여부 검사
   const correct = q.options[q.correctIndex] || '';
   const numbers = (correct.match(/\d+/g) || []).map(Number);
