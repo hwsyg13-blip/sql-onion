@@ -5339,19 +5339,56 @@
       "_origNo": 146,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "다음 SQL의 의도와 가장 가까운 설명은? (단, SAL은 급여를 의미한다.)",
+      "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은? (ENAME 순)",
       "options": [
-        "평균 급여보다 많은 사원 목록을 조회한다.",
-        "평균 급여보다 적은 사원 목록을 조회한다.",
-        "평균 급여를 포함한 전체 사원 목록을 조회 한다.",
-        "오류가 발생하는 쿼리이다."
+        "A, E",
+        "A, C, E",
+        "A, C",
+        "E"
       ],
       "correctIndex": 0,
-      "explanation": "서브쿼리 SELECT AVG(SAL) FROM EMP 는 전체 사원의 평균 급여 한 값을 반환하고, 메인쿼리는 SAL 이 그 값보다 큰 사원을 조회한다(①). 단일 값을 반환하므로 > 와 함께 써도 오류가 나지 않는다(④).",
+      "explanation": "서브쿼리가 바깥 행의 E.DEPTNO 를 참조하는 상관 서브쿼리라, 각 사원을 자기 부서 평균과 비교한다. 10번 평균은 (3000 + 1000) ÷ 2 = 2000 이라 A 만, 20번 평균은 (2500 + 1500 + 3500) ÷ 3 = 2500 이라 E 만 크다(C 는 2500 으로 같아 빠진다). 정답은 ①번이다. WHERE DEPTNO = E.DEPTNO 를 놓쳐 전체 평균 2300 과 비교하면 ② 의 A, C, E 가 된다. PostgreSQL 16 에서도 A, E 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "ENAME",
+            "DEPTNO",
+            "SAL"
+          ],
+          "rows": [
+            [
+              "A",
+              "10",
+              "3000"
+            ],
+            [
+              "B",
+              "10",
+              "1000"
+            ],
+            [
+              "C",
+              "20",
+              "2500"
+            ],
+            [
+              "D",
+              "20",
+              "1500"
+            ],
+            [
+              "E",
+              "20",
+              "3500"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT *\nFROM EMP\nWHERE SAL > (SELECT AVG(SAL) FROM EMP);"
+          "caption": "[SQL]",
+          "code": "SELECT ENAME\nFROM   EMP E\nWHERE  SAL > (SELECT AVG(SAL)\n               FROM   EMP\n               WHERE  DEPTNO = E.DEPTNO)\nORDER  BY ENAME;"
         }
       ]
     },

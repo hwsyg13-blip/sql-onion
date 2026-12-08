@@ -6756,23 +6756,60 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 188,
-    "title": "다음 SQL의 의도와 가장 가까운 설명은? (단, SAL은 급여를 의미한다.)",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은? (ENAME 순)",
     "options": [
-      "평균 급여보다 많은 사원 목록을 조회한다.",
-      "평균 급여보다 적은 사원 목록을 조회한다.",
-      "평균 급여를 포함한 전체 사원 목록을 조회 한다.",
-      "오류가 발생하는 쿼리이다."
+      "A, E",
+      "A, C, E",
+      "A, C",
+      "E"
     ],
     "correctIndex": 0,
-    "explanation": "서브쿼리 SELECT AVG(SAL) FROM EMP 는 전체 사원의 평균 급여 한 값을 반환하고, 메인쿼리는 SAL 이 그 값보다 큰 사원을 조회한다(①). 단일 값을 반환하므로 > 와 함께 써도 오류가 나지 않는다(④).",
+    "explanation": "서브쿼리가 바깥 행의 E.DEPTNO 를 참조하는 상관 서브쿼리라, 각 사원을 자기 부서 평균과 비교한다. 10번 평균은 (3000 + 1000) ÷ 2 = 2000 이라 A 만, 20번 평균은 (2500 + 1500 + 3500) ÷ 3 = 2500 이라 E 만 크다(C 는 2500 으로 같아 빠진다). 정답은 ①번이다. WHERE DEPTNO = E.DEPTNO 를 놓쳐 전체 평균 2300 과 비교하면 ② 의 A, C, E 가 된다. PostgreSQL 16 에서도 A, E 이다.",
     "chapter": "그룹 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-146",
     "_cbtOrigNo": 146,
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "ENAME",
+          "DEPTNO",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "A",
+            "10",
+            "3000"
+          ],
+          [
+            "B",
+            "10",
+            "1000"
+          ],
+          [
+            "C",
+            "20",
+            "2500"
+          ],
+          [
+            "D",
+            "20",
+            "1500"
+          ],
+          [
+            "E",
+            "20",
+            "3500"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT *\nFROM EMP\nWHERE SAL > (SELECT AVG(SAL) FROM EMP);"
+        "caption": "[SQL]",
+        "code": "SELECT ENAME\nFROM   EMP E\nWHERE  SAL > (SELECT AVG(SAL)\n               FROM   EMP\n               WHERE  DEPTNO = E.DEPTNO)\nORDER  BY ENAME;"
       }
     ]
   },
@@ -37100,13 +37137,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 988,
     "title": "사용자 A 가 아래처럼 권한을 주었다. 설명으로 옳은 것은?",
     "options": [
-      "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다.",
-      "B 는 받은 권한만으로 A.EMP 에 INSERT 도 할 수 있다.",
-      "WITH GRANT OPTION 으로 준 권한은 A 도 회수할 수 없다.",
-      "B 가 C 에게 권한을 주려면 DBA 가 따로 승인해야 한다."
+      "WITH GRANT OPTION 을 받은 B 는 A.EMP 에 대한 SELECT 뿐 아니라 INSERT·UPDATE 권한도 C 에게 줄 수 있다.",
+      "WITH GRANT OPTION 으로 준 권한은, A 가 B 에게서 REVOKE 해도 B 가 C 에게 준 권한은 그대로 남는다.",
+      "B 가 C 에게 SELECT 를 다시 주면, A.EMP 의 소유자가 A 에서 B 로 바뀐다.",
+      "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다."
     ],
-    "correctIndex": 0,
-    "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ①번이다. 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT 를 할 수 없다. 권한을 준 A 는 REVOKE 로 회수할 수 있고, Oracle 에서는 이때 B 가 C 에게 준 권한도 함께 회수된다. B 가 다시 줄 때 DBA 승인은 필요 없다.",
+    "correctIndex": 3,
+    "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ④번이다. ① 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT·UPDATE 를 쓰거나 남에게 줄 수 없다. ② Oracle 에서 A 가 B 의 권한을 회수하면 B 가 C 에게 준 권한도 함께 회수된다. ③ 권한을 넘겨도 테이블 소유자는 A 그대로다.",
     "chapter": "DCL·TCL",
     "_source": "sqld-1140",
     "_origId": "sqld-0964",
@@ -41289,15 +41326,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1332,
-    "title": "다음 SQL의 수행 결과로 옳은 것은?",
+    "title": "아래 EMP 테이블에 SQL ㉠, ㉡ 을 각각 실행한 결과를 바르게 짝지은 것은?",
     "options": [
-      "KIM, LEE",
-      "공집합",
-      "PARK, CHOI",
-      "오류가 발생한다."
+      "㉠ PARK, CHOI / ㉡ PARK, CHOI",
+      "㉠ 공집합 / ㉡ 공집합",
+      "㉠ 공집합 / ㉡ PARK, CHOI",
+      "㉠ PARK, CHOI / ㉡ 공집합"
     ],
-    "correctIndex": 1,
-    "explanation": "NOT IN은 서브쿼리 결과의 각 값과 <> 비교를 AND로 묶은 것과 같다. 서브쿼리의 MGR에 NULL이 하나라도 있으면 EMPNO <> NULL이 UNKNOWN이 되어 모든 행이 조건을 만족하지 못한다. 오류 없이 결과만 없어서 더 위험한 함정이다.",
+    "correctIndex": 2,
+    "explanation": "㉠ NOT IN 은 서브쿼리 결과의 각 값과 <> 비교를 AND 로 묶은 것과 같다. 서브쿼리의 MGR 에 NULL(KIM 의 MGR)이 섞여 있어 EMPNO <> NULL 이 UNKNOWN 이 되고, 어떤 행도 조건을 통과하지 못해 공집합이다. ㉡ NOT EXISTS 는 자기를 상사로 둔 행이 있는지만 본다. KIM(1)과 LEE(2)는 부하가 있어 빠지고, 부하가 없는 PARK, CHOI 가 나온다. 정답은 ③번이다. 두 쿼리가 같다고 보면 ① 이 된다. 오류 없이 결과만 비어서 더 위험한 함정이다. PostgreSQL 16 에서도 ㉠ 은 0건, ㉡ 은 PARK, CHOI 다.",
     "chapter": "서브쿼리",
     "_source": "hard-mock",
     "_origId": "hard-001",
@@ -41335,7 +41372,8 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT ENAME\nFROM   EMP\nWHERE  EMPNO NOT IN\n       (SELECT MGR FROM EMP);"
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT ENAME FROM EMP\nWHERE  EMPNO NOT IN\n       (SELECT MGR FROM EMP);\n\n-- ㉡\nSELECT ENAME FROM EMP E\nWHERE  NOT EXISTS\n       (SELECT 1 FROM EMP M\n         WHERE M.MGR = E.EMPNO);"
       }
     ]
   },
@@ -42532,15 +42570,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1356,
-    "title": "다음 SQL의 수행 결과로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL ㉠~㉢ 을 각각 실행했을 때 결과 행 수를 순서대로 나열한 것은? (Oracle 기준)",
     "options": [
-      "두 번째 행 1건",
-      "공집합",
-      "첫 번째 행 1건",
-      "오류가 발생한다."
+      "㉠ 1건, ㉡ 2건, ㉢ 4건",
+      "㉠ 0건, ㉡ 2건, ㉢ 0건",
+      "㉠ 0건, ㉡ 2건, ㉢ 4건",
+      "㉠ 1건, ㉡ 2건, ㉢ 0건"
     ],
     "correctIndex": 1,
-    "explanation": "ROWNUM은 조건을 통과한 행에 1부터 순차 부여된다. 첫 번째 행에 ROWNUM 1이 부여되어 ROWNUM = 2 조건을 만족하지 못해 탈락하면, 다음 행에도 다시 ROWNUM 1이 부여되므로 어떤 행도 ROWNUM = 2가 되지 못한다. 그래서 ROWNUM = N(N ≥ 2)은 항상 공집합이다.",
+    "explanation": "ROWNUM 은 WHERE 조건을 통과한 행에 1부터 차례로 붙는다. ㉠ 첫 행이 ROWNUM 1 을 받고 = 2 에 걸려 탈락하면, 다음 행도 다시 1 을 받아 탈락하므로 0건이다. ㉡ 1, 2 를 받은 두 행(5, 1)이 통과해 2건이다. ㉢ 도 ㉠ 과 같은 이유로 어떤 행도 2 이상을 받지 못해 0건이다. 정답은 ②번이다. ROWNUM > 1 을 '첫 행만 빼고' 로 보면 ③ 의 4건이 된다. ROWNUM 은 1 을 포함하는 조건(= 1, <= N, < N)에서만 의미가 있다.",
     "chapter": "TOP N 쿼리",
     "_source": "hard-mock",
     "_origId": "hard-025",
@@ -42571,7 +42609,8 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "SELECT V\nFROM   T\nWHERE  ROWNUM = 2;"
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT V FROM T WHERE ROWNUM = 2;\n-- ㉡\nSELECT V FROM T WHERE ROWNUM <= 2;\n-- ㉢\nSELECT V FROM T WHERE ROWNUM > 1;"
       }
     ]
   },
@@ -43442,22 +43481,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1377,
-    "title": "TBL에 1, 2, 3이 커밋되어 있을 때 다음 SQL을 순서대로 실행한 뒤 SELECT COUNT(*) FROM TBL;의 결과로 옳은 것은?",
+    "title": "TBL(C) 에 1, 2, 3 이 커밋되어 있을 때, 다음 SQL 을 순서대로 실행한 뒤 마지막 SELECT 의 결과로 옳은 것은? (Oracle 기준)",
     "options": [
+      "4",
       "3",
-      "1",
-      "0",
-      "오류가 발생한다."
+      "2",
+      "0"
     ],
-    "correctIndex": 2,
-    "explanation": "DELETE는 DML이라 ROLLBACK으로 되돌려 3건이 복구된다. 그러나 TRUNCATE는 DDL이라 실행 즉시 자동 커밋되어 이후의 ROLLBACK으로 되돌릴 수 없다. 따라서 테이블은 비어 있어 0건이다. DELETE와 TRUNCATE를 같은 삭제로 착각하기 쉽다.",
+    "correctIndex": 0,
+    "explanation": "ROLLBACK TO S1 은 저장점 뒤의 DELETE 만 취소하므로 TBL 은 1, 2, 3, 4 네 행이다(INSERT 4 는 아직 미확정). 이어서 CREATE TABLE ... AS SELECT 는 DDL 이라 실행할 때 자동 커밋되어 INSERT 4 까지 확정된다. 그 뒤의 DELETE 는 마지막 ROLLBACK 으로 취소되어 4건이 그대로 남는다. 정답은 ①번이다. DDL 의 자동 커밋을 놓치면 마지막 ROLLBACK 이 INSERT 4 까지 취소한다고 보아 ② 의 3 을, ROLLBACK TO S1 을 무시하면 ③ 의 2 를 고르게 된다.",
     "chapter": "DCL·TCL",
     "_source": "hard-mock",
     "_origId": "hard-046",
     "references": [
       {
         "type": "sql",
-        "code": "DELETE FROM TBL;\nROLLBACK;\nTRUNCATE TABLE TBL;\nROLLBACK;\n\nSELECT COUNT(*) FROM TBL;"
+        "caption": "[SQL]",
+        "code": "INSERT INTO TBL VALUES (4);\nSAVEPOINT S1;\nDELETE FROM TBL WHERE C <= 2;\nROLLBACK TO S1;\nCREATE TABLE T_BAK AS\n  SELECT * FROM TBL;\nDELETE FROM TBL;\nROLLBACK;\n\nSELECT COUNT(*) FROM TBL;"
       }
     ]
   },

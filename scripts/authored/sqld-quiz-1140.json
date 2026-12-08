@@ -32615,13 +32615,13 @@
       "chapter": "DCL·TCL",
       "title": "사용자 A 가 아래처럼 권한을 주었다. 설명으로 옳은 것은?",
       "options": [
-        "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다.",
-        "B 는 받은 권한만으로 A.EMP 에 INSERT 도 할 수 있다.",
-        "WITH GRANT OPTION 으로 준 권한은 A 도 회수할 수 없다.",
-        "B 가 C 에게 권한을 주려면 DBA 가 따로 승인해야 한다."
+        "WITH GRANT OPTION 을 받은 B 는 A.EMP 에 대한 SELECT 뿐 아니라 INSERT·UPDATE 권한도 C 에게 줄 수 있다.",
+        "WITH GRANT OPTION 으로 준 권한은, A 가 B 에게서 REVOKE 해도 B 가 C 에게 준 권한은 그대로 남는다.",
+        "B 가 C 에게 SELECT 를 다시 주면, A.EMP 의 소유자가 A 에서 B 로 바뀐다.",
+        "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다."
       ],
-      "correctIndex": 0,
-      "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ①번이다. 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT 를 할 수 없다. 권한을 준 A 는 REVOKE 로 회수할 수 있고, Oracle 에서는 이때 B 가 C 에게 준 권한도 함께 회수된다. B 가 다시 줄 때 DBA 승인은 필요 없다.",
+      "correctIndex": 3,
+      "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ④번이다. ① 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT·UPDATE 를 쓰거나 남에게 줄 수 없다. ② Oracle 에서 A 가 B 의 권한을 회수하면 B 가 C 에게 준 권한도 함께 회수된다. ③ 권한을 넘겨도 테이블 소유자는 A 그대로다.",
       "references": [
         {
           "type": "sql",
@@ -38899,13 +38899,13 @@
       "chapter": "DCL·TCL",
       "title": "사용자 A 가 아래처럼 권한을 주었다. 설명으로 옳은 것은?",
       "options": [
-        "B 는 받은 권한만으로 A.EMP 에 INSERT 도 할 수 있다.",
-        "WITH GRANT OPTION 으로 준 권한은 A 도 회수할 수 없다.",
-        "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다.",
-        "B 가 C 에게 권한을 주려면 DBA 가 따로 승인해야 한다."
+        "WITH GRANT OPTION 을 받은 B 는 A.EMP 에 대한 SELECT 뿐 아니라 INSERT·UPDATE 권한도 C 에게 줄 수 있다.",
+        "WITH GRANT OPTION 으로 준 권한은, A 가 B 에게서 REVOKE 해도 B 가 C 에게 준 권한은 그대로 남는다.",
+        "B 가 C 에게 SELECT 를 다시 주면, A.EMP 의 소유자가 A 에서 B 로 바뀐다.",
+        "B 는 받은 SELECT 권한을 C 에게 다시 줄 수 있다."
       ],
-      "correctIndex": 2,
-      "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ③번이다. 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT 를 할 수 없다. 권한을 준 A 는 REVOKE 로 회수할 수 있고, Oracle 에서는 이때 B 가 C 에게 준 권한도 함께 회수된다. B 가 다시 줄 때 DBA 승인은 필요 없다.",
+      "correctIndex": 3,
+      "explanation": "WITH GRANT OPTION 은 받은 객체 권한을 다른 사용자에게 다시 줄 수 있게 하는 옵션이다. B 는 SELECT 를 C 에게 줄 수 있다. 정답은 ④번이다. ① 객체 권한은 종류별로 주므로 SELECT 만 받은 B 는 INSERT·UPDATE 를 쓰거나 남에게 줄 수 없다. ② Oracle 에서 A 가 B 의 권한을 회수하면 B 가 C 에게 준 권한도 함께 회수된다. ③ 권한을 넘겨도 테이블 소유자는 A 그대로다.",
       "references": [
         {
           "type": "sql",
