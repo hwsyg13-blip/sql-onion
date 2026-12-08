@@ -278,3 +278,10 @@
 - 후보 찾기 순서: ① 정답 보기 길이 ≥ 다른 보기의 1.3배 ② '무조건/절대/완전히 동일' 같은 티 나는 오답 ③ 단일 집계·단답 개념형. 결과형 숫자 보기는 이미 어렵기 때문에 건드리지 않는다.
 - Oracle 과 PG 동작이 다른 것: 칼럼 수가 모자란 INSERT(PG 는 기본값으로 채움), 복합 UNIQUE 의 일부 NULL(Oracle 은 중복 오류, PG 는 허용), TRUNCATE 롤백(PG 는 가능). 이런 문항은 '(Oracle 기준)' 을 붙이고 해설에 PG 차이를 적는다.
 - 세 개 이상 문항이 같은 참조 표를 쓰면 audit-content REPEATED_TEXT 에 걸린다. 비슷한 결과형을 여러 개 만들 때는 표 값을 조금씩 바꾼다.
+
+### 2026-12-09 06시 정기 실행 — 풀이 점검 + 짧은 해설 보강 (#422)
+- 결과: 문의 시트 변경 없음(11-18 이후). 표본 40문항(cbt-mock 15·기출 10·1140 15) 정답 오류 0. 짧은 해설(90자 미만) 25문항 보강, 그중 sqld-0269 는 해설이 다른 개념(관계 카디널리티)을 설명하던 실제 오류.
+- 잘 된 것: 무작위 표본보다 '해설 길이 짧은 순' 으로 찾는 편이 수정 수익이 훨씬 컸다(표본 15중 3 → 짧은 순 25중 25 보강, 1 실제 오류).
+- 배운 것: **사본(dupKey 같음)은 보기 순서가 다를 수 있다**(cbt-137·013·158·057·050·099·031·051·073 등 cbt-mock 사본은 대개 거꾸로). 해설에 ①~④·'정답은 N번' 을 쓰면 qlib edit() 로 그룹 전체에 같은 글을 넣으면 안 되고, 원본→사본 보기 위치 매핑으로 번호를 바꾸고 조사(①③ 은/이, ②④ 는/가)도 다시 맞춘다. scratchpad/putlib2.py 의 put() 가 이 처리를 하며 '정답은 N번' 이 사본 correctIndex 와 맞는지 assert 한다. audit-content 의 ANSWER_MISMATCH 가 놓친 것을 잡아 준다.
+- 배운 것: 메인 디렉터리(/home/user/sql-onion)에는 node_modules 가 없다. 새 worktree 는 scratchpad/wt-paysrv/node_modules 를 심볼릭 링크한다.
+- 배운 것: PostgreSQL 은 SELECT 'A', 1 UNION ALL SELECT 1, 'A' 에서 타입 불일치가 아니라 "invalid input syntax for type integer" 로 실패한다(unknown 리터럴을 정수로 맞추려 함). PG 문구는 짐작하지 말고 실행해서 적는다.
