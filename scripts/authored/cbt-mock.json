@@ -562,13 +562,13 @@
       "chapter": "ORDER BY",
       "title": "Oracle 11g 에서 아래 EMP 의 급여 상위 2명을 구하려 한다. SQL 과 그 결과에 대한 설명으로 옳은 것은? (EMP 는 표의 순서대로 읽힌다고 가정)",
       "options": [
-        "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — A, B 가 나온다.",
-        "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 두 명 중 한 명, 모두 2행이 나온다.",
-        "SELECT TOP 2 * FROM EMP ORDER BY SAL DESC; — A, B, C 가 나온다.",
-        "SELECT * FROM EMP WHERE SAL >= ALL (SELECT SAL FROM EMP); — A, B 가 나온다."
+        "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — 정렬 뒤에 잘라 A 와 400 인 한 명이 나온다.",
+        "SELECT TOP 2 WITH TIES * FROM EMP ORDER BY SAL DESC; — 동점자까지 A, B, C 세 명이 나온다.",
+        "SELECT * FROM EMP WHERE SAL >= ANY (SELECT SAL FROM EMP); — 상위 값만 골라 A, B, C 가 나온다.",
+        "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 한 명, 2행이 나온다."
       ],
-      "correctIndex": 1,
-      "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ②번이다. ① 은 먼저 읽힌 D, B 두 행을 고른 뒤 정렬해 B, D 가 나온다. ③ TOP 은 SQL Server 문법이라 Oracle 에서는 오류다. ④ 는 모든 급여 이상인 최댓값 A 한 명만 나온다.",
+      "correctIndex": 3,
+      "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ④번이다. ① 은 먼저 읽힌 D, B 두 행에 ROWNUM 이 붙어 잘린 뒤 정렬되므로 B, D 가 나온다. ② TOP 은 SQL Server 문법이라 Oracle 11g 에서는 오류다. ③ >= ANY 는 가장 작은 값 이상이면 참이라 D 까지 4명 모두 나온다.",
       "references": [
         {
           "type": "table",
@@ -1232,15 +1232,58 @@
       "_origNo": 37,
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "소계, 중계, 합계처럼 계층적 분류를 포함하고 있는 데이터의 집계에 적합한 GROUP 함수 두 가지는 무엇인가?",
+      "title": "아래 SALES 테이블에 SQL ㉠ 과 ㉡ 을 각각 실행했을 때 결과 행 수를 순서대로 짝지은 것은?",
       "options": [
-        "ROLLUP, SUM",
-        "GROUPING, SUM",
-        "ROLLUP, CUBE",
-        "CUBE, SUM"
+        "㉠ 7행, ㉡ 9행",
+        "㉠ 7행, ㉡ 10행",
+        "㉠ 6행, ㉡ 10행",
+        "㉠ 10행, ㉡ 7행"
       ],
-      "correctIndex": 2,
-      "explanation": "ROLLUP, CUBE는 GROUP BY의 확장된 형태로 병렬로 수행이 가능하고 사용하기가 쉽기 때문에 효과적이다. 다차원적인 집계가 필요한 경우는 CUBE를 사용한다."
+      "correctIndex": 1,
+      "explanation": "(DEPT, JOB) 원래 그룹은 영업-사원, 영업-대리, 개발-사원, 개발-과장의 4개다. ㉠ ROLLUP 은 계층 순서대로 부서별 소계 2행과 전체 합계 1행을 더해 7행이다. ㉡ CUBE 는 가능한 모든 조합을 내므로 여기에 직급별 소계(사원·대리·과장) 3행이 더해져 10행이다. 정답은 ②번이다. 직급별 소계를 2행으로 잘못 세면 ① 9행이 된다. 소계·중계·합계처럼 계층이 있는 집계에는 ROLLUP, 모든 차원의 교차 집계에는 CUBE 를 쓴다. PostgreSQL 16 에서도 7행, 10행이 나온다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "SALES",
+          "headers": [
+            "DEPT",
+            "JOB",
+            "SAL"
+          ],
+          "rows": [
+            [
+              "영업",
+              "사원",
+              "100"
+            ],
+            [
+              "영업",
+              "대리",
+              "200"
+            ],
+            [
+              "영업",
+              "사원",
+              "150"
+            ],
+            [
+              "개발",
+              "사원",
+              "300"
+            ],
+            [
+              "개발",
+              "과장",
+              "400"
+            ]
+          ]
+        },
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "-- ㉠\nSELECT DEPT, JOB, SUM(SAL)\nFROM   SALES\nGROUP  BY ROLLUP(DEPT, JOB);\n\n-- ㉡\nSELECT DEPT, JOB, SUM(SAL)\nFROM   SALES\nGROUP  BY CUBE(DEPT, JOB);"
+        }
+      ]
     },
     {
       "_id": "cbt-038",
@@ -1523,19 +1566,19 @@
       "_origNo": 46,
       "subject": "1과목",
       "chapter": "속성",
-      "title": "다음 설명에 해당하는 속성의 종류는 무엇인가?",
+      "title": "아래 고객 엔터티의 속성 ㉠~㉤ 중 파생 속성만 모두 고른 것은?",
       "options": [
-        "연관 속성",
-        "기본 속성",
-        "설계 속성",
-        "파생 속성"
+        "㉢",
+        "㉢, ㉣",
+        "㉠, ㉢, ㉣",
+        "㉢, ㉣, ㉤"
       ],
-      "correctIndex": 3,
-      "explanation": "다른 속성으로부터 계산이나 변형이 되어 생성되는 속성을 파생 속성(Derived Attribute)이라고 한다. 속성의 종류 1) 기본 속성 업무로부터 추출한 모든 속성이 여기에 해당하며 엔터티에 가장 일반적이고 많은 속성을 차지한다. 코드성 데이터, 엔터티를 식별하기 위해 부여된 일련번호와 같은 설계 속성이나 다른 속성을 계산하거나 영향을 받아 생성된 속성인 파생 속성을 제외한 모든 속성은 기본 속성이다. 2) 설계 속성 업무상 필요한 데이터 이외에 데이터 모델링을 위해, 업무를 규칙화하기 위해 속성을 새로 만들거나 변형하여 정의하는 속성이다. 원래 속성을 업무상 필요에 의해 변형하여 만든 코드성 속성이 이에 해당하고 일련번호와 같은 속성은 단일(Unique)한 식별자를 부여하기 위해 모델상에서 새로 정의하는 속성이다. 3) 파생 속성 다른 속성에 영향을 받아 발생하는 속성으로서 보통 계산된 값들이 이에 해당된다. 다른 속성에 영향을 받기 때문에 프로세스 설계 시 데이터 정합성을 유지하기 위해 유의해야 할 점이 많으며 가급적 적게 정의하는 것이 좋다.",
+      "correctIndex": 1,
+      "explanation": "파생 속성은 다른 속성 값으로 계산하거나 변형해 만든 속성이다. ㉢ 나이(생년월일로 계산)와 ㉣ 누적구매금액(주문 금액의 합)이 해당한다. 정답은 ②번이다. ㉠ 일련번호와 ㉤ 코드는 모델링하면서 새로 만든 설계 속성, ㉡ 생년월일은 업무에서 원래 생기는 기본 속성이다. 파생 속성은 원본이 바뀔 때마다 함께 고쳐야 하므로 꼭 필요한 것만 둔다.",
       "references": [
         {
           "type": "text",
-          "content": "• 다른 속성에 영향을 받아 발생하는 속성으로서 보통 계산된 값들이 이에 해당된다. • 다른 속성에 영향을 받기 때문에 프로세스 설계 시 데이터 정합성을 유지하기 위해 유의해야 할 점이 많다. • 가급적 속성을 적게 정의하는 것이 좋다."
+          "content": "㉠ 고객번호(가입할 때 시스템이 붙이는 일련번호)\n㉡ 생년월일\n㉢ 나이(생년월일과 오늘 날짜로 계산해 저장)\n㉣ 누적구매금액(그 고객 주문 금액의 합을 저장)\n㉤ 등급코드(01 일반 · 02 VIP 로 정한 코드)"
         }
       ]
     },
@@ -1930,21 +1973,16 @@
       "_origNo": 56,
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음의 SQL문을 사용할 때, 날짜형 변수를 문자형으로 바꿀 수 있는 것은?",
+      "title": "Oracle 에서 SYSDATE 가 2026년 3월 7일 오후 2시 5분 9초일 때, 결과가 문자열 '2026-03-07 14:05' 인 것은?",
       "options": [
-        "TO_NUMBER",
-        "TO_DATE",
-        "TO_CHAR",
-        "CONVERT"
+        "TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI')",
+        "TO_CHAR(SYSDATE, 'YYYY-MM-DD HH:MM')",
+        "TO_DATE(SYSDATE, 'YYYY-MM-DD HH24:MI')",
+        "TO_NUMBER(SYSDATE, 'YYYY-MM-DD HH24:MI')"
       ],
-      "correctIndex": 2,
-      "explanation": "날짜형을 문자형으로 바꾸는 함수는 TO_CHAR 다(③, 예: TO_CHAR(SYSDATE, 'YYYY-MM-DD')). TO_NUMBER(①)는 문자를 숫자로, TO_DATE(②)는 문자를 날짜로 바꾸고, CONVERT(④)는 SQL Server 의 변환 함수다.",
-      "references": [
-        {
-          "type": "sql",
-          "code": "SELECT SYSDATE FROM DUAL;"
-        }
-      ]
+      "correctIndex": 0,
+      "explanation": "날짜를 원하는 모양의 문자로 바꾸는 함수는 TO_CHAR 다. HH24 는 24시간제 시(14), MI 는 분(05)이므로 ① 이 '2026-03-07 14:05' 다. 정답은 ①번이다. ② HH 는 12시간제라 02, MM 은 월이라 03 이 되어 '2026-03-07 02:03' 이 나온다. ③ TO_DATE 는 문자를 날짜로 바꾸는 함수라 결과가 문자열이 아니다. ④ TO_NUMBER 는 숫자로 바꾸는 함수라 날짜에 쓰면 오류가 난다.",
+      "references": []
     },
     {
       "_id": "cbt-057",
@@ -2683,15 +2721,16 @@
       "_origNo": 72,
       "subject": "1과목",
       "chapter": "엔터티",
-      "title": "다음 중 ERD(Entity Relationship Diagram)에서 관계(Relationship)의 구성 요소가 아닌 것은?",
+      "title": "ERD 로 '사원은 반드시 한 부서에 소속되고, 부서에는 사원이 한 명도 없을 수 있다' 를 표현하려 한다. 관계의 구성 요소와 그 값을 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "Membership",
-        "Optionality",
-        "Attribute",
-        "Cardinality"
+        "관계명(Membership) — 소속된다 / 소속시킨다",
+        "관계차수(Cardinality) — 부서 1 : 사원 N",
+        "관계선택사양(Optionality) — 사원 쪽에서 본 부서와의 관계는 선택 참여",
+        "관계선택사양(Optionality) — 부서 쪽에서 본 사원과의 관계는 선택 참여"
       ],
       "correctIndex": 2,
-      "explanation": "속성(Attribute)은 엔터티에 속하는 요소이며, 관계는 이름(Membership), 관계선택성(Optionality), 관계차수(Cardinality, 1:1, 1:N, M:N)로 구성된다."
+      "explanation": "관계는 관계명, 관계차수(1:1·1:N·M:N), 관계선택사양(필수·선택)으로 이루어진다. 사원은 반드시 한 부서에 소속되므로 사원 쪽에서 본 관계는 필수 참여다. 선택 참여라고 한 ③ 이 틀렸다. 정답은 ③번이다. 부서에는 사원이 없을 수 있으므로 부서 쪽은 선택 참여(④)이고, 한 부서에 여러 사원이 속하므로 1:N(②)이다. 속성(Attribute)은 엔터티의 구성 요소이지 관계의 구성 요소가 아니다.",
+      "references": []
     },
     {
       "_id": "cbt-073",
@@ -2955,13 +2994,13 @@
       "chapter": "WHERE",
       "title": "아래 사원 테이블에 대해 오류 없이 실행되는 SQL 은?",
       "options": [
-        "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100;",
-        "SELECT 부서번호, COUNT(*)\nFROM   사원\nORDER  BY 부서번호\nGROUP  BY 부서번호;",
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100\nORDER  BY 2 DESC;",
         "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING COUNT(*) > 1\nORDER  BY 2 DESC;",
-        "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호;"
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING 급여 > 300\nORDER  BY 2 DESC;",
+        "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nORDER  BY 3 DESC;"
       ],
-      "correctIndex": 2,
-      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ③번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서, ② 는 ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다.",
+      "correctIndex": 1,
+      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 하고, GROUP BY 뒤에는 그룹 칼럼이나 집계 함수만 쓸 수 있다. ② 는 둘 다 지켰고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ②번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서 오류다. ③ 은 순서는 맞지만 HAVING 에 그룹으로 묶이지 않은 급여를 써서 오류다(급여 조건은 WHERE 에 써야 한다). ④ 도 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다. PostgreSQL 16 에서도 ② 만 실행되어 (20, 3), (10, 2) 가 나온다.",
       "references": [
         {
           "type": "table",
@@ -3176,19 +3215,50 @@
       "_origNo": 88,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "다음 SQL에 대한 설명으로 올바른 것은? (단, COMM은 NULLABLE이다.)",
+      "title": "아래 EMP 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
       "options": [
-        "두 COUNT는 항상 같다.",
-        "COUNT(COMM)는 NULL을 포함해서 센다.",
-        "COUNT(*)는 NULL을 제외하고 센다.",
-        "COUNT(COMM)는 NULL을 제외하고 센다."
+        "5, 3, 2",
+        "5, 5, 2",
+        "5, 3, 3",
+        "3, 3, 2"
       ],
-      "correctIndex": 3,
-      "explanation": "COUNT(*) 는 NULL 과 관계없이 모든 행을 세고, COUNT(COMM) 은 COMM 이 NULL 인 행을 빼고 센다(④). 그래서 COMM 에 NULL 이 있으면 두 값이 다르다(① 오답). ②③ 은 두 함수의 설명을 서로 바꿔 쓴 것이다.",
+      "correctIndex": 0,
+      "explanation": "COUNT(*) 는 NULL 과 관계없이 5행을 센다. COUNT(COMM) 은 NULL 인 B, D 를 빼고 300, 0, 300 세 건이다(0 은 NULL 이 아니므로 센다). COUNT(DISTINCT NVL(COMM, 0)) 은 NULL 이 0 으로 바뀌어 300, 0 두 종류만 남아 2 다. 정답은 ①번이다. COMM 이 0 인 C 를 NULL 처럼 빼면 다른 값이 나오고, DISTINCT 를 놓치면 ② 의 5 를, NVL 로 바뀐 0 을 따로 세면 ③ 의 3 을 고르게 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 5, 3, 2 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "ENAME",
+            "COMM"
+          ],
+          "rows": [
+            [
+              "A",
+              "300"
+            ],
+            [
+              "B",
+              "NULL"
+            ],
+            [
+              "C",
+              "0"
+            ],
+            [
+              "D",
+              "NULL"
+            ],
+            [
+              "E",
+              "300"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT COUNT(*), COUNT(COMM)\nFROM EMP;"
+          "caption": "[SQL]",
+          "code": "SELECT COUNT(*),\n       COUNT(COMM),\n       COUNT(DISTINCT NVL(COMM, 0))\nFROM   EMP;"
         }
       ]
     },
@@ -3434,13 +3504,13 @@
       "chapter": "그룹 함수",
       "title": "다음의 예에서 결괏값이 다른 하나는?",
       "options": [
-        "SELECT NULL*2 FROM SQLD_13;",
-        "SELECT NULL*3 FROM SQLD_13;",
-        "SELECT NULL * NULL FROM SQLD_13;",
-        "SELECT count(고객) FROM SQLD_13 WHERE 거래내역 IS NULL;"
+        "SELECT COUNT(거래내역) FROM SQLD_13;",
+        "SELECT COUNT(*) FROM SQLD_13 WHERE 거래내역 IS NULL;",
+        "SELECT COUNT(*) FROM SQLD_13 WHERE 거래내역 = NULL;",
+        "SELECT SUM(CASE WHEN 거래내역 IS NULL THEN 1 END) FROM SQLD_13;"
       ],
-      "correctIndex": 3,
-      "explanation": "NULL 이 포함된 산술 연산은 결과가 NULL 이므로 NULL*2(①), NULL*3(②), NULL*NULL(③)은 모두 NULL 이다. ④ 는 거래내역이 NULL 인 고객(민정, 예진)의 수를 세어 2 를 반환하므로 결과가 다르다.",
+      "correctIndex": 2,
+      "explanation": "① COUNT(칼럼) 은 NULL 이 아닌 100, 300 만 세어 2. ② IS NULL 로 민정·예진 두 행을 골라 2. ④ NULL 인 행만 1 을 만들고 나머지는 NULL 이 되어 SUM 은 1 + 1 = 2. ③ 은 = NULL 비교가 항상 UNKNOWN 이라 WHERE 를 통과하는 행이 없어 0 이다. 그래서 결과가 다른 하나는 ③번이다. NULL 은 IS NULL 로만 찾을 수 있다. PostgreSQL 16 에서도 2, 2, 0, 2 이다.",
       "references": [
         {
           "type": "table",
@@ -3456,7 +3526,7 @@
             ],
             [
               "민정",
-              ""
+              "NULL"
             ],
             [
               "아름",
@@ -3464,7 +3534,7 @@
             ],
             [
               "예진",
-              ""
+              "NULL"
             ]
           ]
         }
@@ -3570,13 +3640,13 @@
       "chapter": "속성",
       "title": "다음 중 일반 속성과 설계 속성에 대한 설명으로 올바른 것은?",
       "options": [
-        "설계 속성은 요구사항에서 직접 도출된다.",
-        "일반 속성은 개발상 편의를 위해 추가된 속성이다.",
-        "파생 속성은 무조건 저장되어야 한다.",
-        "파생 속성은 다른 속성으로부터 계산된 값을 가진다."
+        "설계 속성은 업무 요구사항에서 직접 도출되며, 업무 담당자가 처음부터 관리하던 속성이다.",
+        "파생 속성은 다른 속성으로부터 계산된 값을 가지며, 정합성을 위해 가급적 적게 두는 것이 좋다.",
+        "기본 속성은 업무에 원래 없던 값을 개발 편의를 위해 코드나 일련번호로 새로 만든 속성이다.",
+        "파생 속성은 조회할 때마다 계산하면 값이 달라질 수 있으므로 반드시 테이블에 저장해 두어야 한다."
       ],
-      "correctIndex": 3,
-      "explanation": "파생 속성은 기존 속성으로부터 유도된 값으로, 꼭 저장할 필요는 없다. 요구사항에 직접 도출되는 것은 기본 속성이고, 편의를 위해 추가한 속성은 설계 속성이다."
+      "correctIndex": 1,
+      "explanation": "파생 속성은 다른 속성으로부터 계산·유도된 값(예: 주문금액 합계)이다. 원본이 바뀔 때 함께 맞춰야 하므로 꼭 필요한 곳에만 두는 것이 좋다. 정답은 ②번이다. ① 요구사항에서 직접 도출되는 것은 기본 속성이고, ③ 개발 편의를 위해 새로 만든 코드·일련번호는 설계 속성이다. ④ 파생 속성은 성능을 위해 저장할 수도 있을 뿐 반드시 저장해야 하는 것은 아니다."
     },
     {
       "_id": "cbt-102",
@@ -3673,15 +3743,15 @@
       "_origNo": 106,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "다음 중에서 DDL(Data Definition Language)에 해당되지 않는 것은?",
+      "title": "작업과 그 작업에 쓰는 명령어·분류를 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "REVOKE",
-        "CREATE INDEX",
-        "DROP TABLE",
-        "ALTER TABLE"
+        "EMP 에 인덱스를 추가한다 — CREATE INDEX (DDL)",
+        "U1 의 EMP 조회 권한을 회수한다 — REVOKE (DDL)",
+        "EMP 테이블 이름을 EMP_OLD 로 바꾼다 — RENAME (DDL)",
+        "EMP 에 BONUS 칼럼을 추가한다 — ALTER TABLE (DDL)"
       ],
-      "correctIndex": 0,
-      "explanation": "• DDL(Data Definition Language)은 SQL문 중에서 생성에 관련된 것으로 CREATE TABLE, ALTER TABLE, DROP TABLE, CREATE VIEW, DROP VIEW가 있다. • REVOKE는 권한을 삭제하는 것으로 DCL(Data Control Language)이다."
+      "correctIndex": 1,
+      "explanation": "REVOKE 는 권한을 회수하는 명령으로 GRANT 와 함께 DCL 에 속한다. DDL 이라고 한 ② 가 틀렸다. 정답은 ②번이다. CREATE INDEX·RENAME·ALTER TABLE 은 객체를 만들고 이름·구조를 바꾸는 DDL 이다."
     },
     {
       "_id": "cbt-107",
@@ -4291,7 +4361,7 @@
       "title": "다음 주어진 테이블에서 아래와 같은 결괏값을 반환하도록 아래의 SQL문의 빈칸에 들어갈 올바른 것을 고르시오.",
       "options": [
         "RANK()",
-        "NTILE()",
+        "NTILE(3)",
         "ROW_NUMBER()",
         "DENSE_RANK()"
       ],
@@ -4413,15 +4483,15 @@
       "_origNo": 122,
       "subject": "1과목",
       "chapter": "엔터티",
-      "title": "아래 영업 ERD 에서 발생 시점에 따른 중심 엔터티가 아닌 것은?",
+      "title": "아래 영업 ERD 의 엔터티를 발생 시점에 따라 기본·중심·행위 엔터티로 바르게 분류한 것은?",
       "options": [
-        "매출",
-        "주문",
-        "사원",
-        "계약"
+        "기본: 사원, 고객, 계약 / 중심: 주문, 매출 / 행위: 주문상세, 매출상세",
+        "기본: 사원 / 중심: 고객, 계약, 주문 / 행위: 매출, 주문상세, 매출상세",
+        "기본: 사원, 고객 / 중심: 계약, 주문, 매출 / 행위: 주문상세, 매출상세",
+        "기본: 사원, 고객 / 중심: 계약, 주문 / 행위: 매출, 주문상세, 매출상세"
       ],
       "correctIndex": 2,
-      "explanation": "중심 엔터티는 기본 엔터티에서 생겨 업무의 중심이 되고, 다시 행위 엔터티의 부모가 된다. 계약(사원·고객에서 생김), 주문(고객에서 생김), 매출(계약에서 생겨 매출상세의 부모)은 중심 엔터티다. 사원은 다른 엔터티 없이 원래 있는 기본 엔터티라 중심 엔터티가 아니다. 정답은 ③번이다. 주문상세·매출상세는 행위 엔터티다.",
+      "explanation": "기본 엔터티는 다른 엔터티 없이 원래 존재하며 자신이 부모가 되는 엔터티로 사원, 고객이다. 중심 엔터티는 기본 엔터티에서 생겨 업무의 중심이 되고 다시 행위 엔터티의 부모가 되는 엔터티로 계약, 주문, 매출이다. 행위 엔터티는 업무가 진행되며 생기는 주문상세, 매출상세다. 정답은 ③번이다. ④ 처럼 매출을 행위 엔터티로 보기 쉬운데, 매출은 매출상세의 부모이므로 중심 엔터티다. 고객은 사원처럼 스스로 존재하므로 ② 처럼 중심 엔터티가 아니다.",
       "references": [
         {
           "type": "erd",
@@ -4555,15 +4625,15 @@
       "_origNo": 126,
       "subject": "1과목",
       "chapter": "엔터티",
-      "title": "다음 중 개념적 데이터 모델링 단계의 주요 산출물은?",
+      "title": "다음 중 개념적 데이터 모델링 단계의 산출물로 가장 적절한 것은?",
       "options": [
-        "테이블과 인덱스",
-        "ERD(Entity Relationship Diagram)",
-        "SQL 스크립트",
-        "실행 계획(Execution Plan)"
+        "주제 영역별 핵심 엔터티와 엔터티 사이의 관계를 나타낸 ERD",
+        "정규화를 마친 엔터티별 속성·식별자·도메인 정의서",
+        "테이블스페이스와 인덱스를 포함한 DDL 스크립트",
+        "반정규화와 파티션 방안을 반영한 테이블 정의서"
       ],
-      "correctIndex": 1,
-      "explanation": "개념적 데이터 모델링은 업무의 핵심 엔터티와 관계를 도출해 ERD 로 표현하는 것이 주요 산출물이다(②). 테이블·인덱스(①)와 SQL 스크립트(③)는 물리적 모델링·구현 단계, 실행 계획(④)은 SQL 실행 시점의 산출물이다."
+      "correctIndex": 0,
+      "explanation": "개념적 모델링은 추상화 수준이 가장 높은 단계로, 업무의 핵심 엔터티와 그 사이의 관계를 ERD 로 그린다. 정답은 ①번이다. ② 정규화와 속성·식별자·도메인 확정은 논리적 모델링, ③ DDL·인덱스·테이블스페이스와 ④ 반정규화·파티션은 특정 DBMS 와 성능을 고려하는 물리적 모델링의 산출물이다."
     },
     {
       "_id": "cbt-127",
@@ -4738,15 +4808,22 @@
       "_origNo": 131,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "다음 중 트랜잭션 제어문에 해당하는 명령어는?",
+      "title": "COMMIT 된 3행이 있는 EMP 테이블에 Oracle 에서 아래 SQL 을 차례로 실행했다. 마지막 SELECT 의 결과는?",
       "options": [
-        "SELECT",
-        "COMMIT",
-        "CREATE",
-        "GRANT"
+        "3",
+        "4",
+        "5",
+        "6"
       ],
       "correctIndex": 1,
-      "explanation": "트랜잭션 제어문(TCL)은 COMMIT, ROLLBACK, SAVEPOINT 다(②). SELECT(①)는 DML(또는 DQL), CREATE(③)는 DDL, GRANT(④)는 DCL 이다."
+      "explanation": "ROLLBACK TO A 는 저장점 A 이후(5번 행)만 되돌려 EMP 는 4행이 된다. Oracle 에서 CREATE TABLE 같은 DDL 은 실행 전에 자동으로 COMMIT 하므로 4행이 확정된다. 그 뒤 넣은 6번 행은 마지막 ROLLBACK 으로 취소되어 결과는 4 다. 정답은 ②번이다. DDL 의 자동 COMMIT 을 놓치면 ① 3 을 고르게 된다. (PostgreSQL 은 DDL 도 트랜잭션 안에서 되돌리므로 결과가 다르다.)",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "INSERT INTO EMP VALUES (4, 'D');\nSAVEPOINT A;\nINSERT INTO EMP VALUES (5, 'E');\nROLLBACK TO A;\nCREATE TABLE T2 (C NUMBER);\nINSERT INTO EMP VALUES (6, 'F');\nROLLBACK;\nSELECT COUNT(*) FROM EMP;"
+        }
+      ]
     },
     {
       "_id": "cbt-132",
@@ -4905,21 +4982,15 @@
       "_origNo": 135,
       "subject": "1과목",
       "chapter": "데이터 모델 개념",
-      "title": "데이터 모델링에 대한 단계 중 아래에서 설명하는 단계는 어떤 단계의 모델링인가?",
+      "title": "개념적 데이터 모델링에 대한 설명으로 가장 적절하지 않은 것은?",
       "options": [
-        "물리적 데이터 모델링",
-        "논리적 데이터 모델링",
-        "개념적 데이터 모델링",
-        "추상적 데이터 모델링"
+        "추상화 수준이 가장 높고 업무 중심적이며 포괄적인 범위를 다룬다",
+        "전사적 데이터 모델링이나 EA(전사 아키텍처) 수립 때 많이 쓰인다",
+        "계층형·네트워크·관계형 같은 DB 유형과 관계없이 업무 관점에서 그린다",
+        "특정 DBMS 의 데이터 타입과 인덱스까지 정하므로 재사용성이 가장 높다"
       ],
-      "correctIndex": 2,
-      "explanation": "• 전사적 관점에서 기업의 데이터를 모델링한다. • 추상화 수준이 가장 높은 모델링이다. • 계층형 데이터 모델, 네트워크 모델, 관계형 모델에 관계없이 업무 측면에서 모델링을 한다.",
-      "references": [
-        {
-          "type": "text",
-          "content": "• 추상화 수준이 높고 업무 중심적이며 포괄적인 수준의 모델링을 진행한다. • 전사적 데이터 모델링 또는 EA 수립 시 많이 이용된다."
-        }
-      ]
+      "correctIndex": 3,
+      "explanation": "①~③ 은 개념적 모델링의 특징이다. ④ 는 두 가지가 틀렸다. 데이터 타입과 인덱스를 정하는 것은 물리적 모델링이고, 재사용성이 가장 높다고 보는 단계는 논리적 모델링이다. 정답은 ④번이다."
     },
     {
       "_id": "cbt-136",
@@ -5011,15 +5082,21 @@
       "_origNo": 138,
       "subject": "1과목",
       "chapter": "정규화",
-      "title": "다음 중 정규화의 이점으로 적절하지 않은 것은?",
+      "title": "고객 정보가 반복 저장되던 주문 테이블에서 고객 칼럼을 고객 테이블로 분리(정규화)했을 때의 결과 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "데이터 중복 최소화",
-        "처리 성능 향상",
-        "이상 현상 제거",
-        "무결성 보장"
+        "㉠, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉠, ㉢, ㉣",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 1,
-      "explanation": "정규화는 데이터 중복을 최소화하고(①), 입력·수정·삭제 이상 현상을 없애며(③), 무결성을 지키는 데(④) 이점이 있다. 반면 테이블이 나뉘어 조회 시 조인이 늘어나 성능이 오히려 떨어질 수 있으므로 처리 성능 향상은 정규화의 이점으로 적절하지 않다(②)."
+      "correctIndex": 2,
+      "explanation": "정규화로 중복이 줄고(㉠), 수정은 한 곳만 하면 되어 갱신 이상이 사라진다(㉣). 대신 테이블이 나뉘어 함께 조회할 때 조인이 늘어 성능이 떨어질 수 있다(㉢). 정답은 ③번이다. ㉡ 은 정규화 전의 삭제 이상이다. 분리한 뒤에는 주문을 지워도 고객 테이블의 행은 남는다. 그래서 '처리 성능 향상' 은 정규화의 이점이 아니라 반정규화를 검토하는 이유가 된다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 여러 주문 행에 반복 저장되던 고객 주소가 고객 테이블 한 곳에만 저장된다.\n㉡ 고객의 마지막 주문을 삭제하면 그 고객의 정보도 함께 사라지게 된다.\n㉢ 주문과 고객 정보를 함께 보는 조회에는 조인이 필요해져 성능이 떨어질 수 있다.\n㉣ 고객 주소를 바꿀 때 고객 테이블의 한 행만 수정하면 된다."
+        }
+      ]
     },
     {
       "_id": "cbt-139",
@@ -5262,19 +5339,56 @@
       "_origNo": 146,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "다음 SQL의 의도와 가장 가까운 설명은? (단, SAL은 급여를 의미한다.)",
+      "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은? (ENAME 순)",
       "options": [
-        "평균 급여보다 많은 사원 목록을 조회한다.",
-        "평균 급여보다 적은 사원 목록을 조회한다.",
-        "평균 급여를 포함한 전체 사원 목록을 조회 한다.",
-        "오류가 발생하는 쿼리이다."
+        "A, E",
+        "A, C, E",
+        "A, C",
+        "E"
       ],
       "correctIndex": 0,
-      "explanation": "서브쿼리 SELECT AVG(SAL) FROM EMP 는 전체 사원의 평균 급여 한 값을 반환하고, 메인쿼리는 SAL 이 그 값보다 큰 사원을 조회한다(①). 단일 값을 반환하므로 > 와 함께 써도 오류가 나지 않는다(④).",
+      "explanation": "서브쿼리가 바깥 행의 E.DEPTNO 를 참조하는 상관 서브쿼리라, 각 사원을 자기 부서 평균과 비교한다. 10번 평균은 (3000 + 1000) ÷ 2 = 2000 이라 A 만, 20번 평균은 (2500 + 1500 + 3500) ÷ 3 = 2500 이라 E 만 크다(C 는 2500 으로 같아 빠진다). 정답은 ①번이다. WHERE DEPTNO = E.DEPTNO 를 놓쳐 전체 평균 2300 과 비교하면 ② 의 A, C, E 가 된다. PostgreSQL 16 에서도 A, E 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "ENAME",
+            "DEPTNO",
+            "SAL"
+          ],
+          "rows": [
+            [
+              "A",
+              "10",
+              "3000"
+            ],
+            [
+              "B",
+              "10",
+              "1000"
+            ],
+            [
+              "C",
+              "20",
+              "2500"
+            ],
+            [
+              "D",
+              "20",
+              "1500"
+            ],
+            [
+              "E",
+              "20",
+              "3500"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT *\nFROM EMP\nWHERE SAL > (SELECT AVG(SAL) FROM EMP);"
+          "caption": "[SQL]",
+          "code": "SELECT ENAME\nFROM   EMP E\nWHERE  SAL > (SELECT AVG(SAL)\n               FROM   EMP\n               WHERE  DEPTNO = E.DEPTNO)\nORDER  BY ENAME;"
         }
       ]
     },
@@ -5498,15 +5612,22 @@
       "_origNo": 152,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "다음 중 DML(데이터 조작어)에 해당하는 SQL은?",
+      "title": "아래 SQL ㉠~㉥ 중 DML(데이터 조작어)만 모두 고른 것은?",
       "options": [
-        "CREATE TABLE",
-        "INSERT INTO EMP VALUES (...)",
-        "GRANT SELECT ON EMP TO USER1",
-        "ROLLBACK"
+        "㉠, ㉤",
+        "㉠, ㉢, ㉤",
+        "㉠, ㉡, ㉢, ㉤",
+        "㉢, ㉣, ㉤"
       ],
       "correctIndex": 1,
-      "explanation": "INSERT는 DML(데이터 조작어), CREATE는 DDL(데이터 정의어), GRANT는 DCL(데이터 제어어), ROLLBACK은 TCL(트랜잭션 제어어)이다."
+      "explanation": "DML 은 데이터를 조회·입력·수정·삭제하는 SELECT, INSERT, UPDATE, DELETE, MERGE 다. ㉠ INSERT … SELECT, ㉢ MERGE, ㉤ UPDATE 가 DML 이라 정답은 ②번이다. ㉡ TRUNCATE 와 ㉥ RENAME 은 DDL, ㉣ COMMIT 은 TCL 이다. TRUNCATE 는 행을 지우지만 DDL 이라 Oracle 에서는 자동 COMMIT 되어 ROLLBACK 할 수 없다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ INSERT INTO EMP\n   SELECT * FROM EMP_OLD;\n㉡ TRUNCATE TABLE EMP;\n㉢ MERGE INTO EMP T USING …;\n㉣ COMMIT;\n㉤ UPDATE EMP SET SAL = SAL * 1.1;\n㉥ RENAME EMP TO EMP2;"
+        }
+      ]
     },
     {
       "_id": "cbt-153",
@@ -5856,15 +5977,22 @@
       "_origNo": 165,
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "다음 중 DML에 해당하지 않는 것은?",
+      "title": "Oracle 에서 아래 ㉠~㉤ 을 실행한 직후 ROLLBACK 하면 실행 전으로 되돌릴 수 있는 것만 모두 고른 것은?",
       "options": [
-        "INSERT",
-        "DELETE",
-        "MERGE",
-        "TRUNCATE"
+        "㉠, ㉤",
+        "㉠, ㉢, ㉤",
+        "㉠, ㉡, ㉢, ㉤",
+        "㉠, ㉡, ㉤"
       ],
-      "correctIndex": 3,
-      "explanation": "DML 은 데이터를 조작하는 INSERT(①), DELETE(②), MERGE(③), UPDATE, SELECT 다. TRUNCATE 는 테이블 데이터를 통째로 지우고 저장 공간을 초기화하는 DDL 이라 자동 커밋되며 DML 이 아니다(④)."
+      "correctIndex": 1,
+      "explanation": "ROLLBACK 으로 되돌릴 수 있는 것은 DML(INSERT·UPDATE·DELETE·MERGE) 이다. ㉠ DELETE, ㉢ MERGE, ㉤ UPDATE 가 해당한다. 정답은 ②번이다. ㉡ TRUNCATE 와 ㉣ DROP 은 DDL 이라 실행하면서 자동으로 COMMIT 되어 되돌릴 수 없다. 행을 모두 지운다는 점만 보고 TRUNCATE 를 DELETE 와 같게 보면 ③ 을 고르게 된다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "-- ㉠\nDELETE FROM EMP;\n-- ㉡\nTRUNCATE TABLE EMP;\n-- ㉢\nMERGE INTO EMP T USING EMP_NEW S\nON (T.EMPNO = S.EMPNO)\nWHEN MATCHED THEN\n  UPDATE SET T.SAL = S.SAL;\n-- ㉣\nDROP TABLE EMP_LOG;\n-- ㉤\nUPDATE EMP SET SAL = 0;"
+        }
+      ]
     },
     {
       "_id": "cbt-166",
@@ -5984,13 +6112,13 @@
       "chapter": "식별자",
       "title": "아래 [사원] 테이블(주식별자: 사원번호)을 제3정규형으로 만들 때 처리로 옳은 것은?",
       "options": [
-        "부서명 — 사원번호 → 부서코드 → 부서명 의 이행 종속이므로 부서(부서코드, 부서명)로 분리한다.",
-        "부서코드 — 사원번호에 부분 종속하므로 분리한다.",
-        "사원번호 — 다치 종속이 있으므로 분리한다.",
-        "분리할 것이 없다 — 주식별자가 한 칼럼이면 항상 제3정규형이다."
+        "부서코드: 사원번호의 일부에만 종속하는 부분 종속이므로 사원(사원번호)과 사원부서(사원번호, 부서코드)로 분리한다.",
+        "부서명: 같은 값(영업)이 여러 행에 반복되는 다치 종속이므로 부서명 칼럼만 따로 떼어 분리한다.",
+        "부서명: 사원번호 → 부서코드 → 부서명 의 이행 종속이므로 부서(부서코드, 부서명)로 분리한다.",
+        "분리할 것이 없다: 주식별자가 한 칼럼이면 부분 종속이 없으므로 제3정규형도 자동으로 만족한다."
       ],
-      "correctIndex": 0,
-      "explanation": "제3정규형은 일반 속성이 주식별자에만 직접 종속하고, 일반 속성끼리 종속하는 이행 종속이 없어야 한다. 부서명은 부서코드로 정해지고(D1 은 늘 영업), 부서코드는 사원번호로 정해지므로 사원번호 → 부서코드 → 부서명 의 이행 종속이다. 부서(부서코드, 부서명)를 떼어 내면 사원(사원번호, 부서코드)이 남는다. 정답은 ①번이다. ② 주식별자가 한 칼럼이면 부분 종속은 생기지 않는다. 그래서 제2정규형은 자동으로 만족하지만, ④ 처럼 제3정규형까지 저절로 되는 것은 아니다. ③ 다치 종속은 제4정규형에서 다룬다.",
+      "correctIndex": 2,
+      "explanation": "제3정규형은 일반 속성이 주식별자에만 직접 종속하고, 일반 속성끼리 종속하는 이행 종속이 없어야 한다. 부서명은 부서코드로 정해지고(D1 은 늘 영업), 부서코드는 사원번호로 정해지므로 사원번호 → 부서코드 → 부서명 의 이행 종속이다. 부서(부서코드, 부서명)를 떼어 내면 사원(사원번호, 부서코드)이 남는다. 정답은 ③번이다. ① 주식별자가 한 칼럼이면 부분 종속은 생기지 않는다. ② 같은 값이 반복되는 것은 이행 종속의 결과일 뿐 다치 종속이 아니며, 부서명만 떼면 어느 부서인지 잇는 키가 없다. ④ 부분 종속이 없어 제2정규형은 자동으로 만족하지만, 제3정규형까지 만족하는 것은 아니다.",
       "references": [
         {
           "type": "table",
@@ -6298,13 +6426,13 @@
       "chapter": "윈도우 함수",
       "title": "다음의 SQL문에 대한 설명으로 올바르지 않은 것은?",
       "options": [
-        "SAL칼럼은 급여가 큰 순으로 조회된다.",
-        "JOB별로 SAL이 큰 등수가 조회된다.",
-        "RANK( ) 함수를 사용했으므로 급여가 동일한 사람이 있다면, 조회 순서에 따라서 1등과 2등으로 표시된다.",
-        "PARTITION문을 사용해서 해당 파티션 내에서 순위를 계산한다."
+        "JOB_RANK 는 PARTITION BY JOB 으로 나눈 JOB 그룹 안에서만 SAL 내림차순 순위를 매긴다.",
+        "ALL_RANK 는 전체 행을 대상으로 SAL 이 큰 순서대로 순위를 매기며, SAL 이 같으면 같은 순위다.",
+        "SAL 이 같은 두 사원이 공동 1위면 ALL_RANK 에서 그다음 사원의 순위는 2가 아니라 3이다.",
+        "RANK() 는 SAL 이 같은 사원이 있으면 조회된 순서에 따라 1위, 2위처럼 서로 다른 순위를 준다."
       ],
-      "correctIndex": 2,
-      "explanation": "ALL_RANK 는 전체에서 SAL 내림차순으로, JOB_RANK 는 PARTITION BY JOB 으로 직무 안에서 SAL 내림차순 순위를 매긴다(①②④). RANK 는 급여가 같으면 같은 순위를 주고 다음 순위를 건너뛰므로(예: 1, 1, 3), 조회 순서에 따라 1등과 2등으로 나뉜다는 ③ 이 올바르지 않다. 그렇게 나누는 것은 ROW_NUMBER 다.",
+      "correctIndex": 3,
+      "explanation": "RANK() 는 값이 같으면 같은 순위를 주고, 그 수만큼 다음 순위를 건너뛴다. 공동 1위가 둘이면 다음은 3위다(①②③ 은 옳다). 조회 순서에 따라 서로 다른 순위를 주는 함수는 ROW_NUMBER() 이므로 ④ 가 옳지 않다. 같은 값에 같은 순위를 주되 다음 순위를 건너뛰지 않는 함수는 DENSE_RANK() 다. 정답은 ④번이다.",
       "references": [
         {
           "type": "sql",
@@ -6600,15 +6728,21 @@
       "_origNo": 190,
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "분산 데이터베이스의 특징 중 저장 장소 명시가 불필요하다는 특성은 무엇인가?",
+      "title": "분산 데이터베이스의 투명성에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "지역 사상 투명성",
-        "위치 투명성",
-        "병행 투명성",
-        "분할 투명성"
+        "㉠, ㉡",
+        "㉠, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 1,
-      "explanation": "• 위치 투명성이란 사용하려는 데이터의 저장 장소 명시가 불필요하며 위치 정보가 System Catalog에 유지되어야 함을 말한다. • 지역 사상 투명성이란 지역 DBMS와 물리적 DB 사이의 Mapping을 보장한다. 각 지역 시스템 이름과 무관한 이름 사용이 가능하다."
+      "correctIndex": 2,
+      "explanation": "㉠ 위치 투명성은 저장 장소를 명시할 필요가 없고 위치 정보를 카탈로그에 두는 것, ㉡ 지역 사상 투명성은 지역 DBMS 와 물리 DB 사이 매핑을 보장하는 것, ㉢ 병행 투명성은 동시에 수행돼도 결과가 일관된 것이다. 정답은 ③번이다. ㉣ 은 틀렸다. 장애 투명성은 일부 지역이나 통신망에 장애가 나도 데이터 무결성이 보장되고 사용자는 장애를 의식하지 않고 쓸 수 있다는 뜻이다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 위치 투명성: 사용자는 데이터의 저장 장소를 명시하지 않아도 되고, 위치 정보는 시스템 카탈로그에 유지된다.\n㉡ 지역 사상 투명성: 지역 DBMS 와 물리적 DB 사이의 매핑을 보장해, 각 지역 시스템 이름과 무관한 이름을 쓸 수 있다.\n㉢ 병행 투명성: 여러 트랜잭션이 동시에 수행돼도 결과의 일관성이 유지된다.\n㉣ 장애 투명성: 한 지역 서버에 장애가 나면 모든 지역의 트랜잭션을 즉시 중단해 데이터를 보호한다."
+        }
+      ]
     },
     {
       "_id": "cbt-191",
@@ -6727,15 +6861,56 @@
       "_origNo": 194,
       "subject": "2과목",
       "chapter": "집합 연산자",
-      "title": "다음 중에서 집합 연산자의 종류에 해당되지 않은 것을 고르시오.",
+      "title": "아래 T1, T2 테이블에 집합 연산자를 쓴 SQL(SELECT C FROM T1 [연산자] SELECT C FROM T2)의 결과 행 수를 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "Union all",
-        "Union",
-        "Project",
-        "Except"
+        "UNION ALL — 7행",
+        "UNION — 4행",
+        "INTERSECT — 3행",
+        "MINUS — 1행"
       ],
       "correctIndex": 2,
-      "explanation": "집합 연산자는 UNION ALL(①), UNION(②), EXCEPT(MINUS)(④), INTERSECT 처럼 두 SELECT 결과를 집합으로 결합한다. PROJECT 는 원하는 컬럼만 고르는 순수 관계 연산자이므로 집합 연산자가 아니다(③)."
+      "explanation": "UNION ALL 은 중복을 그대로 두어 4 + 3 = 7행, UNION 은 중복을 없애 {1, 2, 3, 4} 4행이다. INTERSECT 는 양쪽에 다 있는 값을 중복 없이 돌려주므로 {2, 3} 2행이다. 3행이라고 한 ③ 이 틀렸다. 정답은 ③번이다. MINUS(표준 EXCEPT)는 T1 에만 있는 {1} 1행이다. PostgreSQL 16 에서도 7·4·2·1 행이다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "T1",
+          "headers": [
+            "C"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ],
+            [
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "T2",
+          "headers": [
+            "C"
+          ],
+          "rows": [
+            [
+              "2"
+            ],
+            [
+              "3"
+            ],
+            [
+              "4"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "cbt-195",
@@ -7036,16 +7211,21 @@
       "_origNo": 202,
       "subject": "2과목",
       "chapter": "윈도우 함수",
-      "title": "다음의 PREV_SAL은 어떤 윈도우 함수를 사용해야 하는가?",
+      "title": "아래 SQL 의 빈칸에 넣어 [결과]의 PREV_SAL 을 얻을 수 있는 식은?",
       "options": [
-        "LEAD",
-        "LAG",
-        "NTILE",
-        "LAST_VALUE"
+        "LEAD(SAL) OVER (ORDER BY HIREDATE)",
+        "LAG(SAL) OVER (ORDER BY HIREDATE)",
+        "LAG(SAL) OVER (ORDER BY SAL)",
+        "FIRST_VALUE(SAL) OVER (ORDER BY HIREDATE)"
       ],
       "correctIndex": 1,
-      "explanation": "PREV_SAL 은 입사일 순으로 바로 앞 사원의 SAL 이다(ALLEN 은 앞 행이 없어 비어 있고, WARD 는 ALLEN 의 1600). 이전 행의 값을 가져오는 함수는 LAG 다(②). LEAD(①)는 다음 행의 값, NTILE(③)은 그룹 번호, LAST_VALUE(④)는 윈도우 마지막 행의 값이다.",
+      "explanation": "PREV_SAL 은 입사일 순으로 바로 앞 사원의 SAL 이다(ALLEN 은 앞 행이 없어 NULL, WARD 는 ALLEN 의 1600). 앞 행의 값을 가져오는 LAG 를 입사일 순으로 쓴 ② 가 맞다. 정답은 ②번이다. ① LEAD 는 다음 행 값이라 ALLEN 이 1250 이 된다. ③ 급여 순으로 정렬하면 ALLEN 앞이 TURNER(1500)가 된다. ④ FIRST_VALUE 는 모든 행이 1600 이다. PostgreSQL 16 으로 같은 결과를 확인했다.",
       "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "SELECT ENAME, HIREDATE, SAL,\n       (        ) AS PREV_SAL\nFROM   EMP;"
+        },
         {
           "type": "table",
           "headers": [
@@ -7059,7 +7239,7 @@
               "ALLEN",
               "20-FEB-81",
               "1600",
-              ""
+              "NULL"
             ],
             [
               "WARD",
@@ -7079,7 +7259,8 @@
               "1250",
               "1500"
             ]
-          ]
+          ],
+          "caption": "[결과]"
         }
       ]
     },
@@ -7138,19 +7319,19 @@
       "_origNo": 204,
       "subject": "1과목",
       "chapter": "관계",
-      "title": "다음 설명에 해당하는 모델링 관점은 무엇인가?",
+      "title": "쇼핑몰 모델링 작업 ㉠~㉢ 에 해당하는 모델링 관점을 바르게 짝지은 것은?",
       "options": [
-        "프로세스 관점",
-        "데이터와 프로세스의 상관 관점",
-        "데이터와 데이터 간의 상관 관점",
-        "데이터 관점"
+        "㉠ 데이터, ㉡ 데이터와 프로세스의 상관, ㉢ 프로세스",
+        "㉠ 프로세스, ㉡ 데이터, ㉢ 데이터와 프로세스의 상관",
+        "㉠ 데이터, ㉡ 프로세스, ㉢ 데이터와 프로세스의 상관",
+        "㉠ 데이터와 데이터 간의 상관, ㉡ 프로세스, ㉢ 데이터"
       ],
-      "correctIndex": 3,
-      "explanation": "데이터 모델링의 세 가지 관점 1. 데이터 관점 : 업무가 어떤 데이터와 관련이 있는지 또는 데이터 간의 관계는 무엇인지에 대해서 모델링 하는 방법(What, Data) 2. 프로세스 관점 : 업무가 실제로 하고 있는 일은 무엇인지 또는 무엇을 해야 하는지를 모델링 하는 방법(How, Process) 3. 데이터와 프로세스의 상관 관점 : 업무가 처리하는 일의 방법에 따라 데이터는 어떻게 영향을 받고 있는지 모델링하는 방법(Interaction)",
+      "correctIndex": 2,
+      "explanation": "㉠ 업무가 어떤 데이터와 관련 있고 데이터끼리 어떤 관계인지 보는 것은 데이터 관점, ㉡ 업무가 실제로 하는 일과 그 흐름을 보는 것은 프로세스 관점, ㉢ 업무 처리 방법에 따라 데이터가 어떤 영향을 받는지 보는 것은 데이터와 프로세스의 상관 관점이다. 정답은 ③번이다. 모델링의 세 관점은 데이터, 프로세스, 데이터와 프로세스의 상관 관점이며, '데이터와 데이터 간의 상관 관점' 이라는 분류는 없다.",
       "references": [
         {
           "type": "text",
-          "content": "업무가 어떤 데이터와 관련이 있는지 또는 데이터 간의 관계는 무엇인지에 대해서 모델링 하는 관점"
+          "content": "㉠ 고객·주문·상품에 어떤 데이터가 있고 서로 어떤 관계인지 정리한다.\n㉡ 주문 접수 → 결제 → 배송으로 이어지는 업무 처리 흐름을 정의한다.\n㉢ '주문 취소' 를 처리하면 재고와 결제 데이터가 각각 어떻게 바뀌는지 분석한다."
         }
       ]
     },
