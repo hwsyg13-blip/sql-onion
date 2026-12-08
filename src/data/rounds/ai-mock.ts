@@ -18323,20 +18323,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 510,
-    "title": "다음 중 세 번째 문자가 'N'인 문자열을 검색하는  조건으로 적절한 것은?",
+    "title": "아래 CUSTOMER 테이블에서 NAME 의 세 번째 문자가 'N' 인 행을 모두 조회하는 SQL 로 옳은 것은?",
     "options": [
-      "SELECT * FROM 테이블명 WHERE 칼럼명 LIKE '__N%'",
-      "SELECT * FROM 테이블명 WHERE 칼럼명 LIKE '[__N]%'",
-      "SELECT * FROM 테이블명 WHERE 칼럼명 LIKE '%N%'",
-      "SELECT * FROM 테이블명 WHERE 칼럼명 LIKE '_N%'"
+      "SELECT NAME\nFROM   CUSTOMER\nWHERE  NAME LIKE '__N%';",
+      "SELECT NAME\nFROM   CUSTOMER\nWHERE  INSTR(NAME, 'N') = 3;",
+      "SELECT NAME\nFROM   CUSTOMER\nWHERE  NAME LIKE '%N%';",
+      "SELECT NAME\nFROM   CUSTOMER\nWHERE  NAME LIKE '_N%';"
     ],
     "correctIndex": 0,
-    "explanation": "①번 '__N%'는 밑줄(_) 두 개가 아무 문자 두 개를 뜻하므로 세 번째 문자가 N인 문자열이다. ④번 '_N%'는 두 번째 문자가 N인 문자열, ③번은 N문자가 포함된 모든 문자열, ②번은 첫 번째 문자가 _또는 N인 모든 문자열을 검색하는 조건이다.",
+    "explanation": "LIKE 의 _ 는 아무 문자 한 개, % 는 0개 이상의 문자다. '__N%' 는 앞의 두 글자는 무엇이든 되고 세 번째가 N 인 문자열이라 HANNA·SUNNY·NINA·JINO 가 나온다. 정답은 ①번이다. ② INSTR(NAME, 'N') = 3 은 'N 이 처음 나오는 위치가 3' 이라는 뜻이라, 첫 글자부터 N 인 NINA(첫 위치 1)가 빠진다. ③ '%N%' 는 N 이 어디든 들어 있으면 되어 ANDY·KEVIN 까지 여섯 행이 모두 나오고, ④ '_N%' 는 두 번째 문자가 N 인 ANDY 만 나온다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0332",
     "_category": "DML",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "CUSTOMER",
+        "headers": [
+          "ID",
+          "NAME",
+          "GRADE"
+        ],
+        "rows": [
+          [
+            "1",
+            "HANNA",
+            "VIP"
+          ],
+          [
+            "2",
+            "ANDY",
+            "GOLD"
+          ],
+          [
+            "3",
+            "SUNNY",
+            "GOLD"
+          ],
+          [
+            "4",
+            "KEVIN",
+            "VIP"
+          ],
+          [
+            "5",
+            "NINA",
+            "SILVER"
+          ],
+          [
+            "6",
+            "JINO",
+            "SILVER"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11310,
