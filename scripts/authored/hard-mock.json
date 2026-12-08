@@ -8,15 +8,15 @@
       "_source": "hard-mock",
       "subject": "2과목",
       "chapter": "서브쿼리",
-      "title": "다음 SQL의 수행 결과로 옳은 것은?",
+      "title": "아래 EMP 테이블에 SQL ㉠, ㉡ 을 각각 실행한 결과를 바르게 짝지은 것은?",
       "options": [
-        "KIM, LEE",
-        "공집합",
-        "PARK, CHOI",
-        "오류가 발생한다."
+        "㉠ PARK, CHOI / ㉡ PARK, CHOI",
+        "㉠ 공집합 / ㉡ 공집합",
+        "㉠ 공집합 / ㉡ PARK, CHOI",
+        "㉠ PARK, CHOI / ㉡ 공집합"
       ],
-      "correctIndex": 1,
-      "explanation": "NOT IN은 서브쿼리 결과의 각 값과 <> 비교를 AND로 묶은 것과 같다. 서브쿼리의 MGR에 NULL이 하나라도 있으면 EMPNO <> NULL이 UNKNOWN이 되어 모든 행이 조건을 만족하지 못한다. 오류 없이 결과만 없어서 더 위험한 함정이다.",
+      "correctIndex": 2,
+      "explanation": "㉠ NOT IN 은 서브쿼리 결과의 각 값과 <> 비교를 AND 로 묶은 것과 같다. 서브쿼리의 MGR 에 NULL(KIM 의 MGR)이 섞여 있어 EMPNO <> NULL 이 UNKNOWN 이 되고, 어떤 행도 조건을 통과하지 못해 공집합이다. ㉡ NOT EXISTS 는 자기를 상사로 둔 행이 있는지만 본다. KIM(1)과 LEE(2)는 부하가 있어 빠지고, 부하가 없는 PARK, CHOI 가 나온다. 정답은 ③번이다. 두 쿼리가 같다고 보면 ① 이 된다. 오류 없이 결과만 비어서 더 위험한 함정이다. PostgreSQL 16 에서도 ㉠ 은 0건, ㉡ 은 PARK, CHOI 다.",
       "references": [
         {
           "type": "table",
@@ -51,7 +51,8 @@
         },
         {
           "type": "sql",
-          "code": "SELECT ENAME\nFROM   EMP\nWHERE  EMPNO NOT IN\n       (SELECT MGR FROM EMP);"
+          "caption": "[SQL]",
+          "code": "-- ㉠\nSELECT ENAME FROM EMP\nWHERE  EMPNO NOT IN\n       (SELECT MGR FROM EMP);\n\n-- ㉡\nSELECT ENAME FROM EMP E\nWHERE  NOT EXISTS\n       (SELECT 1 FROM EMP M\n         WHERE M.MGR = E.EMPNO);"
         }
       ]
     },
@@ -489,13 +490,13 @@
       "chapter": "WHERE",
       "title": "다음 SQL의 수행 결과로 옳은 것은?",
       "options": [
-        "오류가 발생한다. (WHERE 절은 SELECT 절보다 먼저 수행되어 별칭을 알 수 없다)",
-        "연봉이 4000을 초과하는 행이 출력된다.",
-        "조건을 만족하는 행이 없어 공집합이 반환된다.",
-        "ANNUAL이 NULL로 평가되어 모든 행이 출력된다."
+        "SAL * 12 가 4000 을 넘는 행만 출력된다. (별칭은 SELECT 절에서 정의되는 즉시 WHERE 에서 쓸 수 있다)",
+        "모든 행이 출력된다. (WHERE 의 ANNUAL 은 알 수 없는 이름이라 조건이 무시된다)",
+        "오류가 발생한다. (WHERE 가 SELECT 보다 먼저 처리되어 별칭 ANNUAL 을 알 수 없다)",
+        "오류 없이 공집합이 반환된다. (ANNUAL 이 NULL 로 평가되어 비교 결과가 UNKNOWN 이 된다)"
       ],
-      "correctIndex": 0,
-      "explanation": "SQL의 논리적 수행 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY이다. WHERE 절이 SELECT 절보다 먼저 수행되므로 SELECT 절에서 정의한 별칭 ANNUAL을 WHERE에서 사용할 수 없어 오류가 발생한다. 별칭은 ORDER BY에서는 사용할 수 있다.",
+      "correctIndex": 2,
+      "explanation": "SQL 의 논리적 처리 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 이다. WHERE 가 SELECT 보다 먼저 처리되므로 SELECT 에서 정의한 별칭 ANNUAL 을 WHERE 에서 쓸 수 없어 오류(ORA-00904 부적합한 식별자)가 난다. 정답은 ③번이다. 별칭은 ORDER BY 에서만 쓸 수 있고, WHERE 에서는 SAL * 12 > 4000 처럼 식을 그대로 다시 적어야 한다. 알 수 없는 이름은 무시되거나 NULL 로 바뀌지 않고 오류가 된다. PostgreSQL 16 에서도 칼럼 annual 이 없다는 오류가 난다.",
       "references": [
         {
           "type": "sql",
@@ -1155,15 +1156,15 @@
       "_source": "hard-mock",
       "subject": "2과목",
       "chapter": "TOP N 쿼리",
-      "title": "다음 SQL의 수행 결과로 옳은 것은?",
+      "title": "아래 T 테이블에 SQL ㉠~㉢ 을 각각 실행했을 때 결과 행 수를 순서대로 나열한 것은? (Oracle 기준)",
       "options": [
-        "두 번째 행 1건",
-        "공집합",
-        "첫 번째 행 1건",
-        "오류가 발생한다."
+        "㉠ 1건, ㉡ 2건, ㉢ 4건",
+        "㉠ 0건, ㉡ 2건, ㉢ 0건",
+        "㉠ 0건, ㉡ 2건, ㉢ 4건",
+        "㉠ 1건, ㉡ 2건, ㉢ 0건"
       ],
       "correctIndex": 1,
-      "explanation": "ROWNUM은 조건을 통과한 행에 1부터 순차 부여된다. 첫 번째 행에 ROWNUM 1이 부여되어 ROWNUM = 2 조건을 만족하지 못해 탈락하면, 다음 행에도 다시 ROWNUM 1이 부여되므로 어떤 행도 ROWNUM = 2가 되지 못한다. 그래서 ROWNUM = N(N ≥ 2)은 항상 공집합이다.",
+      "explanation": "ROWNUM 은 WHERE 조건을 통과한 행에 1부터 차례로 붙는다. ㉠ 첫 행이 ROWNUM 1 을 받고 = 2 에 걸려 탈락하면, 다음 행도 다시 1 을 받아 탈락하므로 0건이다. ㉡ 1, 2 를 받은 두 행(5, 1)이 통과해 2건이다. ㉢ 도 ㉠ 과 같은 이유로 어떤 행도 2 이상을 받지 못해 0건이다. 정답은 ②번이다. ROWNUM > 1 을 '첫 행만 빼고' 로 보면 ③ 의 4건이 된다. ROWNUM 은 1 을 포함하는 조건(= 1, <= N, < N)에서만 의미가 있다.",
       "references": [
         {
           "type": "table",
@@ -1191,7 +1192,8 @@
         },
         {
           "type": "sql",
-          "code": "SELECT V\nFROM   T\nWHERE  ROWNUM = 2;"
+          "caption": "[SQL]",
+          "code": "-- ㉠\nSELECT V FROM T WHERE ROWNUM = 2;\n-- ㉡\nSELECT V FROM T WHERE ROWNUM <= 2;\n-- ㉢\nSELECT V FROM T WHERE ROWNUM > 1;"
         }
       ]
     },
@@ -1267,13 +1269,13 @@
       "chapter": "DDL",
       "title": "T 테이블에 C1 값으로 1과 NULL이 저장되어 있을 때, 다음 SQL의 수행 결과로 옳은 것은?",
       "options": [
-        "정상 수행되고 NULL이 저장된 행은 삭제된다.",
-        "정상 수행되고 기존 NULL 값은 0으로 바뀐다.",
-        "오류가 발생한다. (이미 NULL 값이 존재하여 NOT NULL 제약을 설정할 수 없다)",
-        "정상 수행되며 이후에 입력하는 행부터 NOT NULL이 적용된다."
+        "정상 수행되고, NULL 이 저장된 행은 제약을 어기므로 자동으로 삭제된다.",
+        "ORA-02296 오류가 난다. 이미 NULL 이 있는 칼럼에는 NOT NULL 을 걸 수 없다.",
+        "정상 수행되고, 기존 NULL 값은 칼럼 타입의 기본값(숫자는 0)으로 바뀐다.",
+        "정상 수행되며, 기존 NULL 행은 그대로 두고 이후 입력하는 행부터 NOT NULL 이 적용된다."
       ],
-      "correctIndex": 2,
-      "explanation": "기존 데이터가 제약조건을 위반하면 제약을 추가·변경할 수 없다(ORA-02296). NULL이 존재하는 컬럼을 NOT NULL로 바꾸려면 먼저 NULL 값을 갱신하거나 삭제해야 한다. DBMS가 데이터를 임의로 변경하거나 삭제하지 않는다.",
+      "correctIndex": 1,
+      "explanation": "제약을 추가하거나 바꿀 때 기존 데이터가 그 제약을 어기면 실행되지 않는다(ORA-02296). NULL 이 있는 칼럼을 NOT NULL 로 바꾸려면 먼저 NULL 값을 UPDATE 로 채우거나 DELETE 로 지워야 한다. 정답은 ②번이다. DBMS 는 ①·③ 처럼 데이터를 임의로 지우거나 바꾸지 않는다. ④ 처럼 기존 행은 검사하지 않고 새 행에만 적용하려면 Oracle 에서 ENABLE NOVALIDATE 를 따로 지정해야 하며, 기본 동작은 기존 행까지 검사하는 VALIDATE 다. PostgreSQL 16 에서도 칼럼에 NULL 값이 있다는 오류가 난다.",
       "references": [
         {
           "type": "sql",
@@ -1330,13 +1332,13 @@
       "chapter": "정규화",
       "title": "다음 테이블이 위배하고 있는 정규형은? (주문상세의 PK는 주문번호 + 상품코드이다.)",
       "options": [
-        "제2정규형 위배",
-        "제1정규형 위배",
-        "제3정규형 위배",
-        "위배하고 있지 않음"
+        "제1정규형 위배: 같은 주문번호 O1 이 두 행에 반복된다.",
+        "제3정규형 위배: 상품명이 일반 속성인 수량을 거쳐 주식별자에 종속된다.",
+        "제2정규형 위배: 상품명이 주식별자의 일부인 상품코드에만 종속된다.",
+        "위배 없음: 모든 속성이 주식별자(주문번호 + 상품코드)로 하나씩 정해진다."
       ],
-      "correctIndex": 0,
-      "explanation": "상품명은 주식별자 전체(주문번호, 상품코드)가 아니라 상품코드에만 종속되는 부분 함수 종속이다. 주식별자의 일부에 종속되는 속성이 있으면 제2정규형을 위배한다. 제3정규형 위배는 일반 속성끼리의 종속(이행 종속)일 때이다.",
+      "correctIndex": 2,
+      "explanation": "상품명은 주식별자 전체(주문번호, 상품코드)가 아니라 상품코드에만 종속되는 부분 함수 종속이다(P1 은 늘 노트북). 주식별자의 일부에 종속되는 속성이 있으면 제2정규형을 위배한다. 정답은 ③번이다. ① 주문번호가 여러 행에 나오는 것은 복합키의 일부라 반복 그룹이 아니다. ② 수량은 상품명을 결정하지 않으므로 이행 종속이 아니다. ④ 주식별자 전체로 정해지기는 하지만, 그 일부만으로도 정해지는 것이 문제다.",
       "references": [
         {
           "type": "table",
@@ -1995,19 +1997,20 @@
       "_origin": "r45-Q11",
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "TBL에 1, 2, 3이 커밋되어 있을 때 다음 SQL을 순서대로 실행한 뒤 SELECT COUNT(*) FROM TBL;의 결과로 옳은 것은?",
+      "title": "TBL(C) 에 1, 2, 3 이 커밋되어 있을 때, 다음 SQL 을 순서대로 실행한 뒤 마지막 SELECT 의 결과로 옳은 것은? (Oracle 기준)",
       "options": [
+        "4",
         "3",
-        "1",
-        "0",
-        "오류가 발생한다."
+        "2",
+        "0"
       ],
-      "correctIndex": 2,
-      "explanation": "DELETE는 DML이라 ROLLBACK으로 되돌려 3건이 복구된다. 그러나 TRUNCATE는 DDL이라 실행 즉시 자동 커밋되어 이후의 ROLLBACK으로 되돌릴 수 없다. 따라서 테이블은 비어 있어 0건이다. DELETE와 TRUNCATE를 같은 삭제로 착각하기 쉽다.",
+      "correctIndex": 0,
+      "explanation": "ROLLBACK TO S1 은 저장점 뒤의 DELETE 만 취소하므로 TBL 은 1, 2, 3, 4 네 행이다(INSERT 4 는 아직 미확정). 이어서 CREATE TABLE ... AS SELECT 는 DDL 이라 실행할 때 자동 커밋되어 INSERT 4 까지 확정된다. 그 뒤의 DELETE 는 마지막 ROLLBACK 으로 취소되어 4건이 그대로 남는다. 정답은 ①번이다. DDL 의 자동 커밋을 놓치면 마지막 ROLLBACK 이 INSERT 4 까지 취소한다고 보아 ② 의 3 을, ROLLBACK TO S1 을 무시하면 ③ 의 2 를 고르게 된다.",
       "references": [
         {
           "type": "sql",
-          "code": "DELETE FROM TBL;\nROLLBACK;\nTRUNCATE TABLE TBL;\nROLLBACK;\n\nSELECT COUNT(*) FROM TBL;"
+          "caption": "[SQL]",
+          "code": "INSERT INTO TBL VALUES (4);\nSAVEPOINT S1;\nDELETE FROM TBL WHERE C <= 2;\nROLLBACK TO S1;\nCREATE TABLE T_BAK AS\n  SELECT * FROM TBL;\nDELETE FROM TBL;\nROLLBACK;\n\nSELECT COUNT(*) FROM TBL;"
         }
       ]
     },
@@ -2191,13 +2194,13 @@
       "chapter": "계층형 질의",
       "title": "다음 두 계층형 SQL의 수행 결과로 옳은 것은? (EMP에는 순환 데이터가 저장되어 있다.)",
       "options": [
-        "두 SQL 모두 3건이 조회된다.",
-        "첫 번째는 무한히 반복 조회된다.",
-        "첫 번째는 오류가 발생하고, 두 번째는 3건이 조회된다.",
-        "두 SQL 모두 오류가 발생한다."
+        "두 SQL 모두 1, 2, 3 세 건이 조회된다. (순환이 생기면 자동으로 전개를 멈춘다)",
+        "첫 번째는 ORA-01436 오류가 나고, 두 번째는 1, 2, 3 세 건이 조회된다.",
+        "첫 번째는 1, 2, 3 이 끝없이 반복 조회되고, 두 번째는 1, 2, 3 세 건이 조회된다.",
+        "첫 번째는 오류가 나고, 두 번째는 순환이 시작되는 1 한 건만 조회된다."
       ],
-      "correctIndex": 2,
-      "explanation": "사원 1의 상사는 3, 2의 상사는 1, 3의 상사는 2로 순환 구조이다. 순환을 감지하면 CONNECT BY는 오류(ORA-01436: CONNECT BY loop in user data)를 낸다. NOCYCLE 옵션을 주면 순환이 발생하는 지점에서 전개를 멈추고 이미 방문한 1, 2, 3 세 행을 반환한다.",
+      "correctIndex": 1,
+      "explanation": "사원 1의 상사는 3, 2의 상사는 1, 3의 상사는 2로 순환 구조다. 1 → 2 → 3 으로 전개한 뒤 3 의 하위로 다시 1 이 나오면 Oracle 은 순환을 감지해 ORA-01436(CONNECT BY loop in user data) 오류를 낸다. 끝없이 반복 조회되지는 않는다. NOCYCLE 을 주면 순환이 생기는 지점에서만 전개를 멈추므로 1, 2, 3 세 행이 모두 나온다. 정답은 ②번이다.",
       "references": [
         {
           "type": "table",
@@ -2546,13 +2549,13 @@
       "chapter": "식별자",
       "title": "다음 [사원] 엔터티에서 주식별자로 가장 적절한 속성은?",
       "options": [
-        "이메일",
-        "휴대폰번호",
-        "이름",
-        "사원번호"
+        "이메일: 값이 유일하므로, 입력하지 않은 사원이 있어도 주식별자로 쓸 수 있다.",
+        "사원번호: 유일하고 항상 존재하며, 퇴사 전까지 바뀌지 않는다.",
+        "휴대폰번호: 값이 유일하고 대부분 입력되므로, 번호가 바뀌면 그때 함께 고치면 된다.",
+        "이름 + 휴대폰번호: 두 속성을 묶으면 동명이인도 구분되어 가장 확실하다."
       ],
-      "correctIndex": 3,
-      "explanation": "주식별자는 유일성, 최소성, 불변성, 존재성(NOT NULL)을 만족해야 한다. 이름은 동명이인이 있어 유일하지 않고, 이메일은 NULL이 허용되어 존재성을 만족하지 못하며, 휴대폰번호는 변경될 수 있어 불변성에 위배된다. 사원번호만 네 가지를 모두 만족한다.",
+      "correctIndex": 1,
+      "explanation": "주식별자는 유일성, 최소성, 불변성, 존재성(NOT NULL)을 만족해야 한다. 사원번호만 네 가지를 모두 만족한다. 정답은 ②번이다. ① 이메일은 NULL 이 허용되어 존재성을 만족하지 못한다. ③ 휴대폰번호는 바뀔 수 있어 불변성에 어긋나고, 바뀌면 참조하는 모든 테이블을 고쳐야 한다. ④ 휴대폰번호만으로도 유일한데 이름을 더 묶어 최소성에 어긋나고, 휴대폰번호의 불변성 문제도 그대로 남는다.",
       "references": [
         {
           "type": "table",
@@ -2755,13 +2758,13 @@
       "chapter": "DML",
       "title": "다음 MERGE 구문을 실행한 결과로 옳은 것은? (B에는 ID 1이 두 건 있다.)",
       "options": [
-        "A의 ID 1 행이 100으로 두 번 갱신되어 정상 종료한다.",
-        "A의 ID 1 행이 100으로 갱신되고 ID 3이 삽입된다.",
-        "ID 1은 갱신되지 않고 ID 3만 삽입된다.",
-        "오류가 발생한다. (ORA-30926: 원본 테이블에서 안정적인 행 집합을 얻을 수 없음)"
+        "ORA-30926 오류가 나고 MERGE 문 전체가 취소되어 A 는 바뀌지 않는다.",
+        "A 의 ID 1 행이 5 로 갱신된 뒤 다시 7 로 갱신되고, ID 3 이 삽입되어 정상 종료한다.",
+        "A 의 ID 1 행은 B 의 첫 번째 행 값 5 로 한 번만 갱신되고, ID 3 이 삽입된다.",
+        "ID 1 은 매칭이 두 건이라 건너뛰고, ID 3 만 삽입된 채 정상 종료한다."
       ],
-      "correctIndex": 3,
-      "explanation": "MERGE는 대상(A)의 한 행에 원본(B)의 행이 2건 이상 매칭되면 어느 값으로 갱신해야 할지 정할 수 없어 오류(ORA-30926)가 발생한다. 원본에서 조인 키가 유일하도록 미리 중복을 제거하거나 집계해야 한다.",
+      "correctIndex": 0,
+      "explanation": "MERGE 는 대상(A)의 한 행에 원본(B)의 행이 2건 이상 매칭되면 어느 값으로 갱신해야 할지 정할 수 없어 오류(ORA-30926)가 난다. 문장 단위로 실패하므로 ID 3 삽입도 함께 취소되어 A 는 그대로다. 정답은 ①번이다. ② 처럼 차례로 덮어쓰거나, ③ 처럼 먼저 읽은 행만 쓰거나, ④ 처럼 건너뛰지 않는다. 원본에서 조인 키가 유일하도록 미리 중복을 없애거나 MAX(V) 처럼 집계해야 한다. PostgreSQL 16 에서도 같은 행을 두 번 갱신할 수 없다는 오류가 나고 A 는 바뀌지 않는다.",
       "references": [
         {
           "type": "table",
@@ -2859,15 +2862,15 @@
       "_origin": "r47-Q42",
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "고객 C001에게 주문 2건, C002에게 1건이 있을 때 `DELETE FROM 고객 WHERE 고객ID = 'C001';`을 실행한 결과를 (①, ②, ③) 순서대로 나열한 것으로 옳은 것은?",
+      "title": "고객 C001에게 주문 2건, C002에게 1건이 있을 때 `DELETE FROM 고객 WHERE 고객ID = 'C001';`을 FK 정의 ㉠, ㉡, ㉢ 각각에서 실행한 결과를 순서대로 나열한 것으로 옳은 것은?",
       "options": [
-        "① 주문 1건 남음, ② 오류, ③ 주문 3건 유지",
-        "① 오류, ② 주문 3건 유지, ③ 주문 1건 남음",
-        "① 오류, ② 오류, ③ 주문 3건 유지",
-        "① 오류, ② 주문 1건 남음, ③ 주문 3건 유지(고객ID NULL)"
+        "㉠ 주문 1건 남음, ㉡ 오류, ㉢ 주문 3건 유지(고객ID 그대로)",
+        "㉠ 오류, ㉡ 주문 1건 남음, ㉢ 주문 3건 유지(고객ID NULL)",
+        "㉠ 오류, ㉡ 오류, ㉢ 주문 3건 유지(고객ID NULL)",
+        "㉠ 오류, ㉡ 주문 3건 유지(고객ID NULL), ㉢ 주문 1건 남음"
       ],
-      "correctIndex": 3,
-      "explanation": "① 옵션 없는 FK는 자식이 있는 부모를 삭제할 수 없어 오류(ORA-02292)가 난다. ② ON DELETE CASCADE는 부모 삭제 시 자식 행(C001의 주문 2건)도 함께 삭제해 C002의 주문 1건만 남는다. ③ ON DELETE SET NULL은 자식 행을 지우지 않고 FK 컬럼만 NULL로 바꾸므로 주문 3건이 유지된다.",
+      "correctIndex": 1,
+      "explanation": "㉠ 옵션 없는 FK 는 자식이 있는 부모를 지울 수 없어 오류(ORA-02292)가 난다. ㉡ ON DELETE CASCADE 는 부모를 지우면 자식 행(C001 의 주문 2건)도 함께 지워 C002 의 주문 1건만 남는다. ㉢ ON DELETE SET NULL 은 자식 행을 지우지 않고 FK 칼럼만 NULL 로 바꾸므로 주문 3건이 남고 501, 502 의 고객ID 는 NULL 이 된다. 정답은 ②번이다. ④ 는 CASCADE 와 SET NULL 의 동작을 서로 바꿔 생각한 것이다.",
       "references": [
         {
           "type": "table",
@@ -2911,7 +2914,8 @@
         },
         {
           "type": "sql",
-          "code": "-- ① 주문.고객ID\n--    REFERENCES 고객(고객ID)\n-- ② 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE CASCADE\n-- ③ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE SET NULL"
+          "caption": "[SQL]",
+          "code": "-- ㉠ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n-- ㉡ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE CASCADE\n-- ㉢ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE SET NULL"
         }
       ]
     },
@@ -3433,15 +3437,15 @@
       "_origin": "r48-Q1",
       "subject": "1과목",
       "chapter": "데이터 모델 개념",
-      "title": "주문 엔터티에 파생 속성인 총금액(단가 × 수량)을 저장하도록 반정규화했을 때 발생할 수 있는 가장 대표적인 문제는?",
+      "title": "주문 엔터티에 파생 속성인 총금액(단가 × 수량)을 저장하도록 반정규화했다. 이에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "총금액을 조회하려면 항상 조인이 필요해진다.",
-        "수량이나 단가가 변경되었을 때 총금액을 함께 갱신하지 않으면 데이터가 불일치한다.",
-        "주식별자가 복합 식별자로 바뀌어야 한다.",
-        "엔터티의 인스턴스 수가 반으로 줄어든다."
+        "㉡",
+        "㉡, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 1,
-      "explanation": "파생 속성을 저장하면 조회 시 계산이 필요 없어 성능은 좋아지지만, 원천 값(단가, 수량)이 바뀔 때 저장된 값을 같이 갱신해야 하는 데이터 일관성(정합성) 문제가 생긴다. 이를 보완하려면 트리거 등으로 함께 갱신하거나, 정규화를 먼저 하고 성능이 문제될 때에만 반정규화를 적용한다.",
+      "correctIndex": 2,
+      "explanation": "파생 속성을 저장하면 조회 때 계산이 필요 없어 성능이 좋아지지만(㉠), 원천 값이 바뀔 때 함께 갱신하지 않으면 불일치가 생기므로(㉡) 트리거 등으로 함께 갱신해야 한다(㉢). 정답은 ③번이다. ㉣ 은 틀렸다. 제2정규형 위반은 복합 기본키의 일부에만 종속될 때 생기므로, 기본키가 한 칼럼이면 생길 수 없다. 총금액은 일반 속성(단가, 수량)에 의해 정해지므로 굳이 따지면 제3정규형 쪽 문제다.",
       "references": [
         {
           "type": "table",
@@ -3466,6 +3470,10 @@
               "5000"
             ]
           ]
+        },
+        {
+          "type": "text",
+          "content": "㉠ 총금액을 조회할 때 단가 × 수량을 매번 계산하지 않아도 된다.\n㉡ 단가나 수량이 바뀔 때 총금액을 함께 고치지 않으면 값이 서로 맞지 않게 된다.\n㉢ 정합성을 지키려면 트리거나 응용 프로그램에서 총금액을 함께 갱신하는 장치가 필요하다.\n㉣ 기본키가 주문번호 하나이므로, 총금액을 저장하면 제2정규형을 위반하게 된다."
         }
       ]
     }
