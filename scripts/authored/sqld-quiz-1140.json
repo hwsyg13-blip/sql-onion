@@ -28685,19 +28685,50 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "아래 CUSTOMER 테이블의 정의를 바탕으로, 다음 중 EMAIL과 PHONE에 대한 유니크 인덱스의 역할에 대한 설명으로 옳은 것은?",
+      "title": "아래 CUSTOMER 테이블에 행 3건이 저장되어 있을 때, 다음 INSERT 중 Oracle 에서 오류가 나는 것은?",
       "options": [
-        "이메일과 전화번호가 NULL이어도 무조건 삽입을 막는다.",
-        "이메일과 전화번호 조합이 유일해야 하며, 둘 중 하나만 중복되면 오류가 발생한다.",
-        "이메일과 전화번호 조합이 중복되지 않도록 보장하며, 둘 다 NULL일 경우에도 중복 허용되지 않는다.",
-        "이메일과 전화번호 조합이 유일해야 하며, 단일 컬럼만 비교할 때는 중복을 허용한다."
+        "INSERT INTO CUSTOMER VALUES (4, 'CHOI', 'a@x.com', '010-9');",
+        "INSERT INTO CUSTOMER VALUES (5, 'JUNG', NULL, NULL);",
+        "INSERT INTO CUSTOMER VALUES (6, 'HAN', NULL, '010-2');",
+        "INSERT INTO CUSTOMER VALUES (7, 'OH', 'b@x.com', '010-1');"
       ],
-      "correctIndex": 3,
-      "explanation": "UNIQUE INDEX (EMAIL, PHONE)는 두 컬럼의 조합이 유일해야 함 단일 컬럼은 중복 가능 (EMAIL만 같거나, PHONE만 같아도 허용) NULL이 포함되면 RDBMS마다 다르지만, 일반적으로 NULL은 서로 다르다고 간주되어 허용 따라서 조합 전체가 같아야 위반됨",
+      "correctIndex": 2,
+      "explanation": "(EMAIL, PHONE) 유니크 인덱스는 두 칼럼의 조합이 같을 때만 막는다. ① 은 EMAIL 만, ④ 는 PHONE 만 겹치고 조합은 달라 들어간다. Oracle 은 키 칼럼이 모두 NULL 인 행은 인덱스에 넣지 않으므로 ② 의 (NULL, NULL) 은 PARK 와 같아 보여도 몇 건이든 들어간다. 반면 일부만 NULL 이면 나머지 값으로 비교해, ③ 의 (NULL, '010-2') 는 LEE 와 같은 키로 보아 ORA-00001(무결성 제약 위반) 오류가 난다. 정답은 ③번이다. 참고로 PostgreSQL 은 NULL 이 하나라도 섞이면 서로 다른 값으로 보아 ③ 도 들어간다(NULLS NOT DISTINCT 를 주면 막는다).",
       "references": [
         {
           "type": "sql",
-          "code": "-- 고객 테이블 생성\nCREATE TABLE CUSTOMER (\n  CUST_ID    NUMBER PRIMARY KEY,\n  -- 기본 키\n  NAME       VARCHAR2(50),\n  EMAIL      VARCHAR2(100),\n  PHONE      VARCHAR2(20)\n);\n-- 유니크 인덱스 생성\nCREATE UNIQUE INDEX\n  UQ_CUSTOMER_EMAIL_PHONE\n  ON CUSTOMER (EMAIL, PHONE);"
+          "caption": "[SQL]",
+          "code": "CREATE TABLE CUSTOMER (\n  CUST_ID NUMBER PRIMARY KEY,\n  NAME    VARCHAR2(50),\n  EMAIL   VARCHAR2(100),\n  PHONE   VARCHAR2(20)\n);\nCREATE UNIQUE INDEX\n  UQ_CUSTOMER_EMAIL_PHONE\n  ON CUSTOMER (EMAIL, PHONE);"
+        },
+        {
+          "type": "table",
+          "caption": "CUSTOMER",
+          "headers": [
+            "CUST_ID",
+            "NAME",
+            "EMAIL",
+            "PHONE"
+          ],
+          "rows": [
+            [
+              "1",
+              "KIM",
+              "a@x.com",
+              "010-1"
+            ],
+            [
+              "2",
+              "LEE",
+              "NULL",
+              "010-2"
+            ],
+            [
+              "3",
+              "PARK",
+              "NULL",
+              "NULL"
+            ]
+          ]
         }
       ]
     },
@@ -33838,17 +33869,39 @@
       "chapter": "함수",
       "title": "다음 SQL 결과로 옳은 것은?",
       "options": [
-        "comm이 NULL이면 전체 결과가 무조건 NULL이다.",
-        "comm이 NULL이면 0으로 대체한 뒤 sal과 더한다.",
-        "comm이 NULL이면 sal도 0이 된다.",
-        "NVL은 문자형에서만 사용한다."
+        "3000, 3000, 3000",
+        "NULL, NULL, 0",
+        "3000, NULL, 0",
+        "3000, NULL, 3000"
       ],
-      "correctIndex": 1,
-      "explanation": "NVL(comm, 0) 은 comm 이 NULL 이면 0 으로 바꾸므로, comm 이 NULL 인 사원도 결과는 0 + sal = sal 이 된다. NVL 없이 comm + sal 로 쓰면 NULL 과의 산술 연산이라 결과가 NULL 이 된다. NVL 은 숫자·문자·날짜형 모두에 쓸 수 있다.",
+      "correctIndex": 2,
+      "explanation": "emp_id = 1 은 comm 이 NULL 이다. A 는 NVL 로 comm 을 먼저 0 으로 바꿔 0 + 3000 = 3000. B 는 NULL 과의 산술 연산이라 NULL. C 는 comm + sal 이 먼저 NULL 이 된 뒤 NVL 이 그 NULL 을 0 으로 바꿔 0 이다. 정답은 ③번이다. C 를 3000 으로 보면 ④ 가 된다. NVL 을 식 안쪽에 쓰느냐 바깥쪽에 쓰느냐에 따라 결과가 달라진다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 3000, NULL, 0 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "emp",
+          "headers": [
+            "emp_id",
+            "sal",
+            "comm"
+          ],
+          "rows": [
+            [
+              "1",
+              "3000",
+              "NULL"
+            ],
+            [
+              "2",
+              "2000",
+              "500"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT NVL(comm, 0) + sal FROM emp\nWHERE emp_id = 1;"
+          "caption": "[SQL]",
+          "code": "SELECT NVL(comm, 0) + sal AS A,\n       comm + sal         AS B,\n       NVL(comm + sal, 0) AS C\nFROM   emp\nWHERE  emp_id = 1;"
         }
       ]
     },
@@ -42821,17 +42874,39 @@
       "chapter": "함수",
       "title": "다음 SQL 결과로 옳은 것은?",
       "options": [
-        "comm이 NULL이면 0으로 대체한 뒤 sal과 더한다.",
-        "comm이 NULL이면 sal도 0이 된다.",
-        "NVL은 문자형에서만 사용한다.",
-        "comm이 NULL이면 전체 결과가 무조건 NULL이다."
+        "3000, 3000, 3000",
+        "NULL, NULL, 0",
+        "3000, NULL, 0",
+        "3000, NULL, 3000"
       ],
-      "correctIndex": 0,
-      "explanation": "NVL은 NULL을 지정한 값으로 대체한다.",
+      "correctIndex": 2,
+      "explanation": "emp_id = 1 은 comm 이 NULL 이다. A 는 NVL 로 comm 을 먼저 0 으로 바꿔 0 + 3000 = 3000. B 는 NULL 과의 산술 연산이라 NULL. C 는 comm + sal 이 먼저 NULL 이 된 뒤 NVL 이 그 NULL 을 0 으로 바꿔 0 이다. 정답은 ③번이다. C 를 3000 으로 보면 ④ 가 된다. NVL 을 식 안쪽에 쓰느냐 바깥쪽에 쓰느냐에 따라 결과가 달라진다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 3000, NULL, 0 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "emp",
+          "headers": [
+            "emp_id",
+            "sal",
+            "comm"
+          ],
+          "rows": [
+            [
+              "1",
+              "3000",
+              "NULL"
+            ],
+            [
+              "2",
+              "2000",
+              "500"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT NVL(comm, 0) + sal FROM emp\nWHERE emp_id = 1;"
+          "caption": "[SQL]",
+          "code": "SELECT NVL(comm, 0) + sal AS A,\n       comm + sal         AS B,\n       NVL(comm + sal, 0) AS C\nFROM   emp\nWHERE  emp_id = 1;"
         }
       ]
     },

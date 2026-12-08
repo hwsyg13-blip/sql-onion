@@ -12,13 +12,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1,
     "title": "다음 중 부서(DEPT) 테이블과 사원(EMP) 테이블을 조인하는 쿼리 결과에 대한 설명으로 올바른 것은 무엇인가?",
     "options": [
-      "두 쿼리 모두 문법 오류가 발생한다.",
-      "쿼리 1과 쿼리 2의 결과 건수는 항상 동일하다.",
-      "쿼리 1은 EMP 테이블의 모든 데이터를 출력하지만, 쿼리 2는 LOC가 'SEOUL'인 데이터만 출력하므로 사실상 INNER JOIN과 동일한 결과가 나온다.",
-      "쿼리 1은 DEPT 테이블의 모든 데이터를 출력하는 반면, 쿼리 2는 EMP 테이블의 모든 데이터를 출력한다."
+      "쿼리 1은 EMP 의 모든 사원이 나오고(서울이 아닌 부서는 DNAME 이 NULL), 쿼리 2는 서울 부서 사원만 나와 INNER JOIN 과 같아진다.",
+      "쿼리 1은 ON 절의 D.LOC = 'SEOUL' 때문에 서울이 아닌 부서의 사원이 결과에서 빠진다.",
+      "쿼리 1과 쿼리 2는 조건을 적은 위치만 다를 뿐, 결과 건수와 내용이 항상 같다.",
+      "쿼리 2는 WHERE 의 D.LOC 조건이 DEPT 쪽이 NULL 인 행에도 참이 되어 쿼리 1보다 결과가 많아진다."
     ],
-    "correctIndex": 2,
-    "explanation": "ON 절에 추가된 조건은 조인할 대상을 제한하며 기준 테이블(EMP)의 데이터는 모두 보존되지만, WHERE 절의 조건은 조인이 완료된 후의 결과셋을 필터링하므로 OUTER JOIN의 효과가 사라진다.",
+    "correctIndex": 0,
+    "explanation": "OUTER JOIN 에서 ON 절의 조건은 조인할 상대 행을 고르는 데만 쓰이고, 기준 테이블(EMP)의 행은 모두 남는다. 그래서 쿼리 1은 모든 사원이 나오고 서울이 아닌 부서의 사원은 DNAME 이 NULL 이다. WHERE 절의 조건은 조인이 끝난 뒤에 거르므로, 쿼리 2에서 D.LOC 가 NULL 인 행(짝이 없거나 서울이 아닌 부서)은 UNKNOWN 이 되어 빠지고 INNER JOIN 과 같아진다. 정답은 ①번이다. ② 는 ON 조건을 WHERE 처럼 생각한 것이고, ④ NULL 과의 비교는 참이 아니다.",
     "chapter": "조인",
     "_source": "ai-mock",
     "_origId": "ai-mock-001",
@@ -679,13 +679,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 16,
     "title": "MERGE 구문의 특징으로 가장 올바른 것은?",
     "options": [
-      "WHEN MATCHED 절과 WHEN NOT MATCHED 절은 반드시 둘 다 명시해야 한다.",
-      "존재하면 UPDATE, 존재하지 않으면 INSERT를 수행하는 UPSERT 로직을 단일 문장으로 처리한다.",
-      "DELETE 작업은 MERGE 문 내부에서 절대 수행할 수 없다.",
-      "ON 절에 사용된 조인 조건 컬럼의 값도 UPDATE 절을 통해 수정할 수 있다."
+      "WHEN MATCHED 절과 WHEN NOT MATCHED 절은 반드시 둘 다 적어야 하며, 하나만 쓰면 오류가 난다.",
+      "DELETE 는 MERGE 안에서 쓸 수 없어, 매칭된 행을 지우려면 MERGE 뒤에 DELETE 문을 따로 실행해야 한다.",
+      "있으면 UPDATE, 없으면 INSERT 하는 UPSERT 처리를 한 문장으로 할 수 있다.",
+      "ON 절에 쓴 조인 키 칼럼도 WHEN MATCHED THEN UPDATE SET 에서 다른 값으로 바꿀 수 있다."
     ],
-    "correctIndex": 1,
-    "explanation": "MERGE 는 '있으면 UPDATE, 없으면 INSERT'를 한 문장으로 처리한다. WHEN MATCHED·WHEN NOT MATCHED 는 하나만 써도 되고(①✕), DELETE 도 MATCHED 안에서 쓸 수 있으며(③✕), ON 절의 조인 키는 UPDATE 할 수 없다(④✕).",
+    "correctIndex": 2,
+    "explanation": "MERGE 는 '있으면 UPDATE, 없으면 INSERT' 를 한 문장으로 처리한다. 정답은 ③번이다. ① WHEN MATCHED·WHEN NOT MATCHED 는 하나만 써도 된다. ② Oracle 은 WHEN MATCHED THEN UPDATE ... DELETE WHERE ... 로 갱신한 행 중 조건에 맞는 행을 MERGE 안에서 지울 수 있다. ④ ON 절의 조인 키 칼럼은 UPDATE 할 수 없다(ORA-38104).",
     "chapter": "DML",
     "_source": "ai-mock",
     "_origId": "ai-mock-020"
@@ -833,13 +833,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 20,
     "title": "ROLLUP 함수와 그룹화 묶음 개수에 대한 규칙으로 옳은 것은? (단, n은 ROLLUP에 인자로 지정된 컬럼의 개수이다.)",
     "options": [
-      "전체 총계(Grand Total)는 산출하지 않는다.",
-      "생성되는 그룹핑 셋의 개수는 항상 2^n 개이다.",
-      "생성되는 그룹핑 셋의 개수는 항상 n+1 개이다.",
-      "인자의 순서를 바꾸어도 결과집합의 내용은 완전히 동일하다."
+      "ROLLUP 은 소계 행만 만들고, 전체 총계(Grand Total) 행은 만들지 않는다.",
+      "생성되는 그룹핑 셋은 인자 칼럼의 모든 조합이므로 항상 2^n 개다.",
+      "ROLLUP(A, B) 를 ROLLUP(B, A) 로 바꿔도 같은 소계 행이 만들어지고 정렬만 달라진다.",
+      "생성되는 그룹핑 셋은 오른쪽 칼럼부터 하나씩 빼 가며 만들어 항상 n+1 개다."
     ],
-    "correctIndex": 2,
-    "explanation": "ROLLUP 은 오른쪽 컬럼부터 하나씩 빼면서 소계를 만들고 마지막에 총계를 붙인다 → 컬럼 n 개면 n + 1 묶음. 2ⁿ 은 CUBE 이고, ROLLUP 은 인자 순서를 바꾸면 결과도 달라진다.",
+    "correctIndex": 3,
+    "explanation": "ROLLUP(A, B) 는 (A, B) → (A) → () 처럼 오른쪽 칼럼부터 하나씩 빼면서 소계를 만들고 마지막에 총계를 붙인다. 칼럼이 n 개면 n + 1 묶음이다. 정답은 ④번이다. ① 마지막 () 묶음이 전체 총계다. ② 모든 조합 2ⁿ 개를 만드는 것은 CUBE 다. ③ ROLLUP(B, A) 는 (B, A) → (B) → () 라서 A 별 소계 대신 B 별 소계가 만들어져 결과 내용이 달라진다.",
     "chapter": "그룹 함수",
     "_source": "ai-mock",
     "_origId": "ai-mock-025"
@@ -1231,13 +1231,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 36,
     "title": "다음 중 다중 행 서브쿼리와 연산자에 대한 설명으로 가장 올바른 것은?",
     "options": [
-      "NOT IN 대신 NOT EXISTS를 사용해도 실행 결과와 내부적인 처리 논리는 완전히 동일하다.",
-      "서브쿼리의 결과 중 NULL 값이 하나라도 포함되어 있다면, 메인 쿼리의 결과는 항상 0건이다.",
-      "서브쿼리 결과에 NULL이 포함되어 있어도, EMP 테이블의 DEPTNO와 일치하지 않는 데이터는 정상적으로 출력된다.",
-      "서브쿼리의 결과가 0건(Empty Set)일 경우, 연산 오류가 발생하여 메인 쿼리가 실패한다."
+      "NOT IN 을 NOT EXISTS 로 바꿔도, 서브쿼리 결과에 NULL 이 있든 없든 결과 행은 항상 같다.",
+      "서브쿼리 결과가 0건(공집합)이면 NOT IN 비교가 UNKNOWN 이 되어 메인 쿼리 결과도 0건이다.",
+      "서브쿼리 결과에 NULL 이 하나라도 있으면 메인 쿼리 결과는 항상 0건이다.",
+      "서브쿼리 결과에 NULL 이 있어도, 서브쿼리 값과 일치하지 않는 DEPTNO 행은 정상적으로 출력된다."
     ],
-    "correctIndex": 1,
-    "explanation": "NOT IN 서브쿼리 결과에 NULL 이 하나라도 있으면 비교가 참이 될 수 없어 결과는 항상 0건이다. NOT EXISTS 는 행이 있는지만 보므로 NULL 이 있어도 결과가 나오고, 그래서 둘의 결과가 다를 수 있다.",
+    "correctIndex": 2,
+    "explanation": "DEPTNO NOT IN (10, NULL) 은 DEPTNO <> 10 AND DEPTNO <> NULL 이다. 뒤쪽 비교가 항상 UNKNOWN 이라 전체가 참이 될 수 없어, 서브쿼리 결과에 NULL 이 하나라도 있으면 결과는 0건이다. 정답은 ③번이다. ④ 는 이 함정을 놓친 것이다. ① NOT EXISTS 는 일치하는 행이 있는지만 보므로 NULL 이 있어도 결과가 나와 NOT IN 과 달라질 수 있다. ② 서브쿼리가 공집합이면 NOT IN 은 모든 행에 대해 참이 되어 EMP 의 모든 행(DEPTNO 가 NULL 인 행 포함)이 나온다.",
     "chapter": "서브쿼리",
     "_source": "ai-mock",
     "_origId": "ai-mock-041",
@@ -2416,13 +2416,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 70,
     "title": "Oracle 11g 에서 아래 EMP 의 급여 상위 2명을 구하려 한다. SQL 과 그 결과에 대한 설명으로 옳은 것은? (EMP 는 표의 순서대로 읽힌다고 가정)",
     "options": [
-      "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — A, B 가 나온다.",
-      "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 두 명 중 한 명, 모두 2행이 나온다.",
-      "SELECT TOP 2 * FROM EMP ORDER BY SAL DESC; — A, B, C 가 나온다.",
-      "SELECT * FROM EMP WHERE SAL >= ALL (SELECT SAL FROM EMP); — A, B 가 나온다."
+      "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — 정렬 뒤에 잘라 A 와 400 인 한 명이 나온다.",
+      "SELECT TOP 2 WITH TIES * FROM EMP ORDER BY SAL DESC; — 동점자까지 A, B, C 세 명이 나온다.",
+      "SELECT * FROM EMP WHERE SAL >= ANY (SELECT SAL FROM EMP); — 상위 값만 골라 A, B, C 가 나온다.",
+      "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 한 명, 2행이 나온다."
     ],
-    "correctIndex": 1,
-    "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ②번이다. ① 은 먼저 읽힌 D, B 두 행을 고른 뒤 정렬해 B, D 가 나온다. ③ TOP 은 SQL Server 문법이라 Oracle 에서는 오류다. ④ 는 모든 급여 이상인 최댓값 A 한 명만 나온다.",
+    "correctIndex": 3,
+    "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ④번이다. ① 은 먼저 읽힌 D, B 두 행에 ROWNUM 이 붙어 잘린 뒤 정렬되므로 B, D 가 나온다. ② TOP 은 SQL Server 문법이라 Oracle 11g 에서는 오류다. ③ >= ANY 는 가장 작은 값 이상이면 참이라 D 까지 4명 모두 나온다.",
     "chapter": "ORDER BY",
     "_source": "cbt-mock",
     "_origId": "cbt-020",
@@ -4524,13 +4524,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 127,
     "title": "아래 사원 테이블에 대해 오류 없이 실행되는 SQL 은?",
     "options": [
-      "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100;",
-      "SELECT 부서번호, COUNT(*)\nFROM   사원\nORDER  BY 부서번호\nGROUP  BY 부서번호;",
+      "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100\nORDER  BY 2 DESC;",
       "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING COUNT(*) > 1\nORDER  BY 2 DESC;",
-      "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호;"
+      "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING 급여 > 300\nORDER  BY 2 DESC;",
+      "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nORDER  BY 3 DESC;"
     ],
-    "correctIndex": 2,
-    "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ③번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서, ② 는 ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다.",
+    "correctIndex": 1,
+    "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 하고, GROUP BY 뒤에는 그룹 칼럼이나 집계 함수만 쓸 수 있다. ② 는 둘 다 지켰고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ②번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서 오류다. ③ 은 순서는 맞지만 HAVING 에 그룹으로 묶이지 않은 급여를 써서 오류다(급여 조건은 WHERE 에 써야 한다). ④ 도 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다. PostgreSQL 16 에서도 ② 만 실행되어 (20, 3), (10, 2) 가 나온다.",
     "chapter": "WHERE",
     "_source": "cbt-mock",
     "_origId": "cbt-082",
@@ -4672,23 +4672,54 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 132,
-    "title": "다음 SQL에 대한 설명으로 올바른 것은? (단, COMM은 NULLABLE이다.)",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "두 COUNT는 항상 같다.",
-      "COUNT(COMM)는 NULL을 포함해서 센다.",
-      "COUNT(*)는 NULL을 제외하고 센다.",
-      "COUNT(COMM)는 NULL을 제외하고 센다."
+      "5, 3, 2",
+      "5, 5, 2",
+      "5, 3, 3",
+      "3, 3, 2"
     ],
-    "correctIndex": 3,
-    "explanation": "COUNT(*) 는 NULL 과 관계없이 모든 행을 세고, COUNT(COMM) 은 COMM 이 NULL 인 행을 빼고 센다(④). 그래서 COMM 에 NULL 이 있으면 두 값이 다르다(① 오답). ②③ 은 두 함수의 설명을 서로 바꿔 쓴 것이다.",
+    "correctIndex": 0,
+    "explanation": "COUNT(*) 는 NULL 과 관계없이 5행을 센다. COUNT(COMM) 은 NULL 인 B, D 를 빼고 300, 0, 300 세 건이다(0 은 NULL 이 아니므로 센다). COUNT(DISTINCT NVL(COMM, 0)) 은 NULL 이 0 으로 바뀌어 300, 0 두 종류만 남아 2 다. 정답은 ①번이다. COMM 이 0 인 C 를 NULL 처럼 빼면 다른 값이 나오고, DISTINCT 를 놓치면 ② 의 5 를, NVL 로 바뀐 0 을 따로 세면 ③ 의 3 을 고르게 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 5, 3, 2 이다.",
     "chapter": "그룹 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-088",
     "_cbtOrigNo": 88,
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "ENAME",
+          "COMM"
+        ],
+        "rows": [
+          [
+            "A",
+            "300"
+          ],
+          [
+            "B",
+            "NULL"
+          ],
+          [
+            "C",
+            "0"
+          ],
+          [
+            "D",
+            "NULL"
+          ],
+          [
+            "E",
+            "300"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT COUNT(*), COUNT(COMM)\nFROM EMP;"
+        "caption": "[SQL]",
+        "code": "SELECT COUNT(*),\n       COUNT(COMM),\n       COUNT(DISTINCT NVL(COMM, 0))\nFROM   EMP;"
       }
     ]
   },
@@ -5011,13 +5042,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 144,
     "title": "다음 중 일반 속성과 설계 속성에 대한 설명으로 올바른 것은?",
     "options": [
-      "설계 속성은 요구사항에서 직접 도출된다.",
-      "일반 속성은 개발상 편의를 위해 추가된 속성이다.",
-      "파생 속성은 무조건 저장되어야 한다.",
-      "파생 속성은 다른 속성으로부터 계산된 값을 가진다."
+      "설계 속성은 업무 요구사항에서 직접 도출되며, 업무 담당자가 처음부터 관리하던 속성이다.",
+      "파생 속성은 다른 속성으로부터 계산된 값을 가지며, 정합성을 위해 가급적 적게 두는 것이 좋다.",
+      "기본 속성은 업무에 원래 없던 값을 개발 편의를 위해 코드나 일련번호로 새로 만든 속성이다.",
+      "파생 속성은 조회할 때마다 계산하면 값이 달라질 수 있으므로 반드시 테이블에 저장해 두어야 한다."
     ],
-    "correctIndex": 3,
-    "explanation": "파생 속성은 기존 속성으로부터 유도된 값으로, 꼭 저장할 필요는 없다. 요구사항에 직접 도출되는 것은 기본 속성이고, 편의를 위해 추가한 속성은 설계 속성이다.",
+    "correctIndex": 1,
+    "explanation": "파생 속성은 다른 속성으로부터 계산·유도된 값(예: 주문금액 합계)이다. 원본이 바뀔 때 함께 맞춰야 하므로 꼭 필요한 곳에만 두는 것이 좋다. 정답은 ②번이다. ① 요구사항에서 직접 도출되는 것은 기본 속성이고, ③ 개발 편의를 위해 새로 만든 코드·일련번호는 설계 속성이다. ④ 파생 속성은 성능을 위해 저장할 수도 있을 뿐 반드시 저장해야 하는 것은 아니다.",
     "chapter": "속성",
     "_source": "cbt-mock",
     "_origId": "cbt-101",
@@ -33071,15 +33102,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 911,
-    "title": "아래 CUSTOMER 테이블의 정의를 바탕으로, 다음 중 EMAIL과 PHONE에 대한 유니크 인덱스의 역할에 대한 설명으로 옳은 것은?",
+    "title": "아래 CUSTOMER 테이블에 행 3건이 저장되어 있을 때, 다음 INSERT 중 Oracle 에서 오류가 나는 것은?",
     "options": [
-      "이메일과 전화번호가 NULL이어도 무조건 삽입을 막는다.",
-      "이메일과 전화번호 조합이 유일해야 하며, 둘 중 하나만 중복되면 오류가 발생한다.",
-      "이메일과 전화번호 조합이 중복되지 않도록 보장하며, 둘 다 NULL일 경우에도 중복 허용되지 않는다.",
-      "이메일과 전화번호 조합이 유일해야 하며, 단일 컬럼만 비교할 때는 중복을 허용한다."
+      "INSERT INTO CUSTOMER VALUES (4, 'CHOI', 'a@x.com', '010-9');",
+      "INSERT INTO CUSTOMER VALUES (5, 'JUNG', NULL, NULL);",
+      "INSERT INTO CUSTOMER VALUES (6, 'HAN', NULL, '010-2');",
+      "INSERT INTO CUSTOMER VALUES (7, 'OH', 'b@x.com', '010-1');"
     ],
-    "correctIndex": 3,
-    "explanation": "UNIQUE INDEX (EMAIL, PHONE)는 두 컬럼의 조합이 유일해야 함 단일 컬럼은 중복 가능 (EMAIL만 같거나, PHONE만 같아도 허용) NULL이 포함되면 RDBMS마다 다르지만, 일반적으로 NULL은 서로 다르다고 간주되어 허용 따라서 조합 전체가 같아야 위반됨",
+    "correctIndex": 2,
+    "explanation": "(EMAIL, PHONE) 유니크 인덱스는 두 칼럼의 조합이 같을 때만 막는다. ① 은 EMAIL 만, ④ 는 PHONE 만 겹치고 조합은 달라 들어간다. Oracle 은 키 칼럼이 모두 NULL 인 행은 인덱스에 넣지 않으므로 ② 의 (NULL, NULL) 은 PARK 와 같아 보여도 몇 건이든 들어간다. 반면 일부만 NULL 이면 나머지 값으로 비교해, ③ 의 (NULL, '010-2') 는 LEE 와 같은 키로 보아 ORA-00001(무결성 제약 위반) 오류가 난다. 정답은 ③번이다. 참고로 PostgreSQL 은 NULL 이 하나라도 섞이면 서로 다른 값으로 보아 ③ 도 들어간다(NULLS NOT DISTINCT 를 주면 막는다).",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0866",
@@ -33088,7 +33119,38 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "-- 고객 테이블 생성\nCREATE TABLE CUSTOMER (\n  CUST_ID    NUMBER PRIMARY KEY,\n  -- 기본 키\n  NAME       VARCHAR2(50),\n  EMAIL      VARCHAR2(100),\n  PHONE      VARCHAR2(20)\n);\n-- 유니크 인덱스 생성\nCREATE UNIQUE INDEX\n  UQ_CUSTOMER_EMAIL_PHONE\n  ON CUSTOMER (EMAIL, PHONE);"
+        "caption": "[SQL]",
+        "code": "CREATE TABLE CUSTOMER (\n  CUST_ID NUMBER PRIMARY KEY,\n  NAME    VARCHAR2(50),\n  EMAIL   VARCHAR2(100),\n  PHONE   VARCHAR2(20)\n);\nCREATE UNIQUE INDEX\n  UQ_CUSTOMER_EMAIL_PHONE\n  ON CUSTOMER (EMAIL, PHONE);"
+      },
+      {
+        "type": "table",
+        "caption": "CUSTOMER",
+        "headers": [
+          "CUST_ID",
+          "NAME",
+          "EMAIL",
+          "PHONE"
+        ],
+        "rows": [
+          [
+            "1",
+            "KIM",
+            "a@x.com",
+            "010-1"
+          ],
+          [
+            "2",
+            "LEE",
+            "NULL",
+            "010-2"
+          ],
+          [
+            "3",
+            "PARK",
+            "NULL",
+            "NULL"
+          ]
+        ]
       }
     ]
   },
@@ -38066,21 +38128,43 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1031,
     "title": "다음 SQL 결과로 옳은 것은?",
     "options": [
-      "comm이 NULL이면 전체 결과가 무조건 NULL이다.",
-      "comm이 NULL이면 0으로 대체한 뒤 sal과 더한다.",
-      "comm이 NULL이면 sal도 0이 된다.",
-      "NVL은 문자형에서만 사용한다."
+      "3000, 3000, 3000",
+      "NULL, NULL, 0",
+      "3000, NULL, 0",
+      "3000, NULL, 3000"
     ],
-    "correctIndex": 1,
-    "explanation": "NVL(comm, 0) 은 comm 이 NULL 이면 0 으로 바꾸므로, comm 이 NULL 인 사원도 결과는 0 + sal = sal 이 된다. NVL 없이 comm + sal 로 쓰면 NULL 과의 산술 연산이라 결과가 NULL 이 된다. NVL 은 숫자·문자·날짜형 모두에 쓸 수 있다.",
+    "correctIndex": 2,
+    "explanation": "emp_id = 1 은 comm 이 NULL 이다. A 는 NVL 로 comm 을 먼저 0 으로 바꿔 0 + 3000 = 3000. B 는 NULL 과의 산술 연산이라 NULL. C 는 comm + sal 이 먼저 NULL 이 된 뒤 NVL 이 그 NULL 을 0 으로 바꿔 0 이다. 정답은 ③번이다. C 를 3000 으로 보면 ④ 가 된다. NVL 을 식 안쪽에 쓰느냐 바깥쪽에 쓰느냐에 따라 결과가 달라진다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 3000, NULL, 0 이다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1012",
     "_category": "NULL",
     "references": [
       {
+        "type": "table",
+        "caption": "emp",
+        "headers": [
+          "emp_id",
+          "sal",
+          "comm"
+        ],
+        "rows": [
+          [
+            "1",
+            "3000",
+            "NULL"
+          ],
+          [
+            "2",
+            "2000",
+            "500"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT NVL(comm, 0) + sal FROM emp\nWHERE emp_id = 1;"
+        "caption": "[SQL]",
+        "code": "SELECT NVL(comm, 0) + sal AS A,\n       comm + sal         AS B,\n       NVL(comm + sal, 0) AS C\nFROM   emp\nWHERE  emp_id = 1;"
       }
     ]
   },

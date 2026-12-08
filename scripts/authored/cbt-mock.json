@@ -562,13 +562,13 @@
       "chapter": "ORDER BY",
       "title": "Oracle 11g 에서 아래 EMP 의 급여 상위 2명을 구하려 한다. SQL 과 그 결과에 대한 설명으로 옳은 것은? (EMP 는 표의 순서대로 읽힌다고 가정)",
       "options": [
-        "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — A, B 가 나온다.",
-        "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 두 명 중 한 명, 모두 2행이 나온다.",
-        "SELECT TOP 2 * FROM EMP ORDER BY SAL DESC; — A, B, C 가 나온다.",
-        "SELECT * FROM EMP WHERE SAL >= ALL (SELECT SAL FROM EMP); — A, B 가 나온다."
+        "SELECT * FROM EMP WHERE ROWNUM <= 2 ORDER BY SAL DESC; — 정렬 뒤에 잘라 A 와 400 인 한 명이 나온다.",
+        "SELECT TOP 2 WITH TIES * FROM EMP ORDER BY SAL DESC; — 동점자까지 A, B, C 세 명이 나온다.",
+        "SELECT * FROM EMP WHERE SAL >= ANY (SELECT SAL FROM EMP); — 상위 값만 골라 A, B, C 가 나온다.",
+        "SELECT * FROM (SELECT * FROM EMP ORDER BY SAL DESC) WHERE ROWNUM <= 2; — A 와 400 인 한 명, 2행이 나온다."
       ],
-      "correctIndex": 1,
-      "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ②번이다. ① 은 먼저 읽힌 D, B 두 행을 고른 뒤 정렬해 B, D 가 나온다. ③ TOP 은 SQL Server 문법이라 Oracle 에서는 오류다. ④ 는 모든 급여 이상인 최댓값 A 한 명만 나온다.",
+      "correctIndex": 3,
+      "explanation": "ROWNUM 은 정렬 전에 붙으므로, 정렬을 인라인 뷰 안에서 먼저 하고 바깥에서 ROWNUM <= 2 로 잘라야 한다. 정렬 결과 500(A) 다음에 400 이 둘(B, C)이라, 그중 먼저 오는 한 명만 들어가 2행이다. 동점자를 모두 넣으려면 RANK 등을 써야 한다. 정답은 ④번이다. ① 은 먼저 읽힌 D, B 두 행에 ROWNUM 이 붙어 잘린 뒤 정렬되므로 B, D 가 나온다. ② TOP 은 SQL Server 문법이라 Oracle 11g 에서는 오류다. ③ >= ANY 는 가장 작은 값 이상이면 참이라 D 까지 4명 모두 나온다.",
       "references": [
         {
           "type": "table",
@@ -2994,13 +2994,13 @@
       "chapter": "WHERE",
       "title": "아래 사원 테이블에 대해 오류 없이 실행되는 SQL 은?",
       "options": [
-        "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100;",
-        "SELECT 부서번호, COUNT(*)\nFROM   사원\nORDER  BY 부서번호\nGROUP  BY 부서번호;",
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호\nWHERE  급여 > 100\nORDER  BY 2 DESC;",
         "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING COUNT(*) > 1\nORDER  BY 2 DESC;",
-        "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nGROUP  BY 부서번호;"
+        "SELECT 부서번호, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nHAVING 급여 > 300\nORDER  BY 2 DESC;",
+        "SELECT 부서번호, 이름, COUNT(*)\nFROM   사원\nWHERE  급여 > 100\nGROUP  BY 부서번호\nORDER  BY 3 DESC;"
       ],
-      "correctIndex": 2,
-      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 한다. ③ 은 순서가 맞고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ③번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서, ② 는 ORDER BY 가 GROUP BY 앞에 와서 오류다. ④ 는 순서는 맞지만 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다.",
+      "correctIndex": 1,
+      "explanation": "절은 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY 순으로 써야 하고, GROUP BY 뒤에는 그룹 칼럼이나 집계 함수만 쓸 수 있다. ② 는 둘 다 지켰고, ORDER BY 2 는 두 번째 칼럼 COUNT(*) 를 뜻한다. 급여 100 이하인 최유진을 빼고 부서별로 세면 10번 2명, 20번 3명, 30번 1명이고, HAVING 으로 1명인 30번이 빠져 (20, 3), (10, 2) 순으로 나온다. 정답은 ②번이다. ① 은 WHERE 가 GROUP BY 뒤에 와서 오류다. ③ 은 순서는 맞지만 HAVING 에 그룹으로 묶이지 않은 급여를 써서 오류다(급여 조건은 WHERE 에 써야 한다). ④ 도 GROUP BY 에 없는 이름을 집계 없이 SELECT 해 오류다. PostgreSQL 16 에서도 ② 만 실행되어 (20, 3), (10, 2) 가 나온다.",
       "references": [
         {
           "type": "table",
@@ -3215,19 +3215,50 @@
       "_origNo": 88,
       "subject": "2과목",
       "chapter": "그룹 함수",
-      "title": "다음 SQL에 대한 설명으로 올바른 것은? (단, COMM은 NULLABLE이다.)",
+      "title": "아래 EMP 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
       "options": [
-        "두 COUNT는 항상 같다.",
-        "COUNT(COMM)는 NULL을 포함해서 센다.",
-        "COUNT(*)는 NULL을 제외하고 센다.",
-        "COUNT(COMM)는 NULL을 제외하고 센다."
+        "5, 3, 2",
+        "5, 5, 2",
+        "5, 3, 3",
+        "3, 3, 2"
       ],
-      "correctIndex": 3,
-      "explanation": "COUNT(*) 는 NULL 과 관계없이 모든 행을 세고, COUNT(COMM) 은 COMM 이 NULL 인 행을 빼고 센다(④). 그래서 COMM 에 NULL 이 있으면 두 값이 다르다(① 오답). ②③ 은 두 함수의 설명을 서로 바꿔 쓴 것이다.",
+      "correctIndex": 0,
+      "explanation": "COUNT(*) 는 NULL 과 관계없이 5행을 센다. COUNT(COMM) 은 NULL 인 B, D 를 빼고 300, 0, 300 세 건이다(0 은 NULL 이 아니므로 센다). COUNT(DISTINCT NVL(COMM, 0)) 은 NULL 이 0 으로 바뀌어 300, 0 두 종류만 남아 2 다. 정답은 ①번이다. COMM 이 0 인 C 를 NULL 처럼 빼면 다른 값이 나오고, DISTINCT 를 놓치면 ② 의 5 를, NVL 로 바뀐 0 을 따로 세면 ③ 의 3 을 고르게 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 5, 3, 2 이다.",
       "references": [
         {
+          "type": "table",
+          "caption": "EMP",
+          "headers": [
+            "ENAME",
+            "COMM"
+          ],
+          "rows": [
+            [
+              "A",
+              "300"
+            ],
+            [
+              "B",
+              "NULL"
+            ],
+            [
+              "C",
+              "0"
+            ],
+            [
+              "D",
+              "NULL"
+            ],
+            [
+              "E",
+              "300"
+            ]
+          ]
+        },
+        {
           "type": "sql",
-          "code": "SELECT COUNT(*), COUNT(COMM)\nFROM EMP;"
+          "caption": "[SQL]",
+          "code": "SELECT COUNT(*),\n       COUNT(COMM),\n       COUNT(DISTINCT NVL(COMM, 0))\nFROM   EMP;"
         }
       ]
     },
@@ -3609,13 +3640,13 @@
       "chapter": "속성",
       "title": "다음 중 일반 속성과 설계 속성에 대한 설명으로 올바른 것은?",
       "options": [
-        "설계 속성은 요구사항에서 직접 도출된다.",
-        "일반 속성은 개발상 편의를 위해 추가된 속성이다.",
-        "파생 속성은 무조건 저장되어야 한다.",
-        "파생 속성은 다른 속성으로부터 계산된 값을 가진다."
+        "설계 속성은 업무 요구사항에서 직접 도출되며, 업무 담당자가 처음부터 관리하던 속성이다.",
+        "파생 속성은 다른 속성으로부터 계산된 값을 가지며, 정합성을 위해 가급적 적게 두는 것이 좋다.",
+        "기본 속성은 업무에 원래 없던 값을 개발 편의를 위해 코드나 일련번호로 새로 만든 속성이다.",
+        "파생 속성은 조회할 때마다 계산하면 값이 달라질 수 있으므로 반드시 테이블에 저장해 두어야 한다."
       ],
-      "correctIndex": 3,
-      "explanation": "파생 속성은 기존 속성으로부터 유도된 값으로, 꼭 저장할 필요는 없다. 요구사항에 직접 도출되는 것은 기본 속성이고, 편의를 위해 추가한 속성은 설계 속성이다."
+      "correctIndex": 1,
+      "explanation": "파생 속성은 다른 속성으로부터 계산·유도된 값(예: 주문금액 합계)이다. 원본이 바뀔 때 함께 맞춰야 하므로 꼭 필요한 곳에만 두는 것이 좋다. 정답은 ②번이다. ① 요구사항에서 직접 도출되는 것은 기본 속성이고, ③ 개발 편의를 위해 새로 만든 코드·일련번호는 설계 속성이다. ④ 파생 속성은 성능을 위해 저장할 수도 있을 뿐 반드시 저장해야 하는 것은 아니다."
     },
     {
       "_id": "cbt-102",
