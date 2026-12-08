@@ -162,22 +162,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 5,
-    "title": "다음 SQL의 실행 결과를 예측한 것으로 올바른 것은?",
+    "title": "다음 SQL 의 실행 결과(왼쪽 칼럼부터)로 옳은 것은? (Oracle 기준)",
     "options": [
-      "NULL",
-      "문법 오류 발생",
-      "'B'",
-      "'A'"
+      "A, X, C",
+      "NULL, Y, C",
+      "NULL, X, C",
+      "NULL, X, B"
     ],
-    "correctIndex": 0,
-    "explanation": "안쪽부터 푼다. COALESCE(NULL, 'A', 'B') 는 처음 만나는 NULL 아닌 값 'A'. 그다음 NULLIF('A', 'A') 는 두 값이 같으니 NULL. 최종 결과는 NULL 이다.",
+    "correctIndex": 2,
+    "explanation": "안쪽부터 푼다. 첫 칼럼은 COALESCE(NULL, 'A') = 'A' 이고, NULLIF('A', 'A') 는 두 값이 같아 NULL 이다. 둘째 칼럼은 NULLIF('A', 'B') 가 서로 달라 'A' 를 돌려주고, NVL2 는 첫 인자가 NULL 이 아니므로 'X' 다. 셋째 칼럼은 NULLIF('B', 'B') 가 NULL 이라 COALESCE 가 다음 값 'C' 를 고른다. 정답은 ③번이다. NULLIF 를 COALESCE 처럼 생각하면 ① 의 A, NVL2 의 순서를 반대로 보면 ② 의 Y, NULLIF 가 같은 값일 때 그 값을 돌려준다고 보면 ④ 의 B 가 된다.",
     "chapter": "함수",
     "_source": "ai-mock",
     "_origId": "ai-mock-006",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT NULLIF(COALESCE(NULL, 'A', 'B'),\n              'A')\nFROM DUAL;"
+        "caption": "[SQL]",
+        "code": "SELECT\n  NULLIF(COALESCE(NULL, 'A'), 'A'),\n  NVL2(NULLIF('A', 'B'), 'X', 'Y'),\n  COALESCE(NULLIF('B', 'B'), 'C')\nFROM DUAL;"
       }
     ]
   },
@@ -971,13 +972,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 24,
     "title": "뷰(View)에 대한 설명으로 가장 거리가 먼 것은?",
     "options": [
-      "독립적인 데이터 저장 공간을 가지며 인덱스를 직접 생성할 수 있다.",
-      "복잡한 쿼리를 단순화하여 사용자의 편의성을 높인다.",
-      "보안을 위해 특정 컬럼만 노출하도록 설정할 수 있다.",
-      "단순 뷰의 경우 DML(INSERT, UPDATE, DELETE) 작업이 가능하지만 제약이 따른다."
+      "복잡한 조인·서브쿼리를 뷰로 정의해 두면, 사용자는 단순한 SELECT 로 같은 결과를 조회할 수 있다.",
+      "급여 같은 민감한 칼럼을 빼고 정의해, 사용자에게 필요한 칼럼만 보이게 할 수 있다.",
+      "일반 뷰도 테이블처럼 데이터를 따로 저장하므로, 기본 테이블을 지워도 뷰 조회 결과는 남는다.",
+      "조인·집계가 없는 단순 뷰는 INSERT·UPDATE·DELETE 가 가능하지만, 제약이 따른다."
     ],
-    "correctIndex": 0,
-    "explanation": "일반 뷰는 SELECT 문만 저장한 가상 테이블이라 데이터를 따로 저장하지 않고, 인덱스도 직접 만들 수 없다. 데이터를 실제로 저장하는 건 머티리얼라이즈드 뷰다. 그래서 ①이 틀렸다.",
+    "correctIndex": 2,
+    "explanation": "일반 뷰는 SELECT 문만 저장한 가상 테이블이라 데이터를 따로 저장하지 않는다. 기본 테이블을 지우면 뷰는 참조할 대상이 없어 조회할 때 오류가 난다. 그래서 ③ 이 가장 거리가 멀다. 정답은 ③번이다. ①② 처럼 쿼리를 단순하게 하고 보안을 높이는 것이 뷰의 대표 장점이고, ④ 단순 뷰는 DML 이 가능하지만 기본 테이블의 NOT NULL 칼럼이 뷰에 없으면 INSERT 할 수 없는 등 제약이 있다. 데이터를 실제로 저장하는 것은 머티리얼라이즈드 뷰다.",
     "chapter": "DDL",
     "_source": "ai-mock",
     "_origId": "ai-mock-029"
@@ -1007,15 +1008,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 26,
-    "title": "다음 중 DDL(Data Definition Language) 명령어 수행 시 발생하는 트랜잭션의 특징으로 올바른 것은?",
+    "title": "다음 중 DDL 명령어를 실행할 때의 트랜잭션 특징으로 올바른 것은? (Oracle 기준)",
     "options": [
-      "실행 전후로 자동 커밋(Auto Commit)이 발생하여 이전의 DML 작업까지 모두 반영된다.",
-      "실행 후 반드시 사용자가 COMMIT을 명시적으로 실행해야 변경사항이 반영된다.",
-      "잘못 실행한 경우 언제든 ROLLBACK 명령으로 복구할 수 있다.",
-      "테이블 구조만 변경할 뿐, 내부에 저장된 데이터에는 어떠한 락(Lock)도 발생시키지 않는다."
+      "DDL 도 DML 처럼 실행 후 사용자가 COMMIT 을 직접 실행해야 변경 사항이 확정된다.",
+      "잘못 실행한 DDL 은 다음 COMMIT 을 하기 전까지 ROLLBACK 으로 되돌릴 수 있다.",
+      "DDL 직전에 실행한 DML 은 DDL 과 상관없이, 따로 COMMIT 할 때까지 미확정 상태로 남는다.",
+      "DDL 을 실행하면 전후로 자동 커밋이 일어나, 그 앞에 실행해 둔 DML 까지 함께 확정된다."
     ],
-    "correctIndex": 0,
-    "explanation": "오라클에서 DDL(CREATE·ALTER·DROP·TRUNCATE 등)을 실행하면 자동으로 COMMIT 된다. 그래서 DDL 앞에 해 둔 DML 까지 함께 확정되고, ROLLBACK 해도 돌아오지 않는다.",
+    "correctIndex": 3,
+    "explanation": "Oracle 에서 DDL(CREATE·ALTER·DROP·TRUNCATE 등)을 실행하면 실행 전후로 자동 COMMIT 된다. 그래서 DDL 앞에 해 둔 DML 까지 함께 확정되고, ROLLBACK 해도 돌아오지 않는다. 정답은 ④번이다. ①② 는 DML 의 특징이고, ③ 은 DDL 앞의 자동 커밋을 놓친 것이다. 예를 들어 UPDATE 뒤에 CREATE TABLE 을 실행하면 그 UPDATE 도 확정된다.",
     "chapter": "DDL",
     "_source": "ai-mock",
     "_origId": "ai-mock-031"
@@ -1028,13 +1029,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 27,
     "title": "TRUNCATE TABLE 명령어와 DELETE 명령어의 차이점을 설명한 것으로 가장 부적절한 것은?",
     "options": [
-      "TRUNCATE는 DDL이고, DELETE는 DML이다.",
-      "TRUNCATE는 삭제 시 각 행마다 Redo/Undo 로그를 기록하므로 데이터가 많을 경우 DELETE보다 속도가 느리다.",
-      "DELETE는 WHERE 절을 사용하여 특정 행만 삭제할 수 있지만, TRUNCATE는 항상 테이블 전체 데이터를 삭제한다.",
-      "TRUNCATE는 데이터를 삭제하면서 디스크의 저장 공간(Extent)을 초기 상태로 반환한다."
+      "TRUNCATE 는 DDL 이라 자동 커밋되고, DELETE 는 DML 이라 COMMIT 전이면 ROLLBACK 할 수 있다.",
+      "DELETE 는 WHERE 절을 사용하여 특정 행만 삭제할 수 있지만, TRUNCATE 는 항상 테이블 전체 데이터를 삭제한다.",
+      "TRUNCATE 는 데이터를 삭제하면서 디스크의 저장 공간(Extent)을 초기 상태로 반환한다.",
+      "TRUNCATE 는 삭제 시 각 행마다 Redo/Undo 로그를 기록하므로 데이터가 많을 경우 DELETE 보다 속도가 느리다."
     ],
-    "correctIndex": 1,
-    "explanation": "TRUNCATE 는 행마다 로그를 남기지 않고 데이터 영역을 통째로 비우는 DDL 이라 대량 삭제에서 DELETE 보다 훨씬 빠르다. '행마다 Redo/Undo 를 기록해 느리다' 는 ② 가 틀렸다(그건 DELETE 의 특징). ①③④ 는 맞는 설명이다.",
+    "correctIndex": 3,
+    "explanation": "TRUNCATE 는 행마다 로그를 남기지 않고 데이터 영역을 통째로 비우는 DDL 이라 대량 삭제에서 DELETE 보다 훨씬 빠르다. '행마다 Redo/Undo 를 기록해 느리다' 는 ④ 가 틀렸다(그건 DELETE 의 특징). 정답은 ④번이다. ①②③ 은 맞는 설명이다.",
     "chapter": "DDL",
     "_source": "ai-mock",
     "_origId": "ai-mock-032"
@@ -1122,22 +1123,53 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 31,
-    "title": "다음 SQL 실행 결과에 대한 설명으로 올바른 것은? (단, TAB1에는 총 10건의 데이터가 있으며 COL1이 NULL인 행이 2건 있다.)",
+    "title": "아래 TAB1 에 SQL 을 실행한 결과로 옳은 것은? (COL1, C1, C2 순, Oracle 기준)",
     "options": [
-      "집계 함수에 NULL이 포함되어 연산 에러가 발생한다.",
-      "결과는 10, 10 이다.",
-      "결과는 8, 8 이다.",
-      "결과는 10, 8 이다."
+      "A 2 2, B 1 1, NULL 2 2",
+      "A 2 2, B 1 1, NULL 2 0",
+      "A 2 2, B 1 1",
+      "A 2 2, B 1 1, NULL 1 0, NULL 1 0"
     ],
-    "correctIndex": 3,
-    "explanation": "COUNT(*) 는 NULL 이 있든 없든 전체 행 수라 10. COUNT(COL1) 은 COL1 이 NULL 인 2행을 빼고 세므로 8. 결과는 10, 8 이다.",
+    "correctIndex": 1,
+    "explanation": "GROUP BY 는 NULL 끼리도 한 그룹으로 묶으므로 ID 3, 5 가 NULL 그룹 하나가 된다(④ 처럼 따로 나뉘지 않고, ③ 처럼 빠지지도 않는다). 그 그룹의 COUNT(*) 는 행 수 2 지만, COUNT(COL1) 은 COL1 이 NULL 인 행을 세지 않아 0 이다. 정답은 ②번이다. COUNT(*) 와 COUNT(COL1) 이 NULL 그룹에서도 같다고 보면 ① 이 된다. Oracle 은 오름차순 정렬에서 NULL 을 맨 뒤에 둔다. PostgreSQL 16 에서도 A 2 2, B 1 1, NULL 2 0 이다.",
     "chapter": "그룹 함수",
     "_source": "ai-mock",
     "_origId": "ai-mock-036",
     "references": [
       {
+        "type": "table",
+        "caption": "TAB1",
+        "headers": [
+          "ID",
+          "COL1"
+        ],
+        "rows": [
+          [
+            "1",
+            "A"
+          ],
+          [
+            "2",
+            "A"
+          ],
+          [
+            "3",
+            "NULL"
+          ],
+          [
+            "4",
+            "B"
+          ],
+          [
+            "5",
+            "NULL"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "SELECT COUNT(*), COUNT(COL1) FROM TAB1;"
+        "caption": "[SQL]",
+        "code": "SELECT COL1,\n       COUNT(*)    AS C1,\n       COUNT(COL1) AS C2\nFROM   TAB1\nGROUP  BY COL1\nORDER  BY COL1;"
       }
     ]
   },
@@ -1168,13 +1200,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 33,
     "title": "상관 서브쿼리(Correlated Subquery)에 대한 설명으로 가장 정확한 것은?",
     "options": [
-      "상관 서브쿼리는 반드시 인라인 뷰(FROM 절) 형태로만 작성되어야 한다.",
+      "상관 서브쿼리는 FROM 절의 인라인 뷰로만 쓸 수 있고, WHERE 절에는 쓸 수 없다.",
+      "상관 서브쿼리를 EXISTS 와 함께 쓰면, 서브쿼리에서 SELECT 한 칼럼 값이 메인 쿼리 결과에 함께 출력된다.",
       "서브쿼리가 메인 쿼리의 컬럼을 참조하고 있어, 메인 쿼리의 각 행마다 서브쿼리가 반복적으로 실행된다.",
-      "결과집합의 성능을 극대화하기 위해 옵티마이저가 항상 캐싱(Caching)을 수행한다.",
-      "메인 쿼리가 실행되기 전 단 한 번만 실행되어 결과를 메인 쿼리에 제공한다."
+      "메인 쿼리보다 먼저 한 번만 실행되어, 그 결과를 메인 쿼리의 모든 행이 함께 쓴다."
     ],
-    "correctIndex": 1,
-    "explanation": "상관(연관) 서브쿼리는 안에서 메인 쿼리의 컬럼을 쓰기 때문에, 메인 쿼리의 행마다 서브쿼리가 다시 실행된다. 메인 쿼리보다 먼저 한 번만 실행되는 건 비연관 서브쿼리다(④).",
+    "correctIndex": 2,
+    "explanation": "상관(연관) 서브쿼리는 안에서 메인 쿼리의 칼럼을 쓰기 때문에, 메인 쿼리의 행마다 서브쿼리가 다시 실행된다. 정답은 ③번이다. ① WHERE 절의 EXISTS 와 함께 쓰는 경우가 가장 흔하다. ② EXISTS 는 행이 있는지만 판단할 뿐, 서브쿼리의 칼럼 값은 메인 쿼리 결과에 나오지 않는다. ④ 메인 쿼리보다 먼저 한 번만 실행되는 것은 비연관 서브쿼리다.",
     "chapter": "서브쿼리",
     "_source": "ai-mock",
     "_origId": "ai-mock-038"
