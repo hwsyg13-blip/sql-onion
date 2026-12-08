@@ -34649,23 +34649,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 935,
-    "title": "ANY 비교에 대한 설명으로 옳은 것은?",
+    "title": "아래 T, L 테이블에 조건 ㉠~㉣ 로 각각 SELECT COUNT(*) FROM T WHERE … 를 실행했을 때 결과를 바르게 짝지은 것은?",
     "options": [
-      "30보다 커야만 참이다.",
-      "10보다 작아야 참이다.",
-      "비교 대상 중 하나라도 만족하면 참이므로 10보다 크면 참이다.",
-      "NULL과 동일한 의미다."
+      "㉠ 1, ㉡ 3, ㉢ 1, ㉣ 0",
+      "㉠ 3, ㉡ 1, ㉢ 3, ㉣ 0",
+      "㉠ 3, ㉡ 1, ㉢ 1, ㉣ 0",
+      "㉠ 3, ㉡ 0, ㉢ 3, ㉣ 3"
     ],
-    "correctIndex": 2,
-    "explanation": "> ANY 는 비교 대상 중 하나라도 만족하면 참이다. salary > ANY (10, 20, 30) 은 10 보다만 크면 참이므로 salary > 10 과 같다(가장 작은 값보다 크면 됨). 30 보다 커야 하는 것은 > ALL 이다.",
+    "correctIndex": 1,
+    "explanation": "ANY 는 비교 대상 중 하나라도 만족하면 참, ALL 은 모두 만족해야 참이다. ㉠ > ANY 는 가장 작은 10 보다 크면 되므로 15, 25, 35 의 3. ㉡ > ALL 은 가장 큰 30 보다 커야 하므로 35 의 1. ㉢ < ANY 는 가장 큰 30 보다 작으면 되므로 5, 15, 25 의 3. ㉣ = ANY 는 IN 과 같아 일치하는 값이 없어 0 이다. 정답은 ②번이다. ANY 와 ALL 을 바꿔 생각하면 ① 이 된다. PostgreSQL 16 에서도 3, 1, 3, 0 이다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0895",
     "_category": "서브쿼리",
     "references": [
       {
-        "type": "text",
-        "content": "salary > ANY (10, 20, 30)을 해석한다."
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "SAL"
+        ],
+        "rows": [
+          [
+            "5"
+          ],
+          [
+            "15"
+          ],
+          [
+            "25"
+          ],
+          [
+            "35"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "L",
+        "headers": [
+          "V"
+        ],
+        "rows": [
+          [
+            "10"
+          ],
+          [
+            "20"
+          ],
+          [
+            "30"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "㉠ SAL > ANY (SELECT V FROM L)\n㉡ SAL > ALL (SELECT V FROM L)\n㉢ SAL < ANY (SELECT V FROM L)\n㉣ SAL = ANY (SELECT V FROM L)"
       }
     ]
   },
@@ -34846,27 +34886,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 939,
-    "title": "아래 EMP 데이터와 상관 서브쿼리 예시를 보고, 이를 JOIN + GROUP BY 형태로 바꿀 때 핵심 아이디어로 가장 적절한 것은?",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은?",
     "options": [
-      "원본 테이블을 삭제한다.",
-      "부서 평균 집합을 만든 뒤 원본 EMP와 부서 기준으로 조인한다.",
-      "GROUP BY를 제거한다.",
-      "AVG 대신 COUNT만 사용한다."
+      "C",
+      "A, C",
+      "C, D",
+      "A, C, D"
     ],
     "correctIndex": 1,
-    "explanation": "정답은 2번이다. 상관 서브쿼리는 부서별 평균처럼 먼저 집계 가능한 값을 파생 집합으로 만든 뒤, 원본 EMP와 부서 기준으로 조인하는 방식으로 자주 변환된다. 이 예시에서는 부서별 AVG(salary)를 구한 결과를 만든 뒤 EMP와 dept로 조인하고, 각 직원의 salary가 그 평균보다 큰 행만 고르면 된다.",
+    "explanation": "상관 서브쿼리는 바깥 행의 DEPT 를 받아 그 부서의 평균을 구한다. SALES 평균은 2500 이라 A(3000)만, DEV 평균은 4250 이라 C(5000)만 평균보다 크다. 결과는 A, C 다. 정답은 ②번이다. ③ C, D 는 전체 평균(3375)과 비교한 결과다. 같은 결과를 부서별 평균 인라인 뷰(GROUP BY DEPT)와 EMP 를 DEPT 로 조인해서도 얻을 수 있다. PostgreSQL 16 에서도 A, C 다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0900",
     "_category": "서브쿼리",
     "references": [
       {
-        "type": "sql",
-        "code": "SELECT e.emp_name, e.dept, e.salary\nFROM emp e\nWHERE e.salary > (\n  SELECT AVG(salary)\n  FROM emp\n  WHERE dept = e.dept\n);"
-      },
-      {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "EMP",
         "headers": [
           "EMP_NAME",
           "DEPT",
@@ -34894,6 +34930,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "3500"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT E.EMP_NAME\nFROM   EMP E\nWHERE  E.SALARY >\n       (SELECT AVG(SALARY)\n        FROM   EMP\n        WHERE  DEPT = E.DEPT)\nORDER  BY E.EMP_NAME;"
       }
     ]
   },
@@ -37624,23 +37665,55 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1026,
-    "title": "다음 SQL문의 의미로 옳은 것은?",
+    "title": "아래 SQL 을 실행했을 때 EMP_BACKUP 의 행 수는? (EMP_BACKUP.EMP_ID 는 기본키이고, 실행 전 EMP_BACKUP 에는 (2, 'LEE') 1행만 있다)",
     "options": [
-      "emp_backup을 삭제한다.",
-      "emp 테이블 구조를 변경한다.",
-      "SALES 부서 사원만 emp_backup에 복사한다.",
-      "권한을 부여한다."
+      "1",
+      "3",
+      "4",
+      "5"
     ],
-    "correctIndex": 2,
-    "explanation": "INSERT INTO … SELECT … 는 조회한 결과를 그대로 다른 테이블에 넣는다. WHERE dept = 'SALES' 로 고른 사원의 emp_id, emp_name 만 emp_backup 에 복사된다(③). 테이블 구조는 바뀌지 않는 DML 이다.",
+    "correctIndex": 0,
+    "explanation": "INSERT … SELECT 는 SALES 사원 1, 2, 4 를 한 문장으로 넣으려 한다. 그런데 2번은 이미 EMP_BACKUP 에 있어 기본키 위반이 난다. 한 SQL 문장은 전부 성공하거나 전부 실패하므로(문장 수준 원자성) 1, 4 도 들어가지 않고, 실행 전의 1행이 그대로다. 정답은 ①번이다. 위반 행만 빼고 넣는다고 생각하면 ② 3, 오류를 무시하고 세면 ③ 4 를 고르게 된다. PostgreSQL 16 에서도 기본키 위반 오류 후 1행이다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-1006",
     "_category": "DML",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "DEPT"
+        ],
+        "rows": [
+          [
+            "1",
+            "KIM",
+            "SALES"
+          ],
+          [
+            "2",
+            "LEE",
+            "SALES"
+          ],
+          [
+            "3",
+            "PARK",
+            "DEV"
+          ],
+          [
+            "4",
+            "CHOI",
+            "SALES"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "INSERT INTO emp_backup\n  (emp_id, emp_name)\nSELECT emp_id, emp_name\nFROM emp\nWHERE dept = 'SALES';"
+        "caption": "[SQL]",
+        "code": "INSERT INTO EMP_BACKUP\n       (EMP_ID, EMP_NAME)\nSELECT EMP_ID, EMP_NAME\nFROM   EMP\nWHERE  DEPT = 'SALES';"
       }
     ]
   },
@@ -37676,19 +37749,62 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1028,
-    "title": "MERGE 문에 대한 설명으로 옳은 것은?",
+    "title": "아래 TARGET, SOURCE 테이블에 MERGE 를 실행한 뒤 TARGET 의 내용으로 옳은 것은? (ID, QTY 순)",
     "options": [
-      "항상 DELETE만 수행한다.",
-      "DDL이므로 구조를 바꾼다.",
-      "일치 여부에 따라 UPDATE와 INSERT를 한 문장에서 처리할 수 있다.",
-      "권한만 부여할 수 있다."
+      "(1, 10), (2, 5), (3, 7)",
+      "(2, 25), (3, 7)",
+      "(1, 10), (2, 25), (3, 7)",
+      "(1, 10), (2, 25)"
     ],
     "correctIndex": 2,
-    "explanation": "MERGE 는 대상 테이블과 소스를 ON 조건으로 비교해서, 일치하면 UPDATE(WHEN MATCHED), 일치하지 않으면 INSERT(WHEN NOT MATCHED)를 한 문장으로 처리한다(③). 데이터를 바꾸는 DML 이다.",
+    "explanation": "MERGE 는 SOURCE 행을 기준으로 TARGET 과 비교한다. ID 2 는 일치하므로 UPDATE 되어 20 + 5 = 25, ID 3 은 일치하지 않으므로 INSERT 된다. SOURCE 에 없는 ID 1 은 건드리지 않는다. 정답은 ③번이다. ① 은 UPDATE 를 덮어쓰기(5)로 본 것이고, ② 는 SOURCE 에 없는 행을 지운다고 본 것이다. MERGE 는 DML 이며, PostgreSQL 16 에서도 (1, 10), (2, 25), (3, 7) 이 된다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-1009",
-    "_category": "DML"
+    "_category": "DML",
+    "references": [
+      {
+        "type": "table",
+        "caption": "TARGET",
+        "headers": [
+          "ID",
+          "QTY"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "SOURCE",
+        "headers": [
+          "ID",
+          "QTY"
+        ],
+        "rows": [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "MERGE INTO TARGET T\nUSING SOURCE S\n   ON (T.ID = S.ID)\nWHEN MATCHED THEN\n  UPDATE SET T.QTY = T.QTY + S.QTY\nWHEN NOT MATCHED THEN\n  INSERT VALUES (S.ID, S.QTY);"
+      }
+    ]
   },
   {
     "id": 11828,
@@ -37968,13 +38084,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1040,
     "title": "다음 트랜잭션 흐름에 대한 설명으로 옳은 것은?",
     "options": [
-      "모든 작업이 취소된다.",
-      "작업3만 유지된다.",
-      "CREATE TABLE만 취소된다.",
-      "작업1과 CREATE TABLE은 유지되고 작업3은 취소된다."
+      "작업1, 작업3 이 모두 취소되고 테이블 T1 만 남는다.",
+      "모든 작업이 취소되어 T1 도 만들어지지 않는다.",
+      "작업1과 CREATE TABLE 은 유지되고 작업3 은 취소된다.",
+      "ROLLBACK 이 DDL 뒤에 있으므로 작업1, 작업3 이 모두 유지된다."
     ],
-    "correctIndex": 3,
-    "explanation": "Oracle 은 CREATE 같은 DDL 을 실행하면 그 앞뒤로 자동 COMMIT 이 일어난다. 그래서 작업1 과 CREATE TABLE 은 확정되고, 그 뒤의 작업3 만 ROLLBACK 으로 취소된다(④).",
+    "correctIndex": 2,
+    "explanation": "Oracle 은 CREATE 같은 DDL 을 실행하기 직전에 자동으로 COMMIT 한다. 그래서 작업1(INSERT A)과 CREATE TABLE 은 확정되고, 그 뒤에 실행된 작업3(DELETE B)만 마지막 ROLLBACK 으로 취소된다. 정답은 ③번이다. DDL 이 자기 자신만 확정한다고 보면 ①, 자동 COMMIT 을 놓치면 ②, ROLLBACK 이 아무것도 되돌리지 못한다고 보면 ④ 를 고르게 된다.",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-1024",
@@ -38837,19 +38953,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1071,
-    "title": "후보키(Candidate Key)에 대한 설명으로 옳은 것은?",
+    "title": "아래 학생 테이블에서 후보키(Candidate Key)가 될 수 있는 것만 모두 고른 것은?",
     "options": [
-      "유일성만 만족하면 후보키가 된다.",
-      "후보키는 다른 테이블을 참조하는 외래키여야 한다.",
-      "유일성과 최소성을 모두 만족하는 키로, 그중 하나를 기본키로 고르면 나머지는 대체키가 된다.",
-      "후보키는 한 테이블에 하나만 있을 수 있다."
+      "㉠, ㉡",
+      "㉠, ㉢",
+      "㉠, ㉡, ㉤",
+      "㉠, ㉡, ㉢, ㉤"
     ],
     "correctIndex": 2,
-    "explanation": "후보키는 행을 유일하게 구분하면서(유일성) 꼭 필요한 속성만으로 이루어진(최소성) 키다. 학생 테이블에 학번과 주민번호가 각각 유일하면 둘 다 후보키이고, 학번을 기본키로 정하면 주민번호는 대체키가 된다. 정답은 ③번이다. 유일성만 만족하는 것은 슈퍼키다. 후보키는 외래키와 관계없고, 한 테이블에 여러 개 있을 수 있다.",
+    "explanation": "후보키는 행을 유일하게 구분하고(유일성) 꼭 필요한 속성만으로 이루어진(최소성) 키다. 학번, 주민번호, 이메일은 각각 하나만으로 유일하므로 모두 후보키다. 정답은 ③번이다. ㉢ (학번, 이름) 은 유일하지만 학번만으로도 구분되므로 최소성을 어겨 슈퍼키일 뿐이다. ㉣ 이름은 S1, S3 이 같아 유일성이 없다. 후보키 중 하나를 기본키로 고르면 나머지는 대체키가 된다.",
     "chapter": "식별자",
     "_source": "sqld-1140",
     "_origId": "sqld-1061",
-    "_category": "식별자"
+    "_category": "식별자",
+    "references": [
+      {
+        "type": "table",
+        "caption": "학생",
+        "headers": [
+          "학번",
+          "주민번호",
+          "이메일",
+          "이름",
+          "학과"
+        ],
+        "rows": [
+          [
+            "S1",
+            "900101-1",
+            "a@x.kr",
+            "김민수",
+            "컴공"
+          ],
+          [
+            "S2",
+            "910202-2",
+            "b@x.kr",
+            "이영희",
+            "컴공"
+          ],
+          [
+            "S3",
+            "920303-1",
+            "c@x.kr",
+            "김민수",
+            "컴공"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "content": "업무 규칙: 학번·주민번호·이메일은 학생마다 반드시 다르고 NULL 이 없다. 이름과 학과는 겹칠 수 있다."
+      },
+      {
+        "type": "text",
+        "content": "㉠ (학번)　㉡ (주민번호)　㉢ (학번, 이름)　㉣ (이름)　㉤ (이메일)"
+      }
+    ]
   },
   {
     "id": 11871,
@@ -38857,19 +39017,59 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1072,
-    "title": "슈퍼키(Super Key)에 대한 설명으로 옳은 것은?",
+    "title": "아래 학생 테이블에서 슈퍼키(Super Key)가 아닌 것은?",
     "options": [
-      "학번만으로 학생을 구분할 수 있을 때 (학번, 이름) 도 슈퍼키다. 유일성은 만족하지만 최소성은 만족하지 않을 수 있다.",
-      "슈퍼키는 항상 최소성을 만족하므로 후보키와 같은 개념이다.",
-      "슈퍼키는 단일 칼럼으로만 만들 수 있다.",
-      "슈퍼키는 다른 테이블의 기본키를 참조하는 키다."
+      "(학번)",
+      "(학번, 이름)",
+      "(주민번호, 이메일)",
+      "(이름, 학과)"
     ],
-    "correctIndex": 0,
-    "explanation": "슈퍼키는 행을 유일하게 구분할 수 있는 속성 집합이다. 꼭 필요하지 않은 속성(이름)이 섞여도 유일하기만 하면 슈퍼키다. 그중 최소성까지 만족하는 것이 후보키다. 정답은 ①번이다. 슈퍼키는 여러 칼럼으로 이루어질 수 있고, 다른 테이블을 참조하는 키는 외래키다.",
+    "correctIndex": 3,
+    "explanation": "슈퍼키는 행을 유일하게 구분할 수 있는 속성 집합이며, 꼭 필요하지 않은 속성이 섞여 있어도 된다. (학번), (학번, 이름), (주민번호, 이메일) 은 모두 유일하므로 슈퍼키다. (이름, 학과) 는 S1, S3 이 모두 (김민수, 컴공) 이라 유일하지 않다. 정답은 ④번이다. ② 와 ③ 은 최소성을 만족하지 않아 후보키는 아니지만 슈퍼키다. 슈퍼키 중 최소성까지 만족하는 것이 후보키다.",
     "chapter": "식별자",
     "_source": "sqld-1140",
     "_origId": "sqld-1062",
-    "_category": "식별자"
+    "_category": "식별자",
+    "references": [
+      {
+        "type": "table",
+        "caption": "학생",
+        "headers": [
+          "학번",
+          "주민번호",
+          "이메일",
+          "이름",
+          "학과"
+        ],
+        "rows": [
+          [
+            "S1",
+            "900101-1",
+            "a@x.kr",
+            "김민수",
+            "컴공"
+          ],
+          [
+            "S2",
+            "910202-2",
+            "b@x.kr",
+            "이영희",
+            "컴공"
+          ],
+          [
+            "S3",
+            "920303-1",
+            "c@x.kr",
+            "김민수",
+            "컴공"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "content": "업무 규칙: 학번·주민번호·이메일은 학생마다 반드시 다르고 NULL 이 없다. 이름과 학과는 겹칠 수 있다."
+      }
+    ]
   },
   {
     "id": 11872,
@@ -38897,19 +39097,25 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1074,
-    "title": "대리키(Surrogate Key)를 사용하는 주된 이유로 적절한 것은?",
+    "title": "대리키(Surrogate Key, 일련번호 같은 인공 식별자)에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "업무 규칙을 숨기기 위해서만 사용한다.",
-      "외래키를 없애기 위해서",
-      "업무 식별자가 변경될 가능성이 크거나 길이가 길 때 안정적인 식별자를 두기 위해서",
-      "NULL 비교를 쉽게 하기 위해서"
+      "㉡, ㉢",
+      "㉡, ㉣",
+      "㉡, ㉢, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
     "correctIndex": 2,
-    "explanation": "업무에서 쓰는 식별자가 너무 길거나 여러 칼럼으로 복잡하거나 나중에 바뀔 수 있을 때, 일련번호 같은 인공 식별자(대리키)를 기본키로 둔다(③). 업무 값이 바뀌어도 대리키는 그대로라 참조하는 테이블에 영향이 적다.",
+    "explanation": "업무 식별자가 바뀔 수 있거나(㉡) 길고 복잡할 때(㉢) 의미 없는 일련번호(㉣)를 대리키로 두어 기본키로 쓴다. 정답은 ③번이다. ㉠ 은 틀렸다. 대리키는 새 행마다 새 값이 붙으므로 같은 차량번호가 두 번 들어와도 막지 못한다. 업무 식별자에는 UNIQUE 제약을 따로 걸어야 중복을 막을 수 있다.",
     "chapter": "식별자",
     "_source": "sqld-1140",
     "_origId": "sqld-1064",
-    "_category": "식별자"
+    "_category": "식별자",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 대리키를 기본키로 쓰면 업무 식별자의 중복을 DBMS 가 자동으로 막아 주므로, 업무 식별자에 UNIQUE 제약을 따로 둘 필요가 없다.\n㉡ 업무 식별자(예: 차량번호)가 바뀔 수 있으면, 대리키를 기본키로 두어 이를 참조하는 자식 테이블의 변경을 줄일 수 있다.\n㉢ 업무 식별자가 여러 칼럼으로 길면, 대리키로 기본키와 외래키의 길이를 줄일 수 있다.\n㉣ 대리키 값 자체에는 업무적인 의미가 없다."
+      }
+    ]
   },
   {
     "id": 11874,
@@ -40457,15 +40663,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1305,
-    "title": "상관 서브쿼리를 JOIN + GROUP BY로 바꿀 때 핵심 아이디어는?",
+    "title": "'부서 평균보다 급여가 많은 사원' 을 구하는 상관 서브쿼리를 아래처럼 인라인 뷰 조인으로 바꾸려 한다. 빈칸 ㉠, ㉡ 에 들어갈 내용으로 옳은 것은?",
     "options": [
-      "부서 평균 집합을 만든 뒤 원본 EMP와 부서 기준으로 조인한다.",
-      "GROUP BY를 제거한다.",
-      "AVG 대신 COUNT만 사용한다.",
-      "원본 테이블을 삭제한다."
+      "㉠ GROUP BY DEPT, ㉡ E.DEPT = D.DEPT",
+      "㉠ GROUP BY EMP_NAME, ㉡ E.DEPT = D.DEPT",
+      "㉠ GROUP BY DEPT, ㉡ E.SALARY = D.AVG_SAL",
+      "㉠ ORDER BY DEPT, ㉡ E.DEPT = D.DEPT"
     ],
     "correctIndex": 0,
-    "explanation": "'부서 평균보다 급여가 높은 사원' 을 상관 서브쿼리 대신 쓰려면, 먼저 GROUP BY dept 로 부서별 평균 집합(인라인 뷰)을 만들고 이것을 EMP 와 dept 로 조인한 뒤 급여와 평균을 비교한다(①). 같은 결과를 서브쿼리 반복 실행 없이 얻을 수 있다.",
+    "explanation": "인라인 뷰에서 GROUP BY DEPT 로 부서별 평균 집합을 만들고(㉠), 이를 EMP 와 부서로 조인한(㉡) 뒤 급여와 평균을 비교하면 된다. 결과는 A(3000 > 2500), C(5000 > 4250) 다. 정답은 ①번이다. ② 는 사원마다 자기 급여가 평균이 되어 '평균보다 많은' 행이 없다. ③ 은 부서 조인 조건이 없어 엉뚱한 부서 평균과도 비교하게 된다. ④ 는 GROUP BY 없이 DEPT 와 AVG 를 함께 써서 오류가 난다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-1342",
@@ -40473,7 +40679,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "EMP",
         "headers": [
           "EMP_NAME",
           "DEPT",
@@ -40501,6 +40707,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "3500"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT E.EMP_NAME, E.SALARY\nFROM   EMP E,\n      (SELECT DEPT,\n              AVG(SALARY) AS AVG_SAL\n       FROM   EMP\n       (  ㉠  )) D\nWHERE  (  ㉡  )\n  AND  E.SALARY > D.AVG_SAL;"
       }
     ]
   },
@@ -44291,15 +44502,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1407,
-    "title": "주문 엔터티에 파생 속성인 총금액(단가 × 수량)을 저장하도록 반정규화했을 때 발생할 수 있는 가장 대표적인 문제는?",
+    "title": "주문 엔터티에 파생 속성인 총금액(단가 × 수량)을 저장하도록 반정규화했다. 이에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "총금액을 조회하려면 항상 조인이 필요해진다.",
-      "수량이나 단가가 변경되었을 때 총금액을 함께 갱신하지 않으면 데이터가 불일치한다.",
-      "주식별자가 복합 식별자로 바뀌어야 한다.",
-      "엔터티의 인스턴스 수가 반으로 줄어든다."
+      "㉡",
+      "㉡, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 1,
-    "explanation": "파생 속성을 저장하면 조회 시 계산이 필요 없어 성능은 좋아지지만, 원천 값(단가, 수량)이 바뀔 때 저장된 값을 같이 갱신해야 하는 데이터 일관성(정합성) 문제가 생긴다. 이를 보완하려면 트리거 등으로 함께 갱신하거나, 정규화를 먼저 하고 성능이 문제될 때에만 반정규화를 적용한다.",
+    "correctIndex": 2,
+    "explanation": "파생 속성을 저장하면 조회 때 계산이 필요 없어 성능이 좋아지지만(㉠), 원천 값이 바뀔 때 함께 갱신하지 않으면 불일치가 생기므로(㉡) 트리거 등으로 함께 갱신해야 한다(㉢). 정답은 ③번이다. ㉣ 은 틀렸다. 제2정규형 위반은 복합 기본키의 일부에만 종속될 때 생기므로, 기본키가 한 칼럼이면 생길 수 없다. 총금액은 일반 속성(단가, 수량)에 의해 정해지므로 굳이 따지면 제3정규형 쪽 문제다.",
     "chapter": "데이터 모델 개념",
     "_source": "hard-mock",
     "_origId": "hard-076",
@@ -44327,6 +44538,10 @@ export const AI_MOCK: QuizQuestion[] = [
             "5000"
           ]
         ]
+      },
+      {
+        "type": "text",
+        "content": "㉠ 총금액을 조회할 때 단가 × 수량을 매번 계산하지 않아도 된다.\n㉡ 단가나 수량이 바뀔 때 총금액을 함께 고치지 않으면 값이 서로 맞지 않게 된다.\n㉢ 정합성을 지키려면 트리거나 응용 프로그램에서 총금액을 함께 갱신하는 장치가 필요하다.\n㉣ 기본키가 주문번호 하나이므로, 총금액을 저장하면 제2정규형을 위반하게 된다."
       }
     ]
   },
