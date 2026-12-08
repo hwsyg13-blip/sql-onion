@@ -33450,27 +33450,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 917,
-    "title": "INNER JOIN 결과에 포함되지 않는 행에 대한 설명으로 옳은 것은?",
+    "title": "아래 A, B 테이블에 SQL ㉠, ㉡ 을 각각 실행했을 때 결과 행 수를 바르게 짝지은 것은?",
     "options": [
-      "매칭되지 않는 A.ID=1과 B.ID=4는 결과에서 제외된다.",
-      "A의 모든 행이 유지된다.",
-      "B의 모든 행이 유지된다.",
-      "매칭되지 않는 값은 0으로 채워진다."
+      "㉠ 1, ㉡ 1",
+      "㉠ 3, ㉡ 1",
+      "㉠ 3, ㉡ 3",
+      "㉠ 1, ㉡ 3"
     ],
-    "correctIndex": 0,
-    "explanation": "INNER JOIN 은 ON 조건(A.ID = B.ID)이 맞는 행끼리만 결과에 남긴다. 양쪽에 모두 있는 ID 는 2, 3 이므로 A 에만 있는 1 과 B 에만 있는 4 는 빠진다(①). 한쪽 행을 모두 남기는 것은 OUTER JOIN 이고, 짝이 없는 칸은 0 이 아니라 NULL 로 채워진다.",
+    "correctIndex": 1,
+    "explanation": "OUTER JOIN 에서 ON 절 조건은 '어떤 B 행을 짝지을지' 만 정하고, 왼쪽 A 의 행은 모두 남긴다. ㉠ 은 B.VAL = 'X' 인 B 행(ID 2)만 짝이 되어 (1, NULL), (2, X), (3, NULL) 3행이다. ㉡ 은 조인을 먼저 한 뒤 WHERE 로 거르므로 B.VAL 이 NULL 인 행이 빠지고 (2, X) 1행만 남는다. 정답은 ②번이다. WHERE 절에 오른쪽 테이블 조건을 쓰면 결과가 INNER JOIN 처럼 줄어든다는 점이 핵심이다. PostgreSQL 16 에서도 3행, 1행이다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0874",
     "_category": "JOIN",
     "references": [
       {
-        "type": "sql",
-        "code": "SELECT * FROM A JOIN B ON A.ID = B.ID;"
-      },
-      {
         "type": "table",
-        "caption": "A 테이블",
+        "caption": "A",
         "headers": [
           "ID",
           "NAME"
@@ -33492,7 +33488,7 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "B 테이블",
+        "caption": "B",
         "headers": [
           "ID",
           "VAL"
@@ -33511,6 +33507,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "Z"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT A.ID, B.VAL\nFROM   A LEFT OUTER JOIN B\n  ON   A.ID = B.ID\n AND   B.VAL = 'X';\n\n-- ㉡\nSELECT A.ID, B.VAL\nFROM   A LEFT OUTER JOIN B\n  ON   A.ID = B.ID\nWHERE  B.VAL = 'X';"
       }
     ]
   },
@@ -34437,15 +34438,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 932,
-    "title": "IN과 EXISTS 비교로 가장 적절한 것은?",
+    "title": "아래 CUSTOMER, ORDERS 테이블에 SQL ㉠~㉢ 을 각각 실행한 결과를 바르게 짝지은 것은?",
     "options": [
-      "IN은 서브쿼리를 사용할 수 없다.",
-      "IN은 NULL을 포함하면 항상 0행을 반환한다.",
-      "EXISTS는 반드시 집계 함수와 함께 사용한다.",
-      "존재 여부만 필요할 때는 EXISTS가 의도를 더 직접적으로 표현한다."
+      "㉠ 2, ㉡ 2, ㉢ 2",
+      "㉠ 3, ㉡ 0, ㉢ 2",
+      "㉠ 2, ㉡ 0, ㉢ 2",
+      "㉠ 2, ㉡ 2, ㉢ 0"
     ],
-    "correctIndex": 3,
-    "explanation": "EXISTS 는 서브쿼리 결과가 한 행이라도 있는지만 확인하므로 '존재 여부'를 묻는 의도를 직접 드러낸다. ① IN 도 서브쿼리를 쓸 수 있고, ② IN 목록의 NULL 은 그 값과 비교가 UNKNOWN 이 될 뿐 다른 값이 맞으면 행이 나온다(항상 0행이 되는 것은 NOT IN), ③ EXISTS 에 집계 함수는 필요 없다.",
+    "correctIndex": 2,
+    "explanation": "㉠ IN 은 서브쿼리 결과(101, 101, 103, NULL)에 있는 고객만 세므로 101, 103 의 2 다. 서브쿼리에 101 이 두 번 있어도 고객 행은 한 번만 센다. ㉡ NOT IN 은 'NULL 과 다르다' 가 UNKNOWN 이 되어 모든 행이 걸러져 0 이다. ㉢ NOT EXISTS 는 짝이 되는 주문이 없는 102, 104 를 세어 2 다. 정답은 ③번이다. 주문 없는 고객을 찾을 때 서브쿼리에 NULL 이 섞일 수 있으면 NOT IN 대신 NOT EXISTS 를 써야 하는 이유다. PostgreSQL 16 에서도 2, 0, 2 다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0892",
@@ -34455,7 +34456,7 @@ export const AI_MOCK: QuizQuestion[] = [
         "type": "table",
         "caption": "CUSTOMER",
         "headers": [
-          "CUSTOMER ID",
+          "CUSTOMER_ID",
           "NAME"
         ],
         "rows": [
@@ -34481,8 +34482,8 @@ export const AI_MOCK: QuizQuestion[] = [
         "type": "table",
         "caption": "ORDERS",
         "headers": [
-          "ORDER ID",
-          "CUSTOMER ID"
+          "ORDER_ID",
+          "CUSTOMER_ID"
         ],
         "rows": [
           [
@@ -34496,8 +34497,17 @@ export const AI_MOCK: QuizQuestion[] = [
           [
             "9003",
             "103"
+          ],
+          [
+            "9004",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT COUNT(*) FROM CUSTOMER C\nWHERE C.CUSTOMER_ID IN\n  (SELECT CUSTOMER_ID\n   FROM ORDERS);\n-- ㉡\nSELECT COUNT(*) FROM CUSTOMER C\nWHERE C.CUSTOMER_ID NOT IN\n  (SELECT CUSTOMER_ID\n   FROM ORDERS);\n-- ㉢\nSELECT COUNT(*) FROM CUSTOMER C\nWHERE NOT EXISTS\n  (SELECT 1 FROM ORDERS O\n   WHERE O.CUSTOMER_ID\n       = C.CUSTOMER_ID);"
       }
     ]
   },
@@ -37011,19 +37021,25 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 998,
-    "title": "파일 시스템 대신 데이터베이스(DBMS)로 데이터를 관리할 때의 장점으로 가장 적절한 것은?",
+    "title": "파일 시스템 대신 DBMS 로 데이터를 관리할 때의 특징 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "응용 프로그램마다 같은 데이터를 따로 정의하므로 프로그램 사이의 독립성이 커진다.",
-      "같은 데이터를 파일마다 복사해 두므로 어느 파일에서 읽어도 항상 최신 값이다.",
-      "데이터를 한곳에서 통합 관리해 중복을 줄이고, 제약조건으로 무결성을 지킬 수 있다.",
-      "여러 사용자가 동시에 접근해도 잠금이 필요 없어 충돌을 신경 쓸 필요가 없다."
+      "㉠, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉠, ㉢, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
     "correctIndex": 2,
-    "explanation": "DBMS 는 데이터를 통합해 관리하므로 중복이 줄고, 제약조건·트랜잭션으로 무결성과 일관성을 지킨다. 정답은 ③번이다. 프로그램마다 데이터를 따로 정의하는 것은 파일 시스템의 문제점이다. 데이터를 여러 곳에 복사하면 한쪽만 바뀌어 값이 서로 달라질 수 있다. 여러 사용자가 동시에 쓰면 DBMS 가 잠금 등 동시성 제어로 충돌을 막는다.",
+    "explanation": "DBMS 는 통합 관리로 중복을 줄이고 무결성을 지키며(㉠), 3단계 스키마로 데이터 독립성을 제공하고(㉢), 로그를 이용한 회복 기능이 있다(㉣). 정답은 ③번이다. ㉡ 은 틀렸다. 여러 사용자의 동시 접근은 DBMS 가 잠금 같은 동시성 제어로 처리한다. 응용 프로그램마다 데이터를 따로 정의하고 복사해 두는 것은 파일 시스템 방식의 문제점이다.",
     "chapter": "데이터 모델 개념",
     "_source": "sqld-1140",
     "_origId": "sqld-0975",
-    "_category": "데이터베이스 개념"
+    "_category": "데이터베이스 개념",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 데이터를 한곳에서 통합 관리해 중복을 줄이고, 제약조건으로 무결성을 지킨다.\n㉡ 여러 사용자가 같은 데이터를 동시에 수정해도 DBMS 는 동시성 제어를 하지 않으므로 응용 프로그램이 직접 잠금을 구현해야 한다.\n㉢ 데이터 저장 구조가 바뀌어도 응용 프로그램을 고치지 않아도 되는 데이터 독립성을 제공한다.\n㉣ 장애가 나도 로그를 이용해 COMMIT 된 데이터를 복구할 수 있다."
+      }
+    ]
   },
   {
     "id": 11798,
@@ -37091,19 +37107,25 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1007,
-    "title": "주문(부모)과 주문상세(자식)를 설계할 때 식별 관계로 할지 비식별 관계로 할지 정하는 기준으로 가장 적절한 것은?",
+    "title": "아래 부모–자식 관계 ㉠~㉢ 를 식별 관계와 비식별 관계 중 무엇으로 설계하는 것이 적절한지 바르게 짝지은 것은?",
     "options": [
-      "자식 테이블의 행 수가 많으면 항상 비식별 관계로 한다.",
-      "주문상세가 주문 없이 존재할 수 없고, 주문번호가 주문상세를 구분하는 데 꼭 필요한지 확인한다.",
-      "조인을 줄이기 위해 모든 관계를 식별 관계로 통일한다.",
-      "외래키를 모두 NULL 허용으로 먼저 만든 뒤 관계 종류를 정한다."
+      "㉠ 식별, ㉡ 식별, ㉢ 비식별",
+      "㉠ 비식별, ㉡ 비식별, ㉢ 식별",
+      "㉠ 식별, ㉡ 비식별, ㉢ 식별",
+      "㉠ 식별, ㉡ 비식별, ㉢ 비식별"
     ],
-    "correctIndex": 1,
-    "explanation": "식별 관계는 부모의 주식별자를 자식의 주식별자로 물려받는 관계로, 자식이 부모 없이 존재할 수 없고 부모 키가 있어야 자식을 구분할 수 있을 때 쓴다. 주문상세는 주문 없이 생길 수 없고 (주문번호, 순번)으로 구분하므로 이 기준을 먼저 본다. 정답은 ②번이다. 행 수만으로 관계를 정하지 않으며, 모든 관계를 식별 관계로 하면 아래로 갈수록 주식별자가 길어진다. 외래키의 NULL 허용 여부는 관계가 필수인지 선택인지에 따라 정할 일이지 미리 일괄로 정할 것이 아니다.",
+    "correctIndex": 3,
+    "explanation": "자식이 부모 없이 존재할 수 없고 부모 키가 있어야 자식을 구분할 수 있으면 식별 관계(㉠)로, 자식이 독립적으로 존재하거나 자기 키만으로 구분되면 비식별 관계(㉡)로 설계한다. ㉢ 처럼 자식이 자체 식별자를 갖고, 식별 관계를 계속 이어 가면 아래쪽 키가 길어지는 문제를 피하려 할 때도 비식별 관계를 쓴다. 정답은 ④번이다. 행 수의 많고 적음이나 조인 횟수만으로 관계 종류를 일괄 정하지는 않는다.",
     "chapter": "데이터베이스 설계",
     "_source": "sqld-1140",
     "_origId": "sqld-0985",
-    "_category": "데이터베이스 설계"
+    "_category": "데이터베이스 설계",
+    "references": [
+      {
+        "type": "text",
+        "content": "㉠ 주문–주문상세: 주문상세는 주문 없이 생길 수 없고, (주문번호, 순번) 으로 구분한다.\n㉡ 부서–사원: 사원은 부서 배치 전에도 존재할 수 있고, 사원번호만으로 구분한다.\n㉢ 게시글–댓글: 댓글은 전체에서 유일한 댓글번호로 구분하며, 아래로 이어지는 테이블의 키가 길어지는 것을 피하려 한다."
+      }
+    ]
   },
   {
     "id": 11807,
@@ -37251,15 +37273,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1013,
-    "title": "다음 테이블과 가정 기준으로 2NF 위반 원인으로 옳은 것은?",
+    "title": "아래 주문 테이블(기본키: ORDER_NO + PRODUCT_NO)을 제2정규형을 만족하도록 분해한 것으로 옳은 것은? (제3정규화까지는 하지 않는다)",
     "options": [
-      "모든 속성이 후보키 전체에 완전 함수 종속된다.",
-      "반복 그룹이 전혀 없다.",
-      "이행 종속만 존재한다.",
-      "복합키(주문번호+상품번호)의 일부에만 종속되는 속성(고객명·고객등급은 주문번호에, 상품명은 상품번호에)이 함께 존재한다."
+      "주문(ORDER_NO, PRODUCT_NO, CUSTOMER_NAME) / 고객(CUSTOMER_NAME, CUSTOMER_GRADE) / 상품(PRODUCT_NO, PRODUCT_NAME)",
+      "주문상품(ORDER_NO, PRODUCT_NO, PRODUCT_NAME) / 주문(ORDER_NO, CUSTOMER_NAME, CUSTOMER_GRADE)",
+      "주문(ORDER_NO, CUSTOMER_NAME, CUSTOMER_GRADE) / 상품(PRODUCT_NO, PRODUCT_NAME) / 주문상품(ORDER_NO, PRODUCT_NO)",
+      "상품(PRODUCT_NO, PRODUCT_NAME, CUSTOMER_GRADE) / 주문(ORDER_NO, CUSTOMER_NAME)"
     ],
-    "correctIndex": 3,
-    "explanation": "기본키가 주문번호+상품번호인데 고객명·고객등급은 주문번호만으로, 상품명은 상품번호만으로 결정된다. 이렇게 복합키의 일부에만 종속되는 부분 함수 종속이 있으면 2NF 위반이다. 주문·상품 정보를 별도 테이블로 분리하면 해소된다.",
+    "correctIndex": 2,
+    "explanation": "고객명·고객등급은 ORDER_NO 에만, 상품명은 PRODUCT_NO 에만 종속되는 부분 함수 종속이다. 각각 결정자를 기본키로 하는 주문·상품 테이블로 떼어 내고, 원래 키(ORDER_NO, PRODUCT_NO)는 주문상품에 남기면 제2정규형이 된다. 정답은 ③번이다. ① 은 CUSTOMER_NAME 이 여전히 ORDER_NO 에만 종속된 채 복합키 테이블에 남아 있고, ② 는 PRODUCT_NAME 이 PRODUCT_NO 에만 종속된다. ④ 는 어떤 주문에 어떤 상품이 있는지 연결 정보가 사라진다. ③ 의 주문 테이블에는 고객명 → 고객등급 이행 종속이 남아 있어, 제3정규화를 하면 고객 테이블을 한 번 더 분리하게 된다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0991",
@@ -37824,23 +37846,65 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1037,
-    "title": "자식 행이 존재하는 부모 행 삭제 시 일반적으로 발생하는 결과로 옳은 것은?",
+    "title": "DEPT(부모)를 참조하는 EMP(자식)의 FK 삭제 옵션이 ㉠~㉢ 일 때, 아래 DELETE 의 결과를 바르게 짝지은 것은?",
     "options": [
-      "항상 자동으로 자식도 삭제된다.",
-      "참조 무결성 위반으로 삭제가 제한될 수 있다.",
-      "부모만 삭제되고 자식 FK는 0이 된다.",
-      "삭제와 무관하게 COMMIT 된다."
+      "㉠ DEPT 10 만 삭제되고 EMP 1·2 는 그대로, ㉡ EMP 1·2 도 삭제, ㉢ EMP 1·2 의 DEPTNO 가 NULL",
+      "㉠ 삭제가 거부됨, ㉡ EMP 1·2 의 DEPTNO 가 NULL, ㉢ EMP 1·2 도 삭제",
+      "㉠ 삭제가 거부됨, ㉡ EMP 1·2 도 삭제, ㉢ EMP 1·2 의 DEPTNO 가 NULL",
+      "㉠ 삭제가 거부됨, ㉡ 삭제가 거부됨, ㉢ EMP 1·2 도 삭제"
     ],
-    "correctIndex": 1,
-    "explanation": "ON DELETE CASCADE 같은 옵션이 없으면, 자식이 참조하고 있는 부모 행은 참조 무결성 위반으로 삭제가 막힌다(②). 자식까지 지우려면 CASCADE, 자식 FK 를 NULL 로 바꾸려면 SET NULL 옵션을 줘야 하며, FK 가 0 으로 바뀌는 일은 없다.",
+    "correctIndex": 2,
+    "explanation": "㉠ 옵션이 없으면 자식 EMP 1·2 가 아직 10 을 참조하므로 참조 무결성 위반으로 DELETE 가 거부된다. ㉡ CASCADE 는 부모와 함께 참조하던 자식 1·2 도 삭제한다. ㉢ SET NULL 은 부모를 지우고 자식 1·2 의 FK 를 NULL 로 바꾼다. 정답은 ③번이다. ① 처럼 자식이 존재하지 않는 부모를 가리키게 두는 일은 FK 가 있는 한 생기지 않는다. EMP 3 은 20 을 참조하므로 어느 경우든 그대로다. PostgreSQL 16 에서도 같은 결과다.",
     "chapter": "데이터 무결성",
     "_source": "sqld-1140",
     "_origId": "sqld-1020",
     "_category": "데이터 무결성",
     "references": [
       {
+        "type": "table",
+        "caption": "DEPT",
+        "headers": [
+          "DEPTNO"
+        ],
+        "rows": [
+          [
+            "10"
+          ],
+          [
+            "20"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "DEPTNO"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "10"
+          ],
+          [
+            "3",
+            "20"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "DELETE FROM DEPT\nWHERE  DEPTNO = 10;"
+      },
+      {
         "type": "text",
-        "content": "ON DELETE CASCADE가 없다고 가정한다."
+        "content": "㉠ 옵션 지정 없음\n㉡ ON DELETE CASCADE\n㉢ ON DELETE SET NULL"
       }
     ]
   },
@@ -40241,24 +40305,20 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1268,
-    "title": "다음 테이블과 가정 기준으로 발생 가능한 이상 현상으로 옳은 것은?",
+    "title": "아래 주문 테이블(기본키: ORDER_NO + PRODUCT_NO)에서 생길 수 있는 이상 현상 ㉠~㉣ 중 옳은 것만 모두 고른 것은? (고객등급은 고객명에 의해 결정된다)",
     "options": [
-      "집계 함수 사용이 금지된다.",
-      "한 행만 수정하면 항상 모든 고객등급이 자동 갱신된다.",
-      "한 고객의 등급 변경 시 여러 행을 동시에 수정해야 하는 갱신 이상",
-      "NULL이 없어 정규화가 불가능하다."
+      "㉠",
+      "㉠, ㉢",
+      "㉠, ㉡, ㉢",
+      "㉠, ㉡, ㉢, ㉣"
     ],
     "correctIndex": 2,
-    "explanation": "고객등급이 고객명에 따라 정해지는데 주문 행마다 고객명·고객등급이 반복 저장되어 있다. KIM 의 등급을 바꾸려면 KIM 이 나오는 모든 행을 함께 고쳐야 하고, 하나라도 빠뜨리면 데이터가 서로 달라진다. 이것이 갱신 이상이다(③). 고객 정보를 별도 테이블로 분리하면 해결된다.",
+    "explanation": "고객 정보가 주문 행마다 반복 저장되어 세 가지 이상 현상이 모두 생긴다. ㉠ 여러 행을 함께 고쳐야 하는 갱신 이상, ㉡ 기본키 값(주문)이 없으면 고객 정보를 넣을 수 없는 삽입 이상, ㉢ 주문을 지우면 고객 정보까지 사라지는 삭제 이상이다. 정답은 ③번이다. ㉣ 은 이상 현상과 관계없다. 고객명·고객등급을 고객 테이블로 분리하면 세 이상 현상이 함께 사라진다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-1299",
     "_category": "정규화",
     "references": [
-      {
-        "type": "text",
-        "content": "고객등급은 고객명에 의해 결정된다고 가정한다."
-      },
       {
         "type": "table",
         "caption": "주문 테이블",
@@ -40292,6 +40352,10 @@ export const AI_MOCK: QuizQuestion[] = [
             "BASIC"
           ]
         ]
+      },
+      {
+        "type": "text",
+        "content": "㉠ KIM 의 등급을 GOLD 로 바꿀 때 두 행을 모두 고쳐야 하고, 한 행만 고치면 KIM 의 등급이 두 가지가 된다.\n㉡ 아직 주문하지 않은 신규 고객 PARK 의 등급은 주문번호·상품번호 없이 저장할 수 없다.\n㉢ LEE 의 유일한 주문인 1002 를 삭제하면 LEE 의 등급 정보도 함께 사라진다.\n㉣ CUSTOMER_GRADE 처럼 문자 칼럼이 있으면 COUNT 같은 집계 함수를 쓸 수 없다."
       }
     ]
   },
