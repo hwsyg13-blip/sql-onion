@@ -158,7 +158,7 @@ export const App = () => {
     const names: Record<string, string> = {
       home: `${base} — SQLD 3주 합격 루틴`,
       login: `로그인 · ${base}`,
-      pricing: `프리미엄 · ${base}`,
+      pricing: `요금제 · ${base}`,
       'review-login': `로그인 · ${base}`,
       subscribe: `결제 · ${base}`,
       plan: `3주 공부계획 · ${base}`,
@@ -383,7 +383,7 @@ export const App = () => {
           <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--fg-1)', margin: '0 36px 0 0' }}>로그아웃할까요?</h2>
           <p style={{ fontSize: 14.5, color: 'var(--fg-3)', lineHeight: 1.65, margin: 0, wordBreak: 'keep-all' }}>
             {user?.plan === 'pro'
-              ? '다시 카카오로 로그인하면 프리미엄 이용권을 그대로 이어서 쓸 수 있어요.'
+              ? '다시 카카오로 로그인하면 이용권을 그대로 이어서 쓸 수 있어요.'
               : '이 기기에서 푼 기록은 그대로 남아 있어요.'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 6 }}>

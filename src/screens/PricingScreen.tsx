@@ -186,14 +186,14 @@ export const PricingScreen = ({ onNavigate, user, loginEnabled = true, onSubscri
   };
   return (
     <div style={{ maxWidth: 560, margin: "0 auto", padding: "36px 20px 88px" }}>
-      <h1 style={{ fontSize: 32, fontWeight: 800, color: "var(--fg-1)", margin: "0 0 8px", letterSpacing: "-0.02em" }}>프리미엄</h1>
+      <h1 style={{ fontSize: 32, fontWeight: 800, color: "var(--fg-1)", margin: "0 0 8px", letterSpacing: "-0.02em" }}>이용권</h1>
       <p style={{ fontSize: 15.5, color: "var(--fg-3)", margin: "0 0 24px", lineHeight: 1.6, wordBreak: "keep-all" }}>
         기출·모의고사·이론·퀴즈를 하루 제한 없이 풀어요. 광고도 없어요.
       </p>
 
       {isPro && (
         <div style={{ background: "var(--point-100)", color: "var(--point-600)", borderRadius: 12, padding: "12px 16px", fontSize: 14, fontWeight: 600, marginBottom: 18, lineHeight: 1.55 }}>
-          지금 프리미엄을 이용 중이에요 · {fmtEnd(user.proUntil)}까지 ({daysLeft(user.proUntil)}일 남음)
+          지금 이용권을 사용 중이에요 · {fmtEnd(user.proUntil)}까지 ({daysLeft(user.proUntil)}일 남음)
         </div>
       )}
 
@@ -205,7 +205,7 @@ export const PricingScreen = ({ onNavigate, user, loginEnabled = true, onSubscri
             <tr style={{ background: "var(--bg-muted)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "11px 16px", fontWeight: 500, color: "var(--fg-3)", fontSize: 13 }}></th>
               <th scope="col" style={{ padding: "11px 8px", fontWeight: 500, color: "var(--fg-3)", fontSize: 13, width: "30%" }}>무료</th>
-              <th scope="col" style={{ padding: "11px 8px", fontWeight: 700, color: "var(--point-600)", fontSize: 13, width: "30%" }}>프리미엄</th>
+              <th scope="col" style={{ padding: "11px 8px", fontWeight: 700, color: "var(--point-600)", fontSize: 13, width: "30%" }}>이용권</th>
             </tr>
           </thead>
           <tbody>
@@ -449,7 +449,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
   return (
     <div style={{ maxWidth: 520, margin: "0 auto", padding: "28px 20px 88px" }}>
       <button onClick={onCancel} style={{ background: "none", border: 0, color: "var(--fg-3)", fontSize: 14, cursor: "pointer", padding: "8px 0", display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "inherit", marginBottom: 6 }}>
-        <Ic.ArrowLeft size={15}/> 프리미엄 안내
+        <Ic.ArrowLeft size={15}/> 이용권 안내
       </button>
       <Title>결제 확인</Title>
 
@@ -457,7 +457,7 @@ export const SubscribeFlow = ({ user, onComplete, onCancel }) => {
       <PassPicker pass={pass} onPick={(p) => { setPass(p); setSelectedPass(p.id); }} compact/>
 
       <Box style={{ marginTop: 12 }}>
-        <Row k="상품" v={`프리미엄 ${pass.name}`}/>
+        <Row k="상품" v={`SQLD양파 ${pass.name}`}/>
         <Row k="이용 기간" v={curEnd ? `${fmtEnd(curEnd)} → ${fmtEnd(newEnd)}` : `지금 ~ ${fmtEnd(newEnd)}`}/>
         <Row k="금액" v={<>{won(pass.price)} <span style={{ fontSize: 12.5, color: "var(--fg-3)", fontWeight: 500 }}>부가세 포함</span></>} strong last/>
       </Box>
@@ -555,7 +555,7 @@ export const DiamondIcon = ({ size = 14 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>
 );
 export const PremiumTag = () => (
-  <span role="img" aria-label="프리미엄" title="프리미엄" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: 999, background: "var(--info-bg, #E9F0F6)", color: "var(--info-fg, #2F5D80)" }}>
+  <span role="img" aria-label="이용권 전용" title="이용권 전용" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: 999, background: "var(--info-bg, #E9F0F6)", color: "var(--info-fg, #2F5D80)" }}>
     <DiamondIcon size={14}/>
   </span>
 );
@@ -652,7 +652,7 @@ export const UsageBadge = ({ user, onNavigate }) => {
   if (user?.plan === "pro" && user?.proUntil) {
     return (
       <button onClick={() => onNavigate && onNavigate("mypage")} style={{ ...chip, background: "var(--point-100)", color: "var(--point-600)" }} title={`${fmtEnd(user.proUntil)}까지`}>
-        프리미엄 D-{daysLeft(user.proUntil)}
+        이용권 D-{daysLeft(user.proUntil)}
       </button>
     );
   }
@@ -712,8 +712,8 @@ export const PremiumNotice = ({ user, onNavigate }) => {
   const close = () => { try { localStorage.setItem(NOTICE_KEY, `${notice.type}:${notice.until}`); } catch {} setNotice(null); };
   const extend = () => { close(); onNavigate("pricing"); };
   if (notice.type === "soon") return (
-    <Sheet onClose={close} label="프리미엄 끝나는 날 안내">
-      <SheetTitle>프리미엄이 {fmtDayLong(notice.until)}에 끝나요</SheetTitle>
+    <Sheet onClose={close} label="이용권 끝나는 날 안내">
+      <SheetTitle>이용권이 {fmtDayLong(notice.until)}에 끝나요</SheetTitle>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <Btn variant="ghost" size="lg" onClick={close}>닫기</Btn>
         <Btn size="lg" onClick={extend}>기간 늘리기</Btn>
@@ -721,8 +721,8 @@ export const PremiumNotice = ({ user, onNavigate }) => {
     </Sheet>
   );
   return (
-    <Sheet onClose={close} label="프리미엄 종료 안내">
-      <SheetTitle>프리미엄 기간이 끝났어요</SheetTitle>
+    <Sheet onClose={close} label="이용권 종료 안내">
+      <SheetTitle>이용권 기간이 끝났어요</SheetTitle>
       <SheetText>지금부터는 하루 무료 한도로 풀 수 있어요.</SheetText>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <Btn variant="ghost" size="lg" onClick={close}>확인</Btn>

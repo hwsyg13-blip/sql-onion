@@ -10,7 +10,7 @@ export const TopNav = ({route, onNavigate, dark, onToggleDark, user, onLogout, b
     {id: "theory", label: "이론"},
     {id: "mock",   label: "모의고사"},
     {id: "exams",  label: "기출문제"},
-    ...(betaNoAuth ? [] : [{id: "pricing", label: "프리미엄"}]),
+    ...(betaNoAuth ? [] : [{id: "pricing", label: "요금제"}]),
   ];
   const isActive = (id: string) => {
     if (id === "home" && route === "home") return true;
