@@ -31,7 +31,7 @@ const BusinessInfo = () => {
   const parts = [
     `상호 ${BUSINESS.name}`, `대표 ${BUSINESS.owner}`,
     BUSINESS.bizNo && `사업자등록번호 ${BUSINESS.bizNo}`,
-    BUSINESS.mailOrderNo && `통신판매업 신고 ${BUSINESS.mailOrderNo}`,
+    BUSINESS.mailOrderNo ? `통신판매업 신고 ${BUSINESS.mailOrderNo}` : '통신판매업 신고 면제(간이과세자)',
   ].filter(Boolean);
   const parts2 = [BUSINESS.address, BUSINESS.phone && `전화 ${BUSINESS.phone}`, BUSINESS.email, `호스팅 ${BUSINESS.hosting}`].filter(Boolean);
   // 항목 하나는 한 줄에 붙여 두고, 줄바꿈은 항목 사이에서만 일어나게 한다 (줄 끝에 · 가 남지 않게 점 대신 간격)
