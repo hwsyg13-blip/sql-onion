@@ -4594,15 +4594,15 @@
       "_origNo": 126,
       "subject": "1과목",
       "chapter": "엔터티",
-      "title": "다음 중 개념적 데이터 모델링 단계의 주요 산출물은?",
+      "title": "다음 중 개념적 데이터 모델링 단계의 산출물로 가장 적절한 것은?",
       "options": [
-        "테이블과 인덱스",
-        "ERD(Entity Relationship Diagram)",
-        "SQL 스크립트",
-        "실행 계획(Execution Plan)"
+        "주제 영역별 핵심 엔터티와 엔터티 사이의 관계를 나타낸 ERD",
+        "정규화를 마친 엔터티별 속성·식별자·도메인 정의서",
+        "테이블스페이스와 인덱스를 포함한 DDL 스크립트",
+        "반정규화와 파티션 방안을 반영한 테이블 정의서"
       ],
-      "correctIndex": 1,
-      "explanation": "개념적 데이터 모델링은 업무의 핵심 엔터티와 관계를 도출해 ERD 로 표현하는 것이 주요 산출물이다(②). 테이블·인덱스(①)와 SQL 스크립트(③)는 물리적 모델링·구현 단계, 실행 계획(④)은 SQL 실행 시점의 산출물이다."
+      "correctIndex": 0,
+      "explanation": "개념적 모델링은 추상화 수준이 가장 높은 단계로, 업무의 핵심 엔터티와 그 사이의 관계를 ERD 로 그린다. 정답은 ①번이다. ② 정규화와 속성·식별자·도메인 확정은 논리적 모델링, ③ DDL·인덱스·테이블스페이스와 ④ 반정규화·파티션은 특정 DBMS 와 성능을 고려하는 물리적 모델링의 산출물이다."
     },
     {
       "_id": "cbt-127",
@@ -5544,15 +5544,22 @@
       "_origNo": 152,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "다음 중 DML(데이터 조작어)에 해당하는 SQL은?",
+      "title": "아래 SQL ㉠~㉥ 중 DML(데이터 조작어)만 모두 고른 것은?",
       "options": [
-        "CREATE TABLE",
-        "INSERT INTO EMP VALUES (...)",
-        "GRANT SELECT ON EMP TO USER1",
-        "ROLLBACK"
+        "㉠, ㉤",
+        "㉠, ㉢, ㉤",
+        "㉠, ㉡, ㉢, ㉤",
+        "㉢, ㉣, ㉤"
       ],
       "correctIndex": 1,
-      "explanation": "INSERT는 DML(데이터 조작어), CREATE는 DDL(데이터 정의어), GRANT는 DCL(데이터 제어어), ROLLBACK은 TCL(트랜잭션 제어어)이다."
+      "explanation": "DML 은 데이터를 조회·입력·수정·삭제하는 SELECT, INSERT, UPDATE, DELETE, MERGE 다. ㉠ INSERT … SELECT, ㉢ MERGE, ㉤ UPDATE 가 DML 이라 정답은 ②번이다. ㉡ TRUNCATE 와 ㉥ RENAME 은 DDL, ㉣ COMMIT 은 TCL 이다. TRUNCATE 는 행을 지우지만 DDL 이라 Oracle 에서는 자동 COMMIT 되어 ROLLBACK 할 수 없다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ INSERT INTO EMP\n   SELECT * FROM EMP_OLD;\n㉡ TRUNCATE TABLE EMP;\n㉢ MERGE INTO EMP T USING …;\n㉣ COMMIT;\n㉤ UPDATE EMP SET SAL = SAL * 1.1;\n㉥ RENAME EMP TO EMP2;"
+        }
+      ]
     },
     {
       "_id": "cbt-153",

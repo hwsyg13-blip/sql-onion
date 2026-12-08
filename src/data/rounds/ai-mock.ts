@@ -5960,15 +5960,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 168,
-    "title": "다음 중 개념적 데이터 모델링 단계의 주요 산출물은?",
+    "title": "다음 중 개념적 데이터 모델링 단계의 산출물로 가장 적절한 것은?",
     "options": [
-      "테이블과 인덱스",
-      "ERD(Entity Relationship Diagram)",
-      "SQL 스크립트",
-      "실행 계획(Execution Plan)"
+      "주제 영역별 핵심 엔터티와 엔터티 사이의 관계를 나타낸 ERD",
+      "정규화를 마친 엔터티별 속성·식별자·도메인 정의서",
+      "테이블스페이스와 인덱스를 포함한 DDL 스크립트",
+      "반정규화와 파티션 방안을 반영한 테이블 정의서"
     ],
-    "correctIndex": 1,
-    "explanation": "개념적 데이터 모델링은 업무의 핵심 엔터티와 관계를 도출해 ERD 로 표현하는 것이 주요 산출물이다(②). 테이블·인덱스(①)와 SQL 스크립트(③)는 물리적 모델링·구현 단계, 실행 계획(④)은 SQL 실행 시점의 산출물이다.",
+    "correctIndex": 0,
+    "explanation": "개념적 모델링은 추상화 수준이 가장 높은 단계로, 업무의 핵심 엔터티와 그 사이의 관계를 ERD 로 그린다. 정답은 ①번이다. ② 정규화와 속성·식별자·도메인 확정은 논리적 모델링, ③ DDL·인덱스·테이블스페이스와 ④ 반정규화·파티션은 특정 DBMS 와 성능을 고려하는 물리적 모델링의 산출물이다.",
     "chapter": "엔터티",
     "_source": "cbt-mock",
     "_origId": "cbt-126",
@@ -6952,19 +6952,26 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 194,
-    "title": "다음 중 DML(데이터 조작어)에 해당하는 SQL은?",
+    "title": "아래 SQL ㉠~㉥ 중 DML(데이터 조작어)만 모두 고른 것은?",
     "options": [
-      "CREATE TABLE",
-      "INSERT INTO EMP VALUES (...)",
-      "GRANT SELECT ON EMP TO USER1",
-      "ROLLBACK"
+      "㉠, ㉤",
+      "㉠, ㉢, ㉤",
+      "㉠, ㉡, ㉢, ㉤",
+      "㉢, ㉣, ㉤"
     ],
     "correctIndex": 1,
-    "explanation": "INSERT는 DML(데이터 조작어), CREATE는 DDL(데이터 정의어), GRANT는 DCL(데이터 제어어), ROLLBACK은 TCL(트랜잭션 제어어)이다.",
+    "explanation": "DML 은 데이터를 조회·입력·수정·삭제하는 SELECT, INSERT, UPDATE, DELETE, MERGE 다. ㉠ INSERT … SELECT, ㉢ MERGE, ㉤ UPDATE 가 DML 이라 정답은 ②번이다. ㉡ TRUNCATE 와 ㉥ RENAME 은 DDL, ㉣ COMMIT 은 TCL 이다. TRUNCATE 는 행을 지우지만 DDL 이라 Oracle 에서는 자동 COMMIT 되어 ROLLBACK 할 수 없다.",
     "chapter": "DCL·TCL",
     "_source": "cbt-mock",
     "_origId": "cbt-152",
-    "_cbtOrigNo": 152
+    "_cbtOrigNo": 152,
+    "references": [
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "㉠ INSERT INTO EMP\n   SELECT * FROM EMP_OLD;\n㉡ TRUNCATE TABLE EMP;\n㉢ MERGE INTO EMP T USING …;\n㉣ COMMIT;\n㉤ UPDATE EMP SET SAL = SAL * 1.1;\n㉥ RENAME EMP TO EMP2;"
+      }
+    ]
   },
   {
     "id": 10994,
@@ -35807,15 +35814,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 956,
-    "title": "OVER(PARTITION BY region)의 의미로 옳은 것은?",
+    "title": "아래 판매 데이터에 SQL 을 실행했을 때 JUNG 행의 RK 와 TOT 값으로 옳은 것은?",
     "options": [
-      "region 값별로 분석 구간을 나눈다.",
-      "출력 결과를 삭제한다.",
-      "GROUP BY와 완전히 같은 결과만 낸다.",
-      "집계 함수 사용을 금지한다."
+      "RK 3, TOT 850",
+      "RK 2, TOT 1650",
+      "RK 2, TOT 850",
+      "RK 3, TOT 200"
     ],
-    "correctIndex": 0,
-    "explanation": "PARTITION BY region 은 region 값이 같은 행끼리 묶어서 그 안에서만 윈도우 함수를 계산한다(①). GROUP BY 와 달리 행 수는 줄지 않고 원래 행마다 결과가 붙는다(③ 오답). 집계 함수도 SUM(…) OVER(PARTITION BY …) 처럼 쓸 수 있다.",
+    "correctIndex": 2,
+    "explanation": "PARTITION BY REGION 은 지역별로 계산 구간을 나누되 행 수는 줄이지 않는다. JUNG 은 BUSAN 구간에서 PARK(450) 다음으로 CHOI 와 같은 200 이라 RANK 가 공동 2위다. TOT 는 BUSAN 구간 합계 450 + 200 + 200 = 850 이다. 정답은 ③번이다. ROW_NUMBER 처럼 순번을 매기면 ① 의 3, PARTITION 을 무시하고 전체 합계를 구하면 ② 의 1650 이 된다. GROUP BY 와 달리 상세 행 5개가 모두 남는다. PostgreSQL 16 에서도 2, 850 이다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0925",
@@ -35856,6 +35863,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "200"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT SELLER, AMOUNT,\n       RANK() OVER\n         (PARTITION BY REGION\n          ORDER BY AMOUNT DESC) RK,\n       SUM(AMOUNT) OVER\n         (PARTITION BY REGION) TOT\nFROM   판매;"
       }
     ]
   },
@@ -35922,15 +35934,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 958,
-    "title": "GROUPING SETS((region), (product))의 의미로 옳은 것은?",
+    "title": "아래 판매 데이터에 SQL ㉠, ㉡ 을 각각 실행했을 때 결과 행 수를 바르게 짝지은 것은?",
     "options": [
-      "상세 행만 반환한다.",
-      "ROLLUP과 항상 결과가 동일하다.",
-      "지역별 집계와 상품별 집계를 각각 구한다.",
-      "HAVING 절을 대체한다."
+      "㉠ 4, ㉡ 7",
+      "㉠ 5, ㉡ 7",
+      "㉠ 4, ㉡ 9",
+      "㉠ 8, ㉡ 7"
     ],
-    "correctIndex": 2,
-    "explanation": "GROUPING SETS 는 괄호 안에 적은 기준마다 따로 집계해서 합쳐 보여 준다. ((region), (product)) 이면 지역별 합계와 상품별 합계를 각각 구한다(③). ROLLUP 처럼 상위 소계나 전체 합계가 자동으로 붙지 않는다.",
+    "correctIndex": 0,
+    "explanation": "㉠ GROUPING SETS((REGION), (PRODUCT)) 는 지역별 합계(SEOUL 300, BUSAN 200)와 상품별 합계(A 250, B 250)만 따로 구해 4행이다. 원래 상세 행이나 전체 합계는 나오지 않는다. ㉡ ROLLUP(REGION, PRODUCT) 은 (지역, 상품) 4행 + 지역별 소계 2행 + 전체 합계 1행으로 7행이다. 정답은 ①번이다. ㉠ 에 전체 합계가 붙는다고 보면 ②, ㉡ 을 CUBE 처럼 상품별 소계까지 세면 ③ 이 된다. PostgreSQL 16 에서도 4행, 7행이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0929",
@@ -35966,6 +35978,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "50"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT REGION, PRODUCT,\n       SUM(AMOUNT)\nFROM   판매\nGROUP  BY GROUPING SETS\n       ((REGION), (PRODUCT));\n\n-- ㉡\nSELECT REGION, PRODUCT,\n       SUM(AMOUNT)\nFROM   판매\nGROUP  BY ROLLUP(REGION, PRODUCT);"
       }
     ]
   },
@@ -36654,23 +36671,55 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 977,
-    "title": "다음 VIEW에 WHERE dept='SALES'가 포함된 경우 조회 결과로 옳은 것은?",
+    "title": "아래 EMP 테이블과 뷰 V_EMP 가 있을 때, ㉠ INSERT 후 ㉡, ㉢ 의 결과를 바르게 짝지은 것은?",
     "options": [
-      "모든 부서가 조회된다.",
-      "WHERE 절은 무시된다.",
-      "뷰를 조회하면 SALES 부서 행만 보인다.",
-      "SELECT *는 사용할 수 없다."
+      "㉡ 4, ㉢ 3",
+      "㉡ 5, ㉢ 4",
+      "㉡ 5, ㉢ 3",
+      "㉡ 4, ㉢ 4"
     ],
     "correctIndex": 2,
-    "explanation": "뷰를 조회하면 뷰 정의의 SELECT 문이 그대로 실행된다. 정의에 WHERE dept = 'SALES' 가 있으므로 SALES 부서 행만 보이고, 뷰에 대해서도 SELECT * 를 쓸 수 있다.",
+    "explanation": "단순 뷰에 INSERT 하면 실제로는 기본 테이블 EMP 에 행이 들어간다. 그래서 ㉡ EMP 는 5행이 된다. 하지만 새 행의 DEPT 가 'DEV' 라 뷰 조건(DEPT = 'SALES')에 맞지 않으므로 ㉢ V_EMP 로는 보이지 않아 3행 그대로다. 정답은 ③번이다. 뷰 조건을 벗어나는 INSERT·UPDATE 를 막으려면 WITH CHECK OPTION 을 붙여야 한다. 그 옵션이 있었다면 ㉠ 이 오류가 나서 ①(㉡ 4, ㉢ 3)이 된다. PostgreSQL 16 에서도 5, 3 이다.",
     "chapter": "View",
     "_source": "sqld-1140",
     "_origId": "sqld-0953",
     "_category": "View",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "DEPT"
+        ],
+        "rows": [
+          [
+            "1",
+            "KIM",
+            "SALES"
+          ],
+          [
+            "2",
+            "LEE",
+            "DEV"
+          ],
+          [
+            "3",
+            "PARK",
+            "SALES"
+          ],
+          [
+            "4",
+            "CHOI",
+            "SALES"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "CREATE VIEW v_emp AS\nSELECT emp_id, emp_name, dept\nFROM emp WHERE dept = 'SALES';"
+        "caption": "[SQL]",
+        "code": "CREATE VIEW V_EMP AS\nSELECT EMP_ID, EMP_NAME, DEPT\nFROM   EMP\nWHERE  DEPT = 'SALES';\n\n㉠ INSERT INTO V_EMP\n   VALUES (5, 'JUNG', 'DEV');\n㉡ SELECT COUNT(*) FROM EMP;\n㉢ SELECT COUNT(*) FROM V_EMP;"
       }
     ]
   },
@@ -37611,15 +37660,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1022,
-    "title": "아래 자료 기준으로 user1에게 처음 부여되는 권한으로 옳은 것은?",
+    "title": "아래 DCL 을 차례로 실행한 뒤 USER1 이 EMP 테이블에 대해 가진 권한으로 옳은 것은?",
     "options": [
-      "emp 테이블의 DELETE 권한",
-      "모든 테이블의 DROP 권한",
-      "데이터베이스 생성 권한",
-      "emp 테이블의 SELECT와 INSERT 권한"
+      "UPDATE",
+      "SELECT, UPDATE",
+      "UPDATE, DELETE",
+      "없음"
     ],
-    "correctIndex": 3,
-    "explanation": "첫 줄 GRANT SELECT, INSERT ON emp TO user1 로 user1 은 emp 테이블의 SELECT 와 INSERT 권한을 받는다(④). 두 번째 줄에서 INSERT 만 회수되므로 최종적으로는 SELECT 만 남는다.",
+    "correctIndex": 0,
+    "explanation": "처음에 SELECT, INSERT, UPDATE 를 받고, INSERT 를 회수해 SELECT, UPDATE 가 남는다. DELETE 를 더 받아 SELECT, UPDATE, DELETE 가 되었다가, 마지막에 SELECT 와 DELETE 를 회수해 UPDATE 만 남는다. 정답은 ①번이다. GRANT·REVOKE 는 지정한 권한만 더하고 뺀다. 마지막 REVOKE 를 놓치면 ③, 중간 GRANT 를 놓치면 ② 를 고르게 된다.",
     "chapter": "DCL·TCL",
     "_source": "sqld-1140",
     "_origId": "sqld-1001",
@@ -37627,8 +37676,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "caption": "DCL Statements",
-        "code": "GRANT SELECT, INSERT ON emp TO user1;\nREVOKE INSERT ON emp FROM user1;"
+        "caption": "[SQL]",
+        "code": "GRANT SELECT, INSERT, UPDATE\n   ON EMP TO USER1;\nREVOKE INSERT ON EMP FROM USER1;\nGRANT DELETE ON EMP TO USER1;\nREVOKE SELECT, DELETE\n   ON EMP FROM USER1;"
       }
     ]
   },
@@ -37723,23 +37772,50 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1027,
-    "title": "다음 SQL문의 의미로 옳은 것은?",
+    "title": "아래 EMP 테이블에 DELETE ㉠~㉢ 을 각각(원래 데이터 기준으로) 실행했을 때 삭제되는 행 수를 바르게 짝지은 것은?",
     "options": [
-      "emp 테이블 구조를 삭제한다.",
-      "모든 행을 무조건 삭제한다.",
-      "NULL 값을 0으로 바꾼다.",
-      "부서가 지정되지 않은 사원 행만 삭제한다."
+      "㉠ 2, ㉡ 2, ㉢ 3",
+      "㉠ 2, ㉡ 0, ㉢ 1",
+      "㉠ 2, ㉡ 0, ㉢ 3",
+      "㉠ 0, ㉡ 2, ㉢ 1"
     ],
-    "correctIndex": 3,
-    "explanation": "DELETE 는 WHERE 조건을 만족하는 행만 지운다. dept_id IS NULL 이므로 부서가 비어 있는 사원 행만 삭제된다(④). 테이블 구조는 그대로 남고, 구조까지 없애려면 DROP TABLE 을 쓴다.",
+    "correctIndex": 1,
+    "explanation": "㉠ IS NULL 은 NULL 인 2, 4번을 지워 2행이다. ㉡ = NULL 은 어떤 값과 비교해도 결과가 UNKNOWN 이라 지워지는 행이 없다(0). ㉢ <> 10 은 20 인 3번만 참이고, NULL 인 행은 비교 결과가 UNKNOWN 이라 지워지지 않아 1행이다. 정답은 ②번이다. NULL 을 '10 이 아닌 값' 으로 보면 ③ 의 3 이 된다. WHERE 는 조건이 TRUE 인 행만 고른다. PostgreSQL 16 에서도 2, 0, 1 이다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-1008",
     "_category": "DML",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "DEPT_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "NULL"
+          ],
+          [
+            "3",
+            "20"
+          ],
+          [
+            "4",
+            "NULL"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "DELETE FROM emp\nWHERE dept_id IS NULL;"
+        "caption": "[SQL]",
+        "code": "㉠ DELETE FROM EMP\n   WHERE DEPT_ID IS NULL;\n㉡ DELETE FROM EMP\n   WHERE DEPT_ID = NULL;\n㉢ DELETE FROM EMP\n   WHERE DEPT_ID <> 10;"
       }
     ]
   },
@@ -39955,25 +40031,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1173,
-    "title": "식별 관계에 대한 설명으로 옳은 것은?",
+    "title": "식별 관계에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "외래키가 존재하지 않는다.",
-      "논리 모델에서만 사용한다.",
-      "항상 N:M 관계만 의미한다.",
-      "부모의 식별자가 자식의 기본키 구성 요소가 된다."
+      "㉠, ㉡",
+      "㉠, ㉢",
+      "㉠, ㉡, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 3,
-    "explanation": "식별 관계는 부모 엔터티의 식별자(PK)가 자식 엔터티의 PK 구성 요소로 들어가는 관계다(예: 주문번호가 주문상품 PK 의 일부). 부모 식별자를 자식의 일반 속성(FK)으로만 가지면 비식별 관계이다. 식별 관계도 외래키가 있고, 1:1·1:N 관계에서 쓰인다.",
+    "correctIndex": 2,
+    "explanation": "식별 관계는 부모의 주식별자를 자식이 자기 주식별자로 물려받는다(㉠). 그래서 여러 단계로 이어지면 자식 키가 계속 길어지고(㉡), 물려받은 칼럼은 PK 의 일부라 NULL 이 될 수 없다(㉣). 정답은 ③번이다. ㉢ 은 틀렸다. 물려받은 칼럼은 PK 의 일부이면서 동시에 부모를 참조하는 외래키(PK·FK)다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-1186",
     "_category": "ER 모델링",
     "references": [
       {
-        "type": "image",
-        "src": "/sqld-images/j1115-1.png",
-        "alt": "Sales ERD",
-        "caption": "Sales ERD"
+        "type": "text",
+        "content": "㉠ 부모의 주식별자가 자식의 주식별자 구성 요소가 된다.\n㉡ 식별 관계가 계속 이어지면 아래 엔터티로 갈수록 주식별자 칼럼 수가 늘어난다.\n㉢ 식별 관계에서는 부모 키가 자식의 PK 가 되므로 자식 쪽에 외래키가 생기지 않는다.\n㉣ 식별 관계로 받은 자식의 외래키 칼럼은 PK 의 일부이므로 NULL 이 될 수 없다."
       }
     ]
   },
@@ -40393,15 +40467,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1252,
-    "title": "WITH GRANT OPTION이 있는 권한의 특징으로 옳은 것은?",
+    "title": "아래 권한 부여에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은? (Oracle 기준)",
     "options": [
-      "트랜잭션이 자동 커밋된다.",
-      "권한을 받은 사용자는 REVOKE를 사용할 수 없다.",
-      "권한을 받은 사용자가 다른 사용자에게 같은 권한을 재부여할 수 있다.",
-      "DDL만 실행할 수 있다."
+      "㉠, ㉣",
+      "㉠, ㉡, ㉣",
+      "㉠, ㉢, ㉣",
+      "㉠, ㉡, ㉢, ㉣"
     ],
-    "correctIndex": 2,
-    "explanation": "WITH GRANT OPTION 으로 객체 권한을 받은 사용자는 그 권한을 다른 사용자에게 다시 줄 수 있다(③). 시스템 권한에서 같은 역할을 하는 옵션은 WITH ADMIN OPTION 이다.",
+    "correctIndex": 1,
+    "explanation": "WITH GRANT OPTION 을 받은 USER1 은 같은 권한을 다른 사용자에게 다시 줄 수 있다(㉠). 객체 권한은 부여한 사람의 권한이 회수되면 그 사람이 다시 준 권한도 연쇄로 회수된다(㉡). WITH GRANT OPTION 은 객체 권한, WITH ADMIN OPTION 은 시스템 권한·롤에 쓴다(㉣). 정답은 ②번이다. ㉢ 은 틀렸다. 받은 권한은 SELECT 뿐이라 INSERT 는 할 수 없다. 참고로 WITH ADMIN OPTION 으로 받은 시스템 권한은 회수해도 연쇄로 회수되지 않는다.",
     "chapter": "DCL·TCL",
     "_source": "sqld-1140",
     "_origId": "sqld-1279",
@@ -40409,7 +40483,12 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "code": "GRANT SELECT ON emp TO user1\n  WITH GRANT OPTION;"
+        "caption": "[SQL]",
+        "code": "GRANT SELECT ON EMP TO USER1\n  WITH GRANT OPTION;"
+      },
+      {
+        "type": "text",
+        "content": "㉠ USER1 은 GRANT SELECT ON EMP TO USER2 를 실행할 수 있다.\n㉡ USER1 이 USER2 에게 부여한 뒤 USER1 의 SELECT 권한이 회수되면, USER2 의 권한도 함께 회수된다.\n㉢ USER1 은 이 권한만으로 EMP 테이블에 INSERT 할 수 있다.\n㉣ WITH GRANT OPTION 은 객체 권한에, WITH ADMIN OPTION 은 시스템 권한과 롤에 쓴다."
       }
     ]
   },
@@ -40571,23 +40650,46 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 1277,
-    "title": "WITH CHECK OPTION을 부여한 뷰의 특징으로 옳은 것은?",
+    "title": "아래 EMP 테이블에 WITH CHECK OPTION 뷰를 만들었다. SQL ㉠~㉣ 을 각각 실행할 때 오류가 나는 것만 모두 고른 것은?",
     "options": [
-      "조회 성능만 높이는 옵션이다.",
-      "뷰를 삭제할 때만 검사한다.",
-      "뷰의 조건을 벗어나는 데이터로 수정하는 것을 제한한다.",
-      "기본 테이블의 PK를 자동 생성한다."
+      "㉡",
+      "㉡, ㉢",
+      "㉡, ㉢, ㉣",
+      "㉠, ㉡, ㉢"
     ],
-    "correctIndex": 2,
-    "explanation": "WITH CHECK OPTION 을 붙인 뷰로 INSERT·UPDATE 할 때는 결과 행이 뷰의 WHERE 조건(dept = 'SALES')을 계속 만족해야 한다. 예를 들어 이 뷰로 dept 를 'DEV' 로 바꾸려 하면 오류가 난다(③).",
+    "correctIndex": 1,
+    "explanation": "WITH CHECK OPTION 은 뷰를 통해 넣거나 고친 행이 뷰 조건(DEPT = 'SALES')을 벗어나지 못하게 한다. ㉡ 은 'DEV' 행을 넣으려 하고, ㉢ 은 SALES 행을 'DEV' 로 바꿔 뷰 밖으로 내보내려 하므로 오류가 난다. 정답은 ②번이다. ㉠ 은 조건에 맞는 행이라 들어가고, ㉣ DELETE 는 새 값을 만들지 않으므로 검사 대상이 아니라 실행된다. PostgreSQL 16 에서도 ㉡, ㉢ 만 check option 위반 오류가 난다.",
     "chapter": "View",
     "_source": "sqld-1140",
     "_origId": "sqld-1310",
     "_category": "View",
     "references": [
       {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMP_ID",
+          "DEPT"
+        ],
+        "rows": [
+          [
+            "1",
+            "SALES"
+          ],
+          [
+            "2",
+            "DEV"
+          ],
+          [
+            "3",
+            "SALES"
+          ]
+        ]
+      },
+      {
         "type": "sql",
-        "code": "CREATE VIEW v_sales AS\nSELECT emp_id, dept\nFROM emp\nWHERE dept = 'SALES'\nWITH CHECK OPTION;"
+        "caption": "[SQL]",
+        "code": "CREATE VIEW V_SALES AS\nSELECT EMP_ID, DEPT\nFROM   EMP\nWHERE  DEPT = 'SALES'\nWITH CHECK OPTION;\n\n㉠ INSERT INTO V_SALES\n     VALUES (5, 'SALES');\n㉡ INSERT INTO V_SALES\n     VALUES (6, 'DEV');\n㉢ UPDATE V_SALES SET DEPT = 'DEV'\n   WHERE EMP_ID = 1;\n㉣ DELETE FROM V_SALES\n   WHERE EMP_ID = 3;"
       }
     ]
   },
