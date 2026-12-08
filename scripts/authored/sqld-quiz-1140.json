@@ -61,19 +61,19 @@
       "_correctRate": 10,
       "subject": "1과목",
       "chapter": "데이터 모델 개념",
-      "title": "다음 중 아래 설명이 의미하는 데이터모델링의 유의점에 해당하는 특성은 무엇인가?",
+      "title": "아래 ㉠~㉢ 사례를 데이터 모델링의 유의점(중복·비유연성·비일관성)과 바르게 짝지은 것은?",
       "options": [
-        "일관성",
-        "비일관성",
-        "비유연성",
-        "중복"
+        "㉠ 중복, ㉡ 비유연성, ㉢ 비일관성",
+        "㉠ 비일관성, ㉡ 비유연성, ㉢ 중복",
+        "㉠ 중복, ㉡ 비일관성, ㉢ 비유연성",
+        "㉠ 비유연성, ㉡ 중복, ㉢ 비일관성"
       ],
-      "correctIndex": 2,
-      "explanation": "사소한 업무 변화에도 데이터 모델이 수시로 바뀌어 유지보수가 어려워지는 것은 비유연성(Inflexibility)이다. 데이터 정의를 사용 프로세스와 분리하면 비유연성을 줄일 수 있다. 정답은 ③ 이다.",
+      "correctIndex": 0,
+      "explanation": "중복은 같은 데이터를 여러 곳에 저장하는 것(㉠), 비유연성은 사소한 업무 변화에도 모델을 고쳐야 하는 것(㉡), 비일관성은 데이터 사이의 연관 관계를 정의하지 않아 하나를 바꿔도 관련 데이터가 맞춰지지 않는 것(㉢)이다. 정답은 ①번이다. ㉡ 은 할인 정책을 별도 엔터티로 분리하면 칼럼을 늘리지 않아도 되므로 비유연성을 줄일 수 있다.",
       "references": [
         {
           "type": "text",
-          "content": "데이터 모델을 어떻게 설계했느냐에 따라 사소한 업무변화에도 데이터 모델이 수시로 변경됨으로써 유지보수의 어려움을 가중시킬 수 있다. 데이터의 정의를 데이터의 사용 프로세스와 분리함으로써 데이터 모델링은 데이터 혹은 프로세스의 작은 변화가 애플리케이션과 데이터베이스에 중대한 변화를 일으킬 수 있는 가능성을 줄인다."
+          "content": "㉠ 같은 고객의 주소를 고객·주문·배송 테이블에 각각 저장해 둔다.\n㉡ 할인 정책이 바뀔 때마다 주문 테이블에 할인율2, 할인율3 같은 칼럼을 계속 추가해야 한다.\n㉢ 고객의 신용 상태가 '연체' 로 바뀌어도, 신용 상태와 대출 한도 사이의 관계가 정의돼 있지 않아 한도 데이터가 그대로 남는다."
         }
       ]
     },
@@ -107,19 +107,19 @@
       "_correctRate": 10,
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "다음 중 ANSI-SPARC에서 정의한 3단계구조에서 아래 내용이 설명하는 스키마구조로 가장 적절한 것은?",
+      "title": "학사 시스템을 ANSI-SPARC 3단계 구조로 설계하고 있다. 아래 ㉠~㉢ 을 스키마와 바르게 짝지은 것은?",
       "options": [
-        "논리스키마",
-        "내부스키마",
-        "개념스키마",
-        "외부스키마"
+        "㉠ 외부 스키마, ㉡ 개념 스키마, ㉢ 내부 스키마",
+        "㉠ 개념 스키마, ㉡ 외부 스키마, ㉢ 내부 스키마",
+        "㉠ 외부 스키마, ㉡ 내부 스키마, ㉢ 개념 스키마",
+        "㉠ 내부 스키마, ㉡ 개념 스키마, ㉢ 외부 스키마"
       ],
-      "correctIndex": 2,
-      "explanation": "ANSI-SPARC 3단계 구조에서 모든 사용자 관점을 통합한 조직 전체의 데이터와 관계를 기술하는 것은 개념 스키마다. 외부 스키마는 개별 사용자 관점, 내부 스키마는 물리적 저장 구조를 표현한다. 정답은 ③ 이다.",
+      "correctIndex": 0,
+      "explanation": "외부 스키마는 사용자·응용 프로그램마다 필요한 부분만 보는 관점(뷰), 개념 스키마는 모든 사용자 관점을 통합한 조직 전체의 데이터·관계·제약, 내부 스키마는 실제 저장 구조(파일·인덱스)다. ㉠ 화면별 뷰는 외부, ㉡ 전체 통합 정의는 개념, ㉢ 디스크 저장 방식은 내부 스키마다. 정답은 ①번이다.",
       "references": [
         {
           "type": "text",
-          "content": "- 모든 사용자 관점을 통합한 조직 전체 관점의 통합적 표현 \n- 모든 응용시스템들이나 사용자들이 필요로 하는 데이터를 통합한 조직 전체의 DB를 기술한 것으로 DB에 저장되는 데이터와 그들 간의 관계를 표현하는 스키마"
+          "content": "㉠ 수강신청 화면 개발자는 학생·과목·수강 중 자기 화면에 필요한 칼럼만 담은 뷰를 쓴다.\n㉡ 학생·교수·과목·수강 엔터티와 관계, 제약조건을 조직 전체 기준으로 하나로 정의한다.\n㉢ 수강 테이블을 어떤 파일 구조와 인덱스로 디스크에 저장할지 정한다."
         }
       ]
     },
@@ -826,15 +826,22 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "다음 중 데이터 제어어(DCL)에 해당하는 명령어는?",
+      "title": "아래 SQL ㉠~㉥ 중 DCL(데이터 제어어)만 모두 고른 것은?",
       "options": [
-        "REVOKE",
-        "COMMIT",
-        "RENAME",
-        "INSERT"
+        "㉠, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉠, ㉢, ㉥",
+        "㉢, ㉣"
       ],
       "correctIndex": 0,
-      "explanation": "DCL(데이터 제어어)은 권한을 부여·회수하는 GRANT, REVOKE 다. COMMIT 은 TCL, RENAME 은 DDL, INSERT 는 DML 이다. 정답은 ① 이다."
+      "explanation": "DCL 은 권한을 주고 회수하는 GRANT·REVOKE 다(㉠·㉢). 정답은 ①번이다. ㉡ COMMIT 과 ㉥ SAVEPOINT 는 트랜잭션을 다루는 TCL, ㉣ RENAME 과 ㉤ TRUNCATE 는 객체 구조를 다루는 DDL 이다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "-- ㉠\nGRANT SELECT ON EMP TO U1;\n-- ㉡\nCOMMIT;\n-- ㉢\nREVOKE INSERT ON EMP FROM U1;\n-- ㉣\nRENAME EMP TO EMP2;\n-- ㉤\nTRUNCATE TABLE EMP;\n-- ㉥\nSAVEPOINT SP1;"
+        }
+      ]
     },
     {
       "_id": "sqld-0039",
@@ -843,19 +850,20 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "다음 중 아래 내용의 범주에 해당하는 SQL 명령어로 옳지 않은 것은?",
+      "title": "아래 SQL ㉠~㉥ 중 DDL(데이터 정의어)만 모두 고른 것은?",
       "options": [
-        "DROP",
-        "ALTER",
-        "GRANT",
-        "CREATE"
+        "㉠, ㉤",
+        "㉠, ㉡, ㉤",
+        "㉠, ㉡, ㉣, ㉤",
+        "㉡, ㉢, ㉤"
       ],
-      "correctIndex": 2,
-      "explanation": "테이블 구조를 생성·변경·삭제하는 명령어는 DDL 로 CREATE, ALTER, DROP(RENAME, TRUNCATE 포함)이 해당한다. GRANT 는 권한을 부여하는 DCL 이므로 ③ 이 옳지 않다.",
+      "correctIndex": 1,
+      "explanation": "DDL 은 테이블·인덱스 같은 객체를 만들고(CREATE) 바꾸고(ALTER) 지우는(DROP·TRUNCATE·RENAME) 명령이다. ㉠·㉡·㉤ 이 해당한다. 정답은 ②번이다. TRUNCATE 는 행을 지우지만 테이블을 비우는 DDL 이라 ① 처럼 빼면 안 된다. ㉢ MERGE 와 ㉥ DELETE 는 DML, ㉣ GRANT 는 DCL 이다.",
       "references": [
         {
-          "type": "text",
-          "content": "테이블의 구조를 생성, 변경, 삭제하는 등 데이터 구조를 정의하는데 사용되는 명령어이다."
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "-- ㉠\nCREATE INDEX IX_EMP ON EMP(ENAME);\n-- ㉡\nTRUNCATE TABLE EMP_LOG;\n-- ㉢\nMERGE INTO EMP T USING EMP_NEW S\nON (T.EMPNO = S.EMPNO)\nWHEN MATCHED THEN\n  UPDATE SET T.SAL = S.SAL;\n-- ㉣\nGRANT CREATE TABLE TO U1;\n-- ㉤\nALTER TABLE EMP DROP COLUMN BONUS;\n-- ㉥\nDELETE FROM EMP WHERE SAL IS NULL;"
         }
       ]
     },
@@ -2333,15 +2341,22 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "조인",
-      "title": "다음 중 순수 관계 연산자에 해당하지 않는 것은?",
+      "title": "아래 SQL ㉠~㉣ 을 관계 대수 연산과 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "DIVIDE",
-        "JOIN",
-        "UPDATE",
-        "SELECT"
+        "㉠ — SELECT(행 선택)",
+        "㉡ — PROJECT(칼럼 선택)",
+        "㉢ — JOIN",
+        "㉣ — DIVIDE"
       ],
-      "correctIndex": 2,
-      "explanation": "순수 관계 연산자는 SELECT, PROJECT, JOIN, DIVIDE 이다(일반 집합 연산자는 UNION, INTERSECTION, DIFFERENCE, PRODUCT). UPDATE 는 관계 연산자가 아니라 DML 명령어이므로 정답은 ③ 이다."
+      "correctIndex": 3,
+      "explanation": "㉣ CROSS JOIN 은 두 테이블의 모든 행을 짝지은 곱(카티션 곱)으로, 일반 집합 연산자 PRODUCT 에 해당한다. DIVIDE 는 한 릴레이션의 값을 모두 가진 행만 남기는 연산이다. 정답은 ④번이다. 순수 관계 연산자는 SELECT(㉠ WHERE 로 행 선택)·PROJECT(㉡ 칼럼 선택)·JOIN(㉢)·DIVIDE 네 가지이고, UNION·INTERSECTION·DIFFERENCE·PRODUCT 는 일반 집합 연산자다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "-- ㉠\nSELECT * FROM EMP WHERE SAL > 3000;\n-- ㉡\nSELECT ENAME, SAL FROM EMP;\n-- ㉢\nSELECT *\nFROM   EMP E, DEPT D\nWHERE  E.DEPTNO = D.DEPTNO;\n-- ㉣\nSELECT * FROM EMP CROSS JOIN DEPT;"
+        }
+      ]
     },
     {
       "_id": "sqld-0091",
@@ -5954,21 +5969,16 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "데이터베이스 사용자 AAA에 CREATE TABLE 권한이 부여되었다. ( ) 에 들어가야 하는 것은 무엇인가?",
+      "title": "사용자 AAA 에게 테이블 생성 권한을 주면서, AAA 가 이 권한을 다른 사용자에게도 줄 수 있게 하려 한다. Oracle 에서 옳은 SQL 은?",
       "options": [
-        "COMMIT",
-        "INSERT",
-        "REVOKE",
-        "GRANT"
+        "GRANT CREATE TABLE TO AAA WITH GRANT OPTION;",
+        "GRANT CREATE TABLE TO AAA WITH ADMIN OPTION;",
+        "GRANT CREATE TABLE ON AAA WITH ADMIN OPTION;",
+        "REVOKE CREATE TABLE FROM AAA WITH ADMIN OPTION;"
       ],
-      "correctIndex": 3,
-      "explanation": "권한을 부여할 때는 GRANT 권한 TO 사용자 형식으로 쓴다. GRANT CREATE TABLE TO AAA 가 맞다(④). 반대로 권한을 회수할 때는 REVOKE 권한 FROM 사용자 를 쓴다.",
-      "references": [
-        {
-          "type": "text",
-          "content": "( ) CREATE TABLE TO AAA"
-        }
-      ]
+      "correctIndex": 1,
+      "explanation": "CREATE TABLE 같은 시스템 권한을 다시 줄 수 있게 하려면 WITH ADMIN OPTION 을 붙인다. 정답은 ②번이다. ① WITH GRANT OPTION 은 SELECT ON EMP 같은 객체 권한에 쓰는 것이라 시스템 권한에 쓰면 오류가 난다. ③ 시스템 권한에는 ON 대상이 없고 받는 사람은 TO 로 쓴다. ④ REVOKE 는 권한을 회수하는 명령이다.",
+      "references": []
     },
     {
       "_id": "sqld-0193",
@@ -8931,15 +8941,15 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DDL",
-      "title": "다음 중 DDL 문이 아닌 것은?",
+      "title": "SQL 명령과 그 분류를 짝지은 것 중 옳지 않은 것은?",
       "options": [
-        "ALTER",
-        "COMMIT",
-        "RENAME",
-        "CREATE TABLE"
+        "TRUNCATE TABLE — DDL",
+        "MERGE — DML",
+        "SAVEPOINT — DCL",
+        "RENAME — DDL"
       ],
-      "correctIndex": 1,
-      "explanation": "COMMIT 은 트랜잭션을 확정하는 TCL 이다(②). DDL 은 CREATE·ALTER·DROP·RENAME·TRUNCATE 처럼 객체 구조를 정의하는 명령이다."
+      "correctIndex": 2,
+      "explanation": "SAVEPOINT 는 트랜잭션 안에 저장점을 만들어 그 지점까지만 ROLLBACK 할 수 있게 하는 TCL 이다. DCL 은 GRANT·REVOKE 뿐이다. 정답은 ③번이다. TRUNCATE·RENAME 은 객체를 다루는 DDL, MERGE 는 INSERT·UPDATE(·DELETE)를 한 번에 하는 DML 이다."
     },
     {
       "_id": "sqld-0274",
@@ -13634,19 +13644,19 @@
       "_correctRate": 10,
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "다음 보기가 설명하는 3층 스키마는 무엇인가?",
+      "title": "아래 상황에서 지켜진 데이터 독립성과 그 독립성이 보장되는 위치를 바르게 짝지은 것은?",
       "options": [
-        "논리 스키마",
-        "내부 스키마",
-        "개념 스키마",
-        "외부 스키마"
+        "논리적 독립성 — 외부 스키마와 개념 스키마 사이",
+        "물리적 독립성 — 개념 스키마와 내부 스키마 사이",
+        "논리적 독립성 — 개념 스키마와 내부 스키마 사이",
+        "물리적 독립성 — 외부 스키마와 개념 스키마 사이"
       ],
-      "correctIndex": 3,
-      "explanation": "개별 사용자 관점(사용자 뷰)을 표현하고 업무상 관련 있는 데이터 일부만 보여 주는 것은 외부 스키마다. 개념 스키마는 조직 전체 관점의 통합 표현, 내부 스키마는 물리적 저장 구조다. 정답은 ④ 이다.",
+      "correctIndex": 1,
+      "explanation": "저장 장치·인덱스 같은 내부 스키마가 바뀌어도 개념 스키마(테이블 정의)와 응용 프로그램이 영향을 받지 않는 것이 물리적 독립성이고, 개념 스키마와 내부 스키마 사이의 사상(매핑)으로 보장된다. 정답은 ②번이다. 논리적 독립성은 개념 스키마가 바뀌어도 외부 스키마(사용자 뷰·응용 프로그램)가 영향을 받지 않는 것으로, 외부 스키마와 개념 스키마 사이에서 보장된다.",
       "references": [
         {
           "type": "text",
-          "content": "-사용자 관점 또는 사용자 뷰를 표현한다.\n-업무상 관련이 있는 데이터만 접근(권한 설정)한다.\n-관련된 데이터베이스의 일부만 표시한다."
+          "content": "DBA 가 저장 장치를 바꾸고 수강 테이블의 인덱스 구조를 다시 만들었다. 학생·과목·수강 테이블의 정의와 이를 쓰는 응용 프로그램은 하나도 고치지 않았고 그대로 동작했다."
         }
       ]
     },
@@ -17222,15 +17232,66 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "함수",
-      "title": "다음 중 순수 관계 연산자에 해당하지 않는 것은?",
+      "title": "아래 수강 릴레이션을 필수과목 릴레이션으로 DIVIDE(÷) 한 결과로 옳은 것은?",
       "options": [
-        "DIVIDE",
-        "JOIN",
-        "DELETE",
-        "SELECT"
+        "김",
+        "김, 박",
+        "김, 이, 박",
+        "박"
       ],
-      "correctIndex": 2,
-      "explanation": "순수 관계 연산자는 관계형 DB 를 위해 새로 만든 SELECT(행 고르기), PROJECT(칼럼 고르기), JOIN, DIVIDE 네 가지다. DELETE 는 관계 연산자가 아니라 데이터를 지우는 DML 이다(③). UNION·INTERSECT·DIFFERENCE·PRODUCT 는 일반 집합 연산자다."
+      "correctIndex": 1,
+      "explanation": "DIVIDE 는 나누는 릴레이션(필수과목)의 값을 모두 가진 행만 남기는 순수 관계 연산자다. DB 와 OS 를 모두 수강한 학생은 김과 박이다. 박은 NW 를 더 들었지만 DB·OS 를 모두 가졌으므로 포함된다. 정답은 ②번이다. 이는 DB 만 들어 빠진다. 다른 과목까지 들은 박을 빼면 ① 을 고르게 된다.",
+      "references": [
+        {
+          "type": "table",
+          "caption": "수강",
+          "headers": [
+            "학생",
+            "과목"
+          ],
+          "rows": [
+            [
+              "김",
+              "DB"
+            ],
+            [
+              "김",
+              "OS"
+            ],
+            [
+              "이",
+              "DB"
+            ],
+            [
+              "박",
+              "DB"
+            ],
+            [
+              "박",
+              "OS"
+            ],
+            [
+              "박",
+              "NW"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "필수과목",
+          "headers": [
+            "과목"
+          ],
+          "rows": [
+            [
+              "DB"
+            ],
+            [
+              "OS"
+            ]
+          ]
+        }
+      ]
     },
     {
       "_id": "sqld-0517",
@@ -18426,21 +18487,16 @@
       "_correctRate": 10,
       "subject": "2과목",
       "chapter": "DCL·TCL",
-      "title": "테이블을 생성할 수 있는 권한을 부여하는 SQL문을 완성하시오.",
+      "title": "사용자 LIMBEST 에게 EMP 테이블의 조회·입력 권한을 주는 SQL 로 옳은 것은?",
       "options": [
-        "ROLLBACK",
-        "COMMIT",
-        "GRANT",
-        "REVOKE"
+        "GRANT SELECT, INSERT ON EMP TO LIMBEST;",
+        "GRANT SELECT, INSERT TO LIMBEST ON EMP;",
+        "GRANT SELECT, INSERT ON EMP FROM LIMBEST;",
+        "REVOKE SELECT, INSERT ON EMP TO LIMBEST;"
       ],
-      "correctIndex": 2,
-      "explanation": "권한을 부여하는 DCL 명령은 GRANT 이다. GRANT CREATE TABLE TO LIMBEST; 는 LIMBEST 사용자에게 테이블 생성 권한을 준다. REVOKE 는 권한 회수, COMMIT·ROLLBACK 은 트랜잭션 제어(TCL) 명령이다.",
-      "references": [
-        {
-          "type": "text",
-          "content": "(      ) CREATE TABLE TO LIMBEST;"
-        }
-      ]
+      "correctIndex": 0,
+      "explanation": "객체 권한은 GRANT 권한 ON 객체 TO 사용자 순서로 쓴다. 정답은 ①번이다. ② ON 과 TO 의 순서가 바뀌었다. ③ FROM 은 REVOKE 에서 쓴다(REVOKE … ON EMP FROM LIMBEST). ④ REVOKE 는 권한을 회수하는 명령이고 TO 가 아니라 FROM 을 쓴다.",
+      "references": []
     },
     {
       "_id": "sqld-0561",
@@ -25630,21 +25686,16 @@
       "_correctRate": 10,
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "다음이 설명하는 모델링 개념으로 가장 적절한 것은?",
+      "title": "학생 테이블에 '지도교수번호' 칼럼을 추가하고 제약조건을 바꿨지만, 성적 조회 화면이 쓰는 뷰와 프로그램은 고치지 않고 그대로 동작했다. 이 상황을 바르게 설명한 것은?",
       "options": [
-        "내부 스키마",
-        "논리 스키마",
-        "개념 스키마",
-        "외부 스키마"
+        "논리적 독립성 — 개념 스키마가 바뀌어도 외부 스키마는 영향을 받지 않았다",
+        "물리적 독립성 — 내부 스키마가 바뀌어도 개념 스키마는 영향을 받지 않았다",
+        "논리적 독립성 — 내부 스키마가 바뀌어도 외부 스키마는 영향을 받지 않았다",
+        "물리적 독립성 — 외부 스키마가 바뀌어도 개념 스키마는 영향을 받지 않았다"
       ],
-      "correctIndex": 2,
-      "explanation": "여러 사용자 관점(외부 스키마)을 하나로 모아 조직 전체의 논리적 구조(개체·속성·관계·데이터 타입)를 정의하는 것은 개념 스키마다(③). 외부 스키마는 사용자별 관점, 내부 스키마는 물리적 저장 구조다.",
-      "references": [
-        {
-          "type": "text",
-          "content": "사용자 관점의 데이터베이스 스키마를 통합하여 데이터베이스의 전체 논리적 구조를 정의하는 단계로  전체 데이터베이스의 개체, 속성, 관계, 데이터 타입 등을 정의한다."
-        }
-      ]
+      "correctIndex": 0,
+      "explanation": "칼럼 추가·제약조건 변경은 조직 전체의 논리 구조인 개념 스키마의 변경이다. 이때 사용자 뷰(외부 스키마)와 프로그램이 그대로 동작하는 것이 논리적 독립성이다. 정답은 ①번이다. ② 물리적 독립성은 저장 구조(내부 스키마)가 바뀔 때의 이야기다. ③ 은 독립성 이름과 바뀐 스키마가 맞지 않고, ④ 는 방향이 거꾸로다.",
+      "references": []
     },
     {
       "_id": "sqld-0772",
