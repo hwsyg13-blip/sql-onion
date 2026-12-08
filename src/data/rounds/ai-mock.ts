@@ -34122,15 +34122,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 926,
-    "title": "GROUP BY dept 수행 시 생성되는 그룹 수는?",
+    "title": "아래 EMP 테이블에 SQL 을 실행한 결과로 옳은 것은? (DEPT, CNT, MX 순, DEPT 오름차순)",
     "options": [
-      "2",
-      "3",
-      "4",
-      "10"
+      "DEV 5 5000",
+      "DEV 5 5000, SALES 2 3500",
+      "DEV 5 5000, HR 1 2800, SALES 4 3500",
+      "DEV 5 5000, SALES 4 3500"
     ],
-    "correctIndex": 1,
-    "explanation": "GROUP BY dept 는 dept 값이 같은 행끼리 하나의 그룹으로 묶는다. 표의 dept 값은 SALES, DEV, HR 세 가지이므로 그룹은 3개다. 행 수(10)나 사원 수와는 상관없다.",
+    "correctIndex": 3,
+    "explanation": "GROUP BY DEPT 로 SALES(4행), DEV(5행), HR(1행) 세 그룹이 만들어진다. HAVING 은 그룹마다 MAX(SALARY) 를 보고 거른다. SALES 3500, DEV 5000 은 조건을 만족하고 HR 2800 은 빠진다. COUNT(*) 는 그룹 전체 행 수라 SALES 4, DEV 5 다. 정답은 ④번이다. HAVING 조건을 행마다 적용해 3500 이상인 행만 센다고 보면 ② 의 SALES 2 가 된다. PostgreSQL 16 에서도 DEV 5 5000, SALES 4 3500 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0884",
@@ -34196,6 +34196,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "2800"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT DEPT, COUNT(*) AS CNT,\n       MAX(SALARY) AS MX\nFROM   EMP\nGROUP  BY DEPT\nHAVING MAX(SALARY) >= 3500\nORDER  BY DEPT;"
       }
     ]
   },
@@ -34350,15 +34355,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 929,
-    "title": "다음 SALARY 데이터에서 AVG(salary) 값은?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "750",
-      "1000",
-      "1500",
-      "3000"
+      "1500, 1500, 750",
+      "1500, 750, 750",
+      "750, 750, 750",
+      "1500, 750, 1500"
     ],
-    "correctIndex": 2,
-    "explanation": "AVG 는 NULL 을 빼고 계산한다. SALARY 값 중 NULL 이 아닌 것은 1000, 2000 두 개이므로 (1000 + 2000) / 2 = 1500 이다. NULL 을 0 으로 보고 4행으로 나누면 750(①)이 되는데, 이는 AVG(NVL(salary, 0)) 의 결과다.",
+    "correctIndex": 1,
+    "explanation": "집계 함수는 NULL 을 빼고 계산한다. AVG(SALARY) 는 값이 있는 1000, 2000 만으로 (1000 + 2000) ÷ 2 = 1500. AVG(NVL(SALARY, 0)) 은 NULL 을 0 으로 바꿔 4행 모두로 나누므로 3000 ÷ 4 = 750. SUM(SALARY) / COUNT(*) 도 3000 ÷ 4 = 750 이다. 정답은 ②번이다. NVL 로 바꿔도 평균이 같다고 보면 ①, COUNT(*) 가 NULL 을 뺀다고 보면 ④ 가 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 같다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0888",
@@ -34366,7 +34371,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -34380,20 +34385,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT AVG(SALARY),\n       AVG(NVL(SALARY, 0)),\n       SUM(SALARY) / COUNT(*)\nFROM   T;"
       }
     ]
   },
@@ -34403,15 +34413,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 930,
-    "title": "bonus 값이 100, 200, NULL, NULL일 때 SUM(bonus) 결과는?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "100",
-      "200",
-      "300",
-      "NULL"
+      "3300, 3300",
+      "1100, 1100",
+      "1100, 3300",
+      "NULL, 3300"
     ],
     "correctIndex": 2,
-    "explanation": "SUM 은 NULL 을 제외하고 더하므로 100 + 200 = 300 이다. NULL 이 섞여 있다고 결과가 NULL 이 되지 않는다(NULL + 100 같은 행 단위 산술 연산과 다르다).",
+    "explanation": "SUM(SALARY + BONUS) 는 행마다 먼저 더한다. NULL 이 하나라도 섞이면 그 행의 합은 NULL 이 되므로 1번 행의 1100 만 남아 결과는 1100 이다. SUM(SALARY) + SUM(BONUS) 는 칼럼별로 NULL 을 빼고 먼저 합해 3000 + 300 = 3300 이다. 정답은 ③번이다. 두 식이 같다고 보면 ①, NULL 이 섞인 행 때문에 전체 합이 NULL 이 된다고 보면 ④ 가 된다. 집계 함수는 NULL 행을 건너뛸 뿐 결과를 NULL 로 만들지 않는다. PostgreSQL 16 에서도 1100, 3300 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0889",
@@ -34419,7 +34429,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -34433,20 +34443,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT SUM(SALARY + BONUS),\n       SUM(SALARY) + SUM(BONUS)\nFROM   T;"
       }
     ]
   },
@@ -38377,15 +38392,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1045,
-    "title": "다음 BONUS 데이터에서 COUNT(bonus) 값은?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "4, 2, 2",
+      "4, 4, 1",
+      "4, 2, 1",
+      "2, 2, 1"
     ],
-    "correctIndex": 1,
-    "explanation": "COUNT(칼럼) 은 NULL 이 아닌 값만 센다. BONUS 는 100, 200, NULL, NULL 이므로 2건이다(②). 모든 행을 세는 COUNT(*) 라면 4 가 나온다.",
+    "correctIndex": 2,
+    "explanation": "COUNT(*) 는 NULL 과 상관없이 4행을 센다. COUNT(BONUS) 는 BONUS 가 NULL 이 아닌 1, 2번만 세어 2. COUNT(SALARY + BONUS) 는 두 값이 모두 있는 1번 행만 더한 값이 NULL 이 아니므로 1 이다. 정답은 ③번이다. 식 안에 NULL 이 하나라도 있으면 식 전체가 NULL 이라는 점을 놓치면 ① 의 2 를 고르게 된다. PostgreSQL 16 에서도 4, 2, 1 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1031",
@@ -38393,7 +38408,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -38407,20 +38422,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT COUNT(*),\n       COUNT(BONUS),\n       COUNT(SALARY + BONUS)\nFROM   T;"
       }
     ]
   },
@@ -38430,27 +38450,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1046,
-    "title": "다음 BONUS 데이터에서 SUM(NVL(bonus, 0)) 값은?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "200",
-      "300",
-      "400",
-      "NULL"
+      "300, 1100",
+      "NULL, 3300",
+      "300, NULL",
+      "300, 3300"
     ],
-    "correctIndex": 1,
-    "explanation": "NVL(bonus, 0) 으로 NULL 두 건을 0 으로 바꾼 뒤 더한다. 100 + 200 + 0 + 0 = 300 이다(②). 참고로 SUM(bonus) 도 NULL 을 빼고 더하므로 결과는 똑같이 300 이다.",
+    "correctIndex": 3,
+    "explanation": "NVL 로 NULL 을 0 으로 바꾸면 모든 행이 계산에 들어간다. 첫 식은 100 + 200 + 0 + 0 = 300. 둘째 식은 행마다 1100, 200, 2000, 0 이 되어 합이 3300 이다. 정답은 ④번이다. NVL 없이 SUM(SALARY + BONUS) 로 계산하면 NULL 이 섞인 행이 빠져 ① 의 1100 이 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 같다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1032",
     "_category": "집계 함수",
     "references": [
       {
-        "type": "sql",
-        "code": "SELECT SUM(NVL(bonus, 0)) FROM t;"
-      },
-      {
         "type": "table",
-        "caption": "T 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -38464,20 +38480,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT SUM(NVL(BONUS, 0)),\n       SUM(NVL(SALARY, 0)\n         + NVL(BONUS, 0))\nFROM   T;"
       }
     ]
   },
@@ -38487,15 +38508,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1047,
-    "title": "다음 BONUS 데이터에서 MAX(bonus) 값은?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과를 순서대로 나열한 것은?",
     "options": [
-      "100",
-      "200",
-      "300",
-      "NULL"
+      "200, NULL, 9999",
+      "200, 1000, 9999",
+      "NULL, NULL, 9999",
+      "200, 1000, 2000"
     ],
     "correctIndex": 1,
-    "explanation": "MAX 는 NULL 을 제외한 값 중 가장 큰 값을 반환한다. bonus 의 NULL 이 아닌 값은 100, 200 이므로 MAX(bonus) 는 200 이다. NULL 이 있다고 결과가 NULL 이 되지 않는다.",
+    "explanation": "MAX·MIN 도 NULL 을 빼고 비교한다. MAX(BONUS) 는 100, 200 중 200, MIN(SALARY) 는 1000, 2000 중 1000 이다. MAX(NVL(SALARY, 9999)) 는 NULL 인 2, 4번이 9999 로 바뀌어 가장 큰 값이 9999 다. 정답은 ②번이다. NULL 을 가장 작은 값으로 보면 ①, NVL 이 적용되지 않는다고 보면 ④ 가 된다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 같다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1033",
@@ -38503,7 +38524,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "EMP 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -38517,20 +38538,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT MAX(BONUS),\n       MIN(SALARY),\n       MAX(NVL(SALARY, 9999))\nFROM   T;"
       }
     ]
   },
@@ -38540,27 +38566,23 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1048,
-    "title": "다음 SALARY 데이터에서 COUNT(*) - COUNT(salary) 결과는?",
+    "title": "아래 T 테이블에 SQL ㉠, ㉡ 을 각각 실행한 결과를 바르게 짝지은 것은?",
     "options": [
-      "0",
-      "1",
-      "2",
-      "4"
+      "㉠ 2, ㉡ 3",
+      "㉠ 3, ㉡ 1",
+      "㉠ 2, ㉡ 1",
+      "㉠ 2, ㉡ 2"
     ],
     "correctIndex": 2,
-    "explanation": "COUNT(*) 는 NULL 과 관계없이 모든 행을 세어 4, COUNT(salary) 는 NULL 을 빼고 세어 2(1000, 2000)다. 4 - 2 = 2 로, SALARY 가 NULL 인 행 수와 같다.",
+    "explanation": "NULL 과의 비교는 UNKNOWN 이다. ㉠ 1번은 거짓 OR 거짓, 2번은 UNKNOWN OR 참 = 참, 3번은 참 OR UNKNOWN = 참, 4번은 UNKNOWN OR UNKNOWN = UNKNOWN 이라 2행이다. ㉡ NOT(UNKNOWN) 도 UNKNOWN 이므로 SALARY 가 NULL 인 2, 4번은 빠지고 1000 인 1번만 남아 1행이다. 정답은 ③번이다. NOT 을 붙이면 NULL 행도 포함된다고 보면 ① 의 3 이 된다. WHERE 는 TRUE 인 행만 고른다. PostgreSQL 16 에서도 2, 1 이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1034",
     "_category": "집계 함수",
     "references": [
       {
-        "type": "sql",
-        "code": "SELECT COUNT(*) - COUNT(salary) FROM t;"
-      },
-      {
         "type": "table",
-        "caption": "T 테이블",
+        "caption": "T",
         "headers": [
           "EMP_ID",
           "SALARY",
@@ -38574,20 +38596,25 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "2",
-            "",
+            "NULL",
             "200"
           ],
           [
             "3",
             "2000",
-            ""
+            "NULL"
           ],
           [
             "4",
-            "",
-            ""
+            "NULL",
+            "NULL"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "-- ㉠\nSELECT COUNT(*) FROM T\nWHERE  SALARY > 1500\n   OR  BONUS > 150;\n\n-- ㉡\nSELECT COUNT(*) FROM T\nWHERE  NOT (SALARY > 1500);"
       }
     ]
   },
