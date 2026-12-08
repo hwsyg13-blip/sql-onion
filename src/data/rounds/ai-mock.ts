@@ -4859,13 +4859,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 140,
     "title": "다음의 예에서 결괏값이 다른 하나는?",
     "options": [
-      "SELECT NULL*2 FROM SQLD_13;",
-      "SELECT NULL*3 FROM SQLD_13;",
-      "SELECT NULL * NULL FROM SQLD_13;",
-      "SELECT count(고객) FROM SQLD_13 WHERE 거래내역 IS NULL;"
+      "SELECT COUNT(거래내역) FROM SQLD_13;",
+      "SELECT COUNT(*) FROM SQLD_13 WHERE 거래내역 IS NULL;",
+      "SELECT COUNT(*) FROM SQLD_13 WHERE 거래내역 = NULL;",
+      "SELECT SUM(CASE WHEN 거래내역 IS NULL THEN 1 END) FROM SQLD_13;"
     ],
-    "correctIndex": 3,
-    "explanation": "NULL 이 포함된 산술 연산은 결과가 NULL 이므로 NULL*2(①), NULL*3(②), NULL*NULL(③)은 모두 NULL 이다. ④ 는 거래내역이 NULL 인 고객(민정, 예진)의 수를 세어 2 를 반환하므로 결과가 다르다.",
+    "correctIndex": 2,
+    "explanation": "① COUNT(칼럼) 은 NULL 이 아닌 100, 300 만 세어 2. ② IS NULL 로 민정·예진 두 행을 골라 2. ④ NULL 인 행만 1 을 만들고 나머지는 NULL 이 되어 SUM 은 1 + 1 = 2. ③ 은 = NULL 비교가 항상 UNKNOWN 이라 WHERE 를 통과하는 행이 없어 0 이다. 그래서 결과가 다른 하나는 ③번이다. NULL 은 IS NULL 로만 찾을 수 있다. PostgreSQL 16 에서도 2, 2, 0, 2 이다.",
     "chapter": "그룹 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-097",
@@ -4885,7 +4885,7 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "민정",
-            ""
+            "NULL"
           ],
           [
             "아름",
@@ -4893,7 +4893,7 @@ export const AI_MOCK: QuizQuestion[] = [
           ],
           [
             "예진",
-            ""
+            "NULL"
           ]
         ]
       }
@@ -7832,13 +7832,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 222,
     "title": "다음의 SQL문에 대한 설명으로 올바르지 않은 것은?",
     "options": [
-      "SAL칼럼은 급여가 큰 순으로 조회된다.",
-      "JOB별로 SAL이 큰 등수가 조회된다.",
-      "RANK( ) 함수를 사용했으므로 급여가 동일한 사람이 있다면, 조회 순서에 따라서 1등과 2등으로 표시된다.",
-      "PARTITION문을 사용해서 해당 파티션 내에서 순위를 계산한다."
+      "JOB_RANK 는 PARTITION BY JOB 으로 나눈 JOB 그룹 안에서만 SAL 내림차순 순위를 매긴다.",
+      "ALL_RANK 는 전체 행을 대상으로 SAL 이 큰 순서대로 순위를 매기며, SAL 이 같으면 같은 순위다.",
+      "SAL 이 같은 두 사원이 공동 1위면 ALL_RANK 에서 그다음 사원의 순위는 2가 아니라 3이다.",
+      "RANK() 는 SAL 이 같은 사원이 있으면 조회된 순서에 따라 1위, 2위처럼 서로 다른 순위를 준다."
     ],
-    "correctIndex": 2,
-    "explanation": "ALL_RANK 는 전체에서 SAL 내림차순으로, JOB_RANK 는 PARTITION BY JOB 으로 직무 안에서 SAL 내림차순 순위를 매긴다(①②④). RANK 는 급여가 같으면 같은 순위를 주고 다음 순위를 건너뛰므로(예: 1, 1, 3), 조회 순서에 따라 1등과 2등으로 나뉜다는 ③ 이 올바르지 않다. 그렇게 나누는 것은 ROW_NUMBER 다.",
+    "correctIndex": 3,
+    "explanation": "RANK() 는 값이 같으면 같은 순위를 주고, 그 수만큼 다음 순위를 건너뛴다. 공동 1위가 둘이면 다음은 3위다(①②③ 은 옳다). 조회 순서에 따라 서로 다른 순위를 주는 함수는 ROW_NUMBER() 이므로 ④ 가 옳지 않다. 같은 값에 같은 순위를 주되 다음 순위를 건너뛰지 않는 함수는 DENSE_RANK() 다. 정답은 ④번이다.",
     "chapter": "윈도우 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-180",
@@ -20495,15 +20495,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 558,
-    "title": "다음 SQL문을 실행했을 때 오류가 발생하는 것은?",
+    "title": "아래 T_ORDER 테이블에 INSERT 문을 실행했을 때 오류가 발생하는 것은? (Oracle 기준)",
     "options": [
-      "UPDATE T_ORDER SET C1=1",
-      "DELETE FROM T_ORDER",
-      "DELETE T_ORDER",
-      "INSERT INTO T_ORDER VALUES(2, SYSDATE-1, 'ABC')"
+      "INSERT INTO T_ORDER (C1, C3) VALUES (1, 'ABC');",
+      "INSERT INTO T_ORDER VALUES (2, SYSDATE, 'ABC', DEFAULT);",
+      "INSERT INTO T_ORDER VALUES (3, SYSDATE - 1, 'ABC');",
+      "INSERT INTO T_ORDER (C1, C2, C3) VALUES (4, NULL, NULL);"
     ],
-    "correctIndex": 3,
-    "explanation": "④번 보기는 T_ORDER 테이블명 뒤에 특정 속성들을 지정하지 않았다. VALUES 뒤에는 테이블의 전체 속성값들이 부여되어야 하는데 VALUES 뒤에 속성값 중 하나가 모자라 에러가 뜬다.",
+    "correctIndex": 2,
+    "explanation": "칼럼 목록을 생략하면 VALUES 에 테이블의 모든 칼럼(4개) 값을 순서대로 적어야 한다. ③ 은 값이 3개뿐이라 Oracle 에서 ORA-00947(값의 수가 충분하지 않음) 오류가 난다. 정답은 ③번이다. ① 은 칼럼을 지정했으므로 C2 는 NULL, C4 는 기본값 1000 이 들어간다. ② 처럼 DEFAULT 키워드로 기본값을 직접 지정할 수도 있다. ④ 는 지정한 칼럼에 NULL 을 넣은 것이라 문제없다. 참고로 PostgreSQL 16 은 뒤쪽에 빠진 칼럼을 기본값으로 채워 ③ 도 오류 없이 넣는다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0390",
@@ -20609,13 +20609,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 562,
     "title": "다음 중 Window Function에 대한 설명으로 알맞은 것은?",
     "options": [
-      "Window Function은 반드시 GROUP BY와 함께 사용해야 한다.",
-      "Window Function 처리로 인해 결과 건수가 줄어들 수 있어 성능이 빠르다.",
-      "sum, min, max 등과 같은 집계 Window Function을 사용할 때 window 절과 함께 사용하면 집계의 대상이 되는 레코드 범위를 지정할 수 있다.",
-      "Window Function은 내부적으로 자동 튜닝을 실시한다."
+      "SUM·MAX 같은 집계 함수를 윈도우 함수로 쓸 때 ROWS·RANGE 절로 집계할 행의 범위를 정할 수 있다.",
+      "윈도우 함수는 GROUP BY 로 묶인 결과에만 쓸 수 있어, GROUP BY 없이 단독으로 쓰면 오류가 난다.",
+      "윈도우 함수는 파티션마다 한 행만 남기므로 집계 함수처럼 결과 건수가 줄어든다.",
+      "윈도우 함수의 결과는 같은 SELECT 의 WHERE 절에서 바로 조건으로 쓸 수 있어 상위 N 건을 거를 수 있다."
     ],
-    "correctIndex": 2,
-    "explanation": "SUM·MIN·MAX 같은 집계 함수를 윈도우 함수로 쓸 때 ROWS·RANGE 같은 윈도우 절을 붙이면 집계할 행의 범위(예: 처음부터 현재 행까지)를 정할 수 있다(③). ① 윈도우 함수는 GROUP BY 없이도 쓰며, ② 결과 건수는 줄지 않고, ④ 자동 튜닝 기능은 없다. ※ 원 보기 ①(GROUP BY 와 병행 사용 가능)은 실제로 가능한 내용이라 정답이 둘이 되어, 단일 정답이 되도록 보기를 고쳤다.",
+    "correctIndex": 0,
+    "explanation": "SUM·MIN·MAX 같은 집계 함수를 윈도우 함수로 쓸 때 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW 처럼 윈도우 절을 붙이면 집계할 행의 범위를 정할 수 있다. 정답은 ①번이다. ② 윈도우 함수는 GROUP BY 없이도 쓴다. ③ 결과 건수는 원래 행 수 그대로다. ④ 윈도우 함수는 WHERE 보다 나중인 SELECT 단계에서 계산되므로 같은 쿼리의 WHERE 에서 쓸 수 없고, 상위 N 건을 거르려면 인라인 뷰로 감싼 뒤 바깥 WHERE 에서 걸러야 한다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0395",
@@ -22268,13 +22268,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 605,
     "title": "아래 ERD 의 M:N 관계를 해소할 때, 학생이 과목마다 받은 '성적' 속성을 두는 위치로 가장 적절한 것은?",
     "options": [
-      "학생 엔터티에 성적 속성을 추가한다.",
-      "수강 엔터티(PK: 학번 + 과목코드)를 새로 만들고 그곳에 성적을 둔다.",
-      "과목 엔터티에 성적 속성을 추가한다.",
-      "학생과 과목 양쪽에 성적 속성을 하나씩 둔다."
+      "학생 엔터티에 성적 속성을 두고, 과목마다 성적1·성적2처럼 칼럼을 늘려 저장한다.",
+      "과목 엔터티에 학번과 성적 속성을 함께 추가해 학생별 성적을 구분한다.",
+      "학생과 과목 양쪽에 성적 속성을 하나씩 두고, 두 값이 같도록 트리거로 맞춘다.",
+      "수강 엔터티(PK: 학번 + 과목코드)를 새로 만들고 그곳에 성적을 둔다."
     ],
-    "correctIndex": 1,
-    "explanation": "성적은 학생 한 명만으로도, 과목 하나만으로도 정해지지 않고 (학생, 과목) 조합에 따라 하나로 정해진다. 이런 관계의 속성은 M:N 을 해소하려고 만든 교차(관계) 엔터티에 둔다. 수강 엔터티의 주식별자를 (학번, 과목코드) 로 하면 성적이 주식별자 전체에 종속되어 정규형도 만족한다. 정답은 ②번이다. ① 은 한 학생이 여러 과목의 성적을 가져 한 칸에 여러 값이 들어가야 한다. ③ 도 한 과목에 여러 학생의 성적이 생겨 같은 문제가 생긴다. ④ 는 같은 값을 두 곳에 중복 저장해 갱신 이상이 생기고, 어느 학생의 어느 과목 성적인지도 알 수 없다.",
+    "correctIndex": 3,
+    "explanation": "성적은 학생 한 명만으로도, 과목 하나만으로도 정해지지 않고 (학생, 과목) 조합에 따라 하나로 정해진다. 이런 관계의 속성은 M:N 을 해소하려고 만든 교차(관계) 엔터티에 둔다. 수강 엔터티의 주식별자를 (학번, 과목코드) 로 하면 성적이 주식별자 전체에 종속되어 정규형도 만족한다. 정답은 ④번이다. ① 은 과목 수만큼 칼럼이 늘어나는 반복 그룹이다. ② 는 한 과목에 학생 수만큼 행이 생겨 과목코드만으로 행을 식별할 수 없다. ③ 은 같은 값을 두 곳에 중복 저장해 갱신 이상이 생기고, 어느 학생의 어느 과목 성적인지도 구분되지 않는다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0445",
@@ -29121,13 +29121,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 795,
     "title": "DML에 대한 설명으로 가장 적절한 것은?",
     "options": [
-      "UPDATE 사용 시 동시에 여러 컬럼 수정은 불가능하다.",
-      "DML은 반드시 COMMIT 또는 ROLLBACK을 입력하여 TRANSACTION을 종료해야 한다.",
-      "DELETE 문에는 WHERE 절을 반드시 붙여야 한다.",
-      "DELETE 사용 시 FROM 문구는 생략이 불가능하다."
+      "UPDATE 문은 SET 절에 칼럼을 하나만 적을 수 있어, 여러 칼럼을 고치려면 칼럼 수만큼 UPDATE 를 실행한다.",
+      "DELETE 문에서 WHERE 절을 생략하면 문법 오류가 나므로, 전체 행 삭제는 TRUNCATE 로만 할 수 있다.",
+      "Oracle 의 DELETE 문은 FROM 을 생략할 수 없어 DELETE 학생; 처럼 쓰면 오류가 난다.",
+      "Oracle 에서 DML 로 바꾼 내용은 COMMIT 이나 ROLLBACK 으로 트랜잭션을 끝내야 확정되거나 취소된다."
     ],
-    "correctIndex": 1,
-    "explanation": "UPDATE 는 SET 에 칼럼을 여러 개 적어 한 번에 고칠 수 있고(①), DELETE 는 WHERE 절을 생략하면 모든 행을 지우며(③), Oracle 에서는 DELETE 학생 처럼 FROM 을 생략할 수 있다(④). DML 로 바꾼 내용은 COMMIT 이나 ROLLBACK 으로 트랜잭션을 끝내야 확정되거나 취소되고, 끝내지 않으면 바뀐 행에 걸린 잠금 때문에 다른 사용자가 그 행을 고칠 수 없다. 정답은 ②번이다.",
+    "correctIndex": 3,
+    "explanation": "UPDATE 는 SET 에 칼럼을 여러 개 적어 한 번에 고칠 수 있고(①), DELETE 는 WHERE 절을 생략하면 오류 없이 모든 행을 지우며(②), Oracle 에서는 DELETE 학생; 처럼 FROM 을 생략할 수 있다(③). DML 로 바꾼 내용은 COMMIT 이나 ROLLBACK 으로 트랜잭션을 끝내야 확정되거나 취소되고, 끝내지 않으면 바뀐 행에 걸린 잠금 때문에 다른 세션이 그 행을 고칠 수 없다. 정답은 ④번이다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0713",
@@ -32316,15 +32316,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 894,
-    "title": "다음 중 EMP 테이블에 대해 다음 요구사항을 모두 반영하려고 한다.\n이에 대한 SQL문 조합 중 옳지 않은 것은?",
+    "title": "EMP 테이블에 아래 조건을 반영하려고 작성한 SQL 중 Oracle 에서 오류가 나는 것은?",
     "options": [
-      "ALTER TABLE EMP ADD DEPT_ID NUMBER;",
-      "ALTER TABLE EMP MODIFY SALARY NOT NULL;",
-      "ALTER TABLE EMP DROP COLUMN EMAIL;",
-      "ALTER TABLE EMP ADD CONSTRAINT FK_EMP_DEPT \nFOREIGN KEY (DEPT_ID) REFERENCES DEPT(DEPT_ID) \nON DELETE CASCADE;\nALTER TABLE EMP DROP DEPT_ID;"
+      "ALTER TABLE EMP ADD (DEPT_ID NUMBER(4));",
+      "ALTER TABLE EMP MODIFY (SALARY NOT NULL);",
+      "ALTER TABLE EMP DROP EMAIL;",
+      "ALTER TABLE EMP ADD CONSTRAINT FK_EMP_DEPT FOREIGN KEY (DEPT_ID) REFERENCES DEPT(DEPT_ID);"
     ],
-    "correctIndex": 3,
-    "explanation": "①②③ 은 각각 DEPT_ID 추가, SALARY NOT NULL 지정, EMAIL 삭제로 조건에 맞다. ④ 는 외래키를 추가한 뒤 곧바로 DEPT_ID 칼럼을 지워 'DEPT_ID 에 외래키를 부여' 한다는 조건에 어긋난다. 게다가 칼럼 삭제는 DROP COLUMN DEPT_ID 로 써야 하므로 문법도 맞지 않는다.",
+    "correctIndex": 2,
+    "explanation": "Oracle 에서 칼럼을 지울 때는 ALTER TABLE EMP DROP COLUMN EMAIL; 이나 DROP (EMAIL) 처럼 COLUMN 키워드나 괄호가 있어야 한다. ③ 처럼 DROP 뒤에 칼럼명만 쓰면 오류가 난다. 정답은 ③번이다. ① 칼럼 추가는 ADD (칼럼 타입), ② NOT NULL 지정은 MODIFY (칼럼 NOT NULL) 로 쓴다. ④ 처럼 ADD CONSTRAINT 로 이름 있는 외래키를 붙일 수 있다(DEPT 의 DEPT_ID 가 PK 또는 UNIQUE 여야 한다).",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0847",
@@ -36499,13 +36499,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 971,
     "title": "다음 주문 테이블(기본키: ORDER_NO + PRODUCT_NO)에 대한 설명으로 가장 적절한 것은?",
     "options": [
-      "모든 일반 속성이 기본키 전체에 완전 종속하므로 제3정규형을 만족한다.",
-      "기본키가 두 칼럼이면 부분 종속은 생길 수 없다.",
-      "PRODUCT_NAME 은 PRODUCT_NO 에만 종속되어 부분 종속이고, CUSTOMER_GRADE 는 CUSTOMER_NAME 을 거쳐 정해지는 이행 종속이 될 수 있다.",
-      "칸마다 값이 여러 개라 제1정규형부터 어기므로 칼럼을 행으로 나눠야 한다."
+      "일반 속성이 모두 기본키(ORDER_NO + PRODUCT_NO) 전체에 종속되므로 제2정규형과 제3정규형을 모두 만족한다.",
+      "PRODUCT_NAME 은 PRODUCT_NO 에만 종속된 부분 종속이고, CUSTOMER_GRADE 는 CUSTOMER_NAME 을 거친 이행 종속이 될 수 있다.",
+      "기본키가 두 칼럼으로 이루어져 있으면, 일반 속성이 그중 한 칼럼에만 종속되는 부분 종속은 생길 수 없다.",
+      "CUSTOMER_NAME 이 ORDER_NO 에만 종속되어 부분 종속은 있지만, 일반 속성끼리의 종속은 없어 이행 종속은 없다."
     ],
-    "correctIndex": 2,
-    "explanation": "상품명은 기본키의 일부인 상품번호만으로 정해지므로 부분 종속(제2정규형 위반)이고, 같은 상품이 주문될 때마다 반복된다. 고객등급은 고객명(일반 속성)으로 정해지므로 일반 속성을 거친 이행 종속(제3정규형 위반)이 될 수 있다. 정답은 ③번이다. 부분 종속은 바로 기본키가 여러 칼럼일 때 생긴다. 표의 칸에는 값이 하나씩만 있어 제1정규형은 만족한다.",
+    "correctIndex": 1,
+    "explanation": "상품명은 기본키의 일부인 상품번호만으로 정해지므로 부분 종속(제2정규형 위반)이고, 같은 상품이 주문될 때마다 반복된다. 고객등급은 고객명(일반 속성)으로 정해지므로 일반 속성을 거친 이행 종속(제3정규형 위반)이 될 수 있다. 정답은 ②번이다. ① 은 부분 종속을 놓친 것이고, ③ 과 달리 부분 종속은 바로 기본키가 여러 칼럼일 때 생긴다. ④ 는 부분 종속은 맞게 봤지만 CUSTOMER_NAME → CUSTOMER_GRADE 의 이행 종속을 놓쳤다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0946",
@@ -38124,13 +38124,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1036,
     "title": "UNIQUE 제약과 PRIMARY KEY 의 차이로 옳은 것은? (Oracle 기준)",
     "options": [
-      "UNIQUE 칼럼에는 NULL 을 넣을 수 없다.",
-      "PRIMARY KEY 는 여러 칼럼을 묶어 만들 수 없다.",
-      "PRIMARY KEY 는 테이블에 하나만 두고 NULL 을 허용하지 않지만, UNIQUE 는 여러 개 둘 수 있고 NULL 을 허용한다.",
-      "UNIQUE 제약을 두면 그 칼럼은 자동으로 다른 테이블을 참조하는 외래키가 된다."
+      "PRIMARY KEY 는 테이블에 하나만 두며 NULL 을 허용하지 않고, UNIQUE 는 여러 개 둘 수 있으며 NULL 을 허용한다.",
+      "UNIQUE 칼럼에도 NULL 은 한 행에만 넣을 수 있다. NULL 두 개는 같은 값으로 보아 중복 오류가 난다.",
+      "PRIMARY KEY 는 칼럼 하나에만 지정할 수 있어, 여러 칼럼 조합이 유일해야 하면 UNIQUE 를 써야 한다.",
+      "UNIQUE 를 지정하면 NOT NULL 도 함께 걸리므로, UNIQUE 와 PRIMARY KEY 는 테이블당 개수 제한만 다르다."
     ],
-    "correctIndex": 2,
-    "explanation": "PRIMARY KEY 는 UNIQUE + NOT NULL 이며 테이블당 하나다. UNIQUE 는 테이블에 여러 개 둘 수 있고 NULL 을 허용한다(NULL 끼리는 같은 값으로 보지 않아 여러 행에 NULL 이 들어갈 수 있다). 정답은 ③번이다. PRIMARY KEY 는 (주문번호, 순번) 처럼 여러 칼럼을 묶은 복합키로도 만들 수 있다. 다른 테이블을 참조하는 것은 FOREIGN KEY 제약이며, UNIQUE 와는 다른 제약이다.",
+    "correctIndex": 0,
+    "explanation": "PRIMARY KEY 는 UNIQUE + NOT NULL 이며 테이블당 하나다. UNIQUE 는 테이블에 여러 개 둘 수 있고 NULL 을 허용한다. 정답은 ①번이다. ② NULL 끼리는 같은 값으로 보지 않아 단일 칼럼 UNIQUE 에는 여러 행에 NULL 이 들어갈 수 있다. ③ PRIMARY KEY 도 (주문번호, 순번) 처럼 여러 칼럼을 묶은 복합키로 만들 수 있다. ④ UNIQUE 는 NOT NULL 을 포함하지 않는다.",
     "chapter": "데이터 무결성",
     "_source": "sqld-1140",
     "_origId": "sqld-1019",
@@ -41645,13 +41645,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1340,
     "title": "다음 SQL의 수행 결과로 옳은 것은?",
     "options": [
-      "오류가 발생한다. (WHERE 절은 SELECT 절보다 먼저 수행되어 별칭을 알 수 없다)",
-      "연봉이 4000을 초과하는 행이 출력된다.",
-      "조건을 만족하는 행이 없어 공집합이 반환된다.",
-      "ANNUAL이 NULL로 평가되어 모든 행이 출력된다."
+      "SAL * 12 가 4000 을 넘는 행만 출력된다. (별칭은 SELECT 절에서 정의되는 즉시 WHERE 에서 쓸 수 있다)",
+      "모든 행이 출력된다. (WHERE 의 ANNUAL 은 알 수 없는 이름이라 조건이 무시된다)",
+      "오류가 발생한다. (WHERE 가 SELECT 보다 먼저 처리되어 별칭 ANNUAL 을 알 수 없다)",
+      "오류 없이 공집합이 반환된다. (ANNUAL 이 NULL 로 평가되어 비교 결과가 UNKNOWN 이 된다)"
     ],
-    "correctIndex": 0,
-    "explanation": "SQL의 논리적 수행 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY이다. WHERE 절이 SELECT 절보다 먼저 수행되므로 SELECT 절에서 정의한 별칭 ANNUAL을 WHERE에서 사용할 수 없어 오류가 발생한다. 별칭은 ORDER BY에서는 사용할 수 있다.",
+    "correctIndex": 2,
+    "explanation": "SQL 의 논리적 처리 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 이다. WHERE 가 SELECT 보다 먼저 처리되므로 SELECT 에서 정의한 별칭 ANNUAL 을 WHERE 에서 쓸 수 없어 오류(ORA-00904 부적합한 식별자)가 난다. 정답은 ③번이다. 별칭은 ORDER BY 에서만 쓸 수 있고, WHERE 에서는 SAL * 12 > 4000 처럼 식을 그대로 다시 적어야 한다. 알 수 없는 이름은 무시되거나 NULL 로 바뀌지 않고 오류가 된다. PostgreSQL 16 에서도 칼럼 annual 이 없다는 오류가 난다.",
     "chapter": "WHERE",
     "_source": "hard-mock",
     "_origId": "hard-009",
@@ -43496,13 +43496,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1382,
     "title": "다음 두 계층형 SQL의 수행 결과로 옳은 것은? (EMP에는 순환 데이터가 저장되어 있다.)",
     "options": [
-      "두 SQL 모두 3건이 조회된다.",
-      "첫 번째는 무한히 반복 조회된다.",
-      "첫 번째는 오류가 발생하고, 두 번째는 3건이 조회된다.",
-      "두 SQL 모두 오류가 발생한다."
+      "두 SQL 모두 1, 2, 3 세 건이 조회된다. (순환이 생기면 자동으로 전개를 멈춘다)",
+      "첫 번째는 ORA-01436 오류가 나고, 두 번째는 1, 2, 3 세 건이 조회된다.",
+      "첫 번째는 1, 2, 3 이 끝없이 반복 조회되고, 두 번째는 1, 2, 3 세 건이 조회된다.",
+      "첫 번째는 오류가 나고, 두 번째는 순환이 시작되는 1 한 건만 조회된다."
     ],
-    "correctIndex": 2,
-    "explanation": "사원 1의 상사는 3, 2의 상사는 1, 3의 상사는 2로 순환 구조이다. 순환을 감지하면 CONNECT BY는 오류(ORA-01436: CONNECT BY loop in user data)를 낸다. NOCYCLE 옵션을 주면 순환이 발생하는 지점에서 전개를 멈추고 이미 방문한 1, 2, 3 세 행을 반환한다.",
+    "correctIndex": 1,
+    "explanation": "사원 1의 상사는 3, 2의 상사는 1, 3의 상사는 2로 순환 구조다. 1 → 2 → 3 으로 전개한 뒤 3 의 하위로 다시 1 이 나오면 Oracle 은 순환을 감지해 ORA-01436(CONNECT BY loop in user data) 오류를 낸다. 끝없이 반복 조회되지는 않는다. NOCYCLE 을 주면 순환이 생기는 지점에서만 전개를 멈추므로 1, 2, 3 세 행이 모두 나온다. 정답은 ②번이다.",
     "chapter": "계층형 질의",
     "_source": "hard-mock",
     "_origId": "hard-051",
