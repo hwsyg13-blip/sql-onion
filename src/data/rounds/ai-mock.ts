@@ -27755,20 +27755,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 780,
-    "title": "다음 SQL중 실행 결과가 다른 하나는?",
+    "title": "아래 EMP 테이블에 대해 실행했을 때 결과가 다른 하나는?",
     "options": [
-      "SELECT CASE DEPTNO WHEN 10 THEN CASE WHEN JOB = 'CLERK' THEN 'A' ELSE 'B' END \n                          WHEN 20 THEN 'C' ELSE 'D'  \n            END FROM EMP;",
-      "SELECT CASE WHEN DEPTNO = 10 THEN CASE WHEN JOB = 'CLERK' THEN 'A' ELSE 'B' END \n                 WHEN DEPTNO = 20 THEN 'C' ELSE 'D'  \n            END FROM EMP;",
-      "SELECT CASE WHEN (DEPTNO = 10 AND JOB = 'CLERK') THEN 'A' ELSE 'B' \n                 WHEN DEPTNO = 20 THEN 'C' ELSE 'D'  \n            END FROM EMP;",
-      "SELECT DECODE(DEPTNO, 10, DECODE(JOB, 'CLERK', 'A', 'B'), 20, 'C', 'D') \n    FROM EMP;"
+      "SELECT EMPNO,\n  CASE DEPTNO\n    WHEN 10 THEN\n      CASE WHEN JOB = 'CLERK'\n           THEN 'A' ELSE 'B' END\n    WHEN 20 THEN 'C'\n    ELSE 'D'\n  END AS GRADE\nFROM EMP;",
+      "SELECT EMPNO,\n  CASE WHEN DEPTNO = 10 THEN\n         CASE WHEN JOB = 'CLERK'\n              THEN 'A' ELSE 'B' END\n       WHEN DEPTNO = 20 THEN 'C'\n       ELSE 'D'\n  END AS GRADE\nFROM EMP;",
+      "SELECT EMPNO,\n  CASE WHEN DEPTNO = 10\n        AND JOB = 'CLERK' THEN 'A'\n       WHEN DEPTNO = 10\n        AND JOB <> 'CLERK' THEN 'B'\n       WHEN DEPTNO = 20 THEN 'C'\n       ELSE 'D'\n  END AS GRADE\nFROM EMP;",
+      "SELECT EMPNO,\n  DECODE(DEPTNO,\n         10, DECODE(JOB, 'CLERK',\n                    'A', 'B'),\n         20, 'C',\n         'D') AS GRADE\nFROM EMP;"
     ],
     "correctIndex": 2,
-    "explanation": "3번은 ELSE 뒤에 다시 WHEN이 나와 CASE 문 문법 순서를 위반했다. CASE에서는 ELSE는 마지막에 한 번만 사용 가능하며 이후 WHEN은 올 수 없다. 따라서 해당 SQL은 문법적으로 잘못된 구문이다.",
+    "explanation": "①②④ 는 모두 10번 부서면 JOB 이 'CLERK' 인지에 따라 A·B, 20번 부서면 C, 나머지는 D 를 준다. 안쪽 CASE 의 ELSE 와 DECODE 의 기본값 'B' 는 JOB 이 NULL 인 3번에도 적용되어 결과는 A, B, B, C, D, D 다. ③ 은 B 조건을 JOB <> 'CLERK' 로 직접 썼는데, NULL 과의 비교는 참도 거짓도 아닌 UNKNOWN 이라 3번은 B 조건을 통과하지 못하고 ELSE 의 D 가 된다. 결과가 A, B, D, C, D, D 로 다르므로 정답은 ③번이다. DEPTNO 가 NULL 인 6번은 네 SQL 모두 D 다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0688",
     "_category": "DML",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "DEPTNO",
+          "JOB"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "CLERK"
+          ],
+          [
+            "2",
+            "10",
+            "MANAGER"
+          ],
+          [
+            "3",
+            "10",
+            "NULL"
+          ],
+          [
+            "4",
+            "20",
+            "CLERK"
+          ],
+          [
+            "5",
+            "30",
+            "CLERK"
+          ],
+          [
+            "6",
+            "NULL",
+            "MANAGER"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11580,
@@ -30173,20 +30216,76 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 852,
-    "title": "아래 SQL 중 출력 결과가 다른 것은?",
+    "title": "아래 EMP 테이블에 대해 실행했을 때 출력 결과가 다른 것은?",
     "options": [
-      "SELECT * FROM EMP WHERE (DEPTNO = 10 OR DEPTNO = 20) AND JOB = 'CLERK' OR SAL > 3000;",
-      "SELECT * FROM EMP WHERE (DEPTNO = 10 AND JOB = 'CLERK') OR (DEPTNO = 20 AND JOB = 'CLERK') OR SAL > 3000;",
-      "SELECT * FROM EMP WHERE DEPTNO = 10 OR DEPTNO = 20 AND JOB = 'CLERK' OR SAL > 3000;",
-      "SELECT * FROM EMP WHERE DEPTNO IN (10,20) AND JOB = 'CLERK' OR SAL > 3000;"
+      "SELECT *\nFROM   EMP\nWHERE  (DEPTNO = 10 OR DEPTNO = 20)\n  AND  JOB = 'CLERK'\n   OR  SAL > 3000;",
+      "SELECT *\nFROM   EMP\nWHERE  (DEPTNO = 10 AND JOB = 'CLERK')\n   OR  (DEPTNO = 20 AND JOB = 'CLERK')\n   OR  SAL > 3000;",
+      "SELECT *\nFROM   EMP\nWHERE  DEPTNO = 10\n   OR  DEPTNO = 20 AND JOB = 'CLERK'\n   OR  SAL > 3000;",
+      "SELECT *\nFROM   EMP\nWHERE  DEPTNO IN (10, 20)\n  AND  JOB = 'CLERK'\n   OR  SAL > 3000;"
     ],
     "correctIndex": 2,
-    "explanation": "AND 가 OR 보다 먼저 계산된다(NOT > AND > OR). ①②④ 는 모두 '(10번 또는 20번 부서이면서 CLERK) 또는 SAL > 3000' 이다. ③ 은 괄호가 없어 DEPTNO = 10 OR (DEPTNO = 20 AND JOB = 'CLERK') OR SAL > 3000 으로 계산되어, 10번 부서는 직무와 관계없이 모두 나온다. 그래서 결과가 다른 것은 ③ 이다.",
+    "explanation": "AND 가 OR 보다 먼저 계산된다(NOT > AND > OR). ①②④ 는 모두 '(10번 또는 20번 부서이면서 CLERK) 또는 SAL > 3000' 이라 1·3번(CLERK)과 4·6번(SAL 3000 초과)이 나온다. ③ 은 DEPTNO = 10 OR (DEPTNO = 20 AND JOB = 'CLERK') OR SAL > 3000 으로 계산되어 10번 부서 MANAGER 인 2번까지 나와 1·2·3·4·6번이 된다. 정답은 ③번이다. 7번은 DEPTNO 가 NULL 이고 SAL 도 3000 이하라 어디에도 나오지 않는다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0791",
     "_category": "DML",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "EMPNO",
+          "DEPTNO",
+          "JOB",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "CLERK",
+            "1300"
+          ],
+          [
+            "2",
+            "10",
+            "MANAGER",
+            "2450"
+          ],
+          [
+            "3",
+            "20",
+            "CLERK",
+            "1100"
+          ],
+          [
+            "4",
+            "20",
+            "ANALYST",
+            "3500"
+          ],
+          [
+            "5",
+            "30",
+            "CLERK",
+            "950"
+          ],
+          [
+            "6",
+            "30",
+            "PRESIDENT",
+            "5000"
+          ],
+          [
+            "7",
+            "NULL",
+            "CLERK",
+            "1200"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11652,
