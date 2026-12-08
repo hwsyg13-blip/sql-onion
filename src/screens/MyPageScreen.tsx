@@ -7,6 +7,9 @@ import { signInWithKakao } from '../lib/auth';
 import { fmtEnd, daysLeft, PASSES, LIMITS, Sheet } from './PricingScreen';
 import { toastAfterReload } from '../components/Toast';
 
+// 결제대행사 사전심사 동안(베타 + 요금제 공개)만 심사용 로그인 링크를 보여 준다
+const SHOW_REVIEW_LOGIN = import.meta.env.VITE_BETA_NO_AUTH !== 'false' && import.meta.env.VITE_PRICING_OPEN === 'true';
+
 const KakaoBubble = ({ size = 20 }: any) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.7 4.1 5.9l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.4 0 .7.1 1.1.1 5.1 0 9-3.2 9-7.2S17.1 4 12 4z" fill="#191919"/>
@@ -57,6 +60,11 @@ const LoginCard = () => {
         <KakaoBubble/>{busy ? '카카오로 이동하고 있어요' : '카카오로 시작하기'}
       </button>
       {error && <p role="alert" style={{ margin: 0, fontSize: 13, color: 'var(--wrong-fg, #B42318)', textAlign: 'center' }}>{error}</p>}
+      {SHOW_REVIEW_LOGIN && (
+        <a href="/review-login" style={{ fontSize: 13, color: 'var(--fg-3)', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          심사용 아이디로 로그인
+        </a>
+      )}
     </section>
   );
 };

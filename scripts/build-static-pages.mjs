@@ -780,10 +780,10 @@ const guides = [
 function buildAboutPage() {
   const path = '/about/';
   const roundCount = rounds.length;
-  return head({ title: '사이트 소개·문의 — SQLD양파', desc: 'SQLD양파는 SQLD 자격증을 준비하는 수험생을 위한 무료 학습 사이트입니다. 콘텐츠를 만드는 방식과 오류 제보·문의 방법을 안내합니다.', path, type: 'website' }) + `
+  return head({ title: '사이트 소개·문의 — SQLD양파', desc: 'SQLD양파는 SQLD 자격증을 준비하는 수험생을 위한 학습 서비스입니다. 제공하는 콘텐츠와 프리미엄 이용권, 오류 제보·문의 방법을 안내합니다.', path, type: 'website' }) + `
     <div class="crumb"><a href="/">홈</a> · 소개·문의</div>
     <h1>SQLD양파 소개</h1>
-    <p class="lead">SQLD(SQL 개발자) 자격증을 3주 안에 준비할 수 있도록 이론·기출·모의고사를 한곳에 모은 무료 학습 사이트입니다. 양파 껍질을 한 겹씩 벗기듯 기초부터 시험에 자주 나오는 함정까지 차례로 익히는 것을 목표로 합니다.</p>
+    <p class="lead">SQLD(SQL 개발자) 자격증을 3주 안에 준비할 수 있도록 이론·기출·모의고사를 한곳에 모은 학습 서비스입니다. 양파 껍질을 한 겹씩 벗기듯 기초부터 시험에 자주 나오는 함정까지 차례로 익히는 것을 목표로 합니다.</p>
 
     <h2>제공하는 것</h2>
     <ul>
@@ -792,6 +792,17 @@ function buildAboutPage() {
       <li><strong>실전 모의고사·무한 퀴즈</strong> — 실제 출제 비율(1과목 10문항, 2과목 40문항)로 구성한 모의고사와, 한 문제씩 바로 채점하는 퀴즈입니다.</li>
       <li><strong>3주 학습 계획</strong> — 하루 1시간 기준으로 무엇을 공부할지 날짜별로 안내합니다.</li>
     </ul>
+
+    <h2>무료 이용과 프리미엄 이용권</h2>
+    <p>이론·기출·모의고사는 하루 무료 횟수 안에서 이용할 수 있습니다. 최신 기출과 한도 없는 이용은 프리미엄 이용권으로 제공합니다.</p>
+    <ul>
+      <li><strong>상품</strong> — SQLD양파 프리미엄 이용권 (온라인 학습 콘텐츠 이용권)</li>
+      <li><strong>가격</strong> — 7일권 5,500원 · 30일권 9,900원 (부가세 포함, 자동 결제 없음)</li>
+      <li><strong>제공</strong> — 결제하는 즉시 시작되며, 최신 기출과 한도 없는 풀이를 이용할 수 있고 광고가 나오지 않습니다.</li>
+      <li><strong>결제 수단</strong> — 카카오페이, 네이버페이, 신용·체크카드 (포트원·KG이니시스)</li>
+      <li><strong>환불</strong> — <a href="/terms.html#refund">이용약관 제4조</a>를 따릅니다.</li>
+    </ul>
+    <p><a href="/pricing">요금제 보기</a></p>
 
     <h2>콘텐츠를 만드는 방식</h2>
     <ul>
@@ -804,8 +815,11 @@ function buildAboutPage() {
     <p>문제나 해설이 이상하면 각 문항 오른쪽 위의 <strong>오류 제보</strong> 버튼으로 알려 주세요. 접수된 제보는 하나씩 확인해 반영합니다. 그 밖의 문의는 아래 메일로 보내 주시면 됩니다.</p>
     <p><strong>문의 메일:</strong> <a href="mailto:sqldyangpa@gmail.com">sqldyangpa@gmail.com</a></p>
 
+    <h2>사업자 정보</h2>
+    <p>상호 양파제작소 · 대표 이혜민 · 사업자등록번호 854-11-03263 · 통신판매업 신고 면제(간이과세자)<br/>경기도 고양시 덕양구 으뜸로 90, 101동 605호 · sqldyangpa@gmail.com</p>
+
     <h2>광고 안내</h2>
-    <p>사이트를 무료로 운영하기 위해 일부 학습 콘텐츠 페이지에 광고가 표시될 수 있습니다. 광고는 문제 풀이 화면에는 넣지 않습니다. 개인정보 처리에 관한 내용은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>무료 이용 중에는 일부 학습 콘텐츠 페이지에 광고가 표시될 수 있습니다. 광고는 문제 풀이 화면에는 넣지 않으며, 프리미엄 이용 중에는 표시하지 않습니다. 개인정보 처리에 관한 내용은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 
     <a class="cta" href="/">SQLD양파에서 학습 시작 →</a>
 ` + tail;
