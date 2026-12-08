@@ -8214,7 +8214,7 @@
         "DATA 필드가 가질 수 있는 값의 범위는 0~3까지이다."
       ],
       "correctIndex": 3,
-      "explanation": "NTILE 윈도우 함수는 데이터를 ARGUMENT 값으로 N등분하는 함수이다. 위의 예처럼 NTILE(4)는 1부터 4까지 4등분한다.",
+      "explanation": "NTILE(4) 는 정렬된 행을 4개 묶음으로 나눠 1, 2, 3, 4 번호를 준다. 번호는 1 부터 시작하므로 값의 범위가 0~3 이라는 ④ 가 올바르지 않다. 정답은 4번이다. ① ③ OVER 절이 SAL 내림차순으로 정렬해 번호를 매기므로 큰 급여부터 나오고 마지막 행은 급여가 가장 작은 사람이다(시험에서는 이렇게 보지만, 출력 순서를 확실히 하려면 바깥에 ORDER BY 를 붙인다). ② SAL 순서에 따라 4등분한 묶음 번호가 DATA 칼럼으로 나온다. 행 수가 4로 나누어떨어지지 않으면 앞 묶음부터 한 행씩 더 들어간다.",
       "references": [
         {
           "type": "sql",
@@ -26182,7 +26182,7 @@
         "SELECT * FROM TAB1, TAB2, TAB3 WHERE TAB1.COL1 = TAB2.COL1 AND TAB1.COL2 = TAB3.COL2;"
       ],
       "correctIndex": 1,
-      "explanation": "TAB1과 LEFT OUTER JOIN인 테이블은 TAB3이므로 TAB1과 TAB3의 관계에만 TAB3의 컬럼에 (+)를 붙여주면 된다.",
+      "explanation": "TAB1 과 TAB2 는 일반(내부) 조인이고, TAB3 만 LEFT OUTER JOIN 이다. Oracle 의 (+) 는 짝이 없어도 NULL 로 채워질 쪽, 즉 LEFT OUTER JOIN 의 오른쪽 테이블 칼럼에 붙인다. 그래서 TAB1.COL2 = TAB3.COL2(+) 에만 (+) 가 있는 ② 가 같다. 정답은 2번이다. ① 은 TAB2 까지 외부 조인으로 바꿔 짝 없는 TAB1 행이 더 나온다. ③ 은 외부 조인 대상을 TAB3 이 아닌 TAB2 로 바꿨다. ④ 는 모두 내부 조인이라 TAB3 에 짝이 없는 행이 빠진다.",
       "references": [
         {
           "type": "sql",
@@ -27034,7 +27034,7 @@
         "오류가 발생한다."
       ],
       "correctIndex": 0,
-      "explanation": "COALESCE는 왼쪽부터 차례로 NULL이 아닌 값을 찾는다. 'S'는 첫 번째로 만나는 NULL이 아닌 값이므로 그 값이 반환된다.",
+      "explanation": "COALESCE 는 인수를 왼쪽부터 보며 처음 나온 NULL 이 아닌 값을 돌려준다. 세 번째 인수 'S' 가 첫 번째 NULL 아닌 값이라 결과는 'S' 다. 정답은 1번이다. ② 는 NULL 이 아닌 값들을 이어 붙인다고 본 것, ③ 은 NULL 이 섞이면 결과도 NULL 이라고 본 것(연산식의 성질)이다. ④ 인수가 여러 개여도, NULL 이 여러 번 나와도 오류가 아니다. PostgreSQL 16 에서도 'S' 다.",
       "references": [
         {
           "type": "sql",
@@ -27688,7 +27688,7 @@
         "SELECT *  \n   FROM HR.EMPLOYEES A  \n   NATURAL JOIN HR.DEPARTMENTS B  \n   WHERE DEPARTMENT_ID = 90;"
       ],
       "correctIndex": 0,
-      "explanation": "ON (DEPARTMENT_ID) → 컬럼명만 쓰면 오류, 비교식 필요 (A.DEPARTMENT_ID = B.DEPARTMENT_ID)",
+      "explanation": "ON 절에는 A.DEPARTMENT_ID = B.DEPARTMENT_ID 처럼 조인 조건식이 와야 한다. ① 처럼 ON (DEPARTMENT_ID) 로 칼럼 이름만 쓰면 조건식이 아니어서 구문 오류가 난다. 정답은 1번이다. 칼럼 이름만 괄호로 쓰는 형식은 USING 절이다. ② ON 에 비교식을 쓴 정상 조인이다. ③ USING (DEPARTMENT_ID) 로 조인하면 그 칼럼에는 별칭 없이 DEPARTMENT_ID 로 써야 하며, 이 SQL 은 그렇게 써서 정상이다. ④ NATURAL JOIN 도 공통 칼럼을 별칭 없이 써서 정상이다(HR 스키마에서는 MANAGER_ID 도 공통이라 두 칼럼으로 조인된다).",
       "references": [
         {
           "type": "text",
@@ -30394,7 +30394,7 @@
         "INCHEON, B, 80"
       ],
       "correctIndex": 1,
-      "explanation": "조건을 만족하는 행을 category 오름차순, amount 내림차순으로 정렬하면 가장 먼저 오는 행은 SEOUL, A, 150이다.",
+      "explanation": "WHERE amount >= 100 으로 INCHEON(80) 이 빠지고 SEOUL·A·150, BUSAN·A·100, SEOUL·B·100 이 남는다. 이를 category 오름차순(A 먼저), 같은 A 안에서는 amount 내림차순으로 정렬하면 SEOUL·A·150 이 첫 행이라 rn = 1 이다. 정답은 2번이다. ① BUSAN·A·100 은 같은 A 에서 amount 가 작아 rn = 2 다. ③ SEOUL·B·100 은 category B 라 3 번째다. ④ INCHEON 은 WHERE 에서 이미 빠졌다. PostgreSQL 16 에서도 같다.",
       "references": [
         {
           "type": "sql",
@@ -35070,7 +35070,7 @@
         "SEOUL, B, 100"
       ],
       "correctIndex": 2,
-      "explanation": "조건을 만족하는 행을 category 오름차순, amount 내림차순으로 정렬하면 가장 먼저 오는 행은 SEOUL, A, 150이다.",
+      "explanation": "WHERE amount >= 100 으로 INCHEON(80) 이 빠지고 SEOUL·A·150, BUSAN·A·100, SEOUL·B·100 이 남는다. 이를 category 오름차순(A 먼저), 같은 A 안에서는 amount 내림차순으로 정렬하면 SEOUL·A·150 이 첫 행이라 rn = 1 이다. 정답은 3번이다. ② BUSAN·A·100 은 같은 A 에서 amount 가 작아 rn = 2 다. ④ SEOUL·B·100 은 category B 라 3 번째다. ① INCHEON 은 WHERE 에서 이미 빠졌다. PostgreSQL 16 에서도 같다.",
       "references": [
         {
           "type": "sql",
@@ -42091,7 +42091,7 @@
         "SEOUL, B, 100"
       ],
       "correctIndex": 2,
-      "explanation": "조건을 만족하는 행을 category 오름차순, amount 내림차순으로 정렬하면 가장 먼저 오는 행은 SEOUL, A, 150이다.",
+      "explanation": "WHERE amount >= 100 으로 INCHEON(80) 이 빠지고 SEOUL·A·150, BUSAN·A·100, SEOUL·B·100 이 남는다. 이를 category 오름차순(A 먼저), 같은 A 안에서는 amount 내림차순으로 정렬하면 SEOUL·A·150 이 첫 행이라 rn = 1 이다. 정답은 3번이다. ② BUSAN·A·100 은 같은 A 에서 amount 가 작아 rn = 2 다. ④ SEOUL·B·100 은 category B 라 3 번째다. ① INCHEON 은 WHERE 에서 이미 빠졌다. PostgreSQL 16 에서도 같다.",
       "references": [
         {
           "type": "sql",
