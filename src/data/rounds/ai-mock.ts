@@ -16036,20 +16036,57 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 452,
-    "title": "윈도우 함수 중에서 윈도우에서 제일 먼저 나오는 것을 0으로 하고 제일 늦게 나오는 것을 1로 해서 행 순서별 백분율을 구하는 것은?",
+    "title": "아래 점수 테이블에 SQL 을 실행했을 때 C 행의 PR 값은? (PERCENT_RANK 는 윈도우의 첫 행을 0, 마지막 행을 1 로 하는 백분율 순위다)",
     "options": [
-      "CUME_DIST",
-      "PERCENT_RANK",
-      "LAST_VALUE",
-      "FIRST_VALUE"
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.8"
     ],
     "correctIndex": 1,
-    "explanation": "위의 문제는 PERCENT_RANK()라는 윈도우 함수에 대한 것이다. PERCENT_RANK() 함수는 인수로 지정한 값의 그룹 내의 위치를 백분위로 나타낸다. CUME_DIST() 함수는 인수로 지정한 값의 그룹 내 누적분포를 계산한다.",
+    "explanation": "PERCENT_RANK 는 (RANK − 1) ÷ (전체 행 수 − 1) 이다. C 는 80 점으로 D 와 공동 3위라 RANK 가 3 이고, (3 − 1) ÷ (5 − 1) = 0.5 다. 정답은 ②번이다. ④ 0.8 은 CUME_DIST(자기 값 이하인 행 4개 ÷ 5) 의 값이다. ① 0.4 는 C 의 RANK 를 따지지 않고 행 위치(3번째) ÷ 5 처럼 잘못 센 결과다. PostgreSQL 16 에서도 C·D 0.5, E 1 이 나온다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0261",
     "_category": "윈도우 함수",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "점수",
+        "headers": [
+          "NAME",
+          "SCORE"
+        ],
+        "rows": [
+          [
+            "A",
+            "60"
+          ],
+          [
+            "B",
+            "70"
+          ],
+          [
+            "C",
+            "80"
+          ],
+          [
+            "D",
+            "80"
+          ],
+          [
+            "E",
+            "90"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT NAME, SCORE,\n       PERCENT_RANK() OVER\n         (ORDER BY SCORE) AS PR\nFROM   점수;"
+      }
+    ]
   },
   {
     "id": 11252,
@@ -16872,13 +16909,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 475,
     "title": "다음은 WINDOW 함수를 사용해서 순위를 구한 것이다. 다음 중 빈칸의 내용으로 올바른 것은?",
     "options": [
-      "ROW()",
+      "NTILE(5)",
       "ROW_NUMBER()",
       "DENSE_RANK()",
       "RANK()"
     ],
     "correctIndex": 2,
-    "explanation": "결과에서 급여 260 인 B, C 가 공동 2등이고, 다음 D 가 4 가 아니라 3 이다. 동점 뒤 순위를 건너뛰지 않는 함수는 DENSE_RANK 다(③). RANK 였다면 D 는 4, ROW_NUMBER 였다면 B, C 가 2, 3 으로 나뉜다.",
+    "explanation": "결과에서 급여 260 인 B, C 가 공동 2등이고, 다음 D 가 4 가 아니라 3 이다. 동점 뒤 순위를 건너뛰지 않는 함수는 DENSE_RANK 다(③). RANK 였다면 D 는 4, ROW_NUMBER 였다면 B, C 가 2, 3 으로 나뉜다. NTILE(5) 는 6행을 5묶음으로 나눠 A·B 가 1, C 가 2 … 가 된다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0290",
@@ -33373,15 +33410,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 920,
-    "title": "다음 SQL에서 RIGHT OUTER JOIN을 수행하면 반드시 유지되는 테이블은?",
+    "title": "아래 A, B 테이블에 SQL 을 실행한 결과로 옳은 것은? (결과는 A_ID | B_ID | GRADE 순)",
     "options": [
-      "A",
-      "B",
-      "A와 B 모두",
-      "어느 테이블도 아니다"
+      "2 | 2 | SILVER, NO_A | 4 | GOLD",
+      "1 | NULL | NULL, 2 | 2 | SILVER, 3 | NULL | NULL",
+      "2 | 2 | SILVER",
+      "2 | 2 | SILVER, NULL | 4 | GOLD"
     ],
-    "correctIndex": 1,
-    "explanation": "RIGHT OUTER JOIN 은 오른쪽(JOIN 뒤에 쓴) 테이블 B 의 행을 모두 남기고, 짝이 없는 A 쪽 칼럼은 NULL 로 채운다. 그래서 B 의 id 4 도 결과에 나오고 a_id 는 'NO_A' 로 표시된다. 왼쪽 A 를 모두 남기려면 LEFT OUTER JOIN 을 쓴다.",
+    "correctIndex": 0,
+    "explanation": "RIGHT OUTER JOIN 은 오른쪽 테이블 B 의 행을 모두 남기고, 짝이 없는 A 쪽 칼럼은 NULL 로 채운다. B 의 id 2 는 A 와 짝이 맞고, id 4 는 짝이 없어 a.id 가 NULL 이며 NVL 로 'NO_A' 가 표시된다. 정답은 ①번이다. ② 는 A 를 모두 남기는 LEFT OUTER JOIN 처럼 본 것이고, ③ 은 INNER JOIN, ④ 는 NVL 을 놓친 결과다. PostgreSQL 16 에서 COALESCE 로 바꿔 실행해도 같다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0878",
@@ -33389,11 +33426,12 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
+        "caption": "[SQL]",
         "code": "SELECT NVL(TO_CHAR(a.id), 'NO_A')\n         AS a_id,\n       b.id AS b_id,\n       b.grade\nFROM A a\nRIGHT OUTER JOIN B b\n  ON a.id = b.id\nORDER BY b.id;"
       },
       {
         "type": "table",
-        "caption": "LEFT OUTER JOIN — Table A",
+        "caption": "A",
         "headers": [
           "ID",
           "NAME"
@@ -33415,7 +33453,7 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "LEFT OUTER JOIN — Table B",
+        "caption": "B",
         "headers": [
           "ID",
           "GRADE"
@@ -34981,7 +35019,7 @@ export const AI_MOCK: QuizQuestion[] = [
           [
             "1",
             "CEO",
-            ""
+            "NULL"
           ],
           [
             "2",
@@ -35617,15 +35655,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 959,
-    "title": "ROLLUP에서 소계 행 판별에 사용되는 함수로 옳은 것은?",
+    "title": "아래 판매 데이터에 SQL 을 실행했을 때, GR 이 0 이고 GP 가 1 인 행의 TOTAL 값만 모두 고른 것은?",
     "options": [
-      "SUBTOTAL",
-      "GROUPING",
-      "ROW_NUMBER",
-      "NVL2"
+      "300, 200",
+      "300, 200, 500",
+      "500",
+      "100, 200, 150, 50"
     ],
-    "correctIndex": 1,
-    "explanation": "ROLLUP·CUBE 가 만든 소계 행에서는 집계된 칼럼 자리에 NULL 이 들어간다. GROUPING(칼럼) 은 그 자리가 집계로 생긴 NULL 이면 1, 원래 값이면 0 을 돌려주므로 소계 행을 구별할 수 있다(②). SUBTOTAL 이라는 함수는 없다.",
+    "correctIndex": 0,
+    "explanation": "GROUPING(칼럼) 은 ROLLUP 이 그 칼럼을 묶어 소계를 만들면서 NULL 로 채운 행에서 1, 원래 값이 있는 행에서 0 이다. GR = 0, GP = 1 은 REGION 은 살아 있고 PRODUCT 만 묶인 지역별 소계 행으로, SEOUL 300 과 BUSAN 200 이다. 정답은 ①번이다. 500 은 둘 다 묶인 전체 합계 행(GR = 1, GP = 1)이고, ④ 는 GR·GP 가 모두 0 인 원래 그룹 행이다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0930",
@@ -35633,7 +35671,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "판매 데이터",
+        "caption": "판매",
         "headers": [
           "REGION",
           "PRODUCT",
@@ -35661,6 +35699,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "50"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT REGION, PRODUCT,\n       SUM(AMOUNT) AS TOTAL,\n       GROUPING(REGION) AS GR,\n       GROUPING(PRODUCT) AS GP\nFROM   판매\nGROUP  BY ROLLUP(REGION, PRODUCT);"
       }
     ]
   },
@@ -38484,15 +38527,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1076,
-    "title": "다음 조건을 만족하는 값으로 옳은 것은?",
+    "title": "아래 값 ㉠~㉤ 중 REGEXP_LIKE(code, '^[A-Z]{3}[0-9]{2}$') 를 만족하는 것만 모두 고른 것은?",
     "options": [
-      "AB12",
-      "abc12",
-      "ABC12",
-      "ABCD12"
+      "㉠",
+      "㉠, ㉣",
+      "㉠, ㉢, ㉣",
+      "㉠, ㉣, ㉤"
     ],
-    "correctIndex": 2,
-    "explanation": "^[A-Z]{3}[0-9]{2}$ 는 처음부터 끝까지 '대문자 3개 + 숫자 2개' 인 문자열만 맞는다. ABC12 가 해당한다. AB12 는 대문자가 2개, abc12 는 소문자, ABCD12 는 대문자가 4개라 맞지 않는다(^ 와 $ 로 전체를 고정했기 때문).",
+    "correctIndex": 1,
+    "explanation": "^ 와 $ 로 처음부터 끝까지를 '대문자 3개 + 숫자 2개' 로 고정했다. ㉠ ABC12 와 ㉣ XYZ09 만 맞는다. 정답은 ②번이다. ㉡ 은 소문자라 [A-Z] 에 맞지 않는다(기본은 대소문자 구분). ㉢ 은 대문자가 4개라 네 번째 글자 D 가 숫자 자리에 걸리고, ㉤ 은 대문자가 2개뿐이다.",
     "chapter": "정규표현식",
     "_source": "sqld-1140",
     "_origId": "sqld-1066",
@@ -38500,7 +38543,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "text",
-        "content": "REGEXP_LIKE(code, '^[A-Z]{3}[0-9]{2}$')"
+        "content": "㉠ ABC12　㉡ abc12　㉢ ABCD12　㉣ XYZ09　㉤ AB123"
       }
     ]
   },
@@ -38629,23 +38672,51 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1089,
-    "title": "다음 조건을 만족하는 값으로 옳은 것은?",
+    "title": "아래 T 테이블에 SQL 을 실행한 결과로 옳은 것은? (Oracle 기준)",
     "options": [
-      "0101234",
-      "010-1234",
-      "010-12345",
-      "10-1234"
+      "1",
+      "2",
+      "3",
+      "4"
     ],
     "correctIndex": 1,
-    "explanation": "^[0-9]{3}-[0-9]{4}$ 는 '숫자 3개, 하이픈, 숫자 4개' 로 전체가 이루어진 문자열만 맞는다. 010-1234 가 해당한다. 0101234 는 하이픈이 없고, 010-12345 는 뒤 숫자가 5개, 10-1234 는 앞 숫자가 2개라 맞지 않는다.",
+    "explanation": "패턴은 처음부터 끝까지 '숫자 3개, 하이픈, 숫자 4개' 다. 010-1234 와 031-0000 두 행만 맞아 2 다. 정답은 ②번이다. 02-1234 는 앞 숫자가 2개, 010-12345 는 뒤 숫자가 5개라 맞지 않는다. 앞에 공백이 있는 행은 ^ 바로 뒤가 숫자가 아니라서 빠지고, NULL 은 조건이 참이 되지 않아 빠진다. PostgreSQL 16 의 ~ 연산자로도 2 가 나온다.",
     "chapter": "정규표현식",
     "_source": "sqld-1140",
     "_origId": "sqld-1086",
     "_category": "정규표현식",
     "references": [
       {
-        "type": "text",
-        "content": "REGEXP_LIKE(tel, '^[0-9]{3}-[0-9]{4}$')"
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "TEL"
+        ],
+        "rows": [
+          [
+            "010-1234"
+          ],
+          [
+            "02-1234"
+          ],
+          [
+            "010-12345"
+          ],
+          [
+            "031-0000"
+          ],
+          [
+            "␣010-1234 (앞에 공백)"
+          ],
+          [
+            "NULL"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT COUNT(*)\nFROM   T\nWHERE  REGEXP_LIKE(TEL,\n         '^[0-9]{3}-[0-9]{4}$');"
       }
     ]
   },
@@ -38768,15 +38839,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1107,
-    "title": "다음 조건을 만족하는 값으로 옳은 것은?",
+    "title": "아래 값 ㉠~㉤ 중 REGEXP_LIKE(val, '^(SQL|DB)D$') 를 만족하는 것만 모두 고른 것은? (Oracle 기본 설정)",
     "options": [
-      "SQLDD",
-      "SQD",
-      "DBSQL",
-      "SQLD"
+      "㉠",
+      "㉠, ㉡",
+      "㉠, ㉡, ㉤",
+      "㉠, ㉢"
     ],
-    "correctIndex": 3,
-    "explanation": "^(SQL|DB)D$ 는 'SQL 또는 DB' 다음에 D 하나로 끝나는 문자열, 즉 SQLD 와 DBD 만 맞는다. SQLDD 는 D 가 두 개, SQD 는 SQL 이 아니고, DBSQL 은 D 로 끝나지 않는다.",
+    "correctIndex": 1,
+    "explanation": "(SQL|DB) 는 SQL 또는 DB, 그 뒤에 D 하나로 끝나야 한다. SQLD 와 DBD 만 맞는다. 정답은 ②번이다. ㉢ 은 D 가 두 개라 $ 에 걸리고, ㉣ 은 사이에 공백이 있으며, ㉤ 은 소문자라 기본 설정(대소문자 구분)에서는 맞지 않는다. DBD 를 빼면 ① 을 고르게 된다.",
     "chapter": "정규표현식",
     "_source": "sqld-1140",
     "_origId": "sqld-1110",
@@ -38784,7 +38855,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "text",
-        "content": "REGEXP_LIKE(val, '^(SQL|DB)D$')"
+        "content": "㉠ SQLD　㉡ DBD　㉢ SQLDD　㉣ DB D　㉤ sqld"
       }
     ]
   },
