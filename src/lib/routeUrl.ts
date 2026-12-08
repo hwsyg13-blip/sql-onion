@@ -10,7 +10,7 @@
 
 const ORIGIN = 'https://sqldyangpa.com';
 
-/** 파라미터 없는 화면의 고정 주소. 여기에 없는 화면(login·pricing·subscribe·cbt-result)은 주소를 바꾸지 않는다. */
+/** 파라미터 없는 화면의 고정 주소. 여기에 없는 화면(login·subscribe·cbt-result)은 주소를 바꾸지 않는다. */
 const ROUTE_PATHS: Record<string, string> = {
   home: '/',
   plan: '/plan',
@@ -21,6 +21,8 @@ const ROUTE_PATHS: Record<string, string> = {
   exams: '/exams',
   'final-cheatsheet': '/cheatsheet',
   mypage: '/my',
+  pricing: '/pricing',
+  'review-login': '/review-login',
 };
 
 const CHAPTER_ID = /^[A-Za-z0-9_-]{1,40}$/;

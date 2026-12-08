@@ -63,3 +63,12 @@
 3. 포트원 콘솔 → 결제 내역 → 해당 주문 **부분 취소**(위 금액) → 웹훅이 이용권을 그 시각에 끝내고 환불 금액을 기록, 뒤에 이어 붙은 이용권은 앞으로 당김
 4. 답장: 환불 금액과 카드사 입금까지 3~5영업일
 
+
+## PG 사전심사 모드 (2026-12-08~)
+
+베타는 그대로 두고 요금제·결제창·심사용 로그인만 연다. 무료 한도·최신 기출 잠금은 꺼진 채.
+
+- Production 환경변수: `VITE_PRICING_OPEN=true`, `VITE_PORTONE_PG`, `VITE_PORTONE_STORE_ID`, `VITE_PORTONE_CHANNEL_KEY`(테스트 채널), `PORTONE_STORE_ID`, `PORTONE_API_SECRET`, `DATABASE_URL`, `SESSION_SECRET`, `REVIEW_LOGIN_ID`, `REVIEW_LOGIN_PASSWORD`(12자 이상)
+- 심사 안내: `https://sqldyangpa.com/review-login` 에서 로그인 → 요금제 → 결제
+- 서버는 베타 동안 `review:` 계정만 결제 준비를 받는다(`canPay`). 카카오 로그인 사용자는 403
+- 심사가 끝나면: `REVIEW_LOGIN_*` 삭제, 테스트 결제 기록(`user_id like 'review:%'`) 정리, 실채널 키로 교체 후 정식 오픈 절차

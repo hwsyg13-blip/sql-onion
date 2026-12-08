@@ -46,7 +46,7 @@ const LoginCard = () => {
     }}>
       <img src="/assets/onion-mascot.svg" alt="" width="96" height="96" style={{ display: 'block' }}/>
       <h1 style={{ margin: 0, fontSize: 21, fontWeight: 700, lineHeight: 1.45, textAlign: 'center', color: 'var(--fg-1)', wordBreak: 'keep-all' }}>
-        로그인하면 푼 기록이 남고,<br/>매일 무료로 풀 수 있어요
+        학습 기록을 남기고<br/>합격까지 달려보세요!
       </h1>
       <button onClick={start} disabled={busy} style={{
         alignSelf: 'stretch', marginTop: 4, height: 56, border: 0, borderRadius: 12,
@@ -54,7 +54,7 @@ const LoginCard = () => {
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.7 : 1,
       }}>
-        <KakaoBubble/>{busy ? '카카오로 이동하고 있어요' : '카카오로 로그인'}
+        <KakaoBubble/>{busy ? '카카오로 이동하고 있어요' : '카카오로 시작하기'}
       </button>
       {error && <p role="alert" style={{ margin: 0, fontSize: 13, color: 'var(--wrong-fg, #B42318)', textAlign: 'center' }}>{error}</p>}
     </section>

@@ -146,8 +146,37 @@ const PassPicker = ({ pass, onPick, compact }) => (
   </div>
 );
 
+// ---------- 심사용 로그인 (/review-login) — 결제대행사 사전심사 동안만 서버에서 켠다 ----------
+export const ReviewLoginScreen = ({ user, onDone }) => {
+  const [id, setId] = React.useState("");
+  const [pw, setPw] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState(false);
+  React.useEffect(() => { if (user) onDone(); }, [user]);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true); setErr(false);
+    const { signInWithPassword } = await import('../lib/auth');
+    const ok = await signInWithPassword(id.trim(), pw);
+    setBusy(false);
+    if (!ok) setErr(true);
+  };
+  const input = { height: 48, padding: "0 14px", borderRadius: 12, border: "1px solid var(--border-default)", background: "var(--bg-card)", color: "var(--fg-1)", fontSize: 16, fontFamily: "inherit", fontWeight: 500, width: "100%" };
+  const label = { display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5, color: "var(--fg-2)", fontWeight: 600 };
+  return (
+    <form onSubmit={submit} style={{ maxWidth: 400, margin: "0 auto", padding: "48px 20px 88px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--fg-1)", margin: "0 0 8px", letterSpacing: "-0.02em" }}>로그인</h1>
+      <label style={label}>아이디<input style={input} autoComplete="username" value={id} onChange={e => setId(e.target.value)}/></label>
+      <label style={label}>비밀번호<input style={input} type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)}/></label>
+      {err && <span role="alert" style={{ fontSize: 13, color: "var(--wrong-fg)" }}>아이디 또는 비밀번호가 맞지 않아요</span>}
+      <Btn size="lg" style={{ width: "100%", marginTop: 6 }} disabled={busy || !id || !pw}>로그인</Btn>
+    </form>
+  );
+};
+
 // ---------- 5 · 프리미엄 안내 ---------------------------------------------
-export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
+export const PricingScreen = ({ onNavigate, user, loginEnabled = true, onSubscribe }) => {
   const [pass, setPass] = React.useState(getSelectedPass);
   const isPro = user?.plan === "pro" && user?.proUntil;
   const choose = (p) => { setPass(p); setSelectedPass(p.id); };
@@ -194,7 +223,9 @@ export const PricingScreen = ({ onNavigate, user, onSubscribe }) => {
       <div style={{ marginTop: 22 }}>
         {user
           ? <Btn size="lg" style={{ width: "100%" }} onClick={buy}>{isPro ? `${pass.name}으로 기간 늘리기` : "한도 없이 학습하기"}</Btn>
-          : <KakaoBtn onClick={buy}>카카오로 로그인하고 결제</KakaoBtn>}
+          : loginEnabled
+            ? <KakaoBtn onClick={buy}>카카오로 로그인하고 결제</KakaoBtn>
+            : <Btn size="lg" style={{ width: "100%" }} onClick={() => onNavigate("review-login")}>로그인하고 결제</Btn>}
         <p style={{ fontSize: 13, color: "var(--fg-3)", textAlign: "center", margin: "10px 0 0" }}>{pass.name} {won(pass.price)} · 부가세 포함</p>
       </div>
 
