@@ -4280,7 +4280,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "1, 2"
     ],
     "correctIndex": 0,
-    "explanation": "순서대로 따라가면 1, 2 입력 → SV1 → 2 를 7 로 수정 → 9 입력 → SV2(이 시점 1, 7, 9) → 7 삭제 → 11 입력 → SV3 → 9 입력이다. ROLLBACK TO SV2 는 SV2 이후의 삭제·입력을 모두 취소해 1, 7, 9 로 돌아가고, COMMIT 으로 이 상태가 영구 반영된다(①).",
+    "explanation": "ROLLBACK TO SV2 는 저장점 SV2 이후의 작업(7 삭제, 11·9 입력)만 취소하고 그 앞의 작업은 남긴다. SV2 시점의 TAB1 은 1 입력, 2 입력 뒤 2 를 7 로 수정, 9 입력까지 반영된 1, 7, 9 이고, 이어지는 COMMIT 으로 이 상태가 영구 반영된다. 정답은 1번이다. ④ 는 SV1 까지 되돌린 결과, ③ 은 ROLLBACK TO 를 무시하고 모두 커밋한 결과, ② 는 SV3 까지만 되돌린 결과다.",
     "chapter": "DCL·TCL",
     "_source": "cbt-mock",
     "_origId": "cbt-073",
@@ -21336,7 +21336,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "45"
     ],
     "correctIndex": 0,
-    "explanation": "substr 함수의 입력값에 음수를 주면 뒤에서 시작하게 된다. 즉, 뒤에서 4번째 자릿값인 6부터 두 개의 글자인 67이 반환된다.",
+    "explanation": "SUBSTR 의 시작 위치가 음수이면 문자열 끝에서부터 센다. 18글자 '123456789123456789' 에서 뒤에서 4번째는 앞에서 15번째 글자 6 이고, 여기서 2글자를 잘라 '67' 이다. 정답은 1번이다. ② 65 는 뒤에서 거꾸로 두 글자를 읽은 것, ③ 43 과 ④ 45 는 음수 위치를 앞에서 4번째(4)부터 센 것으로 착각한 값이다. PostgreSQL 16 의 SUBSTR 는 음수 위치를 뒤에서 세지 않으므로 RIGHT('…', 4) 로 끝 4글자를 먼저 자른 뒤 앞 2글자를 가져온다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0426",
@@ -26570,7 +26570,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "조인(Join)이란 식별자를 상속하고, 상속된 속성을 매핑키로 활용하여 데이터를 결합하는 것을 의미한다."
     ],
     "correctIndex": 2,
-    "explanation": "부모의 식별자를 자식의 일반속성으로 상속하면 비식별 관계, 부모의 식별자를 자식의 식별자에 포함하면 식별관계라고 할 수 있다.",
+    "explanation": "부모의 식별자를 자식의 식별자(주식별자)에 포함하면 식별 관계, 자식의 일반 속성으로만 받으면 비식별 관계다. ③ 은 두 관계를 반대로 설명해 적절하지 않다. 정답은 3번이다. ① 관계는 엔터티 사이의 논리적인 연관이다. ② 관계로 연결해 두면 같은 데이터를 한 곳에만 저장해 중복과 관리 부담이 줄어든다. ④ 조인은 관계로 상속된 식별자(외래키)를 연결 고리로 삼아 두 엔터티의 데이터를 합치는 것이다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0627",
@@ -29894,7 +29894,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "PIVOT은 교차표 형태의 데이터를 TIDY 데이터로 변경하는 문법이다."
     ],
     "correctIndex": 0,
-    "explanation": "PIVOT 시에는 IN절에 나열한 값들을 갖는 행들이 결합되어 출력되므로 반드시 FOR 앞에는 집계함수 형태로 전달 되어야 한다.",
+    "explanation": "PIVOT 은 FOR 칼럼의 IN 목록 값마다 칼럼을 하나씩 만들고, 같은 칸에 들어가는 여러 행을 하나로 합친다. 그래서 FOR 앞에는 SUM·AVG·MAX 같은 집계 함수를 반드시 써야 한다. 정답은 1번이다. ② UNPIVOT 은 FOR 뒤 IN 목록에 아래로 쌓을 칼럼을 직접 지정한다. ③ UNPIVOT 은 반대로 옆으로 펼쳐진 WIDE 데이터를 세로로 쌓는 LONG 데이터로 바꾼다. ④ PIVOT 은 행 데이터(LONG, TIDY)를 교차표(WIDE)로 바꾸는 문법이라 방향이 거꾸로다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0762",
@@ -34933,7 +34933,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "5"
     ],
     "correctIndex": 1,
-    "explanation": "조건을 만족하는 (region, category) 조합은 (SEOUL,A), (BUSAN,A), (SEOUL,B) 세 가지다.",
+    "explanation": "WHERE amount >= 100 으로 INCHEON(80) 행이 빠지고 SEOUL·A, BUSAN·A, SEOUL·B 세 행이 남는다. DISTINCT 는 (region, category) 조합 단위로 중복을 없애는데 세 조합이 모두 달라 3행이 그대로 남고, 바깥 COUNT(*) 는 3 이다. 정답은 2번이다. ① 2 는 region 만으로 중복을 없앤 결과(SEOUL, BUSAN), ③ 4 는 WHERE 를 무시한 결과, ④ 5 는 행 수를 잘못 센 것이다. PostgreSQL 16 에서도 3 이다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0917",
