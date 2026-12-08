@@ -162,9 +162,8 @@ ${appCss && APP_CSS ? `  <link rel="stylesheet" href="${APP_CSS}" />\n` : ''}
     ul.chapters li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:10px 0}
     ul.chapters li a{color:var(--fg-1);text-decoration:none;font-weight:700}
     ul.chapters li .sub{color:var(--fg-3);font-size:13px;margin-top:4px}
-    .footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--fg-3);text-align:center}
-    .footer a{color:var(--fg-3);text-decoration:none;margin:0 8px}
-    .footer a:hover{color:var(--accent)}
+    /* 푸터 — 앱(src/components/Footer.tsx)·약관·개인정보 페이지와 같은 모양 */
+    .site-footer{margin-top:48px;padding:24px 28px 40px;border-top:1px solid #EEF1EE;background:#F5F7F6;text-align:center;font-size:12px;line-height:1.6;color:#6B7280}.site-footer nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.site-footer a{color:#6B7280;text-decoration:none;margin:0}.site-footer a:hover{color:#2E7D32}.site-footer strong{font-weight:700}.site-footer .copy{margin-top:12px;color:#9CA3AF;font-size:11.5px;line-height:1.7}
     p,li{font-size:14.5px}
     code{background:#F0F0F0;padding:1px 5px;border-radius:4px;font-family:'D2Coding','Consolas',monospace;font-size:0.92em}
     .static-theory .reveal{opacity:1!important;transform:none!important}
@@ -203,8 +202,9 @@ ${ads ? `  <script async src="https://pagead2.googlesyndication.com/pagead/js/ad
 }
 
 const tail = `  </main>
-  <footer class="footer">
-    <p>SQLD양파 — SQLD 3주 합격 루틴 · <a href="/">홈으로</a> · <a href="/about/">소개·문의</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  <footer class="site-footer">
+    <nav><a href="/pricing">요금제</a><a href="/terms.html">이용약관</a><a href="/privacy.html"><strong>개인정보처리방침</strong></a></nav>
+    <div class="copy">© 2026 SQLD양파</div>
   </footer>
 </body>
 </html>`;
