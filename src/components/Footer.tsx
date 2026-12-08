@@ -1,7 +1,7 @@
 // @ts-nocheck
 // 사이트 푸터 — 법적 링크 + 사업자 정보.
-// 전자상거래법 제10조 단서(일부 사항은 연결화면으로 대체)에 따라 푸터에는 상호·대표자·사업자등록번호만 두고,
-// 주소·이메일 등 나머지는 이용약관 맨 아래 '사업자 정보'(public/terms.html)에서 보여 준다.
+// 전자상거래법 제10조 단서(일부 사항은 연결화면으로 볼 수 있게 함)에 따라 푸터에는 상호와 '사업자 정보' 연결만 두고,
+// 대표자·사업자등록번호·주소·이메일은 이용약관 맨 아래 '사업자 정보'(public/terms.html#business)에서 보여 준다.
 import React from 'react';
 
 const linkStyle: React.CSSProperties = {
@@ -17,26 +17,14 @@ const FooterLink = ({ href, children }: any) => (
   >{children}</a>
 );
 
-export const BUSINESS = {
-  name: '양파제작소',
-  owner: '이혜민',
-  bizNo: '854-11-03263',
-};
+export const BUSINESS = { name: '양파제작소' };
 
-const BusinessInfo = () => {
-  const parts = [`상호 ${BUSINESS.name}`, `대표 ${BUSINESS.owner}`, `사업자등록번호 ${BUSINESS.bizNo}`];
-  // 항목 하나는 한 줄에 붙여 두고, 줄바꿈은 항목 사이에서만 일어나게 한다 (줄 끝에 · 가 남지 않게 점 대신 간격)
-  const line = (items) => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 12 }}>
-      {items.map((t, i) => <span key={i} style={{ whiteSpace: 'nowrap' }}>{t}</span>)}
-    </div>
-  );
-  return (
-    <address style={{ fontStyle: 'normal', color: 'var(--fg-4)', fontSize: 11.5, lineHeight: 1.75 }}>
-      {line(parts)}
-    </address>
-  );
-};
+const BusinessInfo = () => (
+  <address style={{ fontStyle: 'normal', color: 'var(--fg-4)', fontSize: 11.5, lineHeight: 1.75, display: 'flex', columnGap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+    <span style={{ whiteSpace: 'nowrap' }}>상호 {BUSINESS.name}</span>
+    <a href="/terms.html#business" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}>사업자 정보</a>
+  </address>
+);
 
 export const Footer = ({ pricingOpen = false }) => (
   <footer style={{
