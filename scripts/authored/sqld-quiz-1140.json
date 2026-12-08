@@ -32807,15 +32807,21 @@
       "_category": "데이터베이스 설계",
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "트랜잭션 처리량이 매우 큰 테이블에 대해 설계 단계에서 우선 검토할 사항으로 옳은 것은?",
+      "title": "하루 수백만 건이 쌓이는 주문 테이블을 설계할 때 검토할 사항 ㉠~㉣ 중 적절한 것만 모두 고른 것은?",
       "options": [
-        "모든 컬럼을 PK에 포함하는 방법",
-        "모든 제약조건 제거",
-        "접근 패턴에 맞는 인덱스와 파티션 전략",
-        "엔터티명을 길게 변경하는 작업"
+        "㉡",
+        "㉡, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "대량 처리 테이블은 조회/변경 패턴과 데이터 분포를 고려한 물리 설계가 중요하다."
+      "correctIndex": 1,
+      "explanation": "대량 처리 테이블은 접근 패턴에 맞는 인덱스(㉣)와 데이터가 쌓이는 기준에 맞는 파티션(㉡)을 설계 단계에서 검토한다. 정답은 ②번이다. ㉠ 인덱스는 INSERT·UPDATE·DELETE 때마다 함께 갱신해야 하므로 많을수록 변경 작업이 느려진다. ㉢ 제약조건을 없애면 잘못된 데이터가 들어와 무결성이 깨지므로 성능을 이유로 모두 지우지 않는다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 인덱스는 많을수록 조회가 빨라지므로 모든 칼럼에 단독 인덱스를 만든다.\n㉡ 주문일자로 계속 쌓이는 데이터이므로 주문일자 기준 RANGE 파티션을 검토한다.\n㉢ 무결성 검사 비용을 없애려고 PK·FK 를 포함한 모든 제약조건을 제거한다.\n㉣ 자주 쓰는 조회 조건과 변경 빈도를 분석해 꼭 필요한 인덱스만 설계한다."
+        }
+      ]
     },
     {
       "_id": "sqld-0985",
@@ -34634,15 +34640,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "복합 인덱스 (col1, col2)가 있을 때 일반적으로 인덱스 활용도가 높은 조건으로 옳은 것은?",
+      "title": "EMP 테이블에 복합 인덱스 IX_EMP(DEPT_CD, HIRE_DT) 가 있다. 아래 조건 ㉠~㉤ 중 이 인덱스로 범위 스캔(Index Range Scan)을 하기에 적합한 것만 모두 고른 것은? (DEPT_CD 는 VARCHAR2, HIRE_DT 는 DATE)",
       "options": [
-        "WHERE col2 = :v2",
-        "WHERE col2 + 1 = 5",
-        "WHERE TO_CHAR(col1) = '10'만 사용",
-        "WHERE col1 = :v1 AND col2 BETWEEN :v2 AND :v3"
+        "㉠",
+        "㉠, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉠, ㉢, ㉣"
       ],
-      "correctIndex": 3,
-      "explanation": "복합 인덱스는 선두 컬럼 조건이 있을 때 활용 가능성이 높다."
+      "correctIndex": 1,
+      "explanation": "복합 인덱스는 선두 칼럼(DEPT_CD)에 조건이 있어야 범위 스캔을 할 수 있다. ㉠ 은 선두 칼럼이 = 이고 둘째 칼럼까지 범위로 좁혀 가장 효율적이다. ㉢ 처럼 앞부분이 고정된 LIKE 'D1%' 도 범위로 읽을 수 있다. 정답은 ②번이다. ㉡ 은 선두 칼럼 조건이 없어 일반적인 범위 스캔을 할 수 없다. ㉣ 의 SUBSTR, ㉤ 의 || '' 처럼 인덱스 칼럼을 가공하면 인덱스에 저장된 값과 바로 비교할 수 없어 (함수 기반 인덱스가 없다면) 범위 스캔을 쓰지 못한다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ WHERE DEPT_CD = 'D10'\n     AND HIRE_DT >= DATE '2024-01-01'\n㉡ WHERE HIRE_DT >= DATE '2024-01-01'\n㉢ WHERE DEPT_CD LIKE 'D1%'\n㉣ WHERE SUBSTR(DEPT_CD, 1, 2) = 'D1'\n㉤ WHERE DEPT_CD || '' = 'D10'"
+        }
+      ]
     },
     {
       "_id": "sqld-1057",
@@ -34650,15 +34663,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스 컬럼에 함수가 적용되면 일반적으로 주의할 점으로 옳은 것은?",
+      "title": "ORDERS 테이블의 ORDER_DT(DATE, 시각 포함) 칼럼에 일반 인덱스가 있다. 아래 조건을 같은 결과를 내면서 이 인덱스로 범위 스캔할 수 있게 고친 것으로 가장 적절한 것은?",
       "options": [
-        "인덱스가 더 잘 사용된다.",
-        "PK 제약이 자동 삭제된다.",
-        "일반 인덱스를 그대로 활용하지 못할 수 있다.",
-        "무결성이 깨진다."
+        "WHERE TRUNC(ORDER_DT) = DATE '2026-12-08'",
+        "WHERE ORDER_DT >= DATE '2026-12-08' AND ORDER_DT < DATE '2026-12-09'",
+        "WHERE ORDER_DT = DATE '2026-12-08'",
+        "WHERE TO_CHAR(ORDER_DT, 'YYYYMMDD') LIKE '20261208%'"
       ],
-      "correctIndex": 2,
-      "explanation": "컬럼 값에 함수를 적용하면 함수 기반 인덱스가 아니면 인덱스 사용성이 낮아질 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스 칼럼은 가공하지 말고, 비교하는 값 쪽을 바꿔야 한다. 12월 8일 0시 이상 ~ 12월 9일 0시 미만으로 쓰면 ORDER_DT 를 그대로 두므로 범위 스캔을 할 수 있고, 시각이 있는 행도 모두 포함한다. 정답은 ②번이다. ① 은 TRUNC 로, ④ 는 TO_CHAR 로 칼럼을 가공해 여전히 일반 인덱스를 쓰지 못한다(함수 기반 인덱스가 있다면 다르다). ③ 은 인덱스는 쓰지만 정확히 0시 0분 0초인 행만 찾아 결과가 달라진다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "WHERE TO_CHAR(ORDER_DT,\n              'YYYYMMDD')\n      = '20261208'"
+        }
+      ]
     },
     {
       "_id": "sqld-1058",
@@ -34666,15 +34686,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "선택도가 매우 낮은 컬럼에 단독 인덱스를 두었을 때 기대 효과로 가장 적절한 것은?",
+      "title": "100만 행 ORDERS 테이블의 아래 칼럼마다 단독 인덱스가 있다. 조건 ㉠~㉣ 중 인덱스 스캔이 전체 테이블 스캔보다 유리할 가능성이 큰 것만 모두 고른 것은?",
       "options": [
-        "항상 압도적으로 빠르다.",
-        "반드시 UNIQUE가 된다.",
-        "조회 패턴에 따라 테이블 전체 스캔이 더 유리할 수 있다.",
-        "조인만 금지된다."
+        "㉡",
+        "㉡, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "값 분포가 치우친 컬럼은 인덱스 이점이 작을 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스는 전체 중 아주 적은 행만 골라낼 때(선택도가 작을 때) 유리하다. ㉡ 은 1행, ㉢ 은 약 1,000행(0.1%)만 읽으면 되므로 인덱스가 유리하다. 정답은 ②번이다. ㉠ 은 50만 행, ㉣ 은 99만 행을 읽어야 한다. 인덱스로 찾으면 행마다 테이블을 랜덤 액세스해야 하므로, 여러 블록을 한 번에 읽는 전체 테이블 스캔이 더 빠를 수 있다. 같은 STATUS 칼럼이라도 어떤 값을 찾느냐에 따라 유리한 방식이 달라진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "- ORDER_ID: 행마다 다른 값(유일)\n- GENDER: 'M', 'F' 가 절반씩\n- STATUS: 'DONE' 99%, 'ERR' 0.1%, 나머지 기타\n\n㉠ WHERE GENDER = 'F'\n㉡ WHERE ORDER_ID = 123\n㉢ WHERE STATUS = 'ERR'\n㉣ WHERE STATUS = 'DONE'"
+        }
+      ]
     },
     {
       "_id": "sqld-1059",
@@ -34682,15 +34708,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스가 많은 테이블에서 INSERT/UPDATE/DELETE가 느려질 수 있는 이유로 옳은 것은?",
+      "title": "인덱스와 데이터 변경(DML) 작업에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "인덱스는 변경 작업과 무관하다.",
-        "인덱스가 있으면 COMMIT이 불가능하다.",
-        "데이터 변경 시 관련 인덱스도 함께 유지해야 하기 때문이다.",
-        "인덱스는 무조건 메모리에서만 관리된다."
+        "㉠, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉠, ㉢, ㉣",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "인덱스는 조회에는 도움을 줄 수 있지만 DML 시 유지 비용이 발생한다."
+      "correctIndex": 1,
+      "explanation": "INSERT 는 모든 인덱스에 항목을 추가하고(㉠), UPDATE 는 바뀐 칼럼이 들어 있는 인덱스만 갱신한다(㉡). 그래서 대량 적재 때는 인덱스를 잠시 없앴다가 다시 만들기도 한다(㉣). 정답은 ②번이다. ㉢ 은 틀렸다. DELETE 도 인덱스에서 해당 항목을 지워야 하므로 유지 비용이 생긴다. 인덱스가 많을수록 조회는 빨라질 수 있지만 DML 은 느려진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 행을 INSERT 하면 테이블뿐 아니라 그 테이블의 모든 인덱스에도 항목을 추가해야 한다.\n㉡ 인덱스에 포함되지 않은 칼럼만 UPDATE 하면 인덱스는 갱신하지 않아도 된다.\n㉢ DELETE 를 해도 인덱스는 손대지 않으므로 인덱스 유지 비용은 INSERT 에서만 생긴다.\n㉣ 대량 적재 전에 인덱스를 삭제하거나 비활성화하고, 적재 후 다시 만드는 방법을 쓰기도 한다."
+        }
+      ]
     },
     {
       "_id": "sqld-1060",
@@ -34698,15 +34730,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "대량 범위 조회에서 인덱스보다 전체 테이블 스캔이 더 적절할 수 있는 경우로 옳은 것은?",
+      "title": "100만 행 ORDERS 테이블의 STATUS 칼럼에 '접수', '결제', '배송', '완료' 4가지 값이 고르게 분포한다. 조건 ㉠, ㉡ 의 예상 카디널리티(결과 행 수)를 바르게 짝지은 것은?",
       "options": [
-        "선택 비율이 매우 높아 대부분의 행을 읽어야 할 때",
-        "한 건만 조회할 때",
-        "PK로 정확히 한 행을 찾을 때",
-        "조인 조건이 있을 때는 항상 인덱스만 사용한다."
+        "㉠ 4, ㉡ 8",
+        "㉠ 250,000, ㉡ 250,000",
+        "㉠ 250,000, ㉡ 500,000",
+        "㉠ 750,000, ㉡ 500,000"
       ],
-      "correctIndex": 0,
-      "explanation": "읽어야 할 행이 많으면 인덱스 탐색 후 랜덤 접근보다 전체 스캔이 효율적일 수 있다."
+      "correctIndex": 2,
+      "explanation": "카디널리티 = 선택도 × 전체 행 수다. ㉠ 은 4가지 값 중 하나라 선택도 1/4, 1,000,000 × 0.25 = 250,000행이다. ㉡ 은 두 값이라 선택도 2/4, 500,000행이다. 정답은 ③번이다. 읽을 행이 전체의 25~50% 나 되므로, 이 조건에서는 STATUS 인덱스보다 전체 테이블 스캔이 유리할 가능성이 크다. ① 은 값의 종류 수를 카디널리티로 착각한 경우다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ WHERE STATUS = '배송'\n㉡ WHERE STATUS IN ('배송', '완료')"
+        }
+      ]
     },
     {
       "_id": "sqld-1061",
@@ -34973,19 +35012,20 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "복합 인덱스 (col1, col2)가 있을 때 일반적으로 인덱스 활용도가 높은 조건으로 옳은 것은?",
+      "title": "EMP 테이블의 PK 는 EMPNO 이고, 인덱스 IX_EMP(DEPT_CD, HIRE_DT) 가 있다(DEPT_CD 는 NOT NULL). SQL ㉠~㉢ 에서 일반적으로 선택되는 인덱스 스캔 방식을 바르게 짝지은 것은?",
       "options": [
-        "WHERE TO_CHAR(col1) = '10'만 사용",
-        "WHERE col2 + 1 = 5",
-        "WHERE col2 = :v2",
-        "WHERE col1 = :v1 AND col2 BETWEEN :v2 AND :v3"
+        "㉠ Index Range Scan, ㉡ Index Unique Scan, ㉢ Index Full Scan",
+        "㉠ Index Unique Scan, ㉡ Index Range Scan, ㉢ Index Full Scan",
+        "㉠ Index Unique Scan, ㉡ Index Full Scan, ㉢ Index Range Scan",
+        "㉠ Index Unique Scan, ㉡ Index Range Scan, ㉢ Index Unique Scan"
       ],
-      "correctIndex": 3,
-      "explanation": "복합 인덱스는 선두 컬럼 조건이 있을 때 활용 가능성이 높다.",
+      "correctIndex": 1,
+      "explanation": "㉠ 유일 인덱스(PK)에 = 조건으로 한 행만 찾으므로 Index Unique Scan 이다. ㉡ 비유일 인덱스의 선두 칼럼 조건으로 여러 행을 범위로 읽으므로 Index Range Scan 이다. ㉢ 조건 없이 인덱스 칼럼만 인덱스 순서대로 읽으면 되므로, 테이블 대신 인덱스 전체를 처음부터 끝까지 읽는 Index Full Scan 을 쓸 수 있다. 정답은 ②번이다. ㉢ 은 DEPT_CD 가 NOT NULL 이라 모든 행이 인덱스에 있으므로 인덱스만으로 결과를 만들 수 있고, 정렬도 따로 하지 않아도 된다.",
       "references": [
         {
-          "type": "text",
-          "content": "복합 인덱스 선두 컬럼 조건의 유무"
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ SELECT * FROM EMP\n   WHERE EMPNO = 1001;\n㉡ SELECT * FROM EMP\n   WHERE DEPT_CD = 'D10';\n㉢ SELECT DEPT_CD, HIRE_DT\n   FROM EMP\n   ORDER BY DEPT_CD, HIRE_DT;"
         }
       ]
     },
@@ -35344,15 +35384,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "선택도가 매우 낮은 컬럼에 단독 인덱스를 두었을 때 기대 효과로 가장 적절한 것은?",
+      "title": "100만 행 ORDERS 테이블의 아래 칼럼마다 단독 인덱스가 있다. 조건 ㉠~㉣ 중 인덱스 스캔이 전체 테이블 스캔보다 유리할 가능성이 큰 것만 모두 고른 것은?",
       "options": [
-        "조회 패턴에 따라 테이블 전체 스캔이 더 유리할 수 있다.",
-        "반드시 UNIQUE가 된다.",
-        "조인만 금지된다.",
-        "항상 압도적으로 빠르다."
+        "㉡",
+        "㉡, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 0,
-      "explanation": "값 분포가 치우친 컬럼은 인덱스 이점이 작을 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스는 전체 중 아주 적은 행만 골라낼 때(선택도가 작을 때) 유리하다. ㉡ 은 1행, ㉢ 은 약 1,000행(0.1%)만 읽으면 되므로 인덱스가 유리하다. 정답은 ②번이다. ㉠ 은 50만 행, ㉣ 은 99만 행을 읽어야 한다. 인덱스로 찾으면 행마다 테이블을 랜덤 액세스해야 하므로, 여러 블록을 한 번에 읽는 전체 테이블 스캔이 더 빠를 수 있다. 같은 STATUS 칼럼이라도 어떤 값을 찾느냐에 따라 유리한 방식이 달라진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "- ORDER_ID: 행마다 다른 값(유일)\n- GENDER: 'M', 'F' 가 절반씩\n- STATUS: 'DONE' 99%, 'ERR' 0.1%, 나머지 기타\n\n㉠ WHERE GENDER = 'F'\n㉡ WHERE ORDER_ID = 123\n㉢ WHERE STATUS = 'ERR'\n㉣ WHERE STATUS = 'DONE'"
+        }
+      ]
     },
     {
       "_id": "sqld-1094",
@@ -35606,19 +35652,19 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "대량 범위 조회에서 인덱스보다 전체 테이블 스캔이 더 적절할 수 있는 경우로 옳은 것은?",
+      "title": "전체 테이블 스캔(Full Table Scan)과 인덱스 스캔에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "PK로 정확히 한 행을 찾을 때",
-        "조인 조건이 있을 때는 항상 인덱스만 사용한다.",
-        "한 건만 조회할 때",
-        "선택 비율이 매우 높아 대부분의 행을 읽어야 할 때"
+        "㉠",
+        "㉠, ㉡",
+        "㉠, ㉡, ㉢",
+        "㉡, ㉣"
       ],
-      "correctIndex": 3,
-      "explanation": "읽어야 할 행이 많으면 인덱스 탐색 후 랜덤 접근보다 전체 스캔이 효율적일 수 있다.",
+      "correctIndex": 1,
+      "explanation": "많은 행을 읽을수록 인덱스 경유 랜덤 액세스 비용이 커지고(㉠), 전체 테이블 스캔은 여러 블록을 한 번에 읽어 대량 처리에 유리하다(㉡). 정답은 ②번이다. ㉢ 큰 테이블에서 PK 로 한 행만 찾을 때는 Index Unique Scan 이 훨씬 빠르다. ㉣ 조인이 있어도 옵티마이저는 비용에 따라 Hash 조인과 전체 테이블 스캔을 고를 수 있다.",
       "references": [
         {
           "type": "text",
-          "content": "함수 적용 컬럼이 인덱스 활용에 미치는 영향을 검토한다."
+          "content": "㉠ 읽을 행의 비율이 높으면 인덱스를 거쳐 한 행씩 테이블을 랜덤 액세스하는 비용이 커져 전체 테이블 스캔이 유리할 수 있다.\n㉡ 전체 테이블 스캔은 한 번에 여러 블록을 읽는 방식(Multiblock I/O)을 쓸 수 있어 대량 조회에 유리하다.\n㉢ PK 로 한 행을 찾을 때도 전체 테이블 스캔이 Index Unique Scan 보다 빠르다.\n㉣ 조인 조건이 있으면 옵티마이저는 항상 인덱스만 사용한다."
         }
       ]
     },
@@ -36140,19 +36186,20 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "복합 인덱스 (col1, col2)가 있을 때 일반적으로 인덱스 활용도가 높은 조건으로 옳은 것은?",
+      "title": "EMP 테이블에 인덱스 IX_EMP(DEPT_CD, SAL) 만 있다(DEPT_CD 는 NOT NULL). 아래 SQL ㉠~㉣ 중 테이블에 접근하지 않고 인덱스만 읽어서 처리할 수 있는 것만 모두 고른 것은?",
       "options": [
-        "WHERE col2 + 1 = 5",
-        "WHERE col2 = :v2",
-        "WHERE col1 = :v1 AND col2 BETWEEN :v2 AND :v3",
-        "WHERE TO_CHAR(col1) = '10'만 사용"
+        "㉠, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉠, ㉡, ㉢",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "복합 인덱스는 선두 컬럼 조건이 있을 때 활용 가능성이 높다.",
+      "correctIndex": 1,
+      "explanation": "SQL 에 쓰인 칼럼이 모두 인덱스에 있으면 인덱스만 읽고 끝낼 수 있다. ㉠ 은 DEPT_CD, SAL, ㉡ 은 DEPT_CD 와 SUM(SAL), ㉣ 은 조건 칼럼 DEPT_CD 만 쓰고 행 수만 세므로 모두 인덱스만으로 처리된다. 정답은 ②번이다. ㉢ 은 인덱스에 없는 ENAME 을 가져와야 하므로 인덱스에서 찾은 ROWID 로 테이블을 다시 읽어야 한다. 자주 쓰는 SELECT 칼럼을 인덱스 뒤쪽에 덧붙여 테이블 접근을 없애는 것도 튜닝 방법 중 하나다.",
       "references": [
         {
-          "type": "text",
-          "content": "함수 적용 컬럼이 인덱스 활용에 미치는 영향을 검토한다."
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ SELECT DEPT_CD, SAL FROM EMP\n   WHERE DEPT_CD = 'D10';\n㉡ SELECT DEPT_CD, SUM(SAL)\n   FROM EMP\n   WHERE DEPT_CD = 'D10'\n   GROUP BY DEPT_CD;\n㉢ SELECT ENAME, SAL FROM EMP\n   WHERE DEPT_CD = 'D10';\n㉣ SELECT COUNT(*) FROM EMP\n   WHERE DEPT_CD = 'D10';"
         }
       ]
     },
@@ -36908,15 +36955,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스 컬럼에 함수가 적용되면 일반적으로 주의할 점으로 옳은 것은?",
+      "title": "ORDERS 테이블의 ORDER_DT(DATE, 시각 포함) 칼럼에 일반 인덱스가 있다. 아래 조건을 같은 결과를 내면서 이 인덱스로 범위 스캔할 수 있게 고친 것으로 가장 적절한 것은?",
       "options": [
-        "일반 인덱스를 그대로 활용하지 못할 수 있다.",
-        "PK 제약이 자동 삭제된다.",
-        "무결성이 깨진다.",
-        "인덱스가 더 잘 사용된다."
+        "WHERE TRUNC(ORDER_DT) = DATE '2026-12-08'",
+        "WHERE ORDER_DT >= DATE '2026-12-08' AND ORDER_DT < DATE '2026-12-09'",
+        "WHERE ORDER_DT = DATE '2026-12-08'",
+        "WHERE TO_CHAR(ORDER_DT, 'YYYYMMDD') LIKE '20261208%'"
       ],
-      "correctIndex": 0,
-      "explanation": "컬럼 값에 함수를 적용하면 함수 기반 인덱스가 아니면 인덱스 사용성이 낮아질 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스 칼럼은 가공하지 말고, 비교하는 값 쪽을 바꿔야 한다. 12월 8일 0시 이상 ~ 12월 9일 0시 미만으로 쓰면 ORDER_DT 를 그대로 두므로 범위 스캔을 할 수 있고, 시각이 있는 행도 모두 포함한다. 정답은 ②번이다. ① 은 TRUNC 로, ④ 는 TO_CHAR 로 칼럼을 가공해 여전히 일반 인덱스를 쓰지 못한다(함수 기반 인덱스가 있다면 다르다). ③ 은 인덱스는 쓰지만 정확히 0시 0분 0초인 행만 찾아 결과가 달라진다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "WHERE TO_CHAR(ORDER_DT,\n              'YYYYMMDD')\n      = '20261208'"
+        }
+      ]
     },
     {
       "_id": "sqld-1154",
@@ -37775,15 +37829,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "선택도가 매우 낮은 컬럼에 단독 인덱스를 두었을 때 기대 효과로 가장 적절한 것은?",
+      "title": "100만 행 ORDERS 테이블의 아래 칼럼마다 단독 인덱스가 있다. 조건 ㉠~㉣ 중 인덱스 스캔이 전체 테이블 스캔보다 유리할 가능성이 큰 것만 모두 고른 것은?",
       "options": [
-        "조회 패턴에 따라 테이블 전체 스캔이 더 유리할 수 있다.",
-        "반드시 UNIQUE가 된다.",
-        "조인만 금지된다.",
-        "항상 압도적으로 빠르다."
+        "㉡",
+        "㉡, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 0,
-      "explanation": "값 분포가 치우친 컬럼은 인덱스 이점이 작을 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스는 전체 중 아주 적은 행만 골라낼 때(선택도가 작을 때) 유리하다. ㉡ 은 1행, ㉢ 은 약 1,000행(0.1%)만 읽으면 되므로 인덱스가 유리하다. 정답은 ②번이다. ㉠ 은 50만 행, ㉣ 은 99만 행을 읽어야 한다. 인덱스로 찾으면 행마다 테이블을 랜덤 액세스해야 하므로, 여러 블록을 한 번에 읽는 전체 테이블 스캔이 더 빠를 수 있다. 같은 STATUS 칼럼이라도 어떤 값을 찾느냐에 따라 유리한 방식이 달라진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "- ORDER_ID: 행마다 다른 값(유일)\n- GENDER: 'M', 'F' 가 절반씩\n- STATUS: 'DONE' 99%, 'ERR' 0.1%, 나머지 기타\n\n㉠ WHERE GENDER = 'F'\n㉡ WHERE ORDER_ID = 123\n㉢ WHERE STATUS = 'ERR'\n㉣ WHERE STATUS = 'DONE'"
+        }
+      ]
     },
     {
       "_id": "sqld-1178",
@@ -38365,15 +38425,21 @@
       "_category": "데이터베이스 설계",
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "트랜잭션 처리량이 매우 큰 테이블에 대해 설계 단계에서 우선 검토할 사항으로 옳은 것은?",
+      "title": "하루 수백만 건이 쌓이는 주문 테이블을 설계할 때 검토할 사항 ㉠~㉣ 중 적절한 것만 모두 고른 것은?",
       "options": [
-        "모든 제약조건 제거",
-        "엔터티명을 길게 변경하는 작업",
-        "모든 컬럼을 PK에 포함하는 방법",
-        "접근 패턴에 맞는 인덱스와 파티션 전략"
+        "㉡",
+        "㉡, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 3,
-      "explanation": "대량 처리 테이블은 조회/변경 패턴과 데이터 분포를 고려한 물리 설계가 중요하다."
+      "correctIndex": 1,
+      "explanation": "대량 처리 테이블은 접근 패턴에 맞는 인덱스(㉣)와 데이터가 쌓이는 기준에 맞는 파티션(㉡)을 설계 단계에서 검토한다. 정답은 ②번이다. ㉠ 인덱스는 INSERT·UPDATE·DELETE 때마다 함께 갱신해야 하므로 많을수록 변경 작업이 느려진다. ㉢ 제약조건을 없애면 잘못된 데이터가 들어와 무결성이 깨지므로 성능을 이유로 모두 지우지 않는다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 인덱스는 많을수록 조회가 빨라지므로 모든 칼럼에 단독 인덱스를 만든다.\n㉡ 주문일자로 계속 쌓이는 데이터이므로 주문일자 기준 RANGE 파티션을 검토한다.\n㉢ 무결성 검사 비용을 없애려고 PK·FK 를 포함한 모든 제약조건을 제거한다.\n㉣ 자주 쓰는 조회 조건과 변경 빈도를 분석해 꼭 필요한 인덱스만 설계한다."
+        }
+      ]
     },
     {
       "_id": "sqld-1198",
@@ -38505,15 +38571,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스가 많은 테이블에서 INSERT/UPDATE/DELETE가 느려질 수 있는 이유로 옳은 것은?",
+      "title": "인덱스와 데이터 변경(DML) 작업에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "인덱스가 있으면 COMMIT이 불가능하다.",
-        "인덱스는 무조건 메모리에서만 관리된다.",
-        "인덱스는 변경 작업과 무관하다.",
-        "데이터 변경 시 관련 인덱스도 함께 유지해야 하기 때문이다."
+        "㉠, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉠, ㉢, ㉣",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 3,
-      "explanation": "인덱스는 조회에는 도움을 줄 수 있지만 DML 시 유지 비용이 발생한다."
+      "correctIndex": 1,
+      "explanation": "INSERT 는 모든 인덱스에 항목을 추가하고(㉠), UPDATE 는 바뀐 칼럼이 들어 있는 인덱스만 갱신한다(㉡). 그래서 대량 적재 때는 인덱스를 잠시 없앴다가 다시 만들기도 한다(㉣). 정답은 ②번이다. ㉢ 은 틀렸다. DELETE 도 인덱스에서 해당 항목을 지워야 하므로 유지 비용이 생긴다. 인덱스가 많을수록 조회는 빨라질 수 있지만 DML 은 느려진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 행을 INSERT 하면 테이블뿐 아니라 그 테이블의 모든 인덱스에도 항목을 추가해야 한다.\n㉡ 인덱스에 포함되지 않은 칼럼만 UPDATE 하면 인덱스는 갱신하지 않아도 된다.\n㉢ DELETE 를 해도 인덱스는 손대지 않으므로 인덱스 유지 비용은 INSERT 에서만 생긴다.\n㉣ 대량 적재 전에 인덱스를 삭제하거나 비활성화하고, 적재 후 다시 만드는 방법을 쓰기도 한다."
+        }
+      ]
     },
     {
       "_id": "sqld-1202",
@@ -40012,19 +40084,20 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "복합 인덱스 (col1, col2)가 있을 때 일반적으로 인덱스 활용도가 높은 조건으로 옳은 것은?",
+      "title": "Oracle 에서 EMP.COMM 칼럼에 단일 칼럼 B-Tree 인덱스가 있다. 아래 조건 ㉠~㉤ 중 이 인덱스로 범위 스캔(Index Range Scan)을 할 수 있는 것만 모두 고른 것은?",
       "options": [
-        "WHERE col1 = :v1 AND col2 BETWEEN :v2 AND :v3",
-        "WHERE TO_CHAR(col1) = '10'만 사용",
-        "WHERE col2 + 1 = 5",
-        "WHERE col2 = :v2"
+        "㉠, ㉢",
+        "㉠, ㉢, ㉤",
+        "㉠, ㉡, ㉢, ㉤",
+        "㉠, ㉢, ㉣, ㉤"
       ],
-      "correctIndex": 0,
-      "explanation": "복합 인덱스는 선두 컬럼 조건이 있을 때 활용 가능성이 높다.",
+      "correctIndex": 1,
+      "explanation": "인덱스 칼럼을 가공하지 않은 =, BETWEEN, > 조건인 ㉠, ㉢, ㉤ 은 범위 스캔을 할 수 있다. 정답은 ②번이다. ㉡ Oracle 의 단일 칼럼 B-Tree 인덱스는 값이 NULL 인 행을 저장하지 않으므로 IS NULL 조건에 쓸 수 없다(SQL Server 는 NULL 도 인덱스에 저장한다). ㉣ 은 NVL 로 칼럼을 가공해 일반 인덱스를 쓰지 못한다.",
       "references": [
         {
-          "type": "text",
-          "content": "조회 비율과 인덱스 유지 비용을 함께 판단한다."
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ WHERE COMM = 500\n㉡ WHERE COMM IS NULL\n㉢ WHERE COMM BETWEEN 100 AND 300\n㉣ WHERE NVL(COMM, 0) = 0\n㉤ WHERE COMM > 0"
         }
       ]
     },
@@ -40690,15 +40763,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스 컬럼에 함수가 적용되면 일반적으로 주의할 점으로 옳은 것은?",
+      "title": "ORDERS 테이블의 ORDER_DT(DATE, 시각 포함) 칼럼에 일반 인덱스가 있다. 아래 조건을 같은 결과를 내면서 이 인덱스로 범위 스캔할 수 있게 고친 것으로 가장 적절한 것은?",
       "options": [
-        "일반 인덱스를 그대로 활용하지 못할 수 있다.",
-        "PK 제약이 자동 삭제된다.",
-        "무결성이 깨진다.",
-        "인덱스가 더 잘 사용된다."
+        "WHERE TRUNC(ORDER_DT) = DATE '2026-12-08'",
+        "WHERE ORDER_DT >= DATE '2026-12-08' AND ORDER_DT < DATE '2026-12-09'",
+        "WHERE ORDER_DT = DATE '2026-12-08'",
+        "WHERE TO_CHAR(ORDER_DT, 'YYYYMMDD') LIKE '20261208%'"
       ],
-      "correctIndex": 0,
-      "explanation": "컬럼 값에 함수를 적용하면 함수 기반 인덱스가 아니면 인덱스 사용성이 낮아질 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스 칼럼은 가공하지 말고, 비교하는 값 쪽을 바꿔야 한다. 12월 8일 0시 이상 ~ 12월 9일 0시 미만으로 쓰면 ORDER_DT 를 그대로 두므로 범위 스캔을 할 수 있고, 시각이 있는 행도 모두 포함한다. 정답은 ②번이다. ① 은 TRUNC 로, ④ 는 TO_CHAR 로 칼럼을 가공해 여전히 일반 인덱스를 쓰지 못한다(함수 기반 인덱스가 있다면 다르다). ③ 은 인덱스는 쓰지만 정확히 0시 0분 0초인 행만 찾아 결과가 달라진다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "WHERE TO_CHAR(ORDER_DT,\n              'YYYYMMDD')\n      = '20261208'"
+        }
+      ]
     },
     {
       "_id": "sqld-1274",
@@ -41351,15 +41431,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "선택도가 매우 낮은 컬럼에 단독 인덱스를 두었을 때 기대 효과로 가장 적절한 것은?",
+      "title": "100만 행 ORDERS 테이블의 아래 칼럼마다 단독 인덱스가 있다. 조건 ㉠~㉣ 중 인덱스 스캔이 전체 테이블 스캔보다 유리할 가능성이 큰 것만 모두 고른 것은?",
       "options": [
-        "반드시 UNIQUE가 된다.",
-        "조인만 금지된다.",
-        "항상 압도적으로 빠르다.",
-        "조회 패턴에 따라 테이블 전체 스캔이 더 유리할 수 있다."
+        "㉡",
+        "㉡, ㉢",
+        "㉠, ㉡, ㉢",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 3,
-      "explanation": "값 분포가 치우친 컬럼은 인덱스 이점이 작을 수 있다."
+      "correctIndex": 1,
+      "explanation": "인덱스는 전체 중 아주 적은 행만 골라낼 때(선택도가 작을 때) 유리하다. ㉡ 은 1행, ㉢ 은 약 1,000행(0.1%)만 읽으면 되므로 인덱스가 유리하다. 정답은 ②번이다. ㉠ 은 50만 행, ㉣ 은 99만 행을 읽어야 한다. 인덱스로 찾으면 행마다 테이블을 랜덤 액세스해야 하므로, 여러 블록을 한 번에 읽는 전체 테이블 스캔이 더 빠를 수 있다. 같은 STATUS 칼럼이라도 어떤 값을 찾느냐에 따라 유리한 방식이 달라진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "- ORDER_ID: 행마다 다른 값(유일)\n- GENDER: 'M', 'F' 가 절반씩\n- STATUS: 'DONE' 99%, 'ERR' 0.1%, 나머지 기타\n\n㉠ WHERE GENDER = 'F'\n㉡ WHERE ORDER_ID = 123\n㉢ WHERE STATUS = 'ERR'\n㉣ WHERE STATUS = 'DONE'"
+        }
+      ]
     },
     {
       "_id": "sqld-1298",
@@ -41922,15 +42008,21 @@
       "_category": "데이터베이스 설계",
       "subject": "1과목",
       "chapter": "데이터베이스 설계",
-      "title": "트랜잭션 처리량이 매우 큰 테이블에 대해 설계 단계에서 우선 검토할 사항으로 옳은 것은?",
+      "title": "하루 수백만 건이 쌓이는 주문 테이블을 설계할 때 검토할 사항 ㉠~㉣ 중 적절한 것만 모두 고른 것은?",
       "options": [
-        "엔터티명을 길게 변경하는 작업",
-        "모든 컬럼을 PK에 포함하는 방법",
-        "접근 패턴에 맞는 인덱스와 파티션 전략",
-        "모든 제약조건 제거"
+        "㉡",
+        "㉡, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "대량 처리 테이블은 조회/변경 패턴과 데이터 분포를 고려한 물리 설계가 중요하다."
+      "correctIndex": 1,
+      "explanation": "대량 처리 테이블은 접근 패턴에 맞는 인덱스(㉣)와 데이터가 쌓이는 기준에 맞는 파티션(㉡)을 설계 단계에서 검토한다. 정답은 ②번이다. ㉠ 인덱스는 INSERT·UPDATE·DELETE 때마다 함께 갱신해야 하므로 많을수록 변경 작업이 느려진다. ㉢ 제약조건을 없애면 잘못된 데이터가 들어와 무결성이 깨지므로 성능을 이유로 모두 지우지 않는다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 인덱스는 많을수록 조회가 빨라지므로 모든 칼럼에 단독 인덱스를 만든다.\n㉡ 주문일자로 계속 쌓이는 데이터이므로 주문일자 기준 RANGE 파티션을 검토한다.\n㉢ 무결성 검사 비용을 없애려고 PK·FK 를 포함한 모든 제약조건을 제거한다.\n㉣ 자주 쓰는 조회 조건과 변경 빈도를 분석해 꼭 필요한 인덱스만 설계한다."
+        }
+      ]
     },
     {
       "_id": "sqld-1319",
@@ -41976,15 +42068,21 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "인덱스가 많은 테이블에서 INSERT/UPDATE/DELETE가 느려질 수 있는 이유로 옳은 것은?",
+      "title": "인덱스와 데이터 변경(DML) 작업에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
       "options": [
-        "인덱스는 무조건 메모리에서만 관리된다.",
-        "인덱스는 변경 작업과 무관하다.",
-        "데이터 변경 시 관련 인덱스도 함께 유지해야 하기 때문이다.",
-        "인덱스가 있으면 COMMIT이 불가능하다."
+        "㉠, ㉣",
+        "㉠, ㉡, ㉣",
+        "㉠, ㉢, ㉣",
+        "㉠, ㉡, ㉢, ㉣"
       ],
-      "correctIndex": 2,
-      "explanation": "인덱스는 조회에는 도움을 줄 수 있지만 DML 시 유지 비용이 발생한다."
+      "correctIndex": 1,
+      "explanation": "INSERT 는 모든 인덱스에 항목을 추가하고(㉠), UPDATE 는 바뀐 칼럼이 들어 있는 인덱스만 갱신한다(㉡). 그래서 대량 적재 때는 인덱스를 잠시 없앴다가 다시 만들기도 한다(㉣). 정답은 ②번이다. ㉢ 은 틀렸다. DELETE 도 인덱스에서 해당 항목을 지워야 하므로 유지 비용이 생긴다. 인덱스가 많을수록 조회는 빨라질 수 있지만 DML 은 느려진다.",
+      "references": [
+        {
+          "type": "text",
+          "content": "㉠ 행을 INSERT 하면 테이블뿐 아니라 그 테이블의 모든 인덱스에도 항목을 추가해야 한다.\n㉡ 인덱스에 포함되지 않은 칼럼만 UPDATE 하면 인덱스는 갱신하지 않아도 된다.\n㉢ DELETE 를 해도 인덱스는 손대지 않으므로 인덱스 유지 비용은 INSERT 에서만 생긴다.\n㉣ 대량 적재 전에 인덱스를 삭제하거나 비활성화하고, 적재 후 다시 만드는 방법을 쓰기도 한다."
+        }
+      ]
     },
     {
       "_id": "sqld-1322",
@@ -42666,15 +42764,22 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "대량 범위 조회에서 인덱스보다 전체 테이블 스캔이 더 적절할 수 있는 경우로 옳은 것은?",
+      "title": "100만 행 ORDERS 테이블의 STATUS 칼럼에 '접수', '결제', '배송', '완료' 4가지 값이 고르게 분포한다. 조건 ㉠, ㉡ 의 예상 카디널리티(결과 행 수)를 바르게 짝지은 것은?",
       "options": [
-        "선택 비율이 매우 높아 대부분의 행을 읽어야 할 때",
-        "PK로 정확히 한 행을 찾을 때",
-        "조인 조건이 있을 때는 항상 인덱스만 사용한다.",
-        "한 건만 조회할 때"
+        "㉠ 4, ㉡ 8",
+        "㉠ 250,000, ㉡ 250,000",
+        "㉠ 250,000, ㉡ 500,000",
+        "㉠ 750,000, ㉡ 500,000"
       ],
-      "correctIndex": 0,
-      "explanation": "읽어야 할 행이 많으면 인덱스 탐색 후 랜덤 접근보다 전체 스캔이 효율적일 수 있다."
+      "correctIndex": 2,
+      "explanation": "카디널리티 = 선택도 × 전체 행 수다. ㉠ 은 4가지 값 중 하나라 선택도 1/4, 1,000,000 × 0.25 = 250,000행이다. ㉡ 은 두 값이라 선택도 2/4, 500,000행이다. 정답은 ③번이다. 읽을 행이 전체의 25~50% 나 되므로, 이 조건에서는 STATUS 인덱스보다 전체 테이블 스캔이 유리할 가능성이 크다. ① 은 값의 종류 수를 카디널리티로 착각한 경우다.",
+      "references": [
+        {
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ WHERE STATUS = '배송'\n㉡ WHERE STATUS IN ('배송', '완료')"
+        }
+      ]
     },
     {
       "_id": "sqld-1346",
@@ -43547,19 +43652,20 @@
       "_category": "인덱스",
       "subject": "2과목",
       "chapter": "관계형 DB와 SELECT",
-      "title": "복합 인덱스 (col1, col2)가 있을 때 일반적으로 인덱스 활용도가 높은 조건으로 옳은 것은?",
+      "title": "EMP 테이블의 PK 는 EMPNO 이고, 인덱스 IX_EMP(DEPT_CD, HIRE_DT) 가 있다(DEPT_CD 는 NOT NULL). SQL ㉠~㉢ 에서 일반적으로 선택되는 인덱스 스캔 방식을 바르게 짝지은 것은?",
       "options": [
-        "WHERE col1 = :v1 AND col2 BETWEEN :v2 AND :v3",
-        "WHERE TO_CHAR(col1) = '10'만 사용",
-        "WHERE col2 + 1 = 5",
-        "WHERE col2 = :v2"
+        "㉠ Index Range Scan, ㉡ Index Unique Scan, ㉢ Index Full Scan",
+        "㉠ Index Unique Scan, ㉡ Index Range Scan, ㉢ Index Full Scan",
+        "㉠ Index Unique Scan, ㉡ Index Full Scan, ㉢ Index Range Scan",
+        "㉠ Index Unique Scan, ㉡ Index Range Scan, ㉢ Index Unique Scan"
       ],
-      "correctIndex": 0,
-      "explanation": "복합 인덱스는 선두 컬럼 조건이 있을 때 활용 가능성이 높다.",
+      "correctIndex": 1,
+      "explanation": "㉠ 유일 인덱스(PK)에 = 조건으로 한 행만 찾으므로 Index Unique Scan 이다. ㉡ 비유일 인덱스의 선두 칼럼 조건으로 여러 행을 범위로 읽으므로 Index Range Scan 이다. ㉢ 조건 없이 인덱스 칼럼만 인덱스 순서대로 읽으면 되므로, 테이블 대신 인덱스 전체를 처음부터 끝까지 읽는 Index Full Scan 을 쓸 수 있다. 정답은 ②번이다. ㉢ 은 DEPT_CD 가 NOT NULL 이라 모든 행이 인덱스에 있으므로 인덱스만으로 결과를 만들 수 있고, 정렬도 따로 하지 않아도 된다.",
       "references": [
         {
-          "type": "text",
-          "content": "복합 인덱스 선두 컬럼 조건의 유무"
+          "type": "sql",
+          "caption": "[SQL]",
+          "code": "㉠ SELECT * FROM EMP\n   WHERE EMPNO = 1001;\n㉡ SELECT * FROM EMP\n   WHERE DEPT_CD = 'D10';\n㉢ SELECT DEPT_CD, HIRE_DT\n   FROM EMP\n   ORDER BY DEPT_CD, HIRE_DT;"
         }
       ]
     }
