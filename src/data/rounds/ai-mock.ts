@@ -9509,15 +9509,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 274,
-    "title": "다음 중 사원엔터티에서 식별자의 특성에 해당하지 않는것은 무엇인가?",
+    "title": "아래 사원 엔터티의 식별자를 분류한 것으로 가장 적절하지 않은 것은?",
     "options": [
-      "인조식별자",
-      "내부식별자",
-      "단일식별자",
-      "주식별자"
+      "사원번호: 대표성 기준 주식별자, 생성 기준 내부식별자",
+      "주민등록번호: 사원을 유일하게 구분할 수 있지만 대표로 쓰지 않으므로 보조식별자",
+      "부서번호: 부서 엔터티와의 관계를 통해 들어온 외부식별자",
+      "사원번호: 둘 이상의 속성을 묶어 만든 복합식별자"
     ],
-    "correctIndex": 0,
-    "explanation": "사원 엔터티의 주식별자(사원번호)는 엔터티 내부에서 스스로 만들어진 내부식별자이면서 하나의 속성으로 된 단일식별자이고, 대표 식별자인 주식별자다. 업무와 무관하게 인위적으로 만든 인조식별자는 해당하지 않으므로 정답은 ① 이다.",
+    "correctIndex": 3,
+    "explanation": "사원번호는 엔터티를 대표하는 주식별자이고, 사원 엔터티 안에서 스스로 만들어진 내부식별자이며, 속성 하나로 된 단일식별자다. ④ 처럼 복합식별자라고 한 것이 틀려 정답은 ④번이다. ② 주민등록번호처럼 유일하지만 대표로 쓰지 않는 식별자는 보조식별자, ③ 다른 엔터티와의 관계로 들어온 부서번호는 외부식별자(FK)다. 식별자는 대표성(주·보조), 생성 방식(내부·외부), 속성 수(단일·복합), 대체 여부(본질·인조)로 나눈다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0025",
@@ -9525,10 +9525,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "_correctRate": 10,
     "references": [
       {
-        "type": "image",
-        "src": "/sqld-images/j25-erd.png",
-        "alt": "부서-사원 ERD",
-        "caption": "[ERD]"
+        "type": "text",
+        "content": "사원(사원번호 PK, 주민등록번호, 이름, 부서번호 FK → 부서)\n- 사원번호는 입사할 때 사원마다 하나씩 부여한다.\n- 주민등록번호도 사원마다 다르지만 기본키로 쓰지 않는다."
       }
     ]
   },
@@ -20762,15 +20760,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "1과목",
     "number": 568,
-    "title": "다음 보기에서 One to One, One to Many를 표현하고 있다. ERD에서 표현하고 있는 두 엔터티 간의 관계에서 수행되는 인스턴스의 수를 무엇이라고 하나?",
+    "title": "ERD 의 관계 표기 요소에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "관계 분류",
-      "관계 선택사양",
-      "관계 차수",
-      "관계명"
+      "㉠, ㉡",
+      "㉠, ㉣",
+      "㉠, ㉡, ㉢",
+      "㉡, ㉢, ㉣"
     ],
     "correctIndex": 2,
-    "explanation": "관계에 참여하는 인스턴스의 수(1:1, 1:N, M:N)를 관계 차수(카디널리티)라고 한다(③). 관계 선택사양은 반드시 참여하는지(필수) 안 해도 되는지(선택)를 나타내고, 관계명은 관계의 이름이다.",
+    "explanation": "㉠ 관계에 참여하는 인스턴스의 수가 관계차수(카디널리티), ㉡ 참여가 필수인지 선택인지가 관계선택사양, ㉢ 관계명은 양쪽 방향에서 각각 붙인다(예: 부서는 사원을 '포함한다', 사원은 부서에 '소속된다'). 정답은 ③번이다. ㉣ 은 틀렸다. 몇 개가 참여하는지(차수)와 반드시 참여하는지(선택사양)는 따로 정한다. 1:M 이어도 M 쪽이 선택 참여일 수 있다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0403",
@@ -20778,9 +20776,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "_correctRate": 10,
     "references": [
       {
-        "type": "image",
-        "src": "/sqld-images/j403-1.png",
-        "alt": "문항 이미지 j403-1"
+        "type": "text",
+        "content": "㉠ 관계차수는 관계에 참여하는 인스턴스의 수로, 1:1, 1:M, M:N 처럼 표현한다.\n㉡ 관계선택사양은 관계에 반드시 참여해야 하는지(필수) 참여하지 않아도 되는지(선택)를 나타낸다.\n㉢ 관계명은 관계의 이름으로, 관계의 시작점과 끝점 양쪽에서 각각 붙인다.\n㉣ 관계차수가 1:M 이면 M 쪽 엔터티는 반드시 그 관계에 참여해야 한다."
       }
     ]
   },
@@ -22775,15 +22772,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 619,
-    "title": "다음의 ERD는 교차 엔터티를 보여주고 있다. 교차 엔터티로 올바른 것은?",
+    "title": "아래 ERD 에 대한 설명 ㉠~㉣ 중 옳은 것만 모두 고른 것은?",
     "options": [
-      "학생, 과목",
-      "수강",
-      "과목",
-      "학생"
+      "㉠",
+      "㉠, ㉡",
+      "㉠, ㉡, ㉢",
+      "㉠, ㉡, ㉣"
     ],
     "correctIndex": 1,
-    "explanation": "교차 엔터티는 M:N 관계를 해소하기 위해서 사용되는 엔터티와 학생과 과목 간의 M:N 관계를 해소하기 위해서 수강이라는 교차 엔터티가 사용되었다.",
+    "explanation": "한 학생은 여러 과목을, 한 과목은 여러 학생을 수강하는 M:N 관계를 수강이라는 교차 엔터티로 풀었다(㉠). 수강의 주식별자는 학번과 과목코드를 합친 복합식별자다(㉡). 정답은 ②번이다. ㉢ 부모의 키가 자식(수강)의 주식별자에 포함되므로 식별자 관계다. ㉣ 성적은 '어떤 학생이 어떤 과목에서' 받은 값이라 (학번, 과목코드) 전체에 종속되므로 수강에 두는 것이 맞다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0464",
@@ -22791,10 +22788,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "_correctRate": 10,
     "references": [
       {
-        "type": "image",
-        "src": "/sqld-images/j464-1.png",
-        "alt": "학생-수강-과목 ERD (학번/과목코드 PK, 수강이 N:M 매핑 엔티티)",
-        "caption": "[ERD]"
+        "type": "erd",
+        "caption": "[ERD]",
+        "mermaid": "erDiagram\n    학생 ||--o{ 수강 : \"신청\"\n    과목 ||--o{ 수강 : \"개설\"\n    학생 {\n        string 학번 PK\n        string 이름\n    }\n    과목 {\n        string 과목코드 PK\n        string 과목명\n    }\n    수강 {\n        string 학번 PK, FK\n        string 과목코드 PK, FK\n        int 성적\n    }"
+      },
+      {
+        "type": "text",
+        "content": "㉠ 수강은 학생과 과목 사이의 M:N 관계를 해소하려고 만든 교차(관계) 엔터티다.\n㉡ 수강의 주식별자는 두 부모에게서 받은 학번과 과목코드를 합친 복합식별자다.\n㉢ 학생–수강, 과목–수강은 비식별자 관계다.\n㉣ 성적은 학생마다 하나로 정해지는 값이므로 학생 엔터티로 옮겨야 한다."
       }
     ]
   },
@@ -24285,15 +24285,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 663,
-    "title": "다음의 (       )에 올바른 것은?",
+    "title": "아래 A, B 테이블에 SQL ㉠~㉣ 을 각각 실행했을 때 결과 행 수를 바르게 짝지은 것은?",
     "options": [
-      "CROSS JOIN",
-      "RIGHT OUTER JOIN",
-      "LEFT OUTER JOIN",
-      "SELF JOIN"
+      "㉠ 7, ㉡ 2, ㉢ 3, ㉣ 4",
+      "㉠ 12, ㉡ 2, ㉢ 3, ㉣ 4",
+      "㉠ 12, ㉡ 3, ㉢ 4, ㉣ 7",
+      "㉠ 12, ㉡ 3, ㉢ 4, ㉣ 5"
     ],
-    "correctIndex": 0,
-    "explanation": "5행짜리 테이블이 조인 뒤 25행이 되었다. 5 × 5 = 25 로, 조인 조건 없이 모든 행을 짝짓는 CROSS JOIN 의 결과다(①). OUTER JOIN 이나 SELF JOIN 은 조인 조건에 맞는 행만 짝지으므로 이렇게 늘어나지 않는다.",
+    "correctIndex": 3,
+    "explanation": "㉠ CROSS JOIN 은 조건 없이 모든 행을 짝지어 3 × 4 = 12행이다. ㉡ INNER JOIN 은 2-2, 3-3, 3-3 으로 B 의 3 이 두 번이라 3행이다. ㉢ LEFT OUTER JOIN 은 여기에 짝이 없는 A 의 1 을 더해 4행, ㉣ FULL OUTER JOIN 은 B 에만 있는 4 까지 더해 5행이다. 정답은 ④번이다. B 의 중복 3 을 한 번만 세면 ②, FULL OUTER JOIN 을 두 테이블 행 수의 합(3 + 4)으로 보면 ③, CROSS JOIN 을 3 + 4 로 더하면 ① 이 된다. PostgreSQL 16 에서도 12, 3, 4, 5 다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0521",
@@ -24301,9 +24301,48 @@ export const AI_MOCK: QuizQuestion[] = [
     "_correctRate": 10,
     "references": [
       {
-        "type": "image",
-        "src": "/sqld-images/j521-1.png",
-        "alt": "문항 이미지 j521-1"
+        "type": "table",
+        "caption": "A",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B",
+        "headers": [
+          "ID"
+        ],
+        "rows": [
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "㉠ SELECT * FROM A\n   CROSS JOIN B;\n㉡ SELECT * FROM A\n   INNER JOIN B ON A.ID = B.ID;\n㉢ SELECT * FROM A\n   LEFT OUTER JOIN B\n   ON A.ID = B.ID;\n㉣ SELECT * FROM A\n   FULL OUTER JOIN B\n   ON A.ID = B.ID;"
       }
     ]
   },
