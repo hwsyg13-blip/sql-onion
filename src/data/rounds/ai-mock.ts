@@ -24286,20 +24286,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 673,
-    "title": "Oracle 에서 실행했을 때 결과가 'Y' 인 것은?",
+    "title": "아래 T 테이블에 실행했을 때 결과가 다른 하나는? (Oracle 기준)",
     "options": [
-      "SELECT CASE NULL WHEN NULL THEN 'Y' ELSE 'N' END FROM DUAL;",
-      "SELECT CASE WHEN NULL = NULL THEN 'Y' ELSE 'N' END FROM DUAL;",
-      "SELECT NVL2(NULLIF('A', 'A'), 'Y', 'N') FROM DUAL;",
-      "SELECT DECODE(NULL, NULL, 'Y', 'N') FROM DUAL;"
+      "SELECT COUNT(*)\nFROM   T\nWHERE  DECODE(C1, C2, 'Y', 'N') = 'Y';",
+      "SELECT COUNT(*)\nFROM   T\nWHERE  NVL(C1, 'X') = NVL(C2, 'X');",
+      "SELECT COUNT(*)\nFROM   T\nWHERE  C1 = C2\n   OR  (C1 IS NULL AND C2 IS NULL);",
+      "SELECT COUNT(*)\nFROM   T\nWHERE  CASE C1 WHEN C2 THEN 'Y'\n              ELSE 'N' END = 'Y';"
     ],
     "correctIndex": 3,
-    "explanation": "DECODE 는 Oracle 이 예외로 NULL 과 NULL 을 같은 값으로 비교하는 함수라서, 첫 인자 NULL 이 검색값 NULL 과 맞아 'Y' 가 나온다. 정답은 ④번이다. ① 단순 CASE 는 내부적으로 NULL = NULL 로 비교해 UNKNOWN 이 되므로 ELSE 로 가서 'N' 이다. ② 도 NULL = NULL 이 참이 아니어서 'N' 이다. ③ NULLIF('A', 'A') 는 두 값이 같아 NULL 이고, NVL2 는 첫 인자가 NULL 이면 세 번째 값을 돌려줘 'N' 이다. PostgreSQL 16 에서 ①·②·③ 은 모두 'N' 이고, DECODE 처럼 NULL 끼리 같다고 보는 IS NOT DISTINCT FROM 으로 바꾸면 'Y' 가 나온다.",
+    "explanation": "DECODE 는 Oracle 이 예외로 NULL 과 NULL 을 같은 값으로 비교한다. 그래서 ① 은 값이 같은 1·6번에 둘 다 NULL 인 3번까지 세어 3이다. ② 는 NULL 을 'X' 로 바꾼 뒤 비교하므로 3번이 'X' = 'X' 가 되어 역시 1·3·6번, 3이다. ③ 도 같은 값(1·6번)과 둘 다 NULL(3번)을 직접 적어 3이다. ④ 단순 CASE 는 C1 = C2 로 비교하는데 3번은 NULL = NULL 이 UNKNOWN 이라 ELSE 로 가서 'N' 이 된다. 1·6번만 세어 2다. 정답은 ④번이다. 2·5번처럼 한쪽만 NULL 인 행은 네 SQL 모두에서 빠진다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0535",
     "_category": "NULL",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "T",
+        "headers": [
+          "ID",
+          "C1",
+          "C2"
+        ],
+        "rows": [
+          [
+            "1",
+            "A",
+            "A"
+          ],
+          [
+            "2",
+            "A",
+            "NULL"
+          ],
+          [
+            "3",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "4",
+            "B",
+            "A"
+          ],
+          [
+            "5",
+            "NULL",
+            "B"
+          ],
+          [
+            "6",
+            "B",
+            "B"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11473,
@@ -26074,20 +26117,68 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 727,
-    "title": "아래 쿼리중 결과값이 다른 하나는? ",
+    "title": "아래 EMP 테이블에 실행했을 때 결과 행 수가 다른 하나는?",
     "options": [
-      "SELECT DNAME, JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B \n   WHERE A.DEPTNO = B.DEPTNO \n   GROUP BY DNAME, JOB \n   UNION ALL \n  SELECT DNAME, '' AS JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B \n   WHERE A.DEPTNO = B.DEPTNO \n   GROUP BY DNAME \n   UNION ALL \n  SELECT '' AS DNAME, '' AS JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B \n   WHERE A.DEPTNO = B.DEPTNO \n   ORDER BY 1, 2;",
-      "SELECT DNAME, JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B \n   WHERE A.DEPTNO = B.DEPTNO \n   GROUP BY CUBE(DNAME, JOB) \n   ORDER BY 1, 2;",
-      "SELECT DNAME, JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B  \n   WHERE A.DEPTNO = B.DEPTNO \n   GROUP BY GROUPING SETS((DNAME,JOB), DNAME, NULL) \n   ORDER BY 1, 2;",
-      "SELECT DNAME, JOB, COUNT(*) AS CNT, SUM(SAL) AS TOTAL_SAL \n    FROM SCOTT.EMP A, SCOTT.DEPT B    \n   WHERE A.DEPTNO = B.DEPTNO  \n   GROUP BY ROLLUP(DNAME,JOB) \n   ORDER BY DNAME, JOB;"
+      "SELECT DEPTNO, JOB, SUM(SAL)\nFROM   EMP\nGROUP  BY DEPTNO, JOB\nUNION ALL\nSELECT DEPTNO, NULL, SUM(SAL)\nFROM   EMP\nGROUP  BY DEPTNO\nUNION ALL\nSELECT NULL, NULL, SUM(SAL)\nFROM   EMP;",
+      "SELECT DEPTNO, JOB, SUM(SAL)\nFROM   EMP\nGROUP  BY CUBE(DEPTNO, JOB);",
+      "SELECT DEPTNO, JOB, SUM(SAL)\nFROM   EMP\nGROUP  BY GROUPING SETS(\n         (DEPTNO, JOB), DEPTNO, ());",
+      "SELECT DEPTNO, JOB, SUM(SAL)\nFROM   EMP\nGROUP  BY ROLLUP(DEPTNO, JOB);"
     ],
     "correctIndex": 1,
-    "explanation": "ROLLUP(A, B)는 A별, (A, B)별, 전체 그룹 연산 결과가 출력, CUBE(A, B)는 A별, B별, (A, B)별, 전체 그룹 연산 결과 출력 GROUPING SET은 나열한 것만 출력된다. ",
+    "explanation": "ROLLUP(DEPTNO, JOB) 은 (DEPTNO, JOB)별·DEPTNO별·전체 합계를 만들고, GROUPING SETS 는 괄호 안에 적은 묶음만 만든다. ①(세 묶음을 UNION ALL 로 직접 합침)·③·④ 는 모두 (DEPTNO, JOB)별 6행 + DEPTNO별 3행 + 전체 1행 = 10행이다. ② CUBE(DEPTNO, JOB) 는 여기에 JOB별 소계까지 더한다. JOB 은 ANALYST·CLERK·MANAGER·SALES·NULL 5가지라 5행이 늘어 15행이다. 정답은 ②번이다. 30번 부서에서 JOB 이 NULL 인 행은 (30, NULL) 이라는 그룹이 되어 30번 부서 소계 행과 모양이 같으므로, 둘을 구분하려면 GROUPING(JOB) 을 함께 조회한다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0607",
     "_category": "그룹 함수",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "EMP",
+        "headers": [
+          "DEPTNO",
+          "JOB",
+          "SAL"
+        ],
+        "rows": [
+          [
+            "10",
+            "CLERK",
+            "1000"
+          ],
+          [
+            "10",
+            "MANAGER",
+            "3000"
+          ],
+          [
+            "20",
+            "CLERK",
+            "1200"
+          ],
+          [
+            "20",
+            "CLERK",
+            "900"
+          ],
+          [
+            "20",
+            "ANALYST",
+            "2500"
+          ],
+          [
+            "30",
+            "SALES",
+            "1500"
+          ],
+          [
+            "30",
+            "NULL",
+            "800"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11527,
@@ -29292,20 +29383,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 823,
-    "title": "아래 SQL 중 결과가 다른 하나는?",
+    "title": "아래 PRODUCT 테이블에 실행했을 때 결과가 다른 하나는?",
     "options": [
-      "SELECT CODE, NAME, (SELECT PRICE FROM PRODUCT WHERE P1.CODE = P2.CODE) FROM PRODUCT P1;",
-      "SELECT CODE, NAME, PRICE FROM PRODUCT P1 WHERE PRICE = (SELECT MAX(PRICE) FROM PRODUCT P2 WHERE P1.CODE = P2.CODE);",
-      "SELECT CODE, NAME, PRICE FROM PRODUCT WHERE (CODE, PRICE) IN (SELECT CODE, MAX(PRICE) FROM PRODUCT GROUP BY CODE);",
-      "SELECT P.CODE, P.NAME, P.PRICE FROM PRODUCT P, (SELECT CODE, MAX(PRICE) AS MAX_PRICE FROM PRODUCT GROUP BY CODE) I WHERE P.CODE = I.CODE AND P.PRICE = I.MAX_PRICE;"
+      "SELECT CODE, NAME,\n       (SELECT MAX(PRICE)\n        FROM   PRODUCT P2\n        WHERE  P2.CODE = P1.CODE)\nFROM   PRODUCT P1;",
+      "SELECT CODE, NAME, PRICE\nFROM   PRODUCT P1\nWHERE  PRICE =\n       (SELECT MAX(PRICE)\n        FROM   PRODUCT P2\n        WHERE  P2.CODE = P1.CODE);",
+      "SELECT CODE, NAME, PRICE\nFROM   PRODUCT\nWHERE  (CODE, PRICE) IN\n       (SELECT CODE, MAX(PRICE)\n        FROM   PRODUCT\n        GROUP  BY CODE);",
+      "SELECT P.CODE, P.NAME, P.PRICE\nFROM   PRODUCT P,\n       (SELECT CODE, MAX(PRICE) MX\n        FROM   PRODUCT\n        GROUP  BY CODE) I\nWHERE  P.CODE = I.CODE\nAND    P.PRICE = I.MX;"
     ],
     "correctIndex": 0,
-    "explanation": "②③④ 는 모두 CODE 별로 PRICE 가 가장 큰 행(CODE, NAME, PRICE)만 조회해 결과가 같다(② 연관 서브쿼리, ③ 다중 컬럼 IN, ④ 인라인 뷰 조인). ① 은 스칼라 서브쿼리 안에서 정의되지 않은 별칭 P2 를 써서 오류가 나고, 별칭을 고치더라도 같은 CODE 가 여러 행이면 스칼라 서브쿼리가 여러 값을 돌려줘 오류가 난다. 최댓값 행만 고르는 조건도 없어 나머지와 결과가 다르다(①).",
+    "explanation": "②③④ 는 CODE 별로 PRICE 가 가장 큰 행만 남긴다(② 연관 서브쿼리, ③ 다중 칼럼 IN, ④ 인라인 뷰 조인). B 는 노트·수첩이 3000 으로 같아 둘 다 나오고, C 의 자는 PRICE 가 NULL 이라 비교가 참이 되지 않아 빠진다. 셋 다 연필·노트·수첩·지우개 4행이다. ① 은 스칼라 서브쿼리를 SELECT 절에 써서 행을 거르지 않는다. 6행 모두 나오고 세 번째 칼럼에 CODE 별 최댓값(A 1500, B 3000, C 500)이 붙는다. 정답은 ①번이다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0749",
     "_category": "서브쿼리",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "PRODUCT",
+        "headers": [
+          "CODE",
+          "NAME",
+          "PRICE"
+        ],
+        "rows": [
+          [
+            "A",
+            "볼펜",
+            "1000"
+          ],
+          [
+            "A",
+            "연필",
+            "1500"
+          ],
+          [
+            "B",
+            "노트",
+            "3000"
+          ],
+          [
+            "B",
+            "수첩",
+            "3000"
+          ],
+          [
+            "C",
+            "지우개",
+            "500"
+          ],
+          [
+            "C",
+            "자",
+            "NULL"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11623,
