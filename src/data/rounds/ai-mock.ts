@@ -33893,15 +33893,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 922,
-    "title": "OUTER JOIN 결과 해석으로 옳은 것은?",
+    "title": "아래 A, B 테이블에 SQL 을 실행한 결과로 옳은 것은?",
     "options": [
-      "보존되지 않는 쪽에 매칭 행이 없으면 해당 컬럼은 NULL이 된다.",
-      "INNER JOIN과 동일하게 항상 교집합만 반환한다.",
-      "NULL 대신 빈 문자열이 자동 입력된다.",
-      "WHERE 절이 없어야만 사용할 수 있다."
+      "3행, GRADE 가 NULL 인 행 2개",
+      "2행, GRADE 가 NULL 인 행 0개",
+      "4행, GRADE 가 NULL 인 행 2개",
+      "4행, GRADE 가 NULL 인 행 3개"
     ],
-    "correctIndex": 0,
-    "explanation": "LEFT JOIN은 왼쪽, RIGHT JOIN은 오른쪽 테이블을 보존한다. 보존되지 않는 쪽에 매칭 행이 없으면 해당 컬럼은 NULL로 반환된다.",
+    "correctIndex": 2,
+    "explanation": "FULL OUTER JOIN 은 양쪽에서 짝이 없는 행을 모두 남긴다. 짝이 맞는 (2, 2, SILVER), A 에만 있는 (1, NULL, NULL)·(3, NULL, NULL), B 에만 있는 (NULL, 4, GOLD) 로 4행이다. GRADE 가 NULL 인 행은 A 에만 있는 1, 3 두 행이다. 정답은 ③번이다. LEFT OUTER JOIN 이면 ① 의 3행, RIGHT OUTER JOIN 이면 ② 의 2행(2 SILVER, 4 GOLD)이 된다. B 에만 있는 4 행은 GRADE 가 GOLD 로 채워져 있으므로 ④ 처럼 NULL 로 세면 안 된다. PostgreSQL 16 에서도 4행이다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0880",
@@ -33909,7 +33909,7 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "table",
-        "caption": "LEFT OUTER JOIN — Table A",
+        "caption": "A",
         "headers": [
           "ID",
           "NAME"
@@ -33931,7 +33931,7 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "table",
-        "caption": "LEFT OUTER JOIN — Table B",
+        "caption": "B",
         "headers": [
           "ID",
           "GRADE"
@@ -33946,6 +33946,11 @@ export const AI_MOCK: QuizQuestion[] = [
             "GOLD"
           ]
         ]
+      },
+      {
+        "type": "sql",
+        "caption": "[SQL]",
+        "code": "SELECT A.ID, B.ID, B.GRADE\nFROM   A FULL OUTER JOIN B\n       ON A.ID = B.ID;"
       }
     ]
   },
@@ -36376,13 +36381,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 966,
     "title": "다음 제약 조건 가정에서 부모 ORDERS 행 삭제에 대한 설명으로 옳은 것은?",
     "options": [
-      "자식 FK가 자동으로 NULL로 바뀐다.",
-      "부모 삭제 시 자식도 항상 자동 삭제된다.",
-      "자식이 부모를 참조 중이면 부모 삭제는 거부될 수 있다.",
-      "NULL 허용 FK이면 참조 무결성 검사를 하지 않는다."
+      "참조하는 자식 행이 있는 ORDERS 행은 삭제가 거부되고, 참조하는 자식이 없는 ORDERS 행은 지울 수 있다.",
+      "자식 FK 가 NULL 을 허용하므로, 부모를 지우면 그 부모를 참조하던 ORDER_DETAIL.order_id 가 자동으로 NULL 이 된다.",
+      "FK 를 만들면 ON DELETE CASCADE 가 기본으로 적용되어, 부모를 지우면 참조하던 자식 행도 함께 지워진다.",
+      "FK 가 NULL 을 허용하면 참조 무결성 검사를 하지 않으므로, 자식이 있어도 부모는 그대로 지워진다."
     ],
-    "correctIndex": 2,
-    "explanation": "외래키가 NULL 을 허용하더라도, 이미 부모 값을 참조하고 있는 자식 행이 있으면 ON DELETE CASCADE 가 없을 때 부모는 삭제가 거부된다(③). FK 가 NULL 로 바뀌는 것은 ON DELETE SET NULL, 자식까지 지워지는 것은 CASCADE 옵션을 줬을 때다.",
+    "correctIndex": 0,
+    "explanation": "ON DELETE 옵션이 없으면 기본 동작은 NO ACTION(제한)이다. 이미 부모 값을 참조하는 자식 행이 있으면 부모 삭제가 거부되고, 참조하는 자식이 없는 부모 행은 지울 수 있다. 정답은 ①번이다. ② FK 가 NULL 로 바뀌는 것은 ON DELETE SET NULL 을 줬을 때이고, FK 가 NULL 을 허용한다고 자동으로 그렇게 되지 않는다. ③ CASCADE 는 직접 지정해야 한다. ④ NULL 허용 여부와 상관없이 값이 들어 있는 FK 는 참조 무결성 검사를 받는다.",
     "chapter": "데이터 무결성",
     "_source": "sqld-1140",
     "_origId": "sqld-0941",
@@ -36408,13 +36413,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 967,
     "title": "FK 컬럼의 NULL 허용 여부로 옳은 것은?",
     "options": [
-      "외래키는 항상 NULL 불가다.",
-      "PK와 FK는 같은 테이블에 공존할 수 없다.",
-      "부모가 있으면 자식은 NULL이어야 한다.",
-      "NOT NULL 제약이 없다면 NULL 허용이 가능하다."
+      "FK 칼럼은 부모의 PK 를 참조하므로, NOT NULL 을 따로 걸지 않아도 자동으로 NULL 을 넣을 수 없다.",
+      "한 칼럼이 PK 이면서 동시에 FK 일 수는 없으므로, 식별 관계에서 자식의 PK 칼럼은 FK 가 아니다.",
+      "FK 칼럼은 NOT NULL 제약을 따로 걸지 않으면 NULL 을 허용하며, NULL 은 아직 참조할 부모가 없다는 뜻이다.",
+      "FK 칼럼에 NULL 을 넣으면 부모에 NULL 인 PK 가 없으므로 참조 무결성 위반 오류가 난다."
     ],
-    "correctIndex": 3,
-    "explanation": "외래키 컬럼은 NOT NULL 제약을 따로 걸지 않으면 NULL 을 허용한다. NULL 인 FK 는 '아직 참조하는 부모가 없음'을 뜻하며 참조 무결성 위반이 아니다. 한 테이블에 PK 와 FK 가 함께 있을 수 있고(예: 주문상품의 order_id), 부모가 있다고 자식 FK 가 NULL 이어야 하는 것도 아니다.",
+    "correctIndex": 2,
+    "explanation": "외래키 칼럼은 NOT NULL 제약을 따로 걸지 않으면 NULL 을 허용한다. NULL 인 FK 는 '아직 참조하는 부모가 없음' 을 뜻하며 참조 무결성 위반이 아니다. 정답은 ③번이다. ① FK 는 NOT NULL 을 포함하지 않는다. ② 주문상품(주문번호, 상품번호) 처럼 식별 관계에서는 PK 칼럼이 동시에 FK 가 된다. ④ NULL 은 비교 대상이 아니라서 부모 값 검사를 하지 않는다.",
     "chapter": "데이터 무결성",
     "_source": "sqld-1140",
     "_origId": "sqld-0942",
@@ -36673,13 +36678,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 972,
     "title": "2NF에 대한 설명으로 옳은 것은?",
     "options": [
-      "반복 속성만 제거하면 된다.",
-      "부분 함수 종속을 제거한 상태이다.",
-      "이행 함수 종속만 제거하면 된다.",
-      "모든 테이블이 하나로 합쳐진 상태이다."
+      "칸마다 값이 여러 개인 반복 속성만 없애면 제2정규형이 되며, 종속 관계는 따지지 않는다.",
+      "일반 속성끼리의 이행 함수 종속을 없앤 상태로, 위 표에서는 CUSTOMER_GRADE 만 분리하면 된다.",
+      "위 표처럼 기본키가 ORDER_NO + PRODUCT_NO 인 테이블은 부분 종속이 생길 수 없어 이미 제2정규형이다.",
+      "제1정규형을 만족하면서, 복합 기본키의 일부에만 종속되는 부분 함수 종속을 없앤 상태다."
     ],
-    "correctIndex": 1,
-    "explanation": "제2정규형은 제1정규형을 만족하면서, 복합 기본키의 일부에만 종속되는 속성(부분 함수 종속)을 없앤 상태다(②). 표에서 상품명은 상품번호에만, 고객 정보는 주문번호에만 종속되므로 각각 떼어내야 2NF 가 된다. 반복 속성 제거는 1NF, 이행 종속 제거는 3NF 다.",
+    "correctIndex": 3,
+    "explanation": "제2정규형은 제1정규형을 만족하면서, 복합 기본키의 일부에만 종속되는 속성(부분 함수 종속)을 없앤 상태다. 정답은 ④번이다. 표에서 PRODUCT_NAME 은 PRODUCT_NO 에만, 고객 정보는 ORDER_NO 에만 종속되므로 각각 떼어내야 2NF 가 된다. ① 반복 속성 제거는 1NF, ② 이행 종속 제거는 3NF 다. ③ 부분 종속은 바로 기본키가 여러 칼럼일 때 생긴다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0947",
@@ -36729,13 +36734,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 973,
     "title": "다음 중 수정 이상(update anomaly)의 예로 옳은 것은?",
     "options": [
-      "상품 하나를 삭제했더니 고객 정보도 사라지는 상황",
-      "주문 입력 전에는 고객 정보를 저장할 수 없는 상황",
-      "한 고객의 등급 변경 시 여러 행을 모두 수정해야 하는 상황",
-      "PK가 존재하지 않는 상황"
+      "주문 1002 의 행을 지웠더니, 고객 LEE 의 등급 정보까지 함께 사라지는 상황",
+      "KIM 의 등급이 바뀌면 KIM 이 들어 있는 1001 주문의 두 행을 모두 고쳐야 하는 상황",
+      "아직 주문하지 않은 신규 고객의 이름과 등급을 주문 없이 먼저 저장할 수 없는 상황",
+      "같은 ORDER_NO 1001 이 두 행에 나와 기본키 중복 오류가 나는 상황"
     ],
-    "correctIndex": 2,
-    "explanation": "표에서 KIM 의 등급 VIP 가 주문 행마다 반복 저장되어 있다. KIM 의 등급이 바뀌면 KIM 이 들어간 모든 행을 고쳐야 하고, 하나라도 빠뜨리면 데이터가 서로 달라진다 — 이것이 수정(갱신) 이상이다. ① 은 삭제 이상, ② 는 삽입 이상이다.",
+    "correctIndex": 1,
+    "explanation": "표에서 KIM 의 등급 VIP 가 주문 행마다 반복 저장되어 있다. KIM 의 등급이 바뀌면 KIM 이 들어간 모든 행을 고쳐야 하고, 하나라도 빠뜨리면 데이터가 서로 달라진다. 이것이 수정(갱신) 이상이다. 정답은 ②번이다. ① 은 삭제 이상, ③ 은 삽입 이상이다. ④ 기본키는 ORDER_NO + PRODUCT_NO 이므로 (1001, P01), (1001, P02) 는 서로 다른 키라 중복이 아니다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0949",
@@ -36785,13 +36790,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 974,
     "title": "삽입 이상(insert anomaly)의 예로 옳은 것은?",
     "options": [
-      "한 고객의 등급 변경 시 여러 행을 수정하는 상황",
-      "주문이 없는데도 신규 고객 정보를 먼저 저장하기 어려운 상황",
-      "한 상품 삭제 시 관련 주문이 모두 삭제되는 상황",
-      "SELECT 속도가 느린 상황"
+      "1001 주문에 상품을 추가할 때마다 KIM 의 등급을 다시 적어야 하고, 한 행만 고치면 값이 어긋나는 상황",
+      "주문 1002 를 취소해 행을 지우면, 상품 NOTE 와 고객 LEE 의 정보가 함께 사라지는 상황",
+      "주문 이력이 없는 신규 고객 PARK 의 등급을, 주문번호가 없어 테이블에 먼저 넣을 수 없는 상황",
+      "등급이 VIP 인 고객만 조회하려면 전체 행을 읽어야 해 SELECT 가 느려지는 상황"
     ],
-    "correctIndex": 1,
-    "explanation": "고객 정보가 주문 행 안에 함께 저장되어 있으면, 아직 주문하지 않은 신규 고객은 주문번호(기본키 일부)가 없어 고객 정보만 따로 넣을 수 없다 — 이것이 삽입 이상이다. ① 은 수정(갱신) 이상, ③ 은 삭제 이상이고, ④ 는 이상 현상이 아니다.",
+    "correctIndex": 2,
+    "explanation": "고객 정보가 주문 행 안에 함께 저장되어 있으면, 아직 주문하지 않은 신규 고객은 주문번호(기본키 일부)가 없어 고객 정보만 따로 넣을 수 없다. 이것이 삽입 이상이다. 정답은 ③번이다. ① 은 수정(갱신) 이상, ② 는 삭제 이상이고, ④ 는 성능 문제일 뿐 이상 현상이 아니다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-0950",
@@ -36841,13 +36846,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 975,
     "title": "다음 VIEW 정의에 대한 설명으로 옳은 것은?",
     "options": [
-      "기본 테이블과 완전히 분리되어 별도 데이터가 자동 저장된다.",
-      "뷰는 WHERE 절을 가질 수 없다.",
-      "GROUP BY가 있어도 항상 모든 DML이 가능하다.",
-      "집계 함수가 포함되어 일반적인 단순 뷰보다 갱신 제약이 크다."
+      "v_dept_sum 을 만들면 부서별 인원이 별도 공간에 저장되어, emp 가 바뀌어도 결과는 생성 시점 그대로다.",
+      "GROUP BY 와 COUNT 로 원본 여러 행을 합친 뷰라, 단순 뷰와 달리 이 뷰로는 INSERT·UPDATE·DELETE 를 할 수 없다.",
+      "뷰 정의에는 WHERE 절을 쓸 수 없어, 특정 부서만 보려면 뷰를 조회할 때 WHERE 를 붙여야 한다.",
+      "GROUP BY 가 있어도 UPDATE v_dept_sum SET cnt = 0 처럼 집계 칼럼을 직접 고칠 수 있다."
     ],
-    "correctIndex": 3,
-    "explanation": "이 뷰는 GROUP BY 와 COUNT 로 부서별 인원을 집계한다. 뷰의 한 행이 원본 여러 행을 합친 것이라 어느 행을 바꿔야 할지 정할 수 없어, 단순 뷰보다 INSERT·UPDATE·DELETE 제약이 크다(④). 일반 뷰는 데이터를 따로 저장하지 않고, WHERE 절도 쓸 수 있다.",
+    "correctIndex": 1,
+    "explanation": "이 뷰는 GROUP BY 와 COUNT 로 부서별 인원을 집계한다. 뷰의 한 행이 원본 여러 행을 합친 것이라 어느 행을 바꿔야 할지 정할 수 없어 INSERT·UPDATE·DELETE 를 할 수 없다. 정답은 ②번이다. ④ 집계 칼럼 cnt 는 원본에 없는 계산 값이라 고칠 수 없다. ① 일반 뷰는 데이터를 따로 저장하지 않아 emp 가 바뀌면 결과도 바뀐다. ③ 뷰 정의에도 WHERE 절을 쓸 수 있다.",
     "chapter": "View",
     "_source": "sqld-1140",
     "_origId": "sqld-0951",
@@ -36945,13 +36950,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 980,
     "title": "다음 DDL 흐름에 대한 설명으로 옳은 것은?",
     "options": [
-      "CREATE TABLE emp 문 안에서만 외래키를 추가할 수 있다.",
-      "emp 생성 후 ALTER TABLE로 외래키 제약을 추가한다.",
-      "ALTER TABLE 문은 컬럼명 변경에만 사용된다.",
-      "dept 테이블은 기본키가 없어도 된다."
+      "외래키는 CREATE TABLE 문 안에서만 정의할 수 있어, 위처럼 ALTER TABLE 로 추가하면 오류가 난다.",
+      "dept.dept_id 에 PRIMARY KEY 가 없어도 외래키는 만들어지며, 참조 대상은 아무 칼럼이나 될 수 있다.",
+      "emp 에 이미 데이터가 있으면 dept 에 없는 dept_id 가 있어도 외래키가 추가되고, 이후 입력하는 행부터 검사한다.",
+      "emp 를 먼저 만든 뒤 ALTER TABLE ... ADD CONSTRAINT 로 외래키 제약을 나중에 추가하는 흐름이다."
     ],
-    "correctIndex": 1,
-    "explanation": "dept·emp 두 테이블을 먼저 만든 뒤, ALTER TABLE emp ADD CONSTRAINT … FOREIGN KEY 로 외래키를 나중에 추가하는 흐름이다(②). 외래키는 CREATE TABLE 안에서 만들어도 되고 이처럼 나중에 추가해도 된다. 참조되는 dept.dept_id 는 기본키(또는 UNIQUE)여야 한다.",
+    "correctIndex": 3,
+    "explanation": "dept·emp 두 테이블을 먼저 만든 뒤, ALTER TABLE emp ADD CONSTRAINT … FOREIGN KEY 로 외래키를 나중에 추가하는 흐름이다. 정답은 ④번이다. ① 외래키는 CREATE TABLE 안에서 만들어도 되고 이처럼 나중에 추가해도 된다. ② 참조되는 dept.dept_id 는 기본키 또는 UNIQUE 여야 한다. ③ 기본 동작은 기존 행까지 검사하므로, dept 에 없는 값이 이미 있으면 제약 추가가 실패한다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0956",
@@ -37851,15 +37856,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1018,
-    "title": "다음 중 객체 자체를 제거하는 DDL 명령으로 옳은 것은?",
+    "title": "다음 중 temp_emp 테이블 객체 자체(구조와 데이터)를 제거하는 명령으로 옳은 것은?",
     "options": [
-      "ALTER TABLE emp ADD hire_date DATE;",
-      "COMMIT;",
-      "GRANT SELECT ON emp TO user1;",
-      "DROP TABLE temp_emp;"
+      "DROP TABLE temp_emp;",
+      "TRUNCATE TABLE temp_emp;",
+      "DELETE FROM temp_emp;",
+      "ALTER TABLE temp_emp DROP COLUMN emp_name;"
     ],
-    "correctIndex": 3,
-    "explanation": "DROP TABLE 은 테이블 객체 자체(구조와 데이터)를 제거하는 DDL 이다. ALTER TABLE ... ADD 는 컬럼을 추가해 구조를 바꾸는 DDL, COMMIT 은 TCL, GRANT 는 DCL 이다.",
+    "correctIndex": 0,
+    "explanation": "DROP TABLE 은 테이블 객체 자체(구조와 데이터)를 제거하는 DDL 이다. 정답은 ①번이다. ② TRUNCATE 도 DDL 이지만 데이터만 비우고 테이블 구조는 남긴다. ③ DELETE 는 행을 지우는 DML 이라 테이블이 그대로 남는다. ④ 는 칼럼 하나를 지울 뿐 테이블은 남는다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0997",
@@ -37867,8 +37872,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "caption": "DDL Statements",
-        "code": "CREATE TABLE emp (\n  emp_id NUMBER PRIMARY KEY,\n  emp_name VARCHAR2(30)\n);\nALTER TABLE emp ADD hire_date DATE;\nDROP TABLE temp_emp;"
+        "caption": "[SQL]",
+        "code": "CREATE TABLE temp_emp (\n  emp_id   NUMBER PRIMARY KEY,\n  emp_name VARCHAR2(30)\n);"
       }
     ]
   },
@@ -40270,13 +40275,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1166,
     "title": "3NF에 대한 설명으로 옳은 것은?",
     "options": [
-      "복합키가 없어야만 성립한다.",
-      "PK가 두 개 이상이어야 한다.",
-      "부분 함수 종속만 제거한 상태이다.",
-      "이행 함수 종속을 제거한 상태이다."
+      "제2정규형을 만족하면서 이행 함수 종속을 없앤 상태로, CUSTOMER_GRADE 는 고객 테이블로 분리해야 한다.",
+      "기본키가 ORDER_NO + PRODUCT_NO 처럼 복합키이면 제3정규형은 성립할 수 없다.",
+      "부분 함수 종속만 없애면 되며, 위 표는 PRODUCT_NAME 만 분리하면 제3정규형이 된다.",
+      "일반 속성끼리의 종속은 허용되므로, CUSTOMER_NAME → CUSTOMER_GRADE 는 그대로 두어도 된다."
     ],
-    "correctIndex": 3,
-    "explanation": "제3정규형은 제2정규형을 만족하면서, 기본키가 아닌 속성이 다른 일반 속성을 거쳐 키에 종속되는 이행 함수 종속을 없앤 상태다(④). 예: 주문번호 → 고객명 → 고객등급 이면 고객등급을 고객 테이블로 분리한다. 부분 함수 종속 제거는 2NF 단계다.",
+    "correctIndex": 0,
+    "explanation": "제3정규형은 제2정규형을 만족하면서, 기본키가 아닌 속성이 다른 일반 속성을 거쳐 키에 종속되는 이행 함수 종속을 없앤 상태다. 주문번호 → 고객명 → 고객등급 이므로 고객등급을 고객 테이블로 분리한다. 정답은 ①번이다. ② 복합키여도 제3정규형을 만족할 수 있다. ③ 부분 함수 종속 제거는 2NF 단계이고, 고객 정보의 부분 종속과 이행 종속도 남아 있다. ④ 일반 속성끼리의 종속이 바로 3NF 가 없애는 이행 종속이다.",
     "chapter": "정규화",
     "_source": "sqld-1140",
     "_origId": "sqld-1179",
