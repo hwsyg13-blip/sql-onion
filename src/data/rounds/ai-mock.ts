@@ -1072,13 +1072,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 30,
     "title": "회원의 이메일은 비워 둘 수 있지만, 입력한 이메일은 다른 회원과 겹치면 안 된다. 아래처럼 이메일이 NULL 인 회원이 이미 둘 있을 때, 알맞은 제약조건과 그 동작으로 옳은 것은? (Oracle 기준)",
     "options": [
-      "UNIQUE — 이메일이 NULL 인 회원이 여러 명이어도 입력되고, 같은 이메일을 두 번 넣으면 오류가 난다.",
-      "PRIMARY KEY — 이메일이 NULL 인 회원은 한 명까지만 입력된다.",
-      "CHECK — 새로 넣는 값이 다른 행의 값과 겹치는지 검사해 막는다.",
-      "FOREIGN KEY — 이메일 칼럼의 중복을 막고 NULL 도 허용한다."
+      "PRIMARY KEY: 이메일 중복은 막지만, 이메일이 NULL 인 회원은 한 명까지만 입력된다.",
+      "CHECK: CHECK (이메일 NOT IN (SELECT 이메일 FROM 회원)) 처럼 걸어 다른 행과 겹치는 값을 막는다.",
+      "UNIQUE + NOT NULL: 같은 이메일을 막으면서, M02·M03 처럼 이메일이 빈 회원도 그대로 입력된다.",
+      "UNIQUE: 이메일이 NULL 인 회원이 여러 명이어도 입력되고, 같은 이메일을 두 번 넣으면 오류가 난다."
     ],
-    "correctIndex": 0,
-    "explanation": "UNIQUE 는 값이 있으면 서로 달라야 하지만 NULL 은 허용한다. NULL 끼리는 같은 값으로 보지 않으므로 표의 M02·M03 처럼 이메일이 NULL 인 회원이 여러 명이어도 되고, 새 회원이 ms@a.com 을 넣으면 M01 과 겹쳐 오류가 난다. 정답은 ①번이다. ② PRIMARY KEY 는 NULL 을 하나도 허용하지 않으므로 M02 부터 들어갈 수 없다. ③ CHECK 는 한 행 안의 값이 조건(예: 나이 >= 0)에 맞는지만 보고 다른 행과 비교하지 않는다. ④ FOREIGN KEY 는 다른 테이블의 값을 참조하는지 검사할 뿐 중복을 막지 않는다.",
+    "correctIndex": 3,
+    "explanation": "UNIQUE 는 값이 있으면 서로 달라야 하지만 NULL 은 허용한다. NULL 끼리는 같은 값으로 보지 않으므로 표의 M02·M03 처럼 이메일이 NULL 인 회원이 여러 명이어도 되고, 새 회원이 ms@a.com 을 넣으면 M01 과 겹쳐 오류가 난다. 정답은 ④번이다. ① PRIMARY KEY 는 NULL 을 하나도 허용하지 않으므로 M02 부터 들어갈 수 없다. ② CHECK 는 한 행 안의 값만 검사하며 서브쿼리를 쓸 수 없다. ③ NOT NULL 을 함께 걸면 이메일이 빈 M02·M03 은 입력되지 않아 '비워 둘 수 있다' 는 조건에 어긋난다.",
     "chapter": "DDL",
     "_source": "ai-mock",
     "_origId": "ai-mock-035",
@@ -7482,13 +7482,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 213,
     "title": "아래 [사원] 테이블(주식별자: 사원번호)을 제3정규형으로 만들 때 처리로 옳은 것은?",
     "options": [
-      "부서명 — 사원번호 → 부서코드 → 부서명 의 이행 종속이므로 부서(부서코드, 부서명)로 분리한다.",
-      "부서코드 — 사원번호에 부분 종속하므로 분리한다.",
-      "사원번호 — 다치 종속이 있으므로 분리한다.",
-      "분리할 것이 없다 — 주식별자가 한 칼럼이면 항상 제3정규형이다."
+      "부서코드: 사원번호의 일부에만 종속하는 부분 종속이므로 사원(사원번호)과 사원부서(사원번호, 부서코드)로 분리한다.",
+      "부서명: 같은 값(영업)이 여러 행에 반복되는 다치 종속이므로 부서명 칼럼만 따로 떼어 분리한다.",
+      "부서명: 사원번호 → 부서코드 → 부서명 의 이행 종속이므로 부서(부서코드, 부서명)로 분리한다.",
+      "분리할 것이 없다: 주식별자가 한 칼럼이면 부분 종속이 없으므로 제3정규형도 자동으로 만족한다."
     ],
-    "correctIndex": 0,
-    "explanation": "제3정규형은 일반 속성이 주식별자에만 직접 종속하고, 일반 속성끼리 종속하는 이행 종속이 없어야 한다. 부서명은 부서코드로 정해지고(D1 은 늘 영업), 부서코드는 사원번호로 정해지므로 사원번호 → 부서코드 → 부서명 의 이행 종속이다. 부서(부서코드, 부서명)를 떼어 내면 사원(사원번호, 부서코드)이 남는다. 정답은 ①번이다. ② 주식별자가 한 칼럼이면 부분 종속은 생기지 않는다. 그래서 제2정규형은 자동으로 만족하지만, ④ 처럼 제3정규형까지 저절로 되는 것은 아니다. ③ 다치 종속은 제4정규형에서 다룬다.",
+    "correctIndex": 2,
+    "explanation": "제3정규형은 일반 속성이 주식별자에만 직접 종속하고, 일반 속성끼리 종속하는 이행 종속이 없어야 한다. 부서명은 부서코드로 정해지고(D1 은 늘 영업), 부서코드는 사원번호로 정해지므로 사원번호 → 부서코드 → 부서명 의 이행 종속이다. 부서(부서코드, 부서명)를 떼어 내면 사원(사원번호, 부서코드)이 남는다. 정답은 ③번이다. ① 주식별자가 한 칼럼이면 부분 종속은 생기지 않는다. ② 같은 값이 반복되는 것은 이행 종속의 결과일 뿐 다치 종속이 아니며, 부서명만 떼면 어느 부서인지 잇는 키가 없다. ④ 부분 종속이 없어 제2정규형은 자동으로 만족하지만, 제3정규형까지 만족하는 것은 아니다.",
     "chapter": "식별자",
     "_source": "cbt-mock",
     "_origId": "cbt-171",
@@ -32810,13 +32810,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 906,
     "title": "다음은 두 테이블 간의 관계 설정에 관한 설명이다. 다음 중 이 제약조건 설정(ON UPDATE CASCADE)의 의미로 옳은 것은? (단, SQL Server 기준)",
     "options": [
-      "DEPT 테이블의 DEPT_ID 값을 수정할 수 없게 막는다.",
-      "EMP 테이블에서 DEPT_ID 값을 수정하면 DEPT 테이블도 같이 바뀐다.",
-      "DEPT 테이블에서 DEPT_ID 값을 수정하면, 해당 부서에 소속된 모든 EMP의 DEPT_ID도 수정된다.",
-      "외래 키 제약조건이므로, 상위 테이블이 삭제되면 하위 테이블도 삭제된다."
+      "DEPT 에서 DEPT_ID 값을 수정하면, 그 부서에 소속된 모든 EMP 행의 DEPT_ID 도 같은 값으로 바뀐다.",
+      "DEPT 의 DEPT_ID 값은 EMP 가 참조하는 동안 수정할 수 없게 막고, 참조하는 행이 없을 때만 수정을 허용한다.",
+      "EMP 에서 DEPT_ID 를 DEPT 에 없는 값으로 수정하면, DEPT 에 그 값의 행이 자동으로 추가된다.",
+      "DEPT 행을 삭제하면 소속 EMP 행도 함께 삭제되고, DEPT_ID 를 수정하면 EMP 의 DEPT_ID 가 NULL 이 된다."
     ],
-    "correctIndex": 2,
-    "explanation": "ON UPDATE CASCADE 는 부모(DEPT)의 키 값이 바뀌면 그 값을 참조하는 자식(EMP)의 외래키도 자동으로 같이 바뀌게 한다. ① 수정을 막는 것은 옵션이 없을 때(NO ACTION)이고, ② 자식을 고쳐도 부모는 바뀌지 않으며, ④ 부모 삭제 시 자식 삭제는 ON DELETE CASCADE 다. 참고로 Oracle 은 ON DELETE 옵션만 있고 ON UPDATE CASCADE 는 지원하지 않는다.",
+    "correctIndex": 0,
+    "explanation": "ON UPDATE CASCADE 는 부모(DEPT)의 키 값이 바뀌면 그 값을 참조하는 자식(EMP)의 외래키도 자동으로 같은 값으로 바뀌게 한다. 정답은 ①번이다. ② 는 옵션을 주지 않았을 때(NO ACTION)의 동작이다. ③ 자식을 고친다고 부모 행이 생기지 않으며, 부모에 없는 값이면 FK 위반 오류가 난다. ④ 부모 삭제 시 자식 삭제는 ON DELETE CASCADE, 수정 시 NULL 로 바꾸는 것은 ON UPDATE SET NULL 이다. 참고로 Oracle 은 ON DELETE 옵션만 있고 ON UPDATE CASCADE 는 지원하지 않는다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0861",
@@ -42495,13 +42495,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1358,
     "title": "T 테이블에 C1 값으로 1과 NULL이 저장되어 있을 때, 다음 SQL의 수행 결과로 옳은 것은?",
     "options": [
-      "정상 수행되고 NULL이 저장된 행은 삭제된다.",
-      "정상 수행되고 기존 NULL 값은 0으로 바뀐다.",
-      "오류가 발생한다. (이미 NULL 값이 존재하여 NOT NULL 제약을 설정할 수 없다)",
-      "정상 수행되며 이후에 입력하는 행부터 NOT NULL이 적용된다."
+      "정상 수행되고, NULL 이 저장된 행은 제약을 어기므로 자동으로 삭제된다.",
+      "ORA-02296 오류가 난다. 이미 NULL 이 있는 칼럼에는 NOT NULL 을 걸 수 없다.",
+      "정상 수행되고, 기존 NULL 값은 칼럼 타입의 기본값(숫자는 0)으로 바뀐다.",
+      "정상 수행되며, 기존 NULL 행은 그대로 두고 이후 입력하는 행부터 NOT NULL 이 적용된다."
     ],
-    "correctIndex": 2,
-    "explanation": "기존 데이터가 제약조건을 위반하면 제약을 추가·변경할 수 없다(ORA-02296). NULL이 존재하는 컬럼을 NOT NULL로 바꾸려면 먼저 NULL 값을 갱신하거나 삭제해야 한다. DBMS가 데이터를 임의로 변경하거나 삭제하지 않는다.",
+    "correctIndex": 1,
+    "explanation": "제약을 추가하거나 바꿀 때 기존 데이터가 그 제약을 어기면 실행되지 않는다(ORA-02296). NULL 이 있는 칼럼을 NOT NULL 로 바꾸려면 먼저 NULL 값을 UPDATE 로 채우거나 DELETE 로 지워야 한다. 정답은 ②번이다. DBMS 는 ①·③ 처럼 데이터를 임의로 지우거나 바꾸지 않는다. ④ 처럼 기존 행은 검사하지 않고 새 행에만 적용하려면 Oracle 에서 ENABLE NOVALIDATE 를 따로 지정해야 하며, 기본 동작은 기존 행까지 검사하는 VALIDATE 다. PostgreSQL 16 에서도 칼럼에 NULL 값이 있다는 오류가 난다.",
     "chapter": "DDL",
     "_source": "hard-mock",
     "_origId": "hard-027",
@@ -44096,13 +44096,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1394,
     "title": "다음 MERGE 구문을 실행한 결과로 옳은 것은? (B에는 ID 1이 두 건 있다.)",
     "options": [
-      "A의 ID 1 행이 100으로 두 번 갱신되어 정상 종료한다.",
-      "A의 ID 1 행이 100으로 갱신되고 ID 3이 삽입된다.",
-      "ID 1은 갱신되지 않고 ID 3만 삽입된다.",
-      "오류가 발생한다. (ORA-30926: 원본 테이블에서 안정적인 행 집합을 얻을 수 없음)"
+      "ORA-30926 오류가 나고 MERGE 문 전체가 취소되어 A 는 바뀌지 않는다.",
+      "A 의 ID 1 행이 5 로 갱신된 뒤 다시 7 로 갱신되고, ID 3 이 삽입되어 정상 종료한다.",
+      "A 의 ID 1 행은 B 의 첫 번째 행 값 5 로 한 번만 갱신되고, ID 3 이 삽입된다.",
+      "ID 1 은 매칭이 두 건이라 건너뛰고, ID 3 만 삽입된 채 정상 종료한다."
     ],
-    "correctIndex": 3,
-    "explanation": "MERGE는 대상(A)의 한 행에 원본(B)의 행이 2건 이상 매칭되면 어느 값으로 갱신해야 할지 정할 수 없어 오류(ORA-30926)가 발생한다. 원본에서 조인 키가 유일하도록 미리 중복을 제거하거나 집계해야 한다.",
+    "correctIndex": 0,
+    "explanation": "MERGE 는 대상(A)의 한 행에 원본(B)의 행이 2건 이상 매칭되면 어느 값으로 갱신해야 할지 정할 수 없어 오류(ORA-30926)가 난다. 문장 단위로 실패하므로 ID 3 삽입도 함께 취소되어 A 는 그대로다. 정답은 ①번이다. ② 처럼 차례로 덮어쓰거나, ③ 처럼 먼저 읽은 행만 쓰거나, ④ 처럼 건너뛰지 않는다. 원본에서 조인 키가 유일하도록 미리 중복을 없애거나 MAX(V) 처럼 집계해야 한다. PostgreSQL 16 에서도 같은 행을 두 번 갱신할 수 없다는 오류가 나고 A 는 바뀌지 않는다.",
     "chapter": "DML",
     "_source": "hard-mock",
     "_origId": "hard-063",
@@ -44206,15 +44206,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1396,
-    "title": "고객 C001에게 주문 2건, C002에게 1건이 있을 때 `DELETE FROM 고객 WHERE 고객ID = 'C001';`을 실행한 결과를 (①, ②, ③) 순서대로 나열한 것으로 옳은 것은?",
+    "title": "고객 C001에게 주문 2건, C002에게 1건이 있을 때 `DELETE FROM 고객 WHERE 고객ID = 'C001';`을 FK 정의 ㉠, ㉡, ㉢ 각각에서 실행한 결과를 순서대로 나열한 것으로 옳은 것은?",
     "options": [
-      "① 주문 1건 남음, ② 오류, ③ 주문 3건 유지",
-      "① 오류, ② 주문 3건 유지, ③ 주문 1건 남음",
-      "① 오류, ② 오류, ③ 주문 3건 유지",
-      "① 오류, ② 주문 1건 남음, ③ 주문 3건 유지(고객ID NULL)"
+      "㉠ 주문 1건 남음, ㉡ 오류, ㉢ 주문 3건 유지(고객ID 그대로)",
+      "㉠ 오류, ㉡ 주문 1건 남음, ㉢ 주문 3건 유지(고객ID NULL)",
+      "㉠ 오류, ㉡ 오류, ㉢ 주문 3건 유지(고객ID NULL)",
+      "㉠ 오류, ㉡ 주문 3건 유지(고객ID NULL), ㉢ 주문 1건 남음"
     ],
-    "correctIndex": 3,
-    "explanation": "① 옵션 없는 FK는 자식이 있는 부모를 삭제할 수 없어 오류(ORA-02292)가 난다. ② ON DELETE CASCADE는 부모 삭제 시 자식 행(C001의 주문 2건)도 함께 삭제해 C002의 주문 1건만 남는다. ③ ON DELETE SET NULL은 자식 행을 지우지 않고 FK 컬럼만 NULL로 바꾸므로 주문 3건이 유지된다.",
+    "correctIndex": 1,
+    "explanation": "㉠ 옵션 없는 FK 는 자식이 있는 부모를 지울 수 없어 오류(ORA-02292)가 난다. ㉡ ON DELETE CASCADE 는 부모를 지우면 자식 행(C001 의 주문 2건)도 함께 지워 C002 의 주문 1건만 남는다. ㉢ ON DELETE SET NULL 은 자식 행을 지우지 않고 FK 칼럼만 NULL 로 바꾸므로 주문 3건이 남고 501, 502 의 고객ID 는 NULL 이 된다. 정답은 ②번이다. ④ 는 CASCADE 와 SET NULL 의 동작을 서로 바꿔 생각한 것이다.",
     "chapter": "DDL",
     "_source": "hard-mock",
     "_origId": "hard-065",
@@ -44261,7 +44261,8 @@ export const AI_MOCK: QuizQuestion[] = [
       },
       {
         "type": "sql",
-        "code": "-- ① 주문.고객ID\n--    REFERENCES 고객(고객ID)\n-- ② 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE CASCADE\n-- ③ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE SET NULL"
+        "caption": "[SQL]",
+        "code": "-- ㉠ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n-- ㉡ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE CASCADE\n-- ㉢ 주문.고객ID\n--    REFERENCES 고객(고객ID)\n--    ON DELETE SET NULL"
       }
     ]
   },
