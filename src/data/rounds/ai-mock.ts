@@ -33606,13 +33606,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 919,
     "title": "LEFT OUTER JOIN 결과에서 NULL이 발생하는 이유로 옳은 것은?",
     "options": [
-      "A의 PK가 NULL이기 때문이다.",
-      "JOIN이 실패하면 0을 저장하기 때문이다.",
-      "매칭되는 B 행이 없기 때문에 B 컬럼이 NULL로 채워진다.",
-      "ORDER BY가 없기 때문이다."
+      "A 의 1, 3 행은 B 에 같은 ID 가 없어서, 결과에서 B.GRADE 자리가 NULL 로 채워진다.",
+      "B 의 ID 4 행은 A 에 짝이 없어서, 결과에 A.NAME 이 NULL 인 행으로 함께 나온다.",
+      "A 의 1, 3 행은 B 에 짝이 없어 결과에서 빠지고, NULL 은 B.GRADE 가 원래 NULL 인 행에서만 생긴다.",
+      "짝이 없는 행을 양쪽 모두 남기므로 A 의 1, 3 행과 B 의 4 행에서 각각 NULL 이 생긴다."
     ],
-    "correctIndex": 2,
-    "explanation": "LEFT OUTER JOIN 은 왼쪽 A 의 행을 모두 남긴다. A 의 1, 3 처럼 B 에 짝이 없는 행은 B 칼럼 자리를 NULL 로 채워서 보여 준다(③). 0 이나 빈 문자열이 아니라 NULL 이다.",
+    "correctIndex": 0,
+    "explanation": "A LEFT OUTER JOIN B 는 왼쪽 A 의 행을 모두 남긴다. A 의 1, 3 처럼 B 에 짝이 없는 행은 B 칼럼 자리를 NULL 로 채워서 보여 준다. 정답은 ①번이다. ② 처럼 오른쪽 B 의 짝 없는 행(ID 4)까지 남기는 것은 RIGHT OUTER JOIN, ④ 처럼 양쪽을 모두 남기는 것은 FULL OUTER JOIN 이다. ③ 처럼 짝 없는 행이 빠지는 것은 INNER JOIN 이다. 결과는 1 SEOUL NULL, 2 BUSAN SILVER, 3 DAEGU NULL 세 행이다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0877",
@@ -34464,6 +34464,26 @@ export const AI_MOCK: QuizQuestion[] = [
         "code": "SELECT SUM(SALARY + BONUS),\n       SUM(SALARY) + SUM(BONUS)\nFROM   T;"
       }
     ]
+  },
+  {
+    "id": 11730,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "1과목",
+    "number": 931,
+    "title": "COUNT(*)와 COUNT(col)의 차이 설명으로 옳은 것은?",
+    "options": [
+      "COUNT(*) 는 모든 칼럼이 NULL 인 행을 빼고 세므로, 칼럼이 하나뿐인 테이블에서는 COUNT(col) 과 항상 같다.",
+      "COUNT(col) 은 중복된 값을 한 번만 세므로, 값이 겹치면 COUNT(DISTINCT col) 과 같은 값이 된다.",
+      "COUNT(*) 는 NULL 이 있는 행까지 모든 행을 세고, COUNT(col) 은 col 이 NULL 이 아닌 행만 센다.",
+      "COUNT(col) 은 NULL 을 0 으로 바꿔서 세므로, NULL 이 있어도 COUNT(*) 와 같은 값을 반환한다."
+    ],
+    "correctIndex": 2,
+    "explanation": "COUNT(*) 는 행 자체를 세므로 모든 칼럼이 NULL 인 행도 센다. COUNT(col) 은 col 이 NULL 이 아닌 행만 센다. 정답은 ③번이다. 그래서 ① 처럼 칼럼이 하나뿐이어도 NULL 행이 있으면 두 값이 달라진다. ② 중복 제거는 COUNT(DISTINCT col) 을 써야만 일어난다. ④ COUNT 는 NULL 을 0 으로 바꾸지 않고 건너뛴다.",
+    "chapter": "함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-0890",
+    "_category": "NULL"
   },
   {
     "id": 11731,
@@ -36400,13 +36420,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 969,
     "title": "참조 무결성의 의미로 옳은 것은?",
     "options": [
-      "모든 컬럼이 UNIQUE여야 한다.",
-      "자식이 부모보다 먼저 생성되어야 한다.",
-      "자식의 FK 값은 부모에 존재하거나 NULL이어야 한다.",
-      "NULL이 하나라도 있으면 위반이다."
+      "자식 테이블의 FK 값은 부모 테이블의 PK 값 중 하나와 같아야 하며, FK 칼럼에는 NULL 을 넣을 수 없다.",
+      "자식 테이블의 FK 값은 부모 테이블에 실제로 있는 PK(또는 UNIQUE) 값이거나 NULL 이어야 한다.",
+      "부모 테이블의 모든 PK 값은 자식 테이블에서 한 번 이상 참조되어야 하며, 참조되지 않은 부모 행은 위반이다.",
+      "FK 칼럼은 자식 테이블 안에서 값이 겹치면 안 되므로, FK 를 만들면 UNIQUE 제약이 자동으로 함께 걸린다."
     ],
-    "correctIndex": 2,
-    "explanation": "참조 무결성은 자식 테이블의 FK 값이 부모 테이블의 PK(또는 UNIQUE) 값 중 하나이거나 NULL 이어야 한다는 규칙이다. 부모에 없는 값을 자식에 넣거나, 자식이 참조 중인 부모 행을 함부로 지우면 위반이 된다. NULL 자체는 위반이 아니다.",
+    "correctIndex": 1,
+    "explanation": "참조 무결성은 자식 테이블의 FK 값이 부모 테이블의 PK(또는 UNIQUE) 값 중 하나이거나 NULL 이어야 한다는 규칙이다. 정답은 ②번이다. ① NULL 은 아직 참조할 부모가 정해지지 않았다는 뜻이라 위반이 아니다(NOT NULL 을 따로 걸면 막을 수 있다). ③ 자식이 하나도 없는 부모 행은 정상이다. ④ 한 부모를 여러 자식이 참조하는 1:N 이 기본이므로 FK 값은 겹칠 수 있고 UNIQUE 가 자동으로 걸리지 않는다.",
     "chapter": "데이터 무결성",
     "_source": "sqld-1140",
     "_origId": "sqld-0944",
@@ -36881,15 +36901,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 983,
-    "title": "TRUNCATE TABLE과 DELETE의 차이로 옳은 것은?",
+    "title": "TRUNCATE TABLE과 DELETE의 차이로 옳은 것은? (Oracle 기준)",
     "options": [
-      "TRUNCATE는 DDL로서 테이블 전체 데이터를 빠르게 비울 때 사용된다.",
-      "TRUNCATE는 WHERE 조건을 사용할 수 있다.",
-      "DELETE는 구조까지 제거한다.",
-      "둘은 완전히 동일하다."
+      "TRUNCATE 는 WHERE 절로 지울 행을 고를 수 있어, 조건 삭제가 많을 때 DELETE 보다 빠르다.",
+      "DELETE 를 WHERE 없이 실행하면 데이터와 함께 테이블 구조까지 지워져 DROP TABLE 과 같아진다.",
+      "TRUNCATE 도 DML 이라 DELETE 처럼 행마다 삭제 트리거가 실행되고, 커밋 전에는 ROLLBACK 할 수 있다.",
+      "TRUNCATE 는 DDL 이라 자동 커밋되어 ROLLBACK 할 수 없고, DELETE 는 커밋 전이면 ROLLBACK 할 수 있다."
     ],
-    "correctIndex": 0,
-    "explanation": "TRUNCATE는 테이블 전체 데이터를 빠르게 비우는 DDL이며 일반적으로 WHERE 절을 사용할 수 없다. DELETE는 행 단위 DML이라 조건을 줄 수 있다.",
+    "correctIndex": 3,
+    "explanation": "Oracle 에서 TRUNCATE 는 DDL 이라 실행하는 순간 자동 커밋되고 ROLLBACK 으로 되돌릴 수 없다. DELETE 는 행 단위 DML 이라 커밋 전이면 ROLLBACK 할 수 있다. 정답은 ④번이다. ① TRUNCATE 에는 WHERE 절을 쓸 수 없다. ② DELETE 는 WHERE 가 없어도 행만 지우고 테이블 구조는 남는다. ③ TRUNCATE 는 DDL 이며 DELETE 트리거도 실행되지 않는다. 참고로 PostgreSQL 의 TRUNCATE 는 트랜잭션 안에서 ROLLBACK 할 수 있다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0959",
@@ -37251,13 +37271,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1001,
     "title": "슈퍼타입/서브타입 모델링이 알맞은 경우로 옳은 것은?",
     "options": [
+      "개인·법인 고객의 속성과 처리 방식이 완전히 같아서 '고객 유형' 칼럼 하나로 구분해도 충분할 때",
+      "개인·법인 고객 사이에 공통 속성이 하나도 없고, 업무에서도 두 고객을 함께 조회하거나 처리하지 않을 때",
       "고객을 개인·법인으로 나눌 때 이름·연락처는 공통이고, 주민번호·사업자번호처럼 유형마다 다른 속성이 있을 때",
-      "개인·법인 고객의 속성이 완전히 같고 처리 방식도 같을 때",
-      "주식별자 없이 고객을 관리하고 싶을 때",
-      "개인·법인 고객 사이에 공통 속성이 하나도 없고 업무에서도 함께 다루지 않을 때"
+      "개인·법인 고객을 주식별자 없이 이름으로만 구분하고, 서브타입마다 식별자를 따로 두지 않으려 할 때"
     ],
-    "correctIndex": 0,
-    "explanation": "슈퍼타입/서브타입은 공통 속성은 슈퍼타입에, 유형별로 다른 속성은 서브타입에 두어 함께 관리하는 모델링이다. 개인·법인 고객처럼 공통과 차이가 함께 있을 때 알맞다. 정답은 ①번이다. 속성이 완전히 같으면 구분 칼럼 하나로 충분하고, 공통점이 전혀 없으면 별개의 엔터티로 두는 것이 맞다. 슈퍼타입/서브타입도 주식별자가 필요하다.",
+    "correctIndex": 2,
+    "explanation": "슈퍼타입/서브타입은 공통 속성은 슈퍼타입에, 유형별로 다른 속성은 서브타입에 두어 함께 관리하는 모델링이다. 개인·법인 고객처럼 공통과 차이가 함께 있을 때 알맞다. 정답은 ③번이다. ① 속성이 완전히 같으면 구분 칼럼 하나로 충분하고, ② 공통점이 전혀 없으면 별개의 엔터티로 두는 것이 맞다. ④ 슈퍼타입/서브타입도 주식별자가 필요하며, 서브타입은 보통 슈퍼타입의 식별자를 그대로 물려받는다.",
     "chapter": "데이터 모델링 기법",
     "_source": "sqld-1140",
     "_origId": "sqld-0978",
@@ -37271,13 +37291,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1005,
     "title": "반정규화를 검토하는 시점과 방법으로 가장 적절한 것은?",
     "options": [
-      "업무 분석 단계에서 정규화보다 먼저 반정규화해 두면 나중에 고칠 일이 줄어든다.",
       "정규화된 모델을 기준으로 조회 빈도·처리량을 확인하고, 인덱스 등으로 해결되지 않을 때 필요한 부분만 반정규화한다.",
-      "반정규화로 생긴 중복 칼럼은 DBMS 가 자동으로 맞춰 주므로 따로 관리할 필요가 없다.",
-      "조회가 느린 테이블은 관련 테이블을 모두 하나로 합치는 것이 반정규화의 기본이다."
+      "업무 분석 단계에서 정규화보다 먼저 반정규화해 두면, 나중에 성능 문제로 모델을 고칠 일이 줄어든다.",
+      "반정규화로 생긴 중복 칼럼은 DBMS 가 원본 칼럼과 자동으로 맞춰 주므로, 트리거나 배치로 따로 관리할 필요가 없다.",
+      "조회가 느린 테이블은 인덱스를 검토하기 전에 관련 테이블을 모두 하나로 합치는 것이 반정규화의 기본 원칙이다."
     ],
-    "correctIndex": 1,
-    "explanation": "반정규화는 정규화를 끝낸 모델을 기준으로, 실제 성능 요구(조회 빈도, 처리량)를 보고 인덱스·SQL 조정 같은 다른 방법으로 안 될 때 필요한 곳만 중복을 허용하는 작업이다. 정답은 ②번이다. 정규화보다 먼저 반정규화하면 근거 없이 중복이 생긴다. 중복 칼럼은 저절로 맞춰지지 않아 트리거·배치 같은 동기화 방법이 필요하다. 테이블을 무조건 합치는 것은 반정규화의 여러 방법 중 하나일 뿐 기본 원칙이 아니다.",
+    "correctIndex": 0,
+    "explanation": "반정규화는 정규화를 끝낸 모델을 기준으로, 실제 성능 요구(조회 빈도, 처리량)를 보고 인덱스·SQL 조정 같은 다른 방법으로 안 될 때 필요한 곳만 중복을 허용하는 작업이다. 정답은 ①번이다. ② 정규화보다 먼저 반정규화하면 근거 없이 중복이 생긴다. ③ 중복 칼럼은 저절로 맞춰지지 않아 트리거·배치 같은 동기화 방법이 필요하다. ④ 인덱스·클러스터링 같은 다른 방법을 먼저 검토하며, 테이블 병합은 반정규화의 여러 방법 중 하나일 뿐이다.",
     "chapter": "데이터베이스 설계",
     "_source": "sqld-1140",
     "_origId": "sqld-0983",
@@ -37710,15 +37730,15 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 1017,
-    "title": "아래 명령 중 테이블 구조를 변경하는 문장으로 옳은 것은?",
+    "title": "아래 emp 테이블에 실행했을 때 테이블 구조(칼럼 구성)가 바뀌는 문장은?",
     "options": [
-      "CREATE TABLE emp (...);",
-      "SELECT * FROM emp;",
-      "DROP TABLE temp_emp;",
-      "ALTER TABLE emp ADD hire_date DATE;"
+      "TRUNCATE TABLE emp;",
+      "UPDATE emp SET emp_name = UPPER(emp_name);",
+      "ALTER TABLE emp ADD (hire_date DATE);",
+      "INSERT INTO emp (emp_id, emp_name) VALUES (1, 'KIM');"
     ],
-    "correctIndex": 3,
-    "explanation": "이미 있는 테이블의 구조를 바꾸는 명령은 ALTER TABLE 이다(④ 는 칼럼 추가). CREATE 는 새로 만들고, DROP 은 테이블 자체를 없애며, SELECT 는 데이터를 조회할 뿐이다.",
+    "correctIndex": 2,
+    "explanation": "이미 있는 테이블의 칼럼 구성을 바꾸는 명령은 ALTER TABLE 이다. ③ 은 hire_date 칼럼을 추가한다. 정답은 ③번이다. ① TRUNCATE 는 DDL 이지만 데이터만 모두 비울 뿐 칼럼 구성은 그대로 남는다. ② UPDATE 와 ④ INSERT 는 데이터를 바꾸는 DML 이라 구조와 상관없다.",
     "chapter": "DDL",
     "_source": "sqld-1140",
     "_origId": "sqld-0996",
@@ -37726,8 +37746,8 @@ export const AI_MOCK: QuizQuestion[] = [
     "references": [
       {
         "type": "sql",
-        "caption": "DDL Statements",
-        "code": "CREATE TABLE emp (\n  emp_id NUMBER PRIMARY KEY,\n  emp_name VARCHAR2(30)\n);\nALTER TABLE emp ADD hire_date DATE;\nDROP TABLE temp_emp;"
+        "caption": "[SQL]",
+        "code": "CREATE TABLE emp (\n  emp_id   NUMBER PRIMARY KEY,\n  emp_name VARCHAR2(30)\n);"
       }
     ]
   },
@@ -37994,13 +38014,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1029,
     "title": "다음 SQL에서 WHERE 절이 없을 때 발생하는 결과로 옳은 것은?",
     "options": [
-      "첫 번째 행만 수정된다.",
-      "테이블 구조가 변경된다.",
-      "수정 없이 경고만 발생한다.",
-      "emp의 모든 행이 수정 대상이 된다."
+      "WHERE 가 없으면 Oracle 이 오류를 내고 실행을 거부하므로 emp 는 바뀌지 않는다.",
+      "emp 의 모든 행이 status = 'Y' 로 바뀌며, COMMIT 전이면 ROLLBACK 으로 되돌릴 수 있다.",
+      "status 가 NULL 인 행만 'Y' 로 바뀌고, 이미 값이 들어 있는 행은 그대로 남는다.",
+      "emp 의 모든 행이 바뀌지만, UPDATE 는 자동 커밋되므로 ROLLBACK 으로 되돌릴 수 없다."
     ],
-    "correctIndex": 3,
-    "explanation": "UPDATE 에 WHERE 가 없으면 조건 없이 테이블의 모든 행이 바뀐다(④). 경고 없이 실행되므로, 일부만 바꾸려면 반드시 WHERE 로 대상을 좁혀야 한다.",
+    "correctIndex": 1,
+    "explanation": "UPDATE 에 WHERE 가 없으면 오류나 경고 없이 테이블의 모든 행이 바뀐다. UPDATE 는 DML 이라 COMMIT 전이면 ROLLBACK 으로 되돌릴 수 있다. 정답은 ②번이다. ③ 처럼 NULL 인 행만 고치려면 WHERE status IS NULL 을 직접 붙여야 한다. ④ 자동 커밋되는 것은 DDL 이며 DML 인 UPDATE 는 아니다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-1010",
@@ -38787,13 +38807,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1054,
     "title": "집합 연산을 사용하기 위한 조건으로 옳은 것은?",
     "options": [
-      "각 SELECT의 WHERE 절만 동일하면 된다.",
-      "JOIN 조건이 반드시 필요하다.",
-      "한쪽 SELECT에만 ORDER BY가 있으면 된다.",
-      "각 SELECT의 컬럼 수가 같고 대응 컬럼의 데이터 타입이 호환되어야 한다."
+      "위아래 SELECT 의 칼럼 이름이 같아야 하며, 이름이 다르면 별칭으로 맞추지 않는 한 오류가 난다.",
+      "ORDER BY 는 각 SELECT 마다 따로 쓸 수 있고, 결과는 각 SELECT 의 정렬 순서대로 이어 붙는다.",
+      "칼럼 개수는 달라도 되며, 개수가 모자란 쪽 칼럼은 NULL 로 채워져 결과에 나온다.",
+      "위아래 SELECT 의 칼럼 개수가 같고, 같은 위치의 칼럼끼리 데이터 타입이 호환되어야 한다."
     ],
     "correctIndex": 3,
-    "explanation": "UNION·INTERSECT·MINUS 를 쓰려면 위아래 SELECT 의 칼럼 개수가 같고, 같은 위치 칼럼끼리 데이터 타입이 호환되어야 한다(④). ORDER BY 는 맨 마지막 SELECT 뒤에 한 번만 쓰고, 결과 칼럼 이름은 첫 번째 SELECT 를 따른다.",
+    "explanation": "UNION·INTERSECT·MINUS 를 쓰려면 위아래 SELECT 의 칼럼 개수가 같고, 같은 위치 칼럼끼리 데이터 타입이 호환되어야 한다. 정답은 ④번이다. ① 칼럼 이름은 달라도 되며, 결과 칼럼 이름은 첫 번째 SELECT 를 따른다. ② ORDER BY 는 맨 마지막 SELECT 뒤에 한 번만 쓴다. ③ 개수가 다르면 NULL 로 채워 주지 않고 오류가 나므로, 필요하면 NULL 을 직접 SELECT 에 적어 개수를 맞춘다.",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-1040",
@@ -39023,13 +39043,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1059,
     "title": "다음 뷰 정의를 기준으로 옳은 설명은?",
     "options": [
-      "기본 테이블 데이터가 바뀌면 뷰 조회 결과도 달라질 수 있다.",
-      "뷰는 생성 시점의 데이터만 영구 저장한다.",
-      "뷰는 기본 테이블 없이도 삽입 결과를 보존한다.",
-      "뷰 정의에는 WHERE 절을 사용할 수 없다."
+      "v_emp 는 생성 시점의 SALES 사원을 복사해 저장하므로, 이후 emp 가 바뀌어도 조회 결과는 그대로다.",
+      "emp 에서 dept 가 SALES 로 바뀐 사원은 v_emp 를 다시 조회하면 결과에 나타난다.",
+      "v_emp 를 SELECT * 로 조회하면 정의에 없는 emp 의 다른 칼럼(SAL 등)도 함께 볼 수 있다.",
+      "WITH CHECK OPTION 이 없어도, dept 가 SALES 가 아닌 행은 v_emp 를 통해 INSERT 할 수 없다."
     ],
-    "correctIndex": 0,
-    "explanation": "일반 뷰는 데이터를 따로 저장하지 않고, 조회할 때마다 정의된 SELECT 를 기본 테이블에 실행한다. 그래서 emp 데이터가 바뀌면 v_emp 조회 결과도 함께 바뀐다(①). 뷰 정의에 WHERE 절을 쓸 수 있고, 데이터를 저장해 두는 것은 머티리얼라이즈드 뷰다.",
+    "correctIndex": 1,
+    "explanation": "일반 뷰는 데이터를 따로 저장하지 않고, 조회할 때마다 정의된 SELECT 를 기본 테이블에 실행한다. 그래서 emp 에서 dept 가 SALES 로 바뀐 사원은 다음 조회부터 v_emp 에 나타난다. 정답은 ②번이다. ① 데이터를 저장해 두는 것은 머티리얼라이즈드 뷰다. ③ 뷰로는 정의에 적힌 emp_id, emp_name, dept 만 보인다. ④ WITH CHECK OPTION 이 없으면 dept = 'HR' 인 행도 v_emp 로 INSERT 되며, emp 에는 들어가지만 v_emp 로는 보이지 않는다.",
     "chapter": "View",
     "_source": "sqld-1140",
     "_origId": "sqld-1047",
@@ -39717,13 +39737,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1102,
     "title": "데이터 모델링의 목적으로 가장 적절한 것은?",
     "options": [
-      "물리적인 저장 위치와 디스크 배치를 정하는 것이 주된 목적이다.",
-      "데이터 모델은 개발이 끝난 뒤 문서를 남길 때만 만든다.",
-      "모든 데이터를 정규화하는 것만이 목적이므로 성능은 고려하지 않는다.",
-      "업무 규칙을 데이터 구조로 정확히 표현해 업무 담당자와 개발자가 같은 뜻으로 이해하게 한다."
+      "테이블스페이스·디스크 배치 같은 물리적인 저장 위치를 정하는 것이 데이터 모델링의 주된 목적이다.",
+      "업무 규칙을 데이터 구조로 정확히 표현해 업무 담당자와 개발자가 같은 뜻으로 이해하게 한다.",
+      "데이터 모델은 개발이 끝난 뒤 산출물 문서로 남기려고 만들며, 설계 단계의 기준으로 쓰지는 않는다.",
+      "모든 데이터를 제3정규형까지 정규화하는 것만이 목적이므로, 성능을 위한 반정규화는 모델링에서 다루지 않는다."
     ],
-    "correctIndex": 3,
-    "explanation": "데이터 모델링은 현실 업무를 추상화·단순화·명확화해 데이터 구조로 표현하고, 업무와 시스템을 잇는 공통 언어 역할을 한다. 정답은 ④번이다. 저장 위치·디스크 배치는 물리 설계의 일부일 뿐 모델링 전체의 목적이 아니다. 모델은 개발 전에 만들어 설계의 기준이 된다. 정규화가 기본이지만 성능을 위한 반정규화도 모델링에서 결정한다.",
+    "correctIndex": 1,
+    "explanation": "데이터 모델링은 현실 업무를 추상화·단순화·명확화해 데이터 구조로 표현하고, 업무와 시스템을 잇는 공통 언어 역할을 한다. 정답은 ②번이다. ① 저장 위치·디스크 배치는 물리 설계의 일부일 뿐 모델링 전체의 목적이 아니다. ③ 모델은 개발 전에 만들어 설계의 기준이 된다. ④ 정규화가 기본이지만 성능을 위한 반정규화도 모델링에서 결정한다.",
     "chapter": "데이터 모델링 기법",
     "_source": "sqld-1140",
     "_origId": "sqld-1105",
@@ -39940,26 +39960,6 @@ export const AI_MOCK: QuizQuestion[] = [
         "content": "작업1: INSERT A\nSAVEPOINT S1\n작업2: UPDATE B\nSAVEPOINT S2\n작업3: DELETE C\nROLLBACK TO S1\n작업4: INSERT D\nCOMMIT"
       }
     ]
-  },
-  {
-    "id": 11930,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1131,
-    "title": "COUNT(*)와 COUNT(col)의 차이 설명으로 옳은 것은?",
-    "options": [
-      "두 함수는 항상 같은 값을 반환한다.",
-      "COUNT(col)은 NULL을 0으로 바꿔 센다.",
-      "COUNT(*)는 NULL이 하나라도 있으면 오류가 난다.",
-      "COUNT(*)는 전체 행 수를, COUNT(col)은 NULL이 아닌 값 수를 반환한다."
-    ],
-    "correctIndex": 3,
-    "explanation": "COUNT(*) 는 NULL 여부와 상관없이 전체 행 수를, COUNT(col) 은 col 이 NULL 이 아닌 행 수만 센다. 그래서 col 에 NULL 이 있으면 두 값이 다르다. NULL 이 있어도 오류는 나지 않고, NULL 을 0 으로 바꿔 세지도 않는다.",
-    "chapter": "함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1140",
-    "_category": "NULL"
   },
   {
     "id": 11948,
@@ -40781,13 +40781,13 @@ export const AI_MOCK: QuizQuestion[] = [
     "number": 1264,
     "title": "상관(연관) 서브쿼리의 특징으로 옳은 것은?",
     "options": [
-      "FROM 절에서만 쓸 수 있다.",
-      "같은 결과를 JOIN 으로 바꿔 쓰는 것은 불가능하다.",
-      "바깥 쿼리의 행 수와 관계없이 서브쿼리는 한 번만 실행된다.",
-      "바깥 쿼리의 칼럼을 참조하므로 바깥 쿼리의 각 행을 기준으로 서브쿼리가 반복 평가될 수 있다."
+      "서브쿼리가 바깥 쿼리의 칼럼을 참조하므로, 바깥 쿼리의 각 행 값을 넣어 반복 평가될 수 있다.",
+      "FROM 절의 인라인 뷰로만 쓸 수 있고, WHERE 절이나 SELECT 절에는 쓸 수 없다.",
+      "같은 결과를 JOIN 이나 인라인 뷰로 바꿔 쓰는 것은 불가능해, 항상 상관 서브쿼리로 써야 한다.",
+      "바깥 쿼리의 행 수와 관계없이 서브쿼리는 한 번만 실행되고, 그 결과가 모든 바깥 행에 재사용된다."
     ],
-    "correctIndex": 3,
-    "explanation": "상관 서브쿼리는 서브쿼리 안에서 바깥 쿼리의 칼럼을 참조하는 서브쿼리라, 바깥 행마다 그 값을 넣어 다시 평가된다. 정답은 ④번이다. 주로 WHERE 절(EXISTS 등)이나 SELECT 절(스칼라 서브쿼리)에 쓰며 FROM 절에만 쓰는 것이 아니다. 많은 경우 JOIN 이나 인라인 뷰로 바꿔 쓸 수 있다. 바깥 칼럼을 참조하지 않는 비연관 서브쿼리가 한 번 실행되는 쪽이다.",
+    "correctIndex": 0,
+    "explanation": "상관 서브쿼리는 서브쿼리 안에서 바깥 쿼리의 칼럼을 참조하는 서브쿼리라, 바깥 행마다 그 값을 넣어 다시 평가된다. 정답은 ①번이다. ② 주로 WHERE 절(EXISTS 등)이나 SELECT 절(스칼라 서브쿼리)에 쓴다. ③ 많은 경우 JOIN 이나 인라인 뷰로 바꿔 쓸 수 있다. ④ 한 번만 실행되는 것은 바깥 칼럼을 참조하지 않는 비연관 서브쿼리다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-1294",
