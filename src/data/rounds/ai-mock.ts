@@ -6409,7 +6409,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "ㄱ : 8, ㄴ : 8"
     ],
     "correctIndex": 1,
-    "explanation": "COUNT(*) 는 NULL 여부와 관계없이 전체 행 수를 세므로 10 이고(ㄱ), COUNT(NUM2) 는 NUM2 가 NULL 인 2행을 빼고 세므로 8 이다(ㄴ). 따라서 ② 이다.",
+    "explanation": "COUNT(*) 는 NULL 여부와 관계없이 행 수를 세고, COUNT(칼럼) 은 그 칼럼이 NULL 인 행을 빼고 센다. ㄱ 은 전체 10, ㄴ 은 NULL 2개를 뺀 8 이다. 정답은 ②번이다. ④ 는 COUNT(*) 도 NULL 을 뺀다고 본 결과, ③ 은 두 함수를 반대로 본 결과, ① 은 COUNT(칼럼) 도 NULL 을 센다고 본 결과다. PostgreSQL 16 에서도 10, 8 이다.",
     "chapter": "그룹 함수",
     "_source": "cbt-mock",
     "_origId": "cbt-137",
@@ -7098,7 +7098,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "GROUP BY GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ());"
     ],
     "correctIndex": 3,
-    "explanation": "CUBE(DEPTNO, JOB) 은 가능한 모든 조합 (DEPTNO, JOB), (DEPTNO), (JOB), () 를 집계한다. 이를 직접 나열한 GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ()) 가 같은 결과다(④). ROLLUP(DEPTNO, JOB)(①)은 (JOB) 단독 집계가 없고, ② 는 문법에 맞지 않으며, ③ 은 전체 합계 () 가 빠졌다.",
+    "explanation": "CUBE(DEPTNO, JOB) 은 칼럼의 모든 조합, 즉 (DEPTNO, JOB)·DEPTNO·JOB·전체 합계를 구한다. 이를 GROUPING SETS 로 그대로 적은 ④ 와 결과가 같다. 정답은 ④번이다. ③ 은 GROUP BY 끼리 UNION ALL 로 이을 수 없어 문법 오류이고, 전체 합계도 빠져 있다. ② 는 GROUPING SETS 키워드 없이 괄호만 써 오류가 난다. ① ROLLUP(DEPTNO, JOB) 은 (DEPTNO, JOB)·DEPTNO·전체 합계만 구하고 JOB 별 소계가 없다. PostgreSQL 16 도 CUBE·ROLLUP·GROUPING SETS 를 같은 의미로 지원한다.",
     "chapter": "GROUP BY·HAVING",
     "_source": "cbt-mock",
     "_origId": "cbt-158",
@@ -13133,7 +13133,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "반드시 해당 업무에서 필요하고 관리하고자 하는 정보이어야 한다."
     ],
     "correctIndex": 1,
-    "explanation": "엔터티는 속성을 2개 이상 가지고 있어야 한다.",
+    "explanation": "엔터티는 그 엔터티의 성질을 설명하는 속성을 2개 이상 가져야 한다. 속성이 없어도 된다는 ② 가 엔터티의 특징이 아니다. 정답은 ②번이다. ① 업무 프로세스가 쓰지 않는 엔터티는 잘못 설계된 것이다. ③ 인스턴스마다 유일한 식별자로 구별할 수 있어야 한다. ④ 업무에 필요하고 관리하려는 정보여야 한다. 이 밖에 인스턴스가 2개 이상이어야 하고, 다른 엔터티와 관계를 하나 이상 가져야 한다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0146",
@@ -14895,7 +14895,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "RANK 함수는 동일한 값에 대해서는 동일한 순위를 부여한다."
     ],
     "correctIndex": 1,
-    "explanation": "RCUMM_RANK는 존재하지 않는 함수이다.",
+    "explanation": "순위 함수는 RANK, DENSE_RANK, ROW_NUMBER 세 가지이고, RCUMM_RANK 라는 함수는 없다. 그래서 ② 가 올바르지 않다. 정답은 ②번이다. ① ROW_NUMBER 는 값이 같아도 1, 2, 3 처럼 서로 다른 번호를 준다. ③ DENSE_RANK 는 같은 순위를 한 건으로 쳐서 1, 1, 2 처럼 순위를 건너뛰지 않는다. ④ RANK 는 같은 값에 같은 순위를 주고 다음 순위를 건너뛴다(1, 1, 3). 누적 비율이 필요하면 CUME_DIST 를 쓴다.",
     "chapter": "윈도우 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0223",

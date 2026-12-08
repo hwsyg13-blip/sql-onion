@@ -357,7 +357,7 @@
         "Oracle에서 인덱스 구성 칼럼이 모두 null인 레코드는 인덱스에 저장하지 않는다."
       ],
       "correctIndex": 0,
-      "explanation": "Oracle 은 인덱스 구성 컬럼이 모두 NULL 인 레코드는 인덱스에 저장하지 않고(④) 하나라도 NULL 이 아니면 저장하며(②), NULL 을 가장 큰 값으로 보아 인덱스 맨 뒤에 둔다. SQL Server 는 모두 NULL 인 레코드도 인덱스에 저장하고(③) NULL 을 맨 앞에 둔다. 따라서 SQL Server 가 NULL 을 맨 뒤에 저장한다는 ① 이 올바르지 않다."
+      "explanation": "SQL Server 는 NULL 을 가장 작은 값으로 보아 인덱스 맨 앞에 저장한다. 맨 뒤에 저장한다는 ① 이 올바르지 않다. 정답은 ①번이다. ②④ Oracle 은 인덱스 칼럼이 모두 NULL 인 행은 인덱스에 넣지 않고, 하나라도 값이 있으면 넣는다(이때 NULL 은 맨 뒤에 놓인다). ③ SQL Server 는 모두 NULL 인 행도 인덱스에 저장한다. 그래서 Oracle 에서 단일 칼럼 인덱스로는 IS NULL 조건을 인덱스로 찾을 수 없다."
     },
     {
       "_id": "cbt-014",
@@ -4997,7 +4997,7 @@
         "ㄱ : 8, ㄴ : 8"
       ],
       "correctIndex": 1,
-      "explanation": "COUNT(*) 는 NULL 여부와 관계없이 전체 행 수를 세므로 10 이고(ㄱ), COUNT(NUM2) 는 NUM2 가 NULL 인 2행을 빼고 세므로 8 이다(ㄴ). 따라서 ② 이다.",
+      "explanation": "COUNT(*) 는 NULL 여부와 관계없이 행 수를 세고, COUNT(칼럼) 은 그 칼럼이 NULL 인 행을 빼고 센다. ㄱ 은 전체 10, ㄴ 은 NULL 2개를 뺀 8 이다. 정답은 ②번이다. ④ 는 COUNT(*) 도 NULL 을 뺀다고 본 결과, ③ 은 두 함수를 반대로 본 결과, ① 은 COUNT(칼럼) 도 NULL 을 센다고 본 결과다. PostgreSQL 16 에서도 10, 8 이다.",
       "references": [
         {
           "type": "sql",
@@ -5664,7 +5664,7 @@
         "GROUP BY GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ());"
       ],
       "correctIndex": 3,
-      "explanation": "CUBE(DEPTNO, JOB) 은 가능한 모든 조합 (DEPTNO, JOB), (DEPTNO), (JOB), () 를 집계한다. 이를 직접 나열한 GROUPING SETS (DEPTNO, JOB, (DEPTNO, JOB), ()) 가 같은 결과다(④). ROLLUP(DEPTNO, JOB)(①)은 (JOB) 단독 집계가 없고, ② 는 문법에 맞지 않으며, ③ 은 전체 합계 () 가 빠졌다.",
+      "explanation": "CUBE(DEPTNO, JOB) 은 칼럼의 모든 조합, 즉 (DEPTNO, JOB)·DEPTNO·JOB·전체 합계를 구한다. 이를 GROUPING SETS 로 그대로 적은 ④ 와 결과가 같다. 정답은 ④번이다. ③ 은 GROUP BY 끼리 UNION ALL 로 이을 수 없어 문법 오류이고, 전체 합계도 빠져 있다. ② 는 GROUPING SETS 키워드 없이 괄호만 써 오류가 난다. ① ROLLUP(DEPTNO, JOB) 은 (DEPTNO, JOB)·DEPTNO·전체 합계만 구하고 JOB 별 소계가 없다. PostgreSQL 16 도 CUBE·ROLLUP·GROUPING SETS 를 같은 의미로 지원한다.",
       "references": [
         {
           "type": "text",
