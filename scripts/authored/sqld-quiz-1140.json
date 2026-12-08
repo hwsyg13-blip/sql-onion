@@ -5415,7 +5415,7 @@
         "데이터 무결성을 보장한다."
       ],
       "correctIndex": 2,
-      "explanation": "-데이터 무결성 보장\n-영구적인 변경을 하기 전에 데이터의 변경 사항 확인 가능\n-논리적으로 연관된 작업을 그룹핑하여 처리 가능"
+      "explanation": "COMMIT 과 ROLLBACK 을 쓰면 영구히 반영하기 전에 변경 내용을 확인할 수 있고(②), 논리적으로 묶인 작업을 한 단위로 처리해(①) 데이터 무결성을 지킬 수 있다(④). COMMIT 하면 변경이 영구히 반영되므로 '영구적인 변경을 할 수 없게 한다' 는 ③ 은 장점이 아니라 틀린 설명이다. 정답은 ③번이다."
     },
     {
       "_id": "sqld-0177",
@@ -17328,7 +17328,7 @@
         "나이"
       ],
       "correctIndex": 2,
-      "explanation": "엔터티는 집합의 특성을 가지고 있어야 한다. 본 시나리오에는 환자가 엔터티이고 환자이름,주소,전화번호,나이 등은 속성에 해당된다.",
+      "explanation": "엔터티는 같은 성격의 인스턴스가 여러 개 모인 집합이어야 한다. 시나리오에서 여러 사람이 등록하는 환자가 엔터티이고, 환자이름·주소·전화번호·나이·최근 병력은 환자 한 명을 설명하는 속성이다. 정답은 ③번이다.",
       "references": [
         {
           "type": "text",
@@ -18818,7 +18818,7 @@
         "SUBSTR('WWW.ABCDEFGH.CO.KR', -5) : 'CO.KR'"
       ],
       "correctIndex": 2,
-      "explanation": "LPAD 를 사용하여 'X' 왼쪽에 'X'를 삽입하여 총 5 글자(5Bytes)로 리턴한다. INSTR 함수를 사용하여 5 번째 위치에서부터 두 번째로 발견된 '.'의 위치는 16 이다(맨 왼쪽 글자부터 위치가 1 이다). "
+      "explanation": "LPAD('X', 5, 'X') 는 'X' 왼쪽을 'X' 로 채워 전체 5글자 'XXXXX' 를 만든다. 6글자라고 한 ③ 이 틀렸다. 정답은 ③번이다. ① LTRIM 은 왼쪽에서 'A' 가 아닌 글자가 나올 때까지 지워 'BABAA' 가 된다. ② '.' 은 4·13·16번째에 있고, 5번째 글자부터 찾으면 두 번째로 만나는 '.' 은 16번째다. ④ SUBSTR 의 시작 위치가 −5 면 끝에서 5번째 글자부터라 'CO.KR' 이다."
     },
     {
       "_id": "sqld-0585",
@@ -19125,7 +19125,7 @@
         "GROUP BY절에는 컬럼 별칭을 사용할 수 없다."
       ],
       "correctIndex": 0,
-      "explanation": "GROUP BY 절에 나열되는 순서는 그룹의 수에 영향을 주지 않는다. 즉, GROUP BY A, B 와 GROUP BY B, A 모두 A, B 값이 모두 같을 때만 한 그룹으로 묶기 때문에 출력 순서만 달라질 뿐 총 그룹 연산 수행 결과는 같다. "
+      "explanation": "GROUP BY A, B 와 GROUP BY B, A 는 A·B 값이 모두 같은 행끼리 묶는다는 점이 같아서 그룹과 집계 결과가 같고, 출력 순서만 달라질 수 있다. 칼럼 순서에 따라 연산 결과가 달라진다는 ① 이 틀렸다. 정답은 ①번이다. ② GROUP BY 에 없는 칼럼은 집계 함수로 감싸야 SELECT 에 쓸 수 있고, ③ GROUP BY 절에는 집계 함수를 쓸 수 없으며, ④ SELECT 절의 별칭은 GROUP BY 보다 나중에 정해지므로 GROUP BY 에서 쓸 수 없다(Oracle 기준)."
     },
     {
       "_id": "sqld-0596",
@@ -21459,13 +21459,13 @@
       "chapter": "윈도우 함수",
       "title": "부서내에서의 급여의 비율을 출력하는 구문으로 가장 적절하지 않은 것은? ",
       "options": [
-        "SELECT ENAME, SAL, DEPTNO, \n         ROUND(PERCENT_RANK() OVER(PARTITION BY DEPTNO ORDER BY SAL) * 100, 2) AS SAL_RATIO \n    FROM EMP E1 \n   ORDER BY DEPTNO, SAL DESC;",
-        "SELECT E1.ENAME, E1.SAL, E1.DEPTNO, \n         ROUND(E1.SAL/I.SUM_SAL * 100, 2) AS SAL_RATIO \n    FROM EMP E1, (SELECT DEPTNO, SUM(SAL) AS SUM_SAL \n                    FROM EMP  \n                   GROUP BY DEPTNO) I \n   WHERE E1.DEPTNO = I.DEPTNO                 \n   ORDER BY DEPTNO, SAL DESC;",
-        "SELECT ENAME, SAL, DEPTNO, \n         ROUND(RATIO_TO_REPORT(SAL) OVER(PARTITION BY DEPTNO) * 100, 2) AS SAL_RATIO \n    FROM EMP E1 \n   ORDER BY DEPTNO, SAL DESC;",
-        "SELECT ENAME, SAL, DEPTNO, \n           ROUND(SAL/(SELECT SUM(SAL)  \nFROM EMP E2  \nWHERE E1.DEPTNO = E2.DEPTNO) * 100, 2) AS SAL_RATIO \n    FROM EMP E1 \n   ORDER BY DEPTNO, SAL DESC;"
+        "SELECT ENAME, SAL, DEPTNO,\n       ROUND(PERCENT_RANK() OVER\n             (PARTITION BY DEPTNO\n              ORDER BY SAL) * 100, 2)\n         AS SAL_RATIO\nFROM   EMP\nORDER  BY DEPTNO, SAL DESC;",
+        "SELECT E.ENAME, E.SAL, E.DEPTNO,\n       ROUND(E.SAL / I.SUM_SAL\n             * 100, 2) AS SAL_RATIO\nFROM   EMP E,\n       (SELECT DEPTNO,\n               SUM(SAL) AS SUM_SAL\n        FROM   EMP\n        GROUP  BY DEPTNO) I\nWHERE  E.DEPTNO = I.DEPTNO\nORDER  BY E.DEPTNO, E.SAL DESC;",
+        "SELECT ENAME, SAL, DEPTNO,\n       ROUND(RATIO_TO_REPORT(SAL)\n             OVER (PARTITION BY DEPTNO)\n             * 100, 2) AS SAL_RATIO\nFROM   EMP\nORDER  BY DEPTNO, SAL DESC;",
+        "SELECT ENAME, SAL, DEPTNO,\n       ROUND(SAL /\n             (SELECT SUM(SAL)\n              FROM   EMP E2\n              WHERE  E2.DEPTNO =\n                     E1.DEPTNO)\n             * 100, 2) AS SAL_RATIO\nFROM   EMP E1\nORDER  BY DEPTNO, SAL DESC;"
       ],
       "correctIndex": 0,
-      "explanation": "PERCENT_RANK는 특정 값의 상대적 비율이 아닌, 그 값의 위치를 백분율로 리턴하는 함수이기 때문에 급여의 비율을 출력하기 위한 표현으로 적절하지 않다."
+      "explanation": "부서 안에서 급여가 차지하는 비율은 SAL ÷ 부서 급여 합계다. ② 는 인라인 뷰로 부서 합계를 구해 조인하고, ③ RATIO_TO_REPORT(SAL) OVER (PARTITION BY DEPTNO) 는 바로 그 비율을 돌려주며, ④ 는 연관 서브쿼리로 부서 합계를 구한다. ① PERCENT_RANK 는 급여의 크기 비율이 아니라 부서 안에서 몇 번째 위치인지를 (순위 − 1) ÷ (부서 행 수 − 1) 로 돌려주므로 급여 비율이 아니다. 정답은 ①번이다."
     },
     {
       "_id": "sqld-0660",
@@ -21993,7 +21993,7 @@
         "상호종속적"
       ],
       "correctIndex": 1,
-      "explanation": "한쪽이 성립하면 다른 쪽은 성립할 수 없는 관계를 상호배타적(Exclusive OR) 관계라고 한다. 예를 들어 주문은 개인고객 또는 법인고객 중 한쪽에만 연결된다. 나머지 보기는 데이터 모델링에서 쓰는 관계 용어가 아니다.",
+      "explanation": "한쪽이 성립하면 다른 쪽은 성립할 수 없는 관계를 상호배타적(Exclusive OR) 관계라고 한다. 예를 들어 주문은 개인고객 또는 법인고객 중 한쪽에만 연결된다. 정답은 ②번이다. ③ 의 포괄적(Inclusive) 관계는 반대로 두 경우에 동시에 해당할 수 있는 관계다(예: 한 고객이 개인고객이면서 VIP 고객). ①·④ 는 관계를 나누는 용어로 쓰지 않는다.",
       "references": [
         {
           "type": "text",
@@ -22247,7 +22247,7 @@
         "SELECT 100 + '1' FROM DUAL;"
       ],
       "correctIndex": 0,
-      "explanation": "오라클에서는 묵시적 형 변환으로 인해 숫자로 변환 가능한 문자값과 숫자값의 연산이 가능하다. 또한 \"일\"만 있는 경우 날짜로 변환하면, 현재 날짜의 연도와 월을 따른다. NVL의 경우 첫 번째와 두 번째 인수의 데이터 유형이 일치해야 한다. "
+      "explanation": "Oracle 의 NVL 은 두 번째 인수를 첫 번째 인수의 데이터 유형으로 바꾼다. ① 은 첫 인수가 숫자 100 이라 문자 'NULL' 을 숫자로 바꾸려다 ORA-01722(수치가 부적합) 오류가 난다. 정답은 ①번이다. ② TO_DATE('11', 'DD') 처럼 일만 주면 연도·월은 현재 날짜를 따르고, 날짜 + 10 은 10일 뒤다. ③ 날짜 − 10 은 10일 전이다. ④ 숫자로 바꿀 수 있는 문자 '1' 은 묵시적으로 숫자가 되어 101 이 나온다."
     },
     {
       "_id": "sqld-0690",
@@ -23347,7 +23347,7 @@
         "DELETE 사용 시 FROM 문구는 생략이 불가능하다."
       ],
       "correctIndex": 1,
-      "explanation": "UPDATE로 동시 여러 컬럼 수정 가능하다. DELETE 시 FROM은 생략이 가능하고, WHERE 절도 생략할 수 있다(생략하면 전체 행 삭제). DML 시 COMMIT 또는 ROLLBACK으로 트랜잭션을 종료하지 않으면 변경된 행의 잠금이 발생하여  다른 사용자의 사용에 제한이 생긴다. "
+      "explanation": "UPDATE 는 SET 에 칼럼을 여러 개 적어 한 번에 고칠 수 있고(①), DELETE 는 WHERE 절을 생략하면 모든 행을 지우며(③), Oracle 에서는 DELETE 학생 처럼 FROM 을 생략할 수 있다(④). DML 로 바꾼 내용은 COMMIT 이나 ROLLBACK 으로 트랜잭션을 끝내야 확정되거나 취소되고, 끝내지 않으면 바뀐 행에 걸린 잠금 때문에 다른 사용자가 그 행을 고칠 수 없다. 정답은 ②번이다."
     },
     {
       "_id": "sqld-0714",
