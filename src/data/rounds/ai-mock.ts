@@ -29383,20 +29383,63 @@ export const AI_MOCK: QuizQuestion[] = [
     "examLabel": "모의고사",
     "subject": "2과목",
     "number": 823,
-    "title": "아래 SQL 중 결과가 다른 하나는?",
+    "title": "아래 PRODUCT 테이블에 실행했을 때 결과가 다른 하나는?",
     "options": [
-      "SELECT CODE, NAME, (SELECT PRICE FROM PRODUCT WHERE P1.CODE = P2.CODE) FROM PRODUCT P1;",
-      "SELECT CODE, NAME, PRICE FROM PRODUCT P1 WHERE PRICE = (SELECT MAX(PRICE) FROM PRODUCT P2 WHERE P1.CODE = P2.CODE);",
-      "SELECT CODE, NAME, PRICE FROM PRODUCT WHERE (CODE, PRICE) IN (SELECT CODE, MAX(PRICE) FROM PRODUCT GROUP BY CODE);",
-      "SELECT P.CODE, P.NAME, P.PRICE FROM PRODUCT P, (SELECT CODE, MAX(PRICE) AS MAX_PRICE FROM PRODUCT GROUP BY CODE) I WHERE P.CODE = I.CODE AND P.PRICE = I.MAX_PRICE;"
+      "SELECT CODE, NAME,\n       (SELECT MAX(PRICE)\n        FROM   PRODUCT P2\n        WHERE  P2.CODE = P1.CODE)\nFROM   PRODUCT P1;",
+      "SELECT CODE, NAME, PRICE\nFROM   PRODUCT P1\nWHERE  PRICE =\n       (SELECT MAX(PRICE)\n        FROM   PRODUCT P2\n        WHERE  P2.CODE = P1.CODE);",
+      "SELECT CODE, NAME, PRICE\nFROM   PRODUCT\nWHERE  (CODE, PRICE) IN\n       (SELECT CODE, MAX(PRICE)\n        FROM   PRODUCT\n        GROUP  BY CODE);",
+      "SELECT P.CODE, P.NAME, P.PRICE\nFROM   PRODUCT P,\n       (SELECT CODE, MAX(PRICE) MX\n        FROM   PRODUCT\n        GROUP  BY CODE) I\nWHERE  P.CODE = I.CODE\nAND    P.PRICE = I.MX;"
     ],
     "correctIndex": 0,
-    "explanation": "②③④ 는 모두 CODE 별로 PRICE 가 가장 큰 행(CODE, NAME, PRICE)만 조회해 결과가 같다(② 연관 서브쿼리, ③ 다중 컬럼 IN, ④ 인라인 뷰 조인). ① 은 스칼라 서브쿼리 안에서 정의되지 않은 별칭 P2 를 써서 오류가 나고, 별칭을 고치더라도 같은 CODE 가 여러 행이면 스칼라 서브쿼리가 여러 값을 돌려줘 오류가 난다. 최댓값 행만 고르는 조건도 없어 나머지와 결과가 다르다(①).",
+    "explanation": "②③④ 는 CODE 별로 PRICE 가 가장 큰 행만 남긴다(② 연관 서브쿼리, ③ 다중 칼럼 IN, ④ 인라인 뷰 조인). B 는 노트·수첩이 3000 으로 같아 둘 다 나오고, C 의 자는 PRICE 가 NULL 이라 비교가 참이 되지 않아 빠진다. 셋 다 연필·노트·수첩·지우개 4행이다. ① 은 스칼라 서브쿼리를 SELECT 절에 써서 행을 거르지 않는다. 6행 모두 나오고 세 번째 칼럼에 CODE 별 최댓값(A 1500, B 3000, C 500)이 붙는다. 정답은 ①번이다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0749",
     "_category": "서브쿼리",
-    "_correctRate": 10
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "table",
+        "caption": "PRODUCT",
+        "headers": [
+          "CODE",
+          "NAME",
+          "PRICE"
+        ],
+        "rows": [
+          [
+            "A",
+            "볼펜",
+            "1000"
+          ],
+          [
+            "A",
+            "연필",
+            "1500"
+          ],
+          [
+            "B",
+            "노트",
+            "3000"
+          ],
+          [
+            "B",
+            "수첩",
+            "3000"
+          ],
+          [
+            "C",
+            "지우개",
+            "500"
+          ],
+          [
+            "C",
+            "자",
+            "NULL"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": 11623,
