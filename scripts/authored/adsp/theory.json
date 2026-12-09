@@ -6,7 +6,7 @@
   "L2": "비교·구분",
   "L3": "계산·출력 해석"
  },
- "notes": "출제 기준과 2026년 48~51회 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 4회 모두 또는 6문항 이상, ★2: 2회 이상, ★1: 1회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).",
+ "notes": "출제 기준과 2025~2026년 45~51회(7회분) 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 7회 중 6회 이상 또는 10문항 이상, ★2: 3회 이상, ★1: 1~2회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).",
  "figures": {
   "acf-pacf": {
    "title": "AR · MA 모형 판별 — ACF와 PACF",
@@ -99,8 +99,8 @@
    "file": "figures/fig-qtypes.svg"
   },
   "fig-topfreq": {
-   "title": "2026년 4회 주제별 출제 수 (상위 16)",
-   "caption": "막대 = 문항 수, 동그라미 = 4회 중 출제 회차 수. 진한 막대가 3과목.",
+   "title": "45~51회 7회분 주제별 출제 수 (상위 16)",
+   "caption": "막대 = 문항 수, 동그라미 = 7회 중 출제 회차 수. 진한 막대가 3과목.",
    "file": "figures/fig-topfreq.svg"
   },
   "fig-weight": {
@@ -246,7 +246,7 @@
    "subjectTitle": "출제 경향과 공부법",
    "chapterNum": "0장",
    "title": "출제 경향과 공부법",
-   "subtitle": "2026년 48~51회 200문항을 주제·유형별로 센 결과로 짠 공부 순서",
+   "subtitle": "2025~2026년 45~51회 350문항을 주제·유형별로 센 결과로 짠 공부 순서",
    "chapterTag": "0-0",
    "sections": [
     {
@@ -291,24 +291,24 @@
     },
     {
      "id": "s2",
-     "heading": "0.2 4회분에서 많이 나온 주제",
+     "heading": "0.2 7회분에서 많이 나온 주제",
      "layer": "L2",
      "paragraphs": [
-      "200문항을 51개 주제로 나눠 셌다. 막대는 문항 수, 동그라미는 4회 중 몇 회에 나왔는지다.",
-      "4회 모두 나온 주제: 회귀분석·잔차, 시계열(정상성·ARIMA·ACF), 연관분석(지지도·신뢰도·향상도), DB 특징·활용 측면, 의사결정나무·지니, 공분산·상관분석, 인공신경망·SVM·기타 모형, 군집분석(계층·k-means·DBSCAN), 마스터플랜 고려 요소·로드맵, 가설 검정·오류. 이 주제는 다음 시험에도 나온다고 보고 가장 먼저 끝낸다."
+      "350문항을 51개 주제로 나눠 셌다. 막대는 문항 수, 동그라미는 7회 중 몇 회에 나왔는지다.",
+      "7회 모두 나온 주제: 회귀분석·잔차, 시계열(정상성·ARIMA·ACF), 군집분석(계층·k-means·DBSCAN), 인공신경망·SVM·기타 모형, 연관분석(지지도·신뢰도·향상도), 공분산·상관분석, DB 특징·활용 측면, 가설 검정·오류, 혼동행렬·평가 지표. 이 주제는 다음 시험에도 나온다고 보고 가장 먼저 끝낸다."
      ],
      "bullets": [
       {
        "t": "3과목 핵심",
-       "d": "회귀분석, 시계열, 연관분석, 확률 순으로 많다. 정의보다 출력·계산을 묻는 비중이 높다"
+       "d": "회귀분석, 시계열, 군집분석, 인공신경망 순으로 많다. 정의보다 출력·계산을 묻는 비중이 높다"
       },
       {
        "t": "1과목 핵심",
-       "d": "DB 특징·활용 측면이 4회 모두 출제. DIKW·SECI·정보시스템은 사례 짝짓기로 나온다"
+       "d": "DB 특징·활용 측면이 7회 모두 출제. DIKW·SECI·정보시스템은 사례 짝짓기로 나온다"
       },
       {
        "t": "2과목 핵심",
-       "d": "마스터플랜 고려 요소·준비도/성숙도가 반복. 표 한 장으로 외울 수 있는 범위"
+       "d": "준비도·성숙도, 분석 기획 고려 사항, 하향식·상향식 접근이 거의 매회 반복. 표 한 장으로 외울 수 있는 범위"
       }
      ],
      "figures": [
@@ -320,8 +320,8 @@
      "heading": "0.3 문항 유형 — 무엇을 묻는가",
      "layer": "L2",
      "paragraphs": [
-      "4회분 3과목 120문항 중 40문항(33%)이 계산이나 R 출력 해석이다. 공식을 알아도 출력표에서 숫자를 찾지 못하면 틀린다.",
-      "1·2과목 80문항 중 29문항(36%)은 회사 상황을 주고 개념을 고르게 하는 사례형이다. 정의 문장을 외우기보다 표의 짝(유형 ↔ 예)을 외워야 한다."
+      "7회분 3과목 210문항 중 66문항(31%)이 계산이나 R 출력 해석이다. 공식을 알아도 출력표에서 숫자를 찾지 못하면 틀린다.",
+      "1·2과목 140문항 중 45문항(32%)은 회사 상황을 주고 개념을 고르게 하는 사례형이다. 정의 문장을 외우기보다 표의 짝(유형 ↔ 예)을 외워야 한다."
      ],
      "table": {
       "headers": [
@@ -361,10 +361,10 @@
      "heading": "0.4 공부 순서 — 점수 효율 기준",
      "layer": "L1",
      "paragraphs": [
-      "① 3과목 계산 패턴부터: 확률·기댓값, 회귀 출력, 혼동행렬, 연관규칙, 지니, 거리. 이 여섯 주제가 회차마다 9~12문항(평균 10.0) 나왔고, 한 번 익히면 숫자만 바뀐다.",
+      "① 3과목 계산 패턴부터: 확률·기댓값, 회귀 출력, 혼동행렬, 연관규칙, 지니, 거리. 이 여섯 주제가 회차마다 8~12문항(평균 9.4) 나왔고, 한 번 익히면 숫자만 바뀐다.",
       "② 3과목 개념: 시계열(정상성·ACF/PACF), 검정 선택, 앙상블·신경망·군집 특징. 그림 한 장씩으로 묶어 외운다.",
       "③ 1·2과목: 시험 3주 전부터 짝짓기 표와 2×2 그림만 반복. 범위가 좁아 마지막에 몰아서 해도 된다.",
-      "④ 회차 실전: 48~51회를 90분 재고 풀고, 틀린 문항은 연결된 이론 섹션으로 돌아가 함정 목록을 다시 본다."
+      "④ 회차 실전: 45~51회를 90분 재고 풀고, 틀린 문항은 연결된 이론 섹션으로 돌아가 함정 목록을 다시 본다."
      ],
      "bullets": [
       {
@@ -385,7 +385,7 @@
      "heading": "0.5 출제자가 쓰는 함정 5가지",
      "layer": "L2",
      "paragraphs": [
-      "4회분 오답 보기를 모아 보면 틀리게 만드는 방식이 반복된다. 보기를 읽을 때 아래 다섯 가지를 먼저 의심한다."
+      "7회분 오답 보기를 모아 보면 틀리게 만드는 방식이 반복된다. 보기를 읽을 때 아래 다섯 가지를 먼저 의심한다."
      ],
      "table": {
       "headers": [
@@ -484,8 +484,8 @@
       "dtype-spectrum"
      ],
      "freq": {
-      "count": 1,
-      "rounds": 1,
+      "count": 2,
+      "rounds": 2,
       "stars": 1
      },
      "pastQuestions": [
@@ -538,9 +538,9 @@
       "dikw"
      ],
      "freq": {
-      "count": 4,
-      "rounds": 3,
-      "stars": 2
+      "count": 7,
+      "rounds": 6,
+      "stars": 3
      },
      "pastQuestions": [
       "r45-3",
@@ -597,8 +597,8 @@
       "seci"
      ],
      "freq": {
-      "count": 3,
-      "rounds": 3,
+      "count": 4,
+      "rounds": 4,
       "stars": 2
      },
      "pastQuestions": [
@@ -663,8 +663,8 @@
       "모든 DB가 행·열 표는 아니다. NoSQL(문서형·키-값·그래프)도 데이터베이스다."
      ],
      "freq": {
-      "count": 7,
-      "rounds": 4,
+      "count": 12,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -741,8 +741,8 @@
       "dw-flow"
      ],
      "freq": {
-      "count": 5,
-      "rounds": 3,
+      "count": 8,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -842,8 +842,8 @@
       "4V를 ROI로 나눌 때 Value만 \"효과\" 쪽이다. 나머지 셋은 비용 쪽이다."
      ],
      "freq": {
-      "count": 2,
-      "rounds": 2,
+      "count": 6,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -894,8 +894,8 @@
       "four-changes"
      ],
      "freq": {
-      "count": 2,
-      "rounds": 2,
+      "count": 3,
+      "rounds": 3,
       "stars": 2
      },
      "pastQuestions": [
@@ -959,8 +959,8 @@
       "설문을 보내 집계하는 것은 소셜 네트워크 분석이 아니다. 관계(연결)를 분석해야 한다."
      ],
      "freq": {
-      "count": 4,
-      "rounds": 4,
+      "count": 8,
+      "rounds": 6,
       "stars": 3
      },
      "pastQuestions": [
@@ -1013,9 +1013,9 @@
       "risk-control"
      ],
      "freq": {
-      "count": 3,
-      "rounds": 3,
-      "stars": 2
+      "count": 8,
+      "rounds": 6,
+      "stars": 3
      },
      "pastQuestions": [
       "r45-7",
@@ -1042,7 +1042,7 @@
      "freq": {
       "count": 2,
       "rounds": 2,
-      "stars": 2
+      "stars": 1
      },
      "pastQuestions": [
       "r48-10",
@@ -1129,8 +1129,8 @@
       "skills"
      ],
      "freq": {
-      "count": 4,
-      "rounds": 3,
+      "count": 6,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -1210,8 +1210,8 @@
       "ptype-2x2"
      ],
      "freq": {
-      "count": 2,
-      "rounds": 2,
+      "count": 5,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -1255,9 +1255,9 @@
       "여기서 말하는 정밀도는 3과목 혼동행렬의 정밀도(TP / (TP + FP))와 다른 개념이다."
      ],
      "freq": {
-      "count": 5,
-      "rounds": 3,
-      "stars": 2
+      "count": 10,
+      "rounds": 6,
+      "stars": 3
      },
      "pastQuestions": [
       "r45-12",
@@ -1312,7 +1312,7 @@
      "freq": {
       "count": 2,
       "rounds": 2,
-      "stars": 2
+      "stars": 1
      },
      "pastQuestions": [
       "r49-13",
@@ -1367,8 +1367,8 @@
       "crisp"
      ],
      "freq": {
-      "count": 3,
-      "rounds": 2,
+      "count": 4,
+      "rounds": 3,
       "stars": 2
      },
      "pastQuestions": [
@@ -1421,8 +1421,8 @@
       "bdm-5"
      ],
      "freq": {
-      "count": 2,
-      "rounds": 2,
+      "count": 4,
+      "rounds": 4,
       "stars": 2
      },
      "pastQuestions": [
@@ -1477,9 +1477,9 @@
       "topdown-steps"
      ],
      "freq": {
-      "count": 4,
-      "rounds": 3,
-      "stars": 2
+      "count": 10,
+      "rounds": 6,
+      "stars": 3
      },
      "pastQuestions": [
       "r45-13",
@@ -1538,7 +1538,7 @@
      "freq": {
       "count": 3,
       "rounds": 2,
-      "stars": 2
+      "stars": 1
      },
      "pastQuestions": [
       "r50-13",
@@ -1624,9 +1624,9 @@
       "\"~적용 수준\"으로 끝나면 적용 범위·방식이다. 실행 용이성은 우선순위."
      ],
      "freq": {
-      "count": 5,
-      "rounds": 4,
-      "stars": 3
+      "count": 6,
+      "rounds": 5,
+      "stars": 2
      },
      "pastQuestions": [
       "r47-16",
@@ -1649,9 +1649,9 @@
       "priority-quad"
      ],
      "freq": {
-      "count": 1,
-      "rounds": 1,
-      "stars": 1
+      "count": 4,
+      "rounds": 3,
+      "stars": 2
      },
      "pastQuestions": [
       "r45-16",
@@ -1704,8 +1704,8 @@
       "ready-mature"
      ],
      "freq": {
-      "count": 6,
-      "rounds": 3,
+      "count": 12,
+      "rounds": 6,
       "stars": 3
      },
      "pastQuestions": [
@@ -1761,8 +1761,8 @@
       "org-structures"
      ],
      "freq": {
-      "count": 3,
-      "rounds": 3,
+      "count": 4,
+      "rounds": 4,
       "stars": 2
      },
      "pastQuestions": [
@@ -1811,8 +1811,8 @@
       "governance"
      ],
      "freq": {
-      "count": 4,
-      "rounds": 3,
+      "count": 6,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -1933,8 +1933,8 @@
       "summary() 출력에 표준편차·분산은 없다. sd(), var()로 따로 구한다."
      ],
      "freq": {
-      "count": 3,
-      "rounds": 3,
+      "count": 6,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -2158,8 +2158,8 @@
       "\"평균 대치는 분산을 크게 만든다\"는 틀렸다. 같은 값이 채워져 분산이 작아진다."
      ],
      "freq": {
-      "count": 2,
-      "rounds": 2,
+      "count": 3,
+      "rounds": 3,
       "stars": 2
      },
      "pastQuestions": [
@@ -2188,8 +2188,8 @@
       "boxplot-fences"
      ],
      "freq": {
-      "count": 5,
-      "rounds": 3,
+      "count": 8,
+      "rounds": 5,
       "stars": 2
      },
      "pastQuestions": [
@@ -2286,8 +2286,8 @@
       "scales"
      ],
      "freq": {
-      "count": 6,
-      "rounds": 4,
+      "count": 11,
+      "rounds": 6,
       "stars": 3
      },
      "pastQuestions": [
@@ -2367,8 +2367,8 @@
       "skew"
      ],
      "freq": {
-      "count": 8,
-      "rounds": 3,
+      "count": 10,
+      "rounds": 5,
       "stars": 3
      },
      "pastQuestions": [
@@ -2429,8 +2429,8 @@
       "errors"
      ],
      "freq": {
-      "count": 6,
-      "rounds": 4,
+      "count": 12,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -2478,8 +2478,8 @@
       "test-choose"
      ],
      "freq": {
-      "count": 3,
-      "rounds": 2,
+      "count": 4,
+      "rounds": 3,
       "stars": 2
      },
      "pastQuestions": [
@@ -2527,8 +2527,8 @@
       "corr-shapes"
      ],
      "freq": {
-      "count": 6,
-      "rounds": 4,
+      "count": 13,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -2603,8 +2603,8 @@
       "residuals"
      ],
      "freq": {
-      "count": 11,
-      "rounds": 4,
+      "count": 20,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -2668,8 +2668,8 @@
       "ridge-lasso"
      ],
      "freq": {
-      "count": 1,
-      "rounds": 1,
+      "count": 2,
+      "rounds": 2,
       "stars": 1
      },
      "pastQuestions": [
@@ -2732,8 +2732,8 @@
       "acf-pacf"
      ],
      "freq": {
-      "count": 11,
-      "rounds": 4,
+      "count": 17,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -2790,8 +2790,8 @@
       "scree"
      ],
      "freq": {
-      "count": 6,
-      "rounds": 4,
+      "count": 13,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -2975,8 +2975,8 @@
       "kfold"
      ],
      "freq": {
-      "count": 12,
-      "rounds": 4,
+      "count": 15,
+      "rounds": 5,
       "stars": 3
      },
      "pastQuestions": [
@@ -3056,8 +3056,8 @@
       "logistic"
      ],
      "freq": {
-      "count": 11,
-      "rounds": 4,
+      "count": 15,
+      "rounds": 6,
       "stars": 3
      },
      "pastQuestions": [
@@ -3167,8 +3167,8 @@
       "bag-boost"
      ],
      "freq": {
-      "count": 9,
-      "rounds": 4,
+      "count": 20,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -3259,8 +3259,8 @@
       "roc"
      ],
      "freq": {
-      "count": 4,
-      "rounds": 4,
+      "count": 9,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -3326,8 +3326,8 @@
       "dbscan"
      ],
      "freq": {
-      "count": 8,
-      "rounds": 4,
+      "count": 19,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
@@ -3398,8 +3398,8 @@
       "assoc-venn"
      ],
      "freq": {
-      "count": 8,
-      "rounds": 4,
+      "count": 14,
+      "rounds": 7,
       "stars": 3
      },
      "pastQuestions": [
