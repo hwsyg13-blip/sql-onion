@@ -54,7 +54,41 @@ def checks48():
     out += [('50 lift', abs((80/200)/(250/1000)-1.6) < 1e-12)]
     return out
 
-CHECKS = {48: checks48}
+def checks49():
+    out = []
+    x = np.array([0,1,2,3]); p = np.array([.1,.3,.4,.2])
+    E = (x*p).sum(); V = (x*x*p).sum() - E*E
+    out += [('27 E', round(E,6) == 1.7), ('27 Var(2X+1)', round(4*V,6) == 3.24 and round(2*V+1,2) == 2.62), ('27 P', round(p[2:].sum(),6) == .6), ('27 E(2X+1)', round(2*E+1,6) == 4.4)]
+    rng = np.random.default_rng(2); c = rng.gamma(2, 3, 500); f = 1.8*c + 32
+    out += [('28 skew', abs(stats.skew(c)-stats.skew(f)) < 1e-9 and abs(np.std(f)-1.8*np.std(c)) < 1e-9)]
+    r = 6/(2*5); out += [('29 r', r == .6)]
+    hours = [2,3,3,4,5,5,6,7,7,8,9,10]; score = [55,58,62,60,66,64,70,71,75,74,80,83]
+    lr = stats.linregress(hours, score); t = lr.slope/lr.stderr
+    out += [('30 t', round(t,2) == 15.96 and round(lr.slope,4) == 3.4235)]
+    gain = np.array([-1.2,-0.8,-0.5,-0.3,-0.1,0.0,0.4,0.6,0.8,0.9,1.0,1.1,1.3,1.6,1.9,2.2,2.6,3.1,3.8,4.6])
+    out += [('32 summary', round(q7(gain,.25),3) == -0.025 and round(np.median(gain),2) == .95 and round(gain.mean(),2) == 1.15)]
+    sales = [41,44,39,47,52,45,43,40,48,55,44,42,46,45,12]
+    a, b = q7(sales,.25), q7(sales,.75); lo, hi = a-1.5*(b-a), b+1.5*(b-a)
+    out += [('34 sales', (a, b, lo, hi) == (41.5, 46.5, 34.0, 54.0) and [v for v in sales if v < lo or v > hi] == [55, 12])]
+    visits = [120,135,128,142,150,138,131,126,145,160,133,129,140,137,310]
+    a, b = q7(visits,.25), q7(visits,.75); out += [('34 visits', b+1.5*(b-a) == 163.75)]
+    ad = [3.1,2.8,3.5,3.0,2.9,3.3,3.2,2.7,3.4,3.6,3.0,3.1,2.9,3.2,3.3]
+    a, b = q7(ad,.25), q7(ad,.75); out += [('34 adcost', a-1.5*(b-a) < min(ad) and b+1.5*(b-a) > max(ad))]
+    i = 20; out += [('38 fences', (40-3*i, 60+3*i) == (-20, 120) and (40-1.5*i, 60+1.5*i) == (10, 90))]
+    from fractions import Fraction as F
+    tp, fn, fp, tn = 6, 10, 4, 80; out += [('44 f1', F(2*tp, 2*tp+fp+fn) == F(6,13) and F(tp,tp+fp) == F(3,5) and F(tp,tp+fn) == F(3,8) and F(tp+tn,100) == F(43,50))]
+    pY = .75; gini = 1-(pY**2+(1-pY)**2); ent = -(pY*math.log2(pY)+(1-pY)*math.log2(1-pY))
+    out += [('46 gini/entropy', round(gini,3) == .375 and round(ent,3) == .811)]
+    out += [('48 dist', math.hypot(6,8) == 10 and 6+8 == 14 and max(6,8) == 8)]
+    T = [{'라면','김치','계란'},{'라면','김치'},{'라면','우유'},{'김치','계란'},{'우유','빵'},{'빵','계란'},{'라면','김치','우유'},{'우유'}]
+    nA = sum('라면' in t for t in T); nB = sum('김치' in t for t in T); nAB = sum({'라면','김치'} <= t for t in T)
+    out += [('49 rule', nAB/8 == .375 and nAB/nA == .75 and (nAB/nA)/(nB/8) == 1.5)]
+    T = [set(s) for s in ['ABC','BC','AB','BCD','AC','BCD','AD','BD','C','BC']]
+    nB = sum('B' in t for t in T); nC = sum('C' in t for t in T); nBC = sum({'B','C'} <= t for t in T)
+    out += [('50 lift', (nB, nC, nBC) == (7, 7, 5) and round((nBC/nB)/(nC/10),2) == 1.02 and round(nBC/nB,2) == .71)]
+    return out
+
+CHECKS = {48: checks48, 49: checks49}
 
 def structural(rnd, d):
     errs = []
