@@ -86,10 +86,10 @@ def main():
     figs = {}
     for mod in (figures12, figures3):
         for fid, (title, cap, fn) in mod.FIGS.items(): figs[fid] = (title, cap, fn)
-    figs['fig-weight'] = ('시험 구조와 과락선', '과목마다 40% 미만이면 총점과 관계없이 불합격.', figures0.weight)
-    figs['fig-topfreq'] = (f'45~51회 {NR}회분 주제별 출제 수 (상위 16)', f'막대 = 문항 수, 동그라미 = {NR}회 중 출제 회차 수. 진한 막대가 3과목.', lambda: figures0.topfreq(st['top'], NR))
-    figs['fig-qtypes'] = ('과목별 문항 유형', '3과목은 계산·R 출력 해석이 큰 몫을 차지한다.', lambda: figures0.qtypes(st['qtypes']))
-    figs['fig-plan'] = ('4주 학습 계획', '점수 비중이 큰 3과목 계산부터, 범위가 좁은 1·2과목은 뒤로.', figures0.plan)
+    figs['fig-weight'] = ('시험 구조와 과락선', '과목마다 40% 미만이면 총점과 관계없이 불합격', figures0.weight)
+    figs['fig-topfreq'] = (f'45~51회 {NR}회분 주제별 출제 수 (상위 16)', f'막대 = 문항 수, 동그라미 = {NR}회 중 출제 회차 수. 진한 막대가 3과목', lambda: figures0.topfreq(st['top'], NR))
+    figs['fig-qtypes'] = ('과목별 문항 유형', '3과목은 계산·R 출력 해석이 큰 몫을 차지함', lambda: figures0.qtypes(st['qtypes']))
+    figs['fig-plan'] = ('4주 학습 계획', '점수 비중이 큰 3과목 계산부터, 범위가 좁은 1·2과목은 뒤로', figures0.plan)
     os.makedirs(FIGDIR, exist_ok=True)
     used = set()
     for c in chapters:
