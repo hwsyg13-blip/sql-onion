@@ -64,4 +64,4 @@ d46 <- data.frame(a1 = g1 + rnorm(n, 0, .5), a2 = g1 + rnorm(n, 0, .55), a3 = g1
                   b1 = g2 + rnorm(n, 0, .5), b2 = g2 + rnorm(n, 0, .6), b3 = g2 + rnorm(n, 0, .7),
                   c1 = g3 + rnorm(n, 0, .6), c2 = g3 + rnorm(n, 0, .7), c3 = rnorm(n))
 ev <- prcomp(d46, scale. = TRUE)$sdev^2
-cat("=== Q46 ===\n"); print(round(ev, 3))
+cat("=== Q46 ===\n"); options(width = 36); print(round(ev, 3)); options(width = 72)
