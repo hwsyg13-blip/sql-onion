@@ -44,7 +44,7 @@ pre.out{background:var(--bg-muted);border:1px dashed var(--border-strong)}.lab{f
 .traps{background:var(--wrong-bg);border:1px solid var(--wrong-border);border-radius:12px;padding:10px 14px;margin:12px 0}.traps .h{font-size:12px;font-weight:800;color:var(--wrong-fg)}
 .traps ul{margin:4px 0 0;padding-left:18px}.traps li{color:var(--fg-2);font-size:13.5px}
 .note{font-size:12.5px;color:var(--fg-3);background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 14px;margin-bottom:16px}
-@media (max-width:520px){figure .body{overflow-x:auto}figure .body svg{min-width:480px}body{font-size:14.5px}.chap{padding:16px}.wrap{padding:12px 16px}}
+@media (max-width:520px){figure .body{padding:12px 6px}body{font-size:14.5px}.chap{padding:16px}.wrap{padding:12px 16px}}
 """
 
 def e(s): return html.escape(str(s))
