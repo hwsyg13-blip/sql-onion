@@ -25,6 +25,7 @@ def X(content, heading=None):
     return d
 def save(rnd, date, notes, qs):
     assert [q['number'] for q in qs]==list(range(1,51)), 'need 50 sequential'
+    import qfigs; qs = qfigs.apply(rnd, qs)
     os.makedirs(OUT, exist_ok=True)
     cnt=[sum(q['correctIndex']==i for q in qs) for i in range(4)]
     json.dump({'cert':'ADSP','round':rnd,'date':date,'notes':notes,'authored':qs}, open(f'{OUT}/round-{rnd}.json','w'), ensure_ascii=False, indent=2)

@@ -120,6 +120,9 @@ def checks50():
     r2 = 1 - (e@e)/((y-y.mean())@(y-y.mean()))
     out += [('45 resid', abs(e.mean()) < 1e-10 and abs(np.corrcoef(e, X1[:,0])[0,1]) < 1e-10 and abs(np.corrcoef(e,y)[0,1]-math.sqrt(1-r2)) < 1e-10)]
     acf = [0.464,-0.094,-0.251,-0.178,-0.092,-0.046,0.049,0.063]; pacf = [0.464,-0.395,-0.009,-0.074,-0.068,-0.046,0.072,-0.060]; lim = round(1.96/math.sqrt(200),3)
+    sys.path.insert(0, os.path.join(ROOT, 'scripts', 'adsp', 'src')); import qfigs
+    tx, ty = qfigs.tv50(); out += [('34 fig r', round(np.corrcoef(tx, ty)[0,1], 2) == .79)]
+    out += [('47 fig = values', qfigs.LIM50 == .139 and qfigs.ACF50[0] == .464 and qfigs.PACF50[1] == -.395)]
     out += [('47 acf', lim == .139 and [i+1 for i,v in enumerate(pacf) if abs(v) > lim] == [1,2])]
     return out
 
