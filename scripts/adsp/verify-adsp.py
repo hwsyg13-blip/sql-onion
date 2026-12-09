@@ -34,8 +34,10 @@ def checks48():
     r = np.corrcoef(a,b)[0,1]
     out += [('28 invariance', abs(np.corrcoef(-a,-2*b)[0,1]-r) < 1e-12 and abs(np.corrcoef(-a,b)[0,1]+r) < 1e-12)]
     out += [('30 width', abs(1/math.sqrt(4)-0.5) < 1e-12), ('30 z', round(stats.norm.ppf(.995),3) == 2.576)]
-    before = [52,61,48,70,55,63,58,66,49,72,60,57]; after = [58,64,55,71,62,63,65,70,50,79,66,61]
-    t = stats.ttest_rel(after, before); out += [('31 paired', round(t.statistic,4) == 5.7859 and round(np.mean(np.subtract(after,before)),4) == 4.4167)]
+    A = [62,70,58,75,66,61,73,68,59,64]; B = [69,64,78,66,74,80,60,75,70,62]
+    t = stats.ttest_ind(B, A, equal_var=True)
+    out += [('31 indep t', round(t.statistic,4) == 1.4767 and round(t.pvalue,3) == .157 and round(np.mean(B) - np.mean(A), 4) == 4.2)]
+    out += [('37 n/R2', 38 + 2 == 40 and round(.7072*100,1) == 70.7)]
     sd = [1.3831,1.2885,0.9868]; out += [('32 eigen>=1', sum(s*s >= 1 for s in sd) == 2)]
     out += [('34 odds', round(math.exp(.7),2) == 2.01 and abs(.8/.2-4) < 1e-12)]
     xs = np.linspace(-3,3,61); out += [('35 r(x,x^2)', abs(np.corrcoef(xs, xs**2)[0,1]) < 1e-9)]
@@ -85,7 +87,10 @@ def checks49():
     out += [('49 rule', nAB/8 == .375 and nAB/nA == .75 and (nAB/nA)/(nB/8) == 1.5)]
     T = [set(s) for s in ['ABC','BC','AB','BCD','AC','BCD','AD','BD','C','BC']]
     nB = sum('B' in t for t in T); nC = sum('C' in t for t in T); nBC = sum({'B','C'} <= t for t in T)
-    out += [('50 lift', (nB, nC, nBC) == (7, 7, 5) and round((nBC/nB)/(nC/10),2) == 1.02 and round(nBC/nB,2) == .71)]
+    out += [('50 support/conf', (nB, nC, nBC) == (7, 7, 5) and nBC/10 == .5 and round(nBC/nB,2) == .71 and round((nBC/nB)/(nC/10),2) == 1.02)]
+    def sse(v): m = sum(v)/len(v); return sum((x-m)**2 for x in v)
+    inc = {k: sse(a+b)-sse(a)-sse(b) for k,(a,b) in {'13+6':([1,3],[6]),'6+1214':([6],[12,14]),'13+1214':([1,3],[12,14])}.items()}
+    out += [('47 ward', min(inc, key=inc.get) == '13+6' and round(inc['13+6'],2) == 10.67 and round(inc['6+1214'],2) == 32.67 and inc['13+1214'] == 121)]
     return out
 
 def checks50():

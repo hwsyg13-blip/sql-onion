@@ -2,17 +2,17 @@
  "questions": 200,
  "topics": [
   {
-   "id": "ts",
-   "name": "시계열(정상성·ARIMA·ACF)",
-   "section": "a34.s8",
+   "id": "reg",
+   "name": "회귀분석·잔차",
+   "section": "a34.s6",
    "count": 11,
    "rounds": 4
   },
   {
-   "id": "reg",
-   "name": "회귀분석·잔차",
-   "section": "a34.s6",
-   "count": 10,
+   "id": "ts",
+   "name": "시계열(정상성·ARIMA·ACF)",
+   "section": "a34.s8",
+   "count": 11,
    "rounds": 4
   },
   {
@@ -184,13 +184,6 @@
    "rounds": 3
   },
   {
-   "id": "anova",
-   "name": "t-검정·분산분석·비모수",
-   "section": "a34.s4",
-   "count": 4,
-   "rounds": 2
-  },
-  {
    "id": "seci",
    "name": "SECI·암묵지/형식지",
    "section": "a11.s3",
@@ -231,6 +224,13 @@
    "section": "a35.s3",
    "count": 3,
    "rounds": 3
+  },
+  {
+   "id": "anova",
+   "name": "t-검정·분산분석·비모수",
+   "section": "a34.s4",
+   "count": 3,
+   "rounds": 2
   },
   {
    "id": "bigdata",
@@ -366,13 +366,13 @@
    "계산": 1
   },
   "2": {
-   "사례 판단": 10,
-   "개념 구분": 30
+   "사례 판단": 11,
+   "개념 구분": 29
   },
   "3": {
    "R 출력 해석": 21,
-   "개념 구분": 75,
-   "사례 판단": 5,
+   "개념 구분": 74,
+   "사례 판단": 6,
    "계산": 19
   }
  }
