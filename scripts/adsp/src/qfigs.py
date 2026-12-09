@@ -223,6 +223,19 @@ def f47_46():
     p.dots(range(1, 11), EV47, 3.8)
     return f.svg()
 
+ROC46 = [(0, 0), (0.2, 0.6), (0.5, 0.8), (1, 1)]
+
+def f46_43():
+    f = Fig(380, 340, 'ROC 곡선', 'q46-43')
+    p = P(f, 60, 34, 270, 250, (0, 1), (0, 1))
+    p.frame([0, 0.2, 0.5, 1], [0, 0.6, 0.8, 1], 'FPR (1 − 특이도)', 'TPR (민감도)', xfmt=lambda t: f'{t:g}', yfmt=lambda t: f'{t:g}')
+    f.line(p.X(0), p.Y(0), p.X(1), p.Y(1), 'fg4', 1.2, '5 3')
+    f.text(p.X(0.72), p.Y(0.6), '무작위 분류', 10.5, 'fg3', anchor='start')
+    pts = [(p.X(a), p.Y(b)) for a, b in ROC46]
+    f.path('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts), 'p600', 2)
+    p.dots([a for a, _ in ROC46], [b for _, b in ROC46], 3.8)
+    return f.svg()
+
 def H(svg, caption):
     return {'type': 'html', 'html': svg, 'caption': caption}
 
@@ -238,6 +251,7 @@ SPEC = {
     (51, 35): ('prepend', f51_35, '그림: 데이터 산점도'),
     (51, 50): ('append', f51_50, '그림: 거리 관계'),
     (47, 29): ('append', f47_29, '그림: 수학 점수 상자그림 (30명)'),
+    (46, 43): ('prepend', f46_43, '그림: ROC 곡선 (회색 점선: 무작위 분류)'),
     (47, 46): ('prepend', f47_46, '그림: 스크리 도표 (파란 점선: 고유값 1)'),
 }
 
