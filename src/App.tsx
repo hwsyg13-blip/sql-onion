@@ -16,6 +16,17 @@ import { MockLanding, EndlessScreen } from './screens/MockScreens';
 import { ExamListScreen, CBTExam, CBTResult } from './screens/CBTScreens';
 import { CheatSheetScreen } from './screens/CheatSheetScreen';
 import { MyPageScreen } from './screens/MyPageScreen';
+// ADsP 화면은 들어올 때만 받는다 (SQLD 첫 화면 번들을 키우지 않게)
+const Adsp: any = {
+  Home: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspHome }))),
+  Plan: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspPlan }))),
+  LearnList: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspLearnList }))),
+  LearnDetail: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspLearnDetail }))),
+  Exams: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspExamList }))),
+  CBT: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspCBT }))),
+  Quiz: React.lazy(() => import('./screens/AdspScreens').then(m => ({ default: m.AdspQuiz }))),
+};
+const isAdspRoute = (r: string) => typeof r === 'string' && r.startsWith('adsp');
 import { useSession, signOut } from './lib/auth';
 import { recordVisit } from './lib/progress';
 import { trackPageView } from './lib/analytics';
@@ -173,6 +184,16 @@ export const App = () => {
       'final-cheatsheet': `최종 암기장 · ${base}`,
       mypage: `마이페이지 · ${base}`,
     };
+    const ab = 'ADsP양파';
+    Object.assign(names, {
+      'adsp-home': `${ab} — ADsP 4주 합격 루틴`,
+      'adsp-plan': `4주 공부계획 · ${ab}`,
+      'adsp-learn': `이론 · ${ab}`,
+      'adsp-learn-detail': `이론 상세 · ${ab}`,
+      'adsp-exams': `기출문제 · ${ab}`,
+      'adsp-cbt': `CBT 진행 · ${ab}`,
+      'adsp-quiz': `주제별 연습 · ${ab}`,
+    });
     document.title = names[route] || `${base} — SQLD 3주 합격 루틴`;
   }, [route]);
 
@@ -181,8 +202,8 @@ export const App = () => {
 
   const navigate = (to: string, p: any = null, opts?: { skipConfirm?: boolean; freeOk?: boolean }) => {
     // 시험 중 이탈 방지 — cbt/mock-exam 화면에서 다른 화면으로 갈 때 확인
-    const inExam = (route === 'cbt' || route === 'mock-exam');
-    const naturalExits = new Set(['cbt', 'mock-exam', 'cbt-result']);
+    const inExam = (route === 'cbt' || route === 'mock-exam' || route === 'adsp-cbt');
+    const naturalExits = new Set(['cbt', 'mock-exam', 'cbt-result', 'adsp-cbt']);
     if (inExam && !naturalExits.has(to) && !isPoppingRef.current && !opts?.skipConfirm) {
       // 답을 하나도 고르지 않은 상태면 confirm 스킵
       const answered = (typeof window !== 'undefined' && (window as any).__sqlo_cbt_answered) || 0;
@@ -218,7 +239,7 @@ export const App = () => {
       }
     }
     // CBT/모의 진입 시 '직전 화면' 기억 — 나가기 버튼이 여기로 돌아감
-    if ((to === 'cbt' || to === 'mock-exam') && route !== 'cbt' && route !== 'mock-exam' && route !== 'cbt-result') {
+    if ((to === 'cbt' || to === 'mock-exam' || to === 'adsp-cbt') && route !== 'cbt' && route !== 'mock-exam' && route !== 'cbt-result' && route !== 'adsp-cbt') {
       setExitReturnRoute(route);
     }
     // 브라우저 히스토리에 기록 — popstate 로 인해 호출된 경우는 제외
@@ -264,8 +285,8 @@ export const App = () => {
       const st = e.state;
       if (!st?.sqlo) return;
       // 시험 중이면 확인 요청, 거절 시 현 상태로 pushState 복구
-      const inExam = (route === 'cbt' || route === 'mock-exam');
-      const naturalExits = new Set(['cbt', 'mock-exam', 'cbt-result']);
+      const inExam = (route === 'cbt' || route === 'mock-exam' || route === 'adsp-cbt');
+      const naturalExits = new Set(['cbt', 'mock-exam', 'cbt-result', 'adsp-cbt']);
       if (inExam && !naturalExits.has(st.route)) {
         const answered = ((window as any).__sqlo_cbt_answered) || 0;
         if (answered > 0) {
@@ -350,6 +371,13 @@ export const App = () => {
     case 'cbt':           screen = <CBTExam examId={params || SAMPLE_ROUND} onNavigate={navigate} onExit={() => navigate(exitReturnRoute || 'home', null, { skipConfirm: true })} onFinish={(r: any) => { setCbtResult(r); navigate('cbt-result'); }}/>; break;
     case 'cbt-result':    screen = cbtResult ? <CBTResult result={cbtResult} onNavigate={navigate}/> : <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>; break;
     case 'final-cheatsheet': screen = <CheatSheetScreen onNavigate={navigate}/>; break;
+    case 'adsp-home':     screen = <Adsp.Home onNavigate={navigate}/>; break;
+    case 'adsp-plan':     screen = <Adsp.Plan onNavigate={navigate}/>; break;
+    case 'adsp-learn':    screen = <Adsp.LearnList onNavigate={navigate}/>; break;
+    case 'adsp-learn-detail': screen = <Adsp.LearnDetail chapterId={params || 'a00'} onNavigate={navigate}/>; break;
+    case 'adsp-exams':    screen = <Adsp.Exams onNavigate={navigate}/>; break;
+    case 'adsp-cbt':      screen = <Adsp.CBT roundId={params} onNavigate={navigate} onExit={() => navigate(exitReturnRoute && isAdspRoute(exitReturnRoute) ? exitReturnRoute : 'adsp-exams', null, { skipConfirm: true })}/>; break;
+    case 'adsp-quiz':     screen = <Adsp.Quiz topic={params} onNavigate={navigate}/>; break;
     default:              screen = <HomeScreen onNavigate={navigate} user={BETA_NO_AUTH ? null : user}/>;
   }
 
@@ -364,7 +392,7 @@ export const App = () => {
     <>
       <Analytics route={vaRoute} path={vaPath} />
       {!hideTopBar && <TopNav route={route} onNavigate={navigate} dark={tweaks.theme === 'dark'} onToggleDark={toggleDark} user={loginEnabled ? user : null} onLogout={handleLogout} betaNoAuth={BETA_NO_AUTH} loginEnabled={loginEnabled}/>}
-      <ErrorBoundary resetKey={route}>{screen}</ErrorBoundary>
+      <ErrorBoundary resetKey={route}><React.Suspense fallback={<div style={{ padding: '80px 24px', textAlign: 'center', color: 'var(--fg-3)' }}>불러오는 중…</div>}>{screen}</React.Suspense></ErrorBoundary>
       {paywall && !BETA_NO_AUTH && (
         <Paywall
           kind={paywall.kind}

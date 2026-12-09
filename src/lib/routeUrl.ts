@@ -23,6 +23,12 @@ const ROUTE_PATHS: Record<string, string> = {
   mypage: '/my',
   pricing: '/pricing',
   'review-login': '/review-login',
+  // ADsP양파 — docs/design/2026-12-09-adsp-pages.md 2장
+  'adsp-home': '/adsp',
+  'adsp-plan': '/adsp/plan',
+  'adsp-learn': '/adsp/learn',
+  'adsp-exams': '/adsp/exams',
+  'adsp-quiz': '/adsp/quiz',
 };
 
 const CHAPTER_ID = /^[A-Za-z0-9_-]{1,40}$/;
@@ -32,6 +38,8 @@ const ROUND_ID = /^round-\d{1,3}$/;
 export function pathFor(route: string, params: any): string | null {
   if (route === 'theory-detail') return params && CHAPTER_ID.test(String(params)) ? `/learn/${params}` : ROUTE_PATHS.theory;
   if (route === 'cbt') return params && ROUND_ID.test(String(params)) ? `/exams/${params}` : ROUTE_PATHS.exams;
+  if (route === 'adsp-learn-detail') return params && CHAPTER_ID.test(String(params)) ? `/adsp/learn/${params}` : ROUTE_PATHS['adsp-learn'];
+  if (route === 'adsp-cbt') return params && ROUND_ID.test(String(params)) ? `/adsp/exams/${params}` : ROUTE_PATHS['adsp-exams'];
   return ROUTE_PATHS[route] ?? null;
 }
 
@@ -39,7 +47,11 @@ export function pathFor(route: string, params: any): string | null {
 export function parsePath(pathname: string): { route: string; params: any } | null {
   const p = (pathname || '/').replace(/\/+$/, '') || '/';
   if (p === '/') return null;
-  let m = p.match(/^\/learn\/([^/]+)$/);
+  let m = p.match(/^\/adsp\/learn\/([^/]+)$/);
+  if (m && CHAPTER_ID.test(m[1])) return { route: 'adsp-learn-detail', params: m[1] };
+  m = p.match(/^\/adsp\/exams\/([^/]+)$/);
+  if (m && ROUND_ID.test(m[1])) return { route: 'adsp-cbt', params: m[1] };
+  m = p.match(/^\/learn\/([^/]+)$/);
   if (m && CHAPTER_ID.test(m[1])) return { route: 'theory-detail', params: m[1] };
   m = p.match(/^\/exams\/([^/]+)$/);
   if (m && ROUND_ID.test(m[1])) return { route: 'cbt', params: m[1] };
@@ -51,6 +63,9 @@ export function parsePath(pathname: string): { route: string; params: any } | nu
 export function routePattern(route: string, params: any): string {
   if (route === 'theory-detail' && params) return '/learn/[id]';
   if (route === 'cbt' && params) return '/exams/[id]';
+  if (route === 'adsp-learn-detail' && params) return '/adsp/learn/[id]';
+  if (route === 'adsp-cbt' && params) return '/adsp/exams/[id]';
+  if (route === 'adsp-quiz') return '/adsp/quiz';
   return pathFor(route, params) ?? `/${route}`;
 }
 

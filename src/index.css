@@ -1910,3 +1910,19 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 @media (max-width: 480px) {
   .qref-table th, .qref-table td { padding-left: 6px !important; padding-right: 6px !important; }
 }
+
+/* =============================================================
+   ADsP양파 (src/screens/AdspScreens.tsx)
+   ============================================================= */
+.adsp-fig svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; font-family: var(--font-sans); }
+.adsp-fig-zoom svg { max-width: none; }
+@media (max-width: 900px) {
+  .adsp-toc { display: none !important; }
+  .adsp-grid-toggle { display: inline-flex !important; }
+  .adsp-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .adsp-grid-3 { grid-template-columns: minmax(0, 1fr) !important; }
+  .topnav { padding: 0 14px !important; gap: 10px !important; }
+  .topnav-beta { display: none !important; }
+}
