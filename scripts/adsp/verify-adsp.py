@@ -186,7 +186,37 @@ def checks51():
     out += [('50 linkage', min(4,7) == 4 and max(4,7) == 7 and (4+7)/2 == 5.5)]
     return out
 
-CHECKS = {47: checks47, 48: checks48, 49: checks49, 50: checks50, 51: checks51}
+def checks46():
+    out = []
+    v = [4,7,5,9,6,3,8,5,6,10,4,7,5,6,8]; imp = v + [np.mean(v)]*5
+    out += [('21 impute', len(v) == 15 and np.mean(v) == 6.2 and round(np.std(v,ddof=1),3) == 1.971 and round(np.std(imp,ddof=1),3) == 1.692)]
+    x, p = [0,1,2,3], [.1,.3,.4,.2]; ex = sum(a*b for a,b in zip(x,p)); ex2 = sum(a*a*b for a,b in zip(x,p))
+    out += [('24 EV', round(ex,2) == 1.7 and round(ex2,2) == 3.7 and round(ex2-ex**2,2) == .81 and round(math.sqrt(ex2-ex**2),2) == .9)]
+    r2 = 300/500; out += [('25 adjR2', r2 == .6 and round(1-(1-r2)*24/22,2) == .56 and round(200/300,2) == .67)]
+    w = [501.2,498.7,500.9,499.4,502.1,499.8,500.6,498.9,501.5,500.2,499.1,501.8,500.4,499.6,500.9]
+    t = stats.ttest_1samp(w, 500); out += [('26 t', round(t.statistic,4) == 1.2296 and round(t.pvalue,4) == .2391)]
+    v27 = [2.1,3.4,4.0,4.8,5.2,5.5,6.1,6.4,6.8,7.0,7.3,7.9,8.6,9.2,11.5,14.8]
+    q1, q3 = q7(v27,.25), q7(v27,.75); i = q3-q1
+    out += [('27 IQR', round(q1,3) == 5.1 and round(q3,3) == 8.075 and round(i,3) == 2.975 and [a for a in v27 if a < q1-1.5*i or a > q3+1.5*i] == [14.8] and round(max(v27)-min(v27),1) == 12.7)]
+    X_, Y_ = [1,2,3,4,5], [3,4,6,7,10]
+    out += [('30 cov', np.cov(X_,Y_)[0,1] == 4.25 and round(np.cov(X_,Y_,ddof=0)[0,1],2) == 3.4 and round(np.corrcoef(X_,Y_)[0,1],2) == .98)]
+    out += [('35 OR', round(math.exp(.44651394),4) == 1.5629 and round(math.exp(-.03141914),4) == .9691)]
+    out += [('38 weights', 12*8+8*3 == 120 and 120+8+3 == 131 and 12*8*3 == 288)]
+    out += [('39 sigmoid', round(1/(1+math.exp(2.2)),2) == .10 and round(math.exp(2.2),2) == 9.03 and round(1/(1+math.exp(-2.2)),2) == .90)]
+    fx, ty = [0,.2,.5,1], [0,.6,.8,1]
+    out += [('43 AUC', round(sum((fx[k+1]-fx[k])*(ty[k]+ty[k+1])/2 for k in range(3)),2) == .72)]
+    g = lambda a, b: 1-(a/(a+b))**2-(b/(a+b))**2; L, Rr = g(18,7), g(2,13); wg = 25/40*L+15/40*Rr
+    out += [('45 gini', round(wg,3) == .339 and round((L+Rr)/2,3) == .317 and round(.5-wg,3) == .161 and g(20,20) == .5)]
+    T6 = [{'빵','우유','계란'},{'빵','우유'},{'빵','계란','버터'},{'우유','계란'},{'빵','우유','계란','버터'},{'빵','우유','계란'}]
+    cnt = lambda s: sum(s <= t for t in T6)
+    out += [('47 apriori', cnt({'버터'}) == 2 and cnt({'빵','우유'}) == cnt({'빵','계란'}) == cnt({'우유','계란'}) == 4 and cnt({'빵','우유','계란'}) == 3 and cnt({'빵','계란','버터'}) == 2 and cnt({'빵','우유','계란','버터'}) == 1)]
+    c, m, cm = 80+50+20+20, 60+50+30+20, 50+20
+    out += [('49 rule', round(cm/300,3) == .233 and round(cm/c,3) == .412 and round(cm/m,2) == .44 and round(50/300,2) == .17 and round(50/c,2) == .29 and round(c/300,2) == .57)]
+    d = dict(AB=2,AC=6,AD=10,BC=5,BD=9,CD=4)
+    out += [('50 complete', min(d.values()) == 2 and min(max(6,5), max(10,9), 4) == 4 and max(6,10,5,9) == 10 and min(6,10,5,9) == 5 and (6+10+5+9)/4 == 7.5)]
+    return out
+
+CHECKS = {46: checks46, 47: checks47, 48: checks48, 49: checks49, 50: checks50, 51: checks51}
 
 def structural(rnd, d):
     errs = []
