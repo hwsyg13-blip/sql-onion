@@ -92,7 +92,7 @@ SQLD 63회에서 쓴 방식(유튜브·커뮤니티·정리본을 번호별로 �
 |---|---|
 | 데이터 타입 | `QuizQuestion.subject` 를 '1과목'|'2과목'|'3과목' 으로 확장, `cert: 'SQLD' \| 'ADSP'` 필드 추가 |
 | 데이터 | `scripts/authored/adsp/round-48.json …` → 빌드 스크립트가 `src/data/adsp/rounds/*` 생성. SQLD 풀과 분리(번들 분할로 SQLD 사용자 로딩 영향 없음) |
-| 라우팅 | `/adsp` 홈, `/adsp/cbt/:round`, `/adsp/theory/...`. 상단에 자격증 전환 |
+| 라우팅 | `/adsp` 홈, `/adsp/learn/:chapter`, `/adsp/exams/:round` (SQLD 주소 규칙과 같게). 상단에 자격증 전환. 화면별 구성은 `docs/design/2026-12-09-adsp-pages.md` |
 | 일정 | `examDate.ts` 에 자격증별 일정(ADsP 회차·날짜) |
 | 권한 | `gating.ts` 를 자격증별로(무료 회차·이용권 범위) |
 | SEO | ADsP 안내 정적 페이지, sitemap 추가 |
