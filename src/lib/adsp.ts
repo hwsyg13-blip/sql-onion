@@ -23,7 +23,7 @@ export type AdspChapter = {
 export type AdspTheory = {
   layers: Record<string, string>; chapters: AdspChapter[];
   figures: Record<string, { title: string; caption: string; svg: string }>;
-  trend: { questions: number; topics: { id: string; name: string; section: string; count: number; rounds: number }[]; qtypes?: any };
+  trend: { questions: number; rounds?: number[]; topics: { id: string; name: string; section: string; count: number; rounds: number }[]; qtypes?: any };
 };
 
 let qPromise: Promise<AdspRound[]> | null = null;

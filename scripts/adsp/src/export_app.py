@@ -61,7 +61,7 @@ topic_list = [dict(t, name=t.get('name') or TOPIC_NAME.get(t['id'])) for t in tr
 
 json.dump({'rounds': rounds}, open(os.path.join(OUT, 'questions.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'layers': theory['layers'], 'chapters': theory['chapters'], 'figures': figs,
-           'trend': {'questions': trend['questions'], 'topics': topic_list, 'qtypes': trend.get('qtypes')}},
+           'trend': {'questions': trend['questions'], 'rounds': trend.get('rounds'), 'topics': topic_list, 'qtypes': trend.get('qtypes')}},
           open(os.path.join(OUT, 'theory.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('rounds', [r['round'] for r in rounds], 'figures', len(figs),
       'sizes', {f: os.path.getsize(os.path.join(OUT, f)) for f in ('questions.json', 'theory.json')})

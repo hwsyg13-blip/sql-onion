@@ -510,7 +510,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
     <section id={`sec-${s.id}`} style={{ ...card, padding: '24px 24px', scrollMarginTop: 80 }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 10 }}>
         <Tag tone={LAYER_TONE[s.layer]} size="sm">{s.layer} · {theory.layers[s.layer]}</Tag>
-        {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}>4회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
+        {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}>{theory.trend.rounds?.length ?? 4}회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
       </div>
       <h2 style={{ fontSize: 21, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em' }}>{s.heading}</h2>
       {s.paragraphs.map((p, i) => <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--fg-2)', margin: '0 0 10px', wordBreak: 'keep-all' }}>{renderInlineMd(p)}</p>)}
@@ -913,7 +913,7 @@ export const AdspQuiz = ({ topic, onNavigate }) => {
             <button key={t.id} onClick={() => setSel(t.id)} style={{ display: 'flex', width: '100%', gap: 12, padding: '14px 18px', background: 'none', border: 0, borderTop: i ? '1px solid var(--border-subtle)' : 0, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', alignItems: 'center' }}>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: 'block', color: 'var(--fg-1)', fontWeight: 700, fontSize: 14.5 }}>{t.name}</span>
-                <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: 12.5, marginTop: 2 }}>{t.count}문항 · 4회 중 {t.rounds}회{done.length ? ` · 푼 문항 ${done.length} (정답 ${ok})` : ''}</span>
+                <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: 12.5, marginTop: 2 }}>{t.count}문항 · {theory.trend.rounds?.length ?? 4}회 중 {t.rounds}회{done.length ? ` · 푼 문항 ${done.length} (정답 ${ok})` : ''}</span>
               </span>
               <Ic.ChevronRight size={16}/>
             </button>
