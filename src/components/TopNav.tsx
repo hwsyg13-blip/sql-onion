@@ -1,7 +1,7 @@
 // @ts-nocheck
 // TopNav + mobile nav
 import React from 'react';
-import { Btn, Ic, OnionMark } from './Atoms';
+import { Btn, Ic } from './Atoms';
 
 // SQLD ↔ ADsP 전환 — 같은 성격의 화면끼리 옮긴다 (docs/design/2026-12-09-adsp-pages.md 3장)
 export const isAdsp = (route: string) => typeof route === 'string' && route.startsWith('adsp');
@@ -61,7 +61,7 @@ export const TopNav = ({route, onNavigate, dark, onToggleDark, user, onLogout, b
         display: "inline-flex", alignItems: "center", gap: 6, flex: "0 0 auto",
       }}>
         {adsp
-          ? <><OnionMark size={30}/><span style={{fontSize: 19, fontWeight: 800, color: "var(--fg-1)", letterSpacing: "-0.02em"}}>ADsP<span style={{color: "var(--point-600)"}}>양파</span></span></>
+          ? <img src={dark ? "/assets/logo-adsp-dark.svg" : "/assets/logo-adsp.svg"} height="28" alt="ADsP양파"/>
           : <img src={dark ? "/assets/logo-dark.svg" : "/assets/logo.svg"} height="28" alt="SQLD양파"/>}
       </button>
       <CertSwitch route={route} onNavigate={onNavigate}/>

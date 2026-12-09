@@ -4,14 +4,14 @@
 import React from 'react';
 import { Btn, Tag, Ic, Mascot, Progress } from '../components/Atoms';
 import { QuestionBody } from './MockScreens';
+import { OMRGrid, ScoreCard } from './CBTScreens';
 import { renderInlineMd, OptionReferences } from '../components/QuestionReferences';
 import {
   loadAdspQuestions, loadAdspTheory, ADSP_SUBJECTS, ADSP_PLAN, nextAdspExam, gradeAdsp, adspProgress,
 } from '../lib/adsp';
 
-const CIRCLED = ['①', '②', '③', '④'];
-const card = { background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16 };
-const h2s = { fontSize: 20, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 14px', letterSpacing: '-0.01em' };
+const card = { background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 12, boxShadow: 'var(--shadow-sm)' };
+const h2s = { fontSize: 18, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px' };
 
 // 이론 섹션으로 갈 때 스크롤할 섹션 id (주소에는 장 id 만 넣는다)
 let pendingSection: string | null = null;
@@ -44,6 +44,16 @@ const Page = ({ children, narrow = false }) => (
   <div className="home-page adsp-page" style={{ maxWidth: narrow ? 880 : 1080, margin: '0 auto', padding: '32px 28px 80px' }}>{children}</div>
 );
 
+const PageHead = ({ icon: I, eyebrow, title, children }) => (
+  <>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--point-600)', fontSize: 12, fontWeight: 700, letterSpacing: '0.04em' }}>
+      {I && <I size={14}/>} {eyebrow}
+    </div>
+    <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em' }}>{title}</h1>
+    <p style={{ fontSize: 14, color: 'var(--fg-3)', lineHeight: 1.7, margin: '0 0 24px', wordBreak: 'keep-all' }}>{children}</p>
+  </>
+);
+
 const Stars = ({ n }) => n ? <span aria-label={`출제 빈도 ${n}단계`} style={{ color: 'var(--point-600)', letterSpacing: 1, fontSize: 13 }}>{'★'.repeat(n)}<span style={{ color: 'var(--border-default)' }}>{'★'.repeat(3 - n)}</span></span> : null;
 
 const sectionMap = (theory) => {
@@ -55,49 +65,56 @@ const allQuestions = (rounds) => (rounds || []).flatMap(r => r.questions);
 const forBody = (q) => ({ ...q, round: undefined, examLabel: `ADsP ${q.round}회 기출` });
 
 // ───────────────────────── 문항 카드 (보기·채점·해설) ─────────────────────────
+// 보기·정답·해설 모양은 SQLD CBT(CBTScreens)와 같게 둔다: 숫자 배지, 선택 시 point-100 + 2px 테두리, 해설은 왼쪽 막대 카드
 export const AdspQuestionCard = ({ q, picked, onPick, reveal, theory, onNavigate, compact = false }) => {
   const sm = theory ? sectionMap(theory) : {};
   const sec = q.section && sm[q.section];
+  const right = picked === q.correctIndex;
   return (
     <div>
       <QuestionBody q={forBody(q)} noTags={compact}/>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 18 }}>
-        {q.options.map((o, i) => {
-          const isPick = picked === i, isAns = i === q.correctIndex;
-          let bg = 'var(--bg-card)', bd = 'var(--border-default)', fg = 'var(--fg-1)';
-          if (reveal && isAns) { bg = 'var(--correct-bg)'; bd = 'var(--correct-border)'; fg = 'var(--correct-fg)'; }
-          else if (reveal && isPick) { bg = 'var(--wrong-bg)'; bd = 'var(--wrong-border)'; fg = 'var(--wrong-fg)'; }
-          else if (isPick) { bg = 'var(--point-050)'; bd = 'var(--point-600)'; }
+      <ol role="radiogroup" aria-label={`문항 ${q.number} 보기`} style={{ listStyle: 'none', padding: 0, margin: '18px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {q.options.map((opt, i) => {
+          const sel = picked === i, isAns = i === q.correctIndex;
+          let bg = 'var(--bg-card)', br = '1px solid var(--border-default)', badgeBg = 'var(--bg-muted)', badgeFg = 'var(--fg-3)', optFg = 'var(--fg-2)';
+          if (!reveal && sel) { bg = 'var(--point-100)'; br = '2px solid var(--point-600)'; badgeBg = 'var(--point-600)'; badgeFg = '#fff'; optFg = 'var(--point-600)'; }
+          else if (reveal && isAns) { bg = 'var(--correct-bg)'; br = '2px solid var(--point-600)'; badgeBg = 'var(--point-600)'; badgeFg = '#fff'; optFg = 'var(--correct-fg)'; }
+          else if (reveal && sel) { bg = 'var(--wrong-bg)'; br = '2px solid var(--wrong-fg)'; badgeBg = 'var(--wrong-fg)'; badgeFg = '#fff'; optFg = 'var(--wrong-fg)'; }
+          const optRefs = q.optionReferences?.[i];
+          const pick = () => { if (!reveal && onPick) onPick(i); };
           return (
-            <button key={i} onClick={() => !reveal && onPick?.(i)} disabled={reveal && !onPick} style={{
-              display: 'flex', gap: 12, alignItems: 'flex-start', textAlign: 'left', width: '100%',
-              padding: '14px 16px', borderRadius: 12, border: `1.5px solid ${bd}`, background: bg, color: fg,
-              fontFamily: 'inherit', fontSize: 15, lineHeight: 1.6, cursor: reveal ? 'default' : 'pointer',
-            }}>
-              <span style={{ fontWeight: 800, fontSize: 17, lineHeight: 1.4, flex: '0 0 auto', color: isPick || (reveal && isAns) ? 'inherit' : 'var(--fg-3)' }}>{CIRCLED[i]}</span>
-              <span style={{ flex: 1, minWidth: 0, wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>
-                {renderInlineMd(o)}
-                {q.optionReferences?.[i] && <OptionReferences refs={q.optionReferences[i]}/>}
-              </span>
-              {reveal && isAns && <span style={{ flex: '0 0 auto' }}><Ic.Check size={18}/></span>}
-            </button>
+            <li key={i}>
+              <div role="radio" tabIndex={0} aria-checked={sel} aria-label={`${i + 1}번 선택. ${opt}`}
+                onClick={pick} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }}
+                style={{ width: '100%', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 10, padding: '14px 16px', background: bg, border: br, borderRadius: 12, cursor: reveal ? 'default' : 'pointer', fontFamily: 'inherit' }}>
+                <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                  <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 999, background: badgeBg, color: badgeFg, flexShrink: 0, fontSize: 16, fontWeight: 700, fontFamily: 'var(--font-mono)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>{i + 1}</span>
+                  <span style={{ fontSize: 14.5, color: optFg, fontWeight: sel ? 600 : 400, lineHeight: 1.65, flex: 1, minWidth: 0, whiteSpace: 'pre-line', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>{renderInlineMd(opt)}</span>
+                </div>
+                {optRefs && <OptionReferences refs={optRefs}/>}
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
       {reveal && (
-        <div style={{ marginTop: 18, padding: '18px 20px', borderRadius: 14, background: 'var(--bg-muted)', border: '1px solid var(--border-subtle)' }}>
+        <div style={{ marginTop: 18, padding: '14px 16px', background: 'var(--point-050)', borderLeft: '3px solid var(--point-500)', borderRadius: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-            <strong style={{ color: picked === q.correctIndex ? 'var(--correct-fg)' : picked == null ? 'var(--fg-1)' : 'var(--wrong-fg)', fontSize: 15 }}>
-              {picked == null ? `정답 ${CIRCLED[q.correctIndex]}` : picked === q.correctIndex ? '정답이에요' : `오답 · 정답은 ${CIRCLED[q.correctIndex]}`}
-            </strong>
+            <span style={{ width: 24, height: 24, borderRadius: 999, background: right ? 'var(--point-600)' : 'var(--wrong-fg)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{right ? <Ic.Check size={14}/> : <Ic.X size={14}/>}</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: right ? 'var(--point-600)' : 'var(--wrong-fg)' }}>
+              {right ? '정답' : picked == null ? `미응답 — 정답 ${q.correctIndex + 1}번` : `오답 — 내 답 ${picked + 1}번 / 정답 ${q.correctIndex + 1}번`}
+            </span>
             <Tag size="sm">{q.qtype}</Tag>
           </div>
-          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.8, color: 'var(--fg-2)', wordBreak: 'keep-all' }}>{renderInlineMd(q.explanation)}</p>
+          <div style={{ fontSize: 13.5, color: 'var(--fg-2)', lineHeight: 1.7, wordBreak: 'keep-all' }}>
+            <strong style={{ color: 'var(--point-600)', marginRight: 6 }}>해설</strong>
+            {renderInlineMd(q.explanation)}
+          </div>
           {sec && onNavigate && (
             <button onClick={() => goSection(onNavigate, q.section)} style={{
-              marginTop: 12, background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'inherit',
-              color: 'var(--point-600)', fontWeight: 700, fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 4,
-            }}>이론 보기 · {sec.s.heading} <Ic.ChevronRight size={14}/></button>
+              marginTop: 10, background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'inherit',
+              color: 'var(--point-600)', fontWeight: 600, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 3,
+            }}>이론 보기 · {sec.s.heading} <Ic.ArrowRight size={12}/></button>
           )}
         </div>
       )}
@@ -151,7 +168,7 @@ export const AdspHome = ({ onNavigate }) => {
           <button key={x.t} onClick={x.to} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', gap: 12, alignItems: 'center' }}>
             <span style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--point-100)', color: 'var(--point-600)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}><x.icon size={20}/></span>
             <span style={{ minWidth: 0 }}>
-              <span style={{ display: 'block', fontWeight: 800, color: 'var(--fg-1)', fontSize: 15 }}>{x.t}</span>
+              <span style={{ display: 'block', fontWeight: 700, color: 'var(--fg-1)', fontSize: 15 }}>{x.t}</span>
               <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: 13, marginTop: 2 }}>{x.d}</span>
             </span>
           </button>
@@ -205,8 +222,8 @@ export const AdspHome = ({ onNavigate }) => {
         <div className="home-roadmap" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
           {ADSP_PLAN.map(w => (
             <button key={w.week} onClick={() => onNavigate('adsp-plan')} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--point-600)', marginBottom: 6 }}>{w.week}주차</div>
-              <div style={{ fontSize: 15.5, fontWeight: 800, color: 'var(--fg-1)', marginBottom: 6 }}>{w.title}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--point-600)', marginBottom: 6 }}>{w.week}주차</div>
+              <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg-1)', marginBottom: 6 }}>{w.title}</div>
               <div style={{ fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.55, wordBreak: 'keep-all' }}>{w.desc}</div>
             </button>
           ))}
@@ -215,7 +232,7 @@ export const AdspHome = ({ onNavigate }) => {
 
       <section style={{ ...card, padding: '20px 22px', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ flex: 1, minWidth: 220 }}>
-          <div style={{ fontWeight: 800, color: 'var(--fg-1)', fontSize: 16, marginBottom: 4 }}>SQLD도 함께 준비한다면</div>
+          <div style={{ fontWeight: 700, color: 'var(--fg-1)', fontSize: 16, marginBottom: 4 }}>SQLD도 함께 준비한다면</div>
           <div style={{ fontSize: 14, color: 'var(--fg-3)', lineHeight: 1.6, wordBreak: 'keep-all' }}>ADsP 시험이 SQLD보다 약 2주 먼저예요. 데이터 마트·결측값은 SQLD의 집계·NULL과 겹쳐요.</div>
         </div>
         <Btn variant="outline" onClick={() => onNavigate('home')}>SQLD양파로 가기</Btn>
@@ -227,7 +244,7 @@ export const AdspHome = ({ onNavigate }) => {
 const Stat = ({ label, value, sub }) => (
   <div style={{ background: 'var(--bg-muted)', borderRadius: 12, padding: '12px 14px' }}>
     <div style={{ fontSize: 12, color: 'var(--fg-3)', marginBottom: 4 }}>{label}</div>
-    <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--fg-1)' }}>{value}<span style={{ fontSize: 13, color: 'var(--fg-3)', fontWeight: 600 }}> {sub}</span></div>
+    <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1)' }}>{value}<span style={{ fontSize: 13, color: 'var(--fg-3)', fontWeight: 600 }}> {sub}</span></div>
   </div>
 );
 
@@ -242,11 +259,10 @@ export const AdspPlan = ({ onNavigate }) => {
   const exam = nextAdspExam();
   return (
     <Page narrow>
-      <h1 style={{ fontSize: 30, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 8px' }}>4주 공부 계획</h1>
-      <p style={{ color: 'var(--fg-3)', fontSize: 15, lineHeight: 1.7, margin: '0 0 18px', wordBreak: 'keep-all' }}>
+      <PageHead icon={Ic.Calendar} eyebrow="ADsP · 4주 계획" title="4주 공부 계획">
         3과목(30문항) → 1·2과목 → 회차 실전 순서예요. 하루 칸의 이론을 읽고 끝나면 체크하세요.
         {exam && <> 제{exam.no}회 시험{exam.confirmed ? '' : '(예정)'}까지 <strong style={{ color: 'var(--fg-1)' }}>D-{exam.dday}</strong>.</>}
-      </p>
+      </PageHead>
       <div style={{ ...card, padding: '14px 18px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 14 }}>
         <span style={{ fontWeight: 700, color: 'var(--fg-1)', fontSize: 14, flex: '0 0 auto' }}>{done} / 28일</span>
         <div style={{ flex: 1 }}><Progress value={done} total={28}/></div>
@@ -288,7 +304,8 @@ export const AdspPlan = ({ onNavigate }) => {
     </Page>
   );
 };
-const chip = { background: 'var(--bg-muted)', border: '1px solid var(--border-subtle)', color: 'var(--fg-2)', borderRadius: 999, padding: '5px 11px', fontSize: 12.5, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 };
+// SQLD 의 Btn size="sm" variant="ghost" 와 같은 모양 (알약형 칩은 SQLD 에 없다)
+const chip = { background: 'var(--bg-muted)', border: '1px solid var(--border-default)', color: 'var(--fg-2)', borderRadius: 10, padding: '7px 12px', fontSize: 13, lineHeight: 1.2, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 };
 
 // ───────────────────────── 이론 목록 ─────────────────────────
 export const AdspLearnList = ({ onNavigate }) => {
@@ -305,16 +322,15 @@ export const AdspLearnList = ({ onNavigate }) => {
   const hotList = theory.chapters.flatMap(c => c.sections.filter(s => s.freq?.stars === 3).map(s => ({ c, s })));
   return (
     <Page>
-      <h1 style={{ fontSize: 30, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 8px' }}>ADsP 이론</h1>
-      <p style={{ color: 'var(--fg-3)', fontSize: 15, lineHeight: 1.7, margin: '0 0 18px', wordBreak: 'keep-all' }}>
+      <PageHead icon={Ic.Book} eyebrow="ADsP · 이론" title="이론">
         섹션마다 L1 기본 개념 → L2 비교·구분 → L3 계산·출력 해석 순서로 깊어져요. ★는 2026년 기출 4회 중 몇 번, 몇 문항 나왔는지예요.
-      </p>
+      </PageHead>
       {intro && (
         <button onClick={() => onNavigate('adsp-learn-detail', 'a00')} style={{ ...card, width: '100%', padding: '20px 22px', marginBottom: 18, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', gap: 16, alignItems: 'center', background: 'var(--point-050)', borderColor: 'var(--point-100)' }}>
           <span style={{ fontSize: 28 }}>🧭</span>
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 800, color: 'var(--point-600)' }}>먼저 읽기 · 0장</span>
-            <span style={{ display: 'block', fontSize: 17, fontWeight: 800, color: 'var(--fg-1)', margin: '2px 0' }}>{intro.title}</span>
+            <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--point-600)' }}>먼저 읽기 · 0장</span>
+            <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: 'var(--fg-1)', margin: '2px 0' }}>{intro.title}</span>
             <span style={{ display: 'block', fontSize: 13.5, color: 'var(--fg-3)', wordBreak: 'keep-all' }}>{intro.subtitle}</span>
           </span>
           <Ic.ChevronRight size={18}/>
@@ -345,10 +361,10 @@ export const AdspLearnList = ({ onNavigate }) => {
               return (
                 <button key={c.id} onClick={() => onNavigate('adsp-learn-detail', c.id)} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--point-600)' }}>{c.chapterTag}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--point-600)' }}>{c.chapterTag}</span>
                     <Stars n={stars}/>
                   </span>
-                  <span style={{ fontSize: 16, fontWeight: 800, color: 'var(--fg-1)' }}>{c.title}</span>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)' }}>{c.title}</span>
                   <span style={{ fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.55, wordBreak: 'keep-all', flex: 1 }}>{c.subtitle}</span>
                   <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
                     <Tag size="sm">기출 {c.pastQuestions.length}</Tag>
@@ -364,7 +380,7 @@ export const AdspLearnList = ({ onNavigate }) => {
     </Page>
   );
 };
-const chipOn = { background: 'var(--point-600)', color: '#fff', borderColor: 'var(--point-600)' };
+const chipOn = { background: 'var(--point-100)', color: 'var(--point-600)', borderColor: 'transparent' };
 
 // ───────────────────────── 이론 상세 ─────────────────────────
 const LAYER_TONE = { L1: 'green', L2: 'blue', L3: 'peach' };
@@ -450,7 +466,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
         <Tag tone={LAYER_TONE[s.layer]} size="sm">{s.layer} · {theory.layers[s.layer]}</Tag>
         {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}><Stars n={s.freq.stars}/> 4회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
       </div>
-      <h2 style={{ fontSize: 21, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em' }}>{s.heading}</h2>
+      <h2 style={{ fontSize: 21, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em' }}>{s.heading}</h2>
       {s.paragraphs.map((p, i) => <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--fg-2)', margin: '0 0 10px', wordBreak: 'keep-all' }}>{renderInlineMd(p)}</p>)}
       {s.bullets && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '12px 0' }}>
@@ -466,7 +482,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
         <div key={ti} style={{ overflowX: 'auto', margin: '14px 0', border: '1px solid var(--border-subtle)', borderRadius: 12 }}>
           {t.caption && <div style={{ fontSize: 12.5, color: 'var(--fg-3)', padding: '8px 12px 0', fontWeight: 700 }}>{t.caption}</div>}
           <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14, minWidth: t.headers.length > 3 ? 560 : 0 }}>
-            <thead><tr>{t.headers.map((h, i) => <th key={i} style={{ textAlign: 'left', padding: '10px 12px', background: 'var(--point-050)', color: 'var(--fg-1)', fontWeight: 800, borderBottom: '1px solid var(--border-subtle)', whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
+            <thead><tr>{t.headers.map((h, i) => <th key={i} style={{ textAlign: 'left', padding: '10px 12px', background: 'var(--point-050)', color: 'var(--fg-1)', fontWeight: 700, borderBottom: '1px solid var(--border-subtle)', whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
             <tbody>{t.rows.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci} style={{ padding: '10px 12px', borderTop: ri ? '1px solid var(--border-subtle)' : 0, color: ci ? 'var(--fg-2)' : 'var(--fg-1)', fontWeight: ci ? 400 : 700, verticalAlign: 'top', lineHeight: 1.6, wordBreak: 'keep-all' }}>{renderInlineMd(c)}</td>)}</tr>)}</tbody>
           </table>
         </div>
@@ -497,7 +513,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
       })}
       {s.traps?.length > 0 && (
         <div style={{ marginTop: 14, padding: '14px 16px', borderRadius: 12, background: 'var(--wrong-bg)', border: '1px solid var(--wrong-border)' }}>
-          <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--wrong-fg)', marginBottom: 6 }}>시험 함정</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--wrong-fg)', marginBottom: 6 }}>시험 함정</div>
           <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {s.traps.map((t, i) => <li key={i} style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--fg-1)', wordBreak: 'keep-all' }}>{renderInlineMd(t)}</li>)}
           </ul>
@@ -540,118 +556,186 @@ export const AdspExamList = ({ onNavigate }) => {
   if (!rounds) return <Loading error={error}/>;
   const prog = adspProgress.get();
   const have = new Set(rounds.map(r => r.round));
-  const all = [51, 50, 49, 48, 47, 46, 45];
   return (
-    <Page narrow>
-      <h1 style={{ fontSize: 30, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 8px' }}>ADsP 기출문제</h1>
-      <p style={{ color: 'var(--fg-3)', fontSize: 15, lineHeight: 1.7, margin: '0 0 20px', wordBreak: 'keep-all' }}>
+    <Page>
+      <PageHead icon={Ic.ListChecks} eyebrow="ADsP · CBT" title="기출문제">
         공개된 복원 자료로 출제 주제를 확인하고 문장·보기·데이터는 새로 썼어요. 실제 시험처럼 50문항 90분, 60점 이상이면서 과목별 40% 이상이면 합격이에요.
-      </p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {all.map(n => {
-          const r = rounds.find(x => x.round === n);
-          const e = prog.exams[`round-${n}`];
-          return (
-            <div key={n} style={{ ...card, padding: '18px 20px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', opacity: have.has(n) ? 1 : 0.6 }}>
-              <div style={{ flex: 1, minWidth: 200 }}>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4 }}>
-                  <span style={{ fontSize: 18, fontWeight: 800, color: 'var(--fg-1)' }}>제{n}회</span>
-                  {r?.date && <span style={{ fontSize: 13, color: 'var(--fg-3)' }}>{r.date.length === 10 ? r.date.replace(/-/g, '.') : r.date}</span>}
-                </div>
-                <div style={{ fontSize: 13, color: 'var(--fg-3)' }}>
-                  {have.has(n) ? '1과목 10 · 2과목 10 · 3과목 30' : '12월 중 추가 예정'}
-                  {e && <span style={{ marginLeft: 8, fontWeight: 700, color: e.pass ? 'var(--correct-fg)' : 'var(--wrong-fg)' }}>최고 {e.score}점</span>}
-                </div>
-              </div>
-              {have.has(n) ? <Btn onClick={() => onNavigate('adsp-cbt', `round-${n}`)} iconRight={<Ic.Play size={14}/>}>{e ? '다시 풀기' : 'CBT 시작'}</Btn> : <Tag>준비 중</Tag>}
-            </div>
-          );
-        })}
-      </div>
+      </PageHead>
+      {/* SQLD 기출 목록과 같은 연도별 카드 그리드 */}
+      {[['2026년', [51, 50, 49, 48]], ['2025년', [47, 46, 45]]].map(([yr, list]) => (
+        <section key={yr} style={{ marginBottom: 28 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 12 }}>
+            <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--fg-1)', margin: 0 }}>{yr}</h2>
+            <span style={{ fontSize: 12, color: 'var(--fg-3)' }}>{list.length}개 회차</span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+            {list.map(n => {
+              const r = rounds.find(x => x.round === n);
+              const e = prog.exams[`round-${n}`];
+              const ready = have.has(n);
+              return (
+                <button key={n} disabled={!ready} onClick={() => onNavigate('adsp-cbt', `round-${n}`)} style={{
+                  textAlign: 'left', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 12,
+                  padding: '18px 20px', cursor: ready ? 'pointer' : 'default', fontFamily: 'inherit', boxShadow: 'var(--shadow-sm)', opacity: ready ? 1 : 0.6,
+                }}>
+                  <div style={{ display: 'flex', gap: 6, marginBottom: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: 12, color: 'var(--fg-3)' }}>{r?.date ? (r.date.length === 10 ? `${Number(r.date.slice(5, 7))}월 ${Number(r.date.slice(8))}일` : `${Number(r.date.slice(5, 7))}월`) : '12월 중 추가'}</span>
+                    {n === 51 && <Tag tone="solid" size="sm">최신</Tag>}
+                    {e && <span style={{ marginLeft: 'auto' }}><Tag tone={e.pass ? 'green' : 'peach'} size="sm">최고 {e.score}점</Tag></span>}
+                  </div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--fg-1)' }}>제{n}회</div>
+                  <div style={{ marginTop: 12, display: 'flex', justifyContent: 'flex-end', fontSize: 12 }}>
+                    {ready
+                      ? <span style={{ color: 'var(--point-600)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3 }}>{e ? '다시 풀기' : '시작'} <Ic.ArrowRight size={12}/></span>
+                      : <span style={{ color: 'var(--fg-4)', fontWeight: 600 }}>준비 중</span>}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </Page>
   );
 };
 
 // ───────────────────────── 회차 CBT + 결과 ─────────────────────────
+// 화면 틀은 SQLD CBT(CBTScreens.CBTExam)와 같다: TopNav 아래 고정 바 · 문제 카드 · 아래 체크/이전/다음 · 오른쪽 OMR · 제출 확인 창
 export const AdspCBT = ({ roundId, onNavigate, onExit }) => {
   const { rounds, theory, error } = useAdsp(true);
   const n = Number(String(roundId || '').replace('round-', ''));
   const r = rounds?.find(x => x.round === n) || rounds?.[0];
-  const [cur, setCur] = React.useState(0);
-  const [answers, setAnswers] = React.useState({});
-  const [flags, setFlags] = React.useState(new Set());
+  const [idx, setIdx] = React.useState(0);
+  const [answers, setAnswers] = React.useState({}); // 문항 번호 → 고른 보기(0~3)
+  const [flags, setFlags] = React.useState(new Set()); // 문항 index
   const [remaining, setRemaining] = React.useState(90 * 60);
   const [result, setResult] = React.useState(null);
+  const [submitConfirm, setSubmitConfirm] = React.useState(false);
   const [showGrid, setShowGrid] = React.useState(false);
+  const answered = Object.keys(answers).length;
   React.useEffect(() => {
     if (result) return;
     const t = setInterval(() => setRemaining(s => Math.max(0, s - 1)), 1000);
     return () => clearInterval(t);
   }, [result]);
-  React.useEffect(() => { (window as any).__sqlo_cbt_answered = result ? 0 : Object.keys(answers).length; }, [answers, result]);
+  React.useEffect(() => { (window as any).__sqlo_cbt_answered = result ? 0 : answered; }, [answered, result]);
   React.useEffect(() => () => { (window as any).__sqlo_cbt_answered = 0; }, []);
-  if (!r || !theory) return <Loading error={error}/>;
-  const qs = r.questions;
-  const q = qs[cur];
-  const submit = () => {
-    const left = qs.length - Object.keys(answers).length;
-    if (left > 0 && !window.confirm(`아직 ${left}문항을 풀지 않았어요. 제출할까요?`)) return;
+  const doSubmit = () => {
+    const qs = r.questions;
     const g = gradeAdsp(qs, answers);
     qs.forEach(x => answers[x.number] != null && adspProgress.answer(x.id, answers[x.number] === x.correctIndex));
     adspProgress.exam(r.round, g.score, g.pass);
+    setSubmitConfirm(false);
     setResult({ ...g, used: 90 * 60 - remaining });
     window.scrollTo({ top: 0 });
   };
-  if (result) return <AdspResult r={r} answers={answers} g={result} theory={theory} onNavigate={onNavigate} onRetry={() => { setAnswers({}); setFlags(new Set()); setCur(0); setRemaining(90 * 60); setResult(null); }}/>;
-  const mm = String(Math.floor(remaining / 60)).padStart(2, '0'), ss = String(remaining % 60).padStart(2, '0');
-  const grid = (
-    <div>
-      {ADSP_SUBJECTS.map(s => (
-        <div key={s.code} style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--point-600)', marginBottom: 8 }}>{s.code} · {s.title}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
-            {qs.filter(x => x.number >= s.from && x.number <= s.to).map(x => {
-              const i = x.number - 1, a = answers[x.number] != null, on = i === cur, fl = flags.has(x.number);
-              return (
-                <button key={x.number} onClick={() => { setCur(i); setShowGrid(false); }} style={{
-                  height: 34, borderRadius: 8, fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', position: 'relative',
-                  border: `1.5px solid ${on ? 'var(--point-600)' : 'var(--border-default)'}`,
-                  background: a ? 'var(--point-100)' : 'var(--bg-card)', color: a ? 'var(--point-600)' : 'var(--fg-2)',
-                }}>{x.number}{fl && <span style={{ position: 'absolute', top: 2, right: 3, width: 6, height: 6, borderRadius: 9, background: 'var(--wrong-fg)' }}/>}</button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  React.useEffect(() => { if (remaining === 0 && r && !result) doSubmit(); }, [remaining]);
+  if (!r || !theory) return <Loading error={error}/>;
+  const qs = r.questions;
+  const totalQ = qs.length;
+  const q = qs[idx];
+  if (result) return <AdspResult r={r} answers={answers} g={result} theory={theory} onNavigate={onNavigate} onRetry={() => { setAnswers({}); setFlags(new Set()); setIdx(0); setRemaining(90 * 60); setResult(null); }}/>;
+  const timeStr = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
+  const ansIdx = qs.map(x => answers[x.number]);
+  const toggleFlag = (i) => setFlags(f => { const s = new Set(f); s.has(i) ? s.delete(i) : s.add(i); return s; });
+  const jump = (i) => { setIdx(i); setShowGrid(false); };
+  const omr = ADSP_SUBJECTS.map((s, si) => (
+    <React.Fragment key={s.code}>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--point-600)', letterSpacing: '0.04em', margin: si ? '16px 0 8px' : '0 0 8px' }}>{s.code} · {s.title}</div>
+      <OMRGrid start={s.from - 1} end={s.to} answers={ansIdx} flags={flags} current={idx} onJump={jump}/>
+    </React.Fragment>
+  ));
   return (
-    <div style={{ maxWidth: 1180, margin: '0 auto', padding: '20px 24px 80px' }}>
-      <div style={{ ...card, padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, position: 'sticky', top: 72, zIndex: 5, flexWrap: 'wrap' }}>
-        <Btn variant="text" size="sm" onClick={onExit} icon={<Ic.ArrowLeft size={14}/>}>나가기</Btn>
-        <strong style={{ color: 'var(--fg-1)', fontSize: 15 }}>ADsP 제{r.round}회</strong>
-        <span style={{ fontSize: 13, color: 'var(--fg-3)' }}>{Object.keys(answers).length}/50 응답</span>
-        <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: remaining < 600 ? 'var(--wrong-fg)' : 'var(--fg-1)' }}><Ic.Clock size={16}/>{mm}:{ss}</span>
-        <Btn size="sm" onClick={submit}>제출</Btn>
-      </div>
-      <div className="cbt-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 260px', gap: 20, alignItems: 'start' }}>
-        <div style={{ ...card, padding: '26px 26px', minWidth: 0 }}>
-          <AdspQuestionCard q={q} picked={answers[q.number]} onPick={(k) => setAnswers(a => ({ ...a, [q.number]: k }))} reveal={false} theory={null} onNavigate={null}/>
-          <div style={{ display: 'flex', gap: 8, marginTop: 22, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Btn variant="ghost" onClick={() => setCur(c => Math.max(0, c - 1))} disabled={cur === 0} icon={<Ic.ArrowLeft size={14}/>}>이전</Btn>
-            <Btn variant="text" onClick={() => setFlags(f => { const s = new Set(f); s.has(q.number) ? s.delete(q.number) : s.add(q.number); return s; })}>
-              {flags.has(q.number) ? '체크 해제' : '나중에 다시 보기'}
-            </Btn>
-            <button className="adsp-grid-toggle" onClick={() => setShowGrid(v => !v)} style={{ ...chip, display: 'none' }}>문항 목록</button>
-            <span style={{ marginLeft: 'auto' }}/>
-            {cur < qs.length - 1
-              ? <Btn onClick={() => setCur(c => c + 1)} iconRight={<Ic.ArrowRight size={14}/>}>다음</Btn>
-              : <Btn onClick={submit}>제출하기</Btn>}
-          </div>
-          {showGrid && <div style={{ marginTop: 18 }}>{grid}</div>}
+    <div style={{ background: 'var(--bg-page)', minHeight: 'calc(100vh - 64px)' }}>
+      <div style={{
+        background: 'var(--bg-card)', borderBottom: '1px solid var(--border-subtle)',
+        padding: '10px 20px', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
+        position: 'sticky', top: 64, zIndex: 20,
+      }}>
+        <button onClick={() => {
+          if (answered === 0 || window.confirm('진행 중인 풀이를 종료하고 나가시겠어요? 답안은 저장되지 않아요.')) onExit();
+        }} style={{
+          background: 'var(--bg-muted)', border: '1px solid var(--border-default)', borderRadius: 10,
+          padding: '6px 11px', fontFamily: 'inherit', fontSize: 12.5, cursor: 'pointer', color: 'var(--fg-2)',
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+        }}><Ic.ArrowLeft size={13}/> 나가기</button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Tag tone="blue">ADsP 제{r.round}회 기출</Tag>
+          <span style={{ fontSize: 13, color: 'var(--fg-3)' }}>CBT · 50문항</span>
         </div>
-        <aside className="cbt-omr" style={{ ...card, padding: '18px 16px', position: 'sticky', top: 140 }}>{grid}</aside>
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <div aria-label={`남은 시간 ${Math.floor(remaining / 60)}분 ${remaining % 60}초`} title="제한 시간 — 0이 되면 자동 제출돼요" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px',
+            background: remaining < 300 ? 'var(--wrong-bg)' : 'var(--point-050)',
+            border: `1px solid ${remaining < 300 ? 'var(--wrong-border)' : 'var(--point-100)'}`,
+            borderRadius: 8, fontFamily: 'var(--font-mono)', fontWeight: 700,
+            color: remaining < 300 ? 'var(--wrong-fg)' : 'var(--point-600)', fontSize: 15,
+          }}><Ic.Clock size={14}/> {timeStr}</div>
+          <div style={{ fontSize: 13, color: 'var(--fg-3)' }}>진행 <strong style={{ color: 'var(--fg-1)', fontFamily: 'var(--font-mono)' }}>{answered}</strong> / {totalQ}</div>
+          <Btn size="sm" variant="primary" onClick={() => setSubmitConfirm(true)}>제출하기</Btn>
+        </div>
       </div>
+
+      <div className="cbt-grid" style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 28px 60px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: 24 }}>
+        <main>
+          <div className="question-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16, padding: 28, boxShadow: 'var(--shadow-sm)' }}>
+            <AdspQuestionCard q={q} picked={answers[q.number]} onPick={(k) => setAnswers(a => ({ ...a, [q.number]: k }))} reveal={false} theory={null} onNavigate={null} compact/>
+          </div>
+          <div style={{ display: 'flex', gap: 6, marginTop: 16, flexWrap: 'wrap' }}>
+            <Btn size="sm" variant={flags.has(idx) ? 'soft' : 'ghost'} icon={<Ic.Bookmark size={14}/>} onClick={() => toggleFlag(idx)}>{flags.has(idx) ? '체크됨' : '체크'}</Btn>
+            {/* 가운데 "문항 n / 50" — 모바일(OMR 이 숨는 폭)에서는 눌러서 답안지를 펼친다 */}
+            <button onClick={() => setShowGrid(v => !v)} aria-expanded={showGrid} aria-label="답안지 펼치기" className="adsp-qcount" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 13, color: 'var(--fg-3)', fontFamily: 'var(--font-mono)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
+              문항 {idx + 1} / {totalQ}<span className="adsp-grid-toggle" style={{ display: 'none', alignItems: 'center' }}>{showGrid ? <Ic.ChevronDown size={14}/> : <Ic.ChevronRight size={14}/>}</span>
+            </button>
+            <Btn size="sm" variant="ghost" icon={<Ic.ArrowLeft size={14}/>} onClick={() => setIdx(Math.max(0, idx - 1))} disabled={idx === 0}>이전</Btn>
+            <Btn size="sm" variant="primary" iconRight={<Ic.ArrowRight size={14}/>} onClick={() => setIdx(Math.min(totalQ - 1, idx + 1))} disabled={idx === totalQ - 1}>다음</Btn>
+          </div>
+          {showGrid && (
+            <div style={{ marginTop: 12, background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 14, boxShadow: 'var(--shadow-sm)', padding: '14px 16px' }}>{omr}</div>
+          )}
+        </main>
+
+        <aside className="cbt-omr">
+          <div style={{ position: 'sticky', top: 132, background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 14, boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+            <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-muted)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--fg-1)' }}>답안지 · OMR</div>
+                <div style={{ fontSize: 11, color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>{answered}/{totalQ}</div>
+              </div>
+              <div style={{ display: 'flex', gap: 12, marginTop: 8, fontSize: 11, color: 'var(--fg-3)' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><span style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--point-600)' }}/> 선택</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><span style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--wrong-bg)', border: '1px solid var(--wrong-border)' }}/> 체크</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><span style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--bg-muted)', border: '1px solid var(--border-default)' }}/> 미응답</span>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px', maxHeight: 'calc(100vh - 260px)', overflowY: 'auto' }}>{omr}</div>
+            <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-muted)' }}>
+              <Btn size="sm" variant="primary" style={{ width: '100%' }} onClick={() => setSubmitConfirm(true)}><Ic.Send size={12}/> 답안 제출</Btn>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {submitConfirm && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(17,24,39,0.32)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={() => setSubmitConfirm(false)}>
+          <div onClick={e => e.stopPropagation()} style={{ background: 'var(--bg-card)', borderRadius: 16, padding: 28, maxWidth: 440, width: '100%', boxShadow: 'var(--shadow-lg)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+              <Mascot size={44} variant="surprise"/>
+              <div>
+                <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--fg-1)' }}>답안을 제출할까요?</div>
+                <div style={{ fontSize: 13, color: 'var(--fg-3)', marginTop: 2 }}>미응답 {totalQ - answered}문항 · 제출 후 수정할 수 없어요.</div>
+              </div>
+            </div>
+            <div style={{ padding: '12px 14px', background: 'var(--bg-muted)', borderRadius: 10, fontSize: 12.5, color: 'var(--fg-2)', lineHeight: 1.6 }}>
+              응답 {answered}문항 · 체크 {flags.size}문항 · 사용 시간 {Math.floor((90 * 60 - remaining) / 60)}분
+            </div>
+            <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
+              <Btn variant="ghost" onClick={() => setSubmitConfirm(false)}>계속 풀기</Btn>
+              <Btn onClick={doSubmit}>제출하기</Btn>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -668,42 +752,51 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
   const topicName = Object.fromEntries(theory.trend.topics.map(t => [t.id, t.name]));
   const weakList = Object.entries(weak).sort((a, b) => b[1].n - a[1].n).slice(0, 6);
   const list = qs.filter(q => filter === 'all' || answers[q.number] !== q.correctIndex);
-  const verdict = g.pass ? '합격 기준 통과' : g.fail40 ? '과락이 있어요' : '한 걸음 남았어요';
+  const pass = g.pass, fail40 = g.fail40;
   return (
-    <Page narrow>
-      <div style={{ ...card, padding: '28px 28px', marginBottom: 18, textAlign: 'center' }}>
-        <div style={{ fontSize: 14, color: 'var(--fg-3)', marginBottom: 6 }}>ADsP 제{r.round}회 · {Math.floor(g.used / 60)}분 사용</div>
-        <div style={{ fontSize: 46, fontWeight: 800, color: g.pass ? 'var(--correct-fg)' : 'var(--fg-1)', letterSpacing: '-0.02em' }}>{g.score}<span style={{ fontSize: 20, color: 'var(--fg-3)' }}>점</span></div>
-        <div style={{ fontSize: 17, fontWeight: 800, color: g.pass ? 'var(--correct-fg)' : 'var(--wrong-fg)', margin: '4px 0 6px' }}>{verdict}</div>
-        <div style={{ fontSize: 13.5, color: 'var(--fg-3)', wordBreak: 'keep-all' }}>50문항 중 {g.correct}문항 정답 · 60점 이상이면서 과목별 40% 이상이면 합격</div>
-      </div>
-      <section style={{ ...card, padding: '22px 22px', marginBottom: 18 }}>
-        <h2 style={h2s}>과목별 점수</h2>
-        {g.subj.map(s => (
-          <div key={s.code} style={{ marginBottom: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: 6, gap: 8 }}>
-              <span style={{ color: 'var(--fg-2)' }}>{s.code} · {s.title}</span>
-              <span style={{ fontWeight: 800, color: s.fail ? 'var(--wrong-fg)' : 'var(--fg-1)' }}>{s.correct}/{s.total}{s.fail && ' · 과락'}</span>
-            </div>
-            <div style={{ position: 'relative', height: 10, borderRadius: 99, background: 'var(--bg-muted)' }}>
-              <div style={{ height: '100%', width: `${s.correct / s.total * 100}%`, borderRadius: 99, background: s.fail ? 'var(--wrong-fg)' : 'var(--point-600)' }}/>
-              <div title={`과락선 ${s.pass}문항`} style={{ position: 'absolute', top: -3, bottom: -3, left: `${s.pass / s.total * 100}%`, width: 2, background: 'var(--fg-2)' }}/>
-            </div>
-            <div style={{ fontSize: 11.5, color: 'var(--fg-4)', marginTop: 4 }}>과락선 {s.pass}문항 (40%)</div>
+    <div style={{ maxWidth: 960, margin: '0 auto', padding: '32px 28px 80px' }}>
+      {/* 결과 배너 — SQLD CBTResult 와 같은 틀 */}
+      <div style={{
+        background: pass ? 'linear-gradient(180deg, var(--point-050) 0%, var(--bg-page) 100%)' : 'linear-gradient(180deg, var(--wrong-bg) 0%, var(--bg-page) 100%)',
+        border: `1px solid ${pass ? 'var(--point-100)' : 'var(--wrong-border)'}`,
+        borderRadius: 20, padding: '36px 36px', display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap',
+      }} className="result-hero">
+        <Mascot size={128} variant={pass ? 'smile' : 'sad'}/>
+        <div style={{ flex: '1 1 320px' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: pass ? 'var(--point-600)' : 'var(--wrong-fg)', letterSpacing: '0.04em' }}>ADsP 제{r.round}회 기출 · 결과 · {Math.floor(g.used / 60)}분 사용</div>
+          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em' }}>
+            {pass ? '축하해요, 합격 기준 통과!' : fail40 ? '아쉬워요, 과락 발생' : '한 걸음 남았어요'}
+          </h1>
+          <div style={{ fontSize: 15, color: 'var(--fg-2)', lineHeight: 1.6, maxWidth: 480, wordBreak: 'keep-all' }}>
+            {pass
+              ? '60점 이상 · 과목별 40% 이상을 달성했어요. 아래 많이 틀린 주제부터 이론으로 다져요.'
+              : fail40
+              ? '총점이 60점을 넘어도 한 과목이라도 40% 미만이면 과락이에요. 3과목은 30문항 중 12문항이 기준이에요.'
+              : '조금만 더. 전체 점수를 60점까지 끌어올리면 합격이에요. 많이 틀린 주제부터 다시 봐요.'}
           </div>
-        ))}
-      </section>
+        </div>
+        <div style={{ flex: '0 0 auto', textAlign: 'center', padding: '14px 24px', background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
+          <div style={{ fontSize: 12, color: 'var(--fg-3)', fontWeight: 600 }}>총점</div>
+          <div style={{ fontSize: 56, fontWeight: 800, color: pass ? 'var(--point-600)' : 'var(--wrong-fg)', fontFamily: 'var(--font-mono)', lineHeight: 1, letterSpacing: '-0.04em', margin: '6px 0' }}>{g.score}</div>
+          <div style={{ fontSize: 12, color: 'var(--fg-3)' }}>/ 100점</div>
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, margin: '24px 0 18px' }}>
+        {g.subj.map(s => <ScoreCard key={s.code} label={`${s.code} · ${s.title}`} correct={s.correct} total={s.total} rate={s.correct / s.total * 100} fail={s.fail}/>)}
+        <ScoreCard label="전체 정답" correct={g.correct} total={50} rate={g.correct / 50 * 100}/>
+      </div>
       <div className="dashboard-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 18 }}>
-        <section style={{ ...card, padding: '20px 20px' }}>
-          <h2 style={{ ...h2s, fontSize: 17 }}>유형별 정답률</h2>
+        <section style={{ ...card, borderRadius: 12, padding: '18px 20px' }}>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px' }}>유형별 정답률</h2>
           {Object.entries(byType).map(([t, v]) => (
             <div key={t} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, padding: '6px 0', color: 'var(--fg-2)' }}>
               <span>{t}</span><strong style={{ color: 'var(--fg-1)' }}>{v.ok}/{v.n} · {Math.round(v.ok / v.n * 100)}%</strong>
             </div>
           ))}
         </section>
-        <section style={{ ...card, padding: '20px 20px' }}>
-          <h2 style={{ ...h2s, fontSize: 17 }}>많이 틀린 주제</h2>
+        <section style={{ ...card, borderRadius: 12, padding: '18px 20px' }}>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px' }}>많이 틀린 주제</h2>
           {weakList.length === 0 ? <div style={{ fontSize: 14, color: 'var(--fg-3)' }}>틀린 문항이 없어요.</div> : weakList.map(([tid, v]) => (
             <div key={tid} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', fontSize: 14 }}>
               <span style={{ flex: 1, minWidth: 0, color: 'var(--fg-2)' }}>{topicName[tid] || tid} <span style={{ color: 'var(--wrong-fg)', fontWeight: 700 }}>{v.n}</span></span>
@@ -714,7 +807,7 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
         </section>
       </div>
       <div style={{ display: 'flex', gap: 8, marginBottom: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-        <h2 style={{ ...h2s, margin: '0 8px 0 0' }}>문항 다시 보기</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--fg-1)', margin: '0 8px 0 0' }}>문항별 결과 · 해설</h2>
         <button onClick={() => setFilter('wrong')} style={{ ...chip, ...(filter === 'wrong' ? chipOn : {}) }}>틀린 문항 {50 - g.correct}</button>
         <button onClick={() => setFilter('all')} style={{ ...chip, ...(filter === 'all' ? chipOn : {}) }}>전체 50</button>
       </div>
@@ -724,7 +817,7 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
           return (
             <div key={q.number} style={{ borderTop: i ? '1px solid var(--border-subtle)' : 0 }}>
               <button onClick={() => setOpenQ(open ? null : q.number)} style={{ display: 'flex', gap: 10, width: '100%', padding: '13px 16px', background: 'none', border: 0, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', alignItems: 'center' }}>
-                <span style={{ width: 22, height: 22, borderRadius: 99, flex: '0 0 auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800, background: ok ? 'var(--correct-bg)' : 'var(--wrong-bg)', color: ok ? 'var(--correct-fg)' : 'var(--wrong-fg)' }}>{ok ? 'O' : 'X'}</span>
+                <span style={{ width: 22, height: 22, borderRadius: 99, flex: '0 0 auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, background: ok ? 'var(--correct-bg)' : 'var(--wrong-bg)', color: ok ? 'var(--correct-fg)' : 'var(--wrong-fg)' }}>{ok ? 'O' : 'X'}</span>
                 <span style={{ fontSize: 13, color: 'var(--fg-3)', flex: '0 0 auto', width: 34 }}>{q.number}번</span>
                 <span style={{ flex: 1, minWidth: 0, fontSize: 14, color: 'var(--fg-1)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{q.title}</span>
                 <Ic.ChevronDown size={16}/>
@@ -736,10 +829,11 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
         {list.length === 0 && <div style={{ padding: 18, color: 'var(--fg-3)', fontSize: 14 }}>틀린 문항이 없어요. 🎉</div>}
       </div>
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <Btn variant="ghost" onClick={onRetry} icon={<Ic.Refresh size={14}/>}>다시 풀기</Btn>
-        <Btn onClick={() => onNavigate('adsp-exams')}>다른 회차 보기</Btn>
+        <Btn variant="outline" icon={<Ic.Refresh/>} onClick={onRetry}>다시 풀기</Btn>
+        <Btn variant="ghost" onClick={() => onNavigate('adsp-exams')}>다른 회차</Btn>
+        <Btn onClick={() => onNavigate('adsp-home')}>홈으로</Btn>
       </div>
-    </Page>
+    </div>
   );
 };
 
@@ -756,13 +850,12 @@ export const AdspQuiz = ({ topic, onNavigate }) => {
   const topics = theory.trend.topics.filter(t => counts[t.id]);
   return (
     <Page narrow>
-      <h1 style={{ fontSize: 30, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 8px' }}>주제별 연습</h1>
-      <p style={{ color: 'var(--fg-3)', fontSize: 15, lineHeight: 1.7, margin: '0 0 18px', wordBreak: 'keep-all' }}>
+      <PageHead icon={Ic.Target} eyebrow="ADsP · 연습" title="주제별 연습">
         주제를 고르면 그 주제의 기출을 한 문제씩 풀고 바로 해설을 봐요. 많이 나온 주제가 위에 있어요.
-      </p>
+      </PageHead>
       <button onClick={() => setSel('__all')} style={{ ...card, width: '100%', padding: '16px 18px', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
         <Ic.Shuffle size={20}/>
-        <span style={{ flex: 1, fontWeight: 800, color: 'var(--fg-1)' }}>전체 무작위 <span style={{ color: 'var(--fg-3)', fontWeight: 500, fontSize: 13 }}>{qs.length}문항</span></span>
+        <span style={{ flex: 1, fontWeight: 700, color: 'var(--fg-1)' }}>전체 무작위 <span style={{ color: 'var(--fg-3)', fontWeight: 500, fontSize: 13 }}>{qs.length}문항</span></span>
         <Ic.ChevronRight size={16}/>
       </button>
       <div style={{ ...card, overflow: 'hidden' }}>
@@ -810,13 +903,13 @@ const QuizRun = ({ topic, qs, theory, onNavigate, onBack }) => {
     <Page narrow>
       <button onClick={onBack} style={{ background: 'none', border: 0, padding: 0, color: 'var(--fg-3)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 12 }}><Ic.ArrowLeft size={14}/> 주제 목록</button>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--fg-1)', margin: 0 }}>{name}</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 700, color: 'var(--fg-1)', margin: 0 }}>{name}</h1>
         <span style={{ fontSize: 13.5, color: 'var(--fg-3)' }}>{Math.min(i + 1, list.length)} / {list.length} · 정답 {score.ok}/{score.n}</span>
       </div>
       <div style={{ marginBottom: 16 }}><Progress value={Math.min(i + (picked != null ? 1 : 0), list.length)} total={list.length}/></div>
       {finished ? (
         <div style={{ ...card, padding: '30px 24px', textAlign: 'center' }}>
-          <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--fg-1)', marginBottom: 6 }}>{list.length}문항을 다 풀었어요</div>
+          <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--fg-1)', marginBottom: 6 }}>{list.length}문항을 다 풀었어요</div>
           <div style={{ fontSize: 15, color: 'var(--fg-3)', marginBottom: 18 }}>정답 {score.ok} / {score.n}</div>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Btn variant="ghost" onClick={onBack}>다른 주제 고르기</Btn>

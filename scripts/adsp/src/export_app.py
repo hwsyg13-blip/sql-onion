@@ -41,6 +41,11 @@ for n in (45, 46, 47, 48, 49, 50, 51):
         o = {k: q[k] for k in ('subject', 'number', 'chapter', 'title', 'options', 'correctIndex', 'explanation') if k in q}
         for k in ('references', 'optionReferences'):
             if q.get(k): o[k] = q[k]
+        # 발문 아래 (가)~(라)·가.~라. 목록은 제목에서 떼어 보기 블록으로 둔다 (SQLD 문항과 같은 모양, 모바일 가독성)
+        if '\n' in o['title']:
+            head, rest = o['title'].split('\n', 1)
+            o['title'] = head.strip()
+            o['references'] = [{'type': 'text', 'content': rest.strip()}] + list(o.get('references') or [])
         o.update(id=qid, round=n, topic=tid, qtype=T.qtype(q), section=q2sec.get(qid) or TOPIC_SEC.get(tid))
         qs.append(o)
     assert len(qs) == 50, (n, len(qs))
