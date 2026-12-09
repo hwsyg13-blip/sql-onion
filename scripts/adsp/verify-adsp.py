@@ -181,6 +181,31 @@ def r_check(rnd, d):
                 if miss: errs.append(f"{q['number']}: R output mismatch {sorted(miss)[:5]}")
     return errs
 
+def theory_check(round_files):
+    """theory.json 구조와 회차 문항 연결을 점검한다. R 출력은 build_theory.py 가 실제 실행으로 채운다."""
+    errs = []
+    path = os.path.join(ROOT, 'scripts', 'authored', 'adsp', 'theory.json')
+    if not os.path.exists(path): return ['theory.json 없음']
+    d = json.load(open(path)); layers = set(d['layers'])
+    tags = {c['chapterTag']: c for c in d['chapters']}
+    qids = set(); used = set()
+    for f in round_files:
+        r = json.load(open(f))
+        for q in r['authored']:
+            qids.add(f"r{r['round']}-{q['number']}"); used.add(q['chapter'].split()[0])
+    for t in sorted(used - set(tags)): errs.append(f'theory: 문항 챕터 {t} 에 해당하는 이론 장 없음')
+    for c in d['chapters']:
+        if not c['sections']: errs.append(f"theory {c['id']}: 섹션 없음")
+        for s in c['sections']:
+            if s.get('layer') not in layers: errs.append(f"theory {c['id']}/{s['id']}: layer 오류")
+            if not s.get('paragraphs'): errs.append(f"theory {c['id']}/{s['id']}: 본문 없음")
+            if 'code' in s and not s['code'].get('output'): errs.append(f"theory {c['id']}/{s['id']}: R 출력 없음")
+            t = s.get('table')
+            if t and any(len(row) != len(t['headers']) for row in t['rows']): errs.append(f"theory {c['id']}/{s['id']}: 표 열 수 불일치")
+        for qid in c.get('pastQuestions', []):
+            if qid not in qids: errs.append(f"theory {c['id']}: 없는 문항 {qid}")
+    return errs
+
 def main():
     with_r = '--with-r' in sys.argv
     files = sorted(glob.glob(os.path.join(ROOT, 'scripts', 'authored', 'adsp', 'round-*.json')))
@@ -196,6 +221,10 @@ def main():
         print(f'round-{rnd}: ' + ('OK' if not errs else 'FAIL'))
         for e in errs: print('   ', e)
         bad += len(errs)
+    terrs = theory_check(files)
+    print('theory: ' + ('OK' if not terrs else 'FAIL'))
+    for e in terrs: print('   ', e)
+    bad += len(terrs)
     sys.exit(1 if bad else 0)
 
 if __name__ == '__main__':
