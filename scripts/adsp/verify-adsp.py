@@ -88,7 +88,37 @@ def checks49():
     out += [('50 lift', (nB, nC, nBC) == (7, 7, 5) and round((nBC/nB)/(nC/10),2) == 1.02 and round(nBC/nB,2) == .71)]
     return out
 
-CHECKS = {48: checks48, 49: checks49}
+def checks50():
+    out = []
+    out += [('21 esd', [v for v in [37,45,61,63] if abs(v-50) > 12] == [37, 63])]
+    out += [('22 binom', abs(stats.binomtest(6, 6, .5).pvalue - 1/32) < 1e-12 and abs(stats.binomtest(5, 5, .5).pvalue - 1/16) < 1e-12)]
+    out += [('24 indep', round(.4*.5,6) == .2 and round(.4+.5-.2,6) == .7)]
+    ssr, sst, dft = 160, 200, 17; sse = sst-ssr; dfe = dft-1; mse = sse/dfe
+    out += [('25 anova', mse == 2.5 and ssr/mse == 64 and ssr/sst == .8 and dft+1 == 18)]
+    sd = [1.5560,1.2859,1.0288,0.9890,0.9275,0.65699,0.59188,0.49659]
+    cum = np.cumsum(np.square(sd))/8
+    out += [('26 pca', round(sd[0]**2,2) == 2.42 and int(np.argmax(cum > .8))+1 == 5 and sum(s >= 1 for s in sd) == 3)]
+    lg = lambda e: 1/(1+math.exp(-e))
+    ps = lg(-9.2455+0.0925*90-0.7622); pn = lg(-9.2455+0.0925*90)
+    out += [('27 logit', round(ps,2) == .16 and round(pn,2) == .28 and pn > ps and round(math.exp(.0925),3) == 1.097 and round(math.exp(-.7622),3) == .467)]
+    out += [('29 error', (15+25)/200 == .2 and (45+115)/200 == .8 and round(25/70,2) == .36)]
+    out += [('30 boot', round((4/5)**5,3) == .328)]
+    out += [('32 rule', 100/1000 == .1 and 100/400 == .25 and 100/200 == .5 and round(.1/(.4*.2),6) == 1.25)]
+    out += [('33 odds', round(math.exp(.45),2) == 1.57 and round(3.2/.45,2) == 7.11)]
+    out += [('36 pca2', round((1+.086)/2,3) == .543)]
+    T = [{'커피','쿠키'},{'커피','쿠키','우유'},{'커피','쿠키'},{'커피','쿠키','빵'},{'커피','우유'},{'쿠키','빵'},{'쿠키'},{'우유','빵'},{'빵'},{'우유'}]
+    from fractions import Fraction as F
+    nA = sum('커피' in t for t in T); nB = sum('쿠키' in t for t in T); nAB = sum({'커피','쿠키'} <= t for t in T)
+    out += [('41 lift', F(nAB, nA) / F(nB, 10) == F(4,3) and F(nAB, nB) == F(2,3) and F(nB,10) == F(3,5))]
+    rng = np.random.default_rng(3); X1 = rng.normal(size=(300,2)); y = X1 @ [1.5, -2] + rng.normal(size=300)
+    A_ = np.c_[np.ones(300), X1]; beta = np.linalg.lstsq(A_, y, rcond=None)[0]; e = y - A_ @ beta
+    r2 = 1 - (e@e)/((y-y.mean())@(y-y.mean()))
+    out += [('45 resid', abs(e.mean()) < 1e-10 and abs(np.corrcoef(e, X1[:,0])[0,1]) < 1e-10 and abs(np.corrcoef(e,y)[0,1]-math.sqrt(1-r2)) < 1e-10)]
+    acf = [0.464,-0.094,-0.251,-0.178,-0.092,-0.046,0.049,0.063]; pacf = [0.464,-0.395,-0.009,-0.074,-0.068,-0.046,0.072,-0.060]; lim = round(1.96/math.sqrt(200),3)
+    out += [('47 acf', lim == .139 and [i+1 for i,v in enumerate(pacf) if abs(v) > lim] == [1,2])]
+    return out
+
+CHECKS = {48: checks48, 49: checks49, 50: checks50}
 
 def structural(rnd, d):
     errs = []
