@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""ADsP 저작 문항 검증기.
+
+1) 구조: 50문항, 과목별 10/10/30, 보기 4개(중복 없음), 해설의 "정답은 N번" 과 correctIndex 일치,
+   오답 보기 번호가 해설에 모두 언급되는지.
+2) 계산: 회차별 CHECKS 의 숫자 주장을 numpy/scipy 로 독립 재계산.
+3) R: --with-r 이면 scripts/adsp/r/round-NN.R 을 실행해, 문항에 실린 R 출력 숫자가 실제 출력에 있는지 대조.
+"""
+import json, math, re, subprocess, sys, glob, os
+import numpy as np
+from scipy import stats
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CIRC = '①②③④'
+
+def q7(x, p):  # R quantile type 7
+    return float(np.quantile(np.array(x, float), p))
+
+def checks48():
+    out = []
+    x = [12,15,17,18,18,20,21,22,23,25,26,28,45]
+    q1, q3 = q7(x,.25), q7(x,.75)
+    out += [('21 IQR', q3-q1 == 7), ('21 fence', q3+1.5*(q3-q1) == 35.5), ('21 whisker', max(v for v in x if v <= 35.5) == 28)]
+    v = np.array([31,33,34,35,35,36,37,38,39,58], float)
+    m, s = v.mean(), v.std(ddof=1); se = s/math.sqrt(len(v))
+    q1, q3 = q7(v,.25), q7(v,.75)
+    out += [('22 3sd not outlier', m+3*s > 58), ('22 iqr outlier', q3+1.5*(q3-q1) == 43.0 and 58 > 43),
+            ('22 se band', [x for x in v if abs(x-m) > 2*se] == [31, 58])]
+    w = [497.1,498.4,496.2,499.0,497.8,495.9,498.7,497.3,499.5,496.8,498.1,497.6,496.4,498.9,497.0,498.2]
+    t = stats.ttest_1samp(w, 500); out += [('23 t', round(t.statistic,4) == -8.6404)]
+    tb = np.array([[42,35,23],[25,30,45]]); c = stats.chi2_contingency(tb, correction=False)
+    out += [('27 chi2', round(c[0],3) == 11.816 and c[2] == 2 and (c[3] >= 5).all())]
+    rng = np.random.default_rng(1); a = rng.normal(size=200); b = 0.6*a + rng.normal(size=200)
+    r = np.corrcoef(a,b)[0,1]
+    out += [('28 invariance', abs(np.corrcoef(-a,-2*b)[0,1]-r) < 1e-12 and abs(np.corrcoef(-a,b)[0,1]+r) < 1e-12)]
+    out += [('30 width', abs(1/math.sqrt(4)-0.5) < 1e-12), ('30 z', round(stats.norm.ppf(.995),3) == 2.576)]
+    before = [52,61,48,70,55,63,58,66,49,72,60,57]; after = [58,64,55,71,62,63,65,70,50,79,66,61]
+    t = stats.ttest_rel(after, before); out += [('31 paired', round(t.statistic,4) == 5.7859 and round(np.mean(np.subtract(after,before)),4) == 4.4167)]
+    sd = [1.3831,1.2885,0.9868]; out += [('32 eigen>=1', sum(s*s >= 1 for s in sd) == 2)]
+    out += [('34 odds', round(math.exp(.7),2) == 2.01 and abs(.8/.2-4) < 1e-12)]
+    xs = np.linspace(-3,3,61); out += [('35 r(x,x^2)', abs(np.corrcoef(xs, xs**2)[0,1]) < 1e-9)]
+    g = lambda p: 1-sum(pi*pi for pi in p)
+    out += [('41 gini', abs(g([.9,.1])-.18) < 1e-12 and abs(g([.5,.5])-.5) < 1e-12)]
+    z = .5*2 + 1.5*(-1) + .2; out += [('42 relu', abs(z+.3) < 1e-12 and max(0,z) == 0 and round(1/(1+math.exp(-z)),2) == .43)]
+    out += [('43 dist', math.hypot(3,4) == 5 and 3+4 == 7 and max(3,4) == 4)]
+    P, R_ = 40/50, 40/60; out += [('44 f1', round(2*P*R_/(P+R_),2) == .73 and (40+130)/200 == .85)]
+    T = [{'빵','우유'},{'빵','버터'},{'우유','계란'},{'빵','우유','계란'},{'빵','우유','버터'},{'계란'},{'빵'},{'우유','버터'}]
+    both = sum({'빵','우유'} <= t for t in T); bread = sum('빵' in t for t in T); milk = sum('우유' in t for t in T)
+    out += [('45 support', both/8 == .375 and both/bread == .6 and milk/8 == .625)]
+    out += [('46 missing', round(1-.9*.8*.95,3) == .316)]
+    tx = {'A':60,'B':50,'C':90,'AB':150,'AC':90,'BC':60,'ABC':100}; N = sum(tx.values())
+    nA = sum(v for k,v in tx.items() if 'A' in k); nB = sum(v for k,v in tx.items() if 'B' in k); nAB = sum(v for k,v in tx.items() if 'A' in k and 'B' in k)
+    out += [('49 conf', N == 600 and nAB/nA == .625 and round(nAB/nB,3) == .694 and nB/N == .6)]
+    out += [('50 lift', abs((80/200)/(250/1000)-1.6) < 1e-12)]
+    return out
+
+CHECKS = {48: checks48}
+
+def structural(rnd, d):
+    errs = []
+    qs = d['authored']
+    if [q['number'] for q in qs] != list(range(1,51)): errs.append('numbering')
+    cnt = {s: sum(q['subject'] == s for q in qs) for s in ('1과목','2과목','3과목')}
+    if cnt != {'1과목':10,'2과목':10,'3과목':30}: errs.append(f'subject count {cnt}')
+    for q in qs:
+        n = q['number']; o = q['options']; e = q['explanation']; ci = q['correctIndex']
+        if len(o) != 4 or len(set(o)) != 4: errs.append(f'{n}: options')
+        if f'정답은 {CIRC[ci]}번' not in e: errs.append(f'{n}: answer number')
+        other = re.findall(r'정답은 ([①②③④])번', e)
+        if len(set(other)) != 1: errs.append(f'{n}: multiple answer statements')
+        covered = set(c for c in CIRC if c in e)
+        for a, b in re.findall(r'([①②③④])\s*~\s*([①②③④])', e):
+            covered |= set(CIRC[CIRC.index(a):CIRC.index(b)+1])
+        for i in range(4):
+            if i != ci and CIRC[i] not in covered: errs.append(f'{n}: option {CIRC[i]} not explained')
+    dist = [sum(q['correctIndex'] == i for q in qs) for i in range(4)]
+    if max(dist) - min(dist) > 4: errs.append(f'answer distribution {dist}')
+    return errs
+
+def r_check(rnd, d):
+    script = os.path.join(ROOT, 'scripts', 'adsp', 'r', f'round-{rnd}.R')
+    if not os.path.exists(script): return ['R script missing']
+    out = subprocess.run(['Rscript', script], capture_output=True, text=True, env={**os.environ, 'LANG': 'C.UTF-8'}).stdout
+    errs = []
+    for q in d['authored']:
+        for ref in q.get('references', []):
+            if ref.get('type') == 'ascii' and ref.get('caption', '').startswith('R'):
+                nums = set(re.findall(r'(?<![\w.])-?\d+\.\d{3,}(?:e-?\d+)?', ref['text']))
+                miss = [x for x in nums if x not in out]
+                if miss: errs.append(f"{q['number']}: R output mismatch {sorted(miss)[:5]}")
+    return errs
+
+def main():
+    with_r = '--with-r' in sys.argv
+    files = sorted(glob.glob(os.path.join(ROOT, 'scripts', 'authored', 'adsp', 'round-*.json')))
+    bad = 0
+    for f in files:
+        d = json.load(open(f)); rnd = d['round']
+        errs = structural(rnd, d)
+        if rnd in CHECKS:
+            errs += [f'calc {name}' for name, ok in CHECKS[rnd]() if not ok]
+        else:
+            errs.append('no calc checks registered')
+        if with_r: errs += r_check(rnd, d)
+        print(f'round-{rnd}: ' + ('OK' if not errs else 'FAIL'))
+        for e in errs: print('   ', e)
+        bad += len(errs)
+    sys.exit(1 if bad else 0)
+
+if __name__ == '__main__':
+    main()
