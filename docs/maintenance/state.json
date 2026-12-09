@@ -10,7 +10,8 @@
     195,
     424,
     425,
-    427
+    427,
+    430
   ],
   "merged_prs": [
     197,
@@ -571,7 +572,7 @@
     "checks": "chk.sh 기준선 그대로, verify-sql-pg mismatch 0",
     "remaining": "정답만 긴 문항·엉뚱한 오답 후보는 거의 소진. 남은 단답 숫자 보기는 결과형이라 의도대로 둠"
   },
-  "cs_sheet_checked": "2026-12-09 06시 — modifiedTime 2026-11-18 그대로, 새 제보 없음 (cs_last_row 1577)",
+  "cs_sheet_checked": "2026-12-10 06:1x KST (1577, 새 접수 없음)",
   "solve_check_12_09": {
     "pr": 422,
     "seeds": "cbt-mock seed 1211 15, 기출 회차 seed 1212 10, sqld-1140 seed 1213 15 (PR #421 미변경 문항만)",
