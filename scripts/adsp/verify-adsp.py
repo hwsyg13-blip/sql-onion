@@ -118,7 +118,34 @@ def checks50():
     out += [('47 acf', lim == .139 and [i+1 for i,v in enumerate(pacf) if abs(v) > lim] == [1,2])]
     return out
 
-CHECKS = {48: checks48, 49: checks49, 50: checks50}
+def checks51():
+    from fractions import Fraction as F
+    import itertools
+    out = []
+    pd = F(5,100)*F(9,10); pp = pd + F(95,100)*F(1,10)
+    out += [('22 bayes', pd/pp == F(9,28) and pp == F(7,50))]
+    out += [('24 strata', [round(100*k/1000) for k in (500,300,200)] == [50,30,20])]
+    out += [('33 interaction', round(0.01638 + 0.001194*20, 3) == 0.040)]
+    days = [3,8,15,20,26,31,35,40,44,47,50,52,55,57,58,60,61,62,63,64]
+    solved = [20,45,80,110,150,170,210,240,260,290,300,330,350,360,370,385,390,400,410,415]
+    out += [('34 summary', np.mean(days) < np.median(days) and round(q7(solved,.75)-q7(solved,.25),2) == 208.75 and max(days)-min(days) == 61)]
+    x = np.arange(-5, 5.01, .5); y = 1/(1+np.exp(-1.5*x))
+    out += [('35 corr', round(np.corrcoef(x,y)[0,1],4) == .9499 and stats.spearmanr(x,y).statistic == 1)]
+    out += [('38 logit', round(-2.4+.4*11, 9) == 2.0)]
+    draws = list(itertools.product(range(3), repeat=3)); allin = sum(len(set(d)) == 3 for d in draws)
+    out += [('43 boot', F(len(draws)-allin, len(draws)) == F(7,9) and F(sum(0 not in d for d in draws), 27) == F(8,27))]
+    d = np.array([2,3,3,5,7,10]); out += [('44 stats', d.mean() == 5 and np.median(d) == 4 and round(d.var(ddof=1),6) == 9.2)]
+    pts = np.array([1,2,3,10,11,12.]); c = np.array([2,3.])
+    for _ in range(10):
+        lab = np.argmin(abs(pts[:,None]-c[None,:]), axis=1); c = np.array([pts[lab==k].mean() for k in range(2)])
+    out += [('46 kmeans', list(c) == [2.0, 11.0])]
+    T = [set(s) for s in ['ABC','AB','ABCD','AC','BC','ABC','CD','ABD','B','C']]
+    nAB = sum({'A','B'} <= t for t in T); nABC = sum({'A','B','C'} <= t for t in T); nC = sum('C' in t for t in T)
+    out += [('49 lift', (nAB, nABC, nC) == (5, 3, 7) and round((nABC/nAB)/(nC/10),2) == .86)]
+    out += [('50 linkage', min(4,7) == 4 and max(4,7) == 7 and (4+7)/2 == 5.5)]
+    return out
+
+CHECKS = {48: checks48, 49: checks49, 50: checks50, 51: checks51}
 
 def structural(rnd, d):
     errs = []
