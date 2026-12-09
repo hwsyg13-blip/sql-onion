@@ -586,6 +586,7 @@
   },
   "adsp": {
     "rounds_done": [
+      45,
       46,
       47,
       48,
@@ -593,9 +594,7 @@
       50,
       51
     ],
-    "rounds_todo": [
-      45
-    ],
-    "trend_rounds": "48-51 (build_theory.TREND). 45~47 완료 후 7회분으로 넓히고 0장 문구·★ 기준 수정"
+    "rounds_todo": [],
+    "trend_rounds": "45-51 (build_theory.TREND, 7회분). 회차 추가 시 TREND 범위만 넓히면 0장·그림·UI 문구가 따라감"
   }
 }
