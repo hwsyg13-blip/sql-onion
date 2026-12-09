@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""ADsP 저작 문항 검증기.
+
+1) 구조: 50문항, 과목별 10/10/30, 보기 4개(중복 없음), 해설의 "정답은 N번" 과 correctIndex 일치,
+   오답 보기 번호가 해설에 모두 언급되는지.
+2) 계산: 회차별 CHECKS 의 숫자 주장을 numpy/scipy 로 독립 재계산.
+3) R: --with-r 이면 scripts/adsp/r/round-NN.R 을 실행해, 문항에 실린 R 출력 숫자가 실제 출력에 있는지 대조.
+"""
+import json, math, re, subprocess, sys, glob, os
+import numpy as np
+from scipy import stats
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CIRC = '①②③④'
+
+def q7(x, p):  # R quantile type 7
+    return float(np.quantile(np.array(x, float), p))
+
+def checks48():
+    out = []
+    x = [12,15,17,18,18,20,21,22,23,25,26,28,45]
+    q1, q3 = q7(x,.25), q7(x,.75)
+    out += [('21 IQR', q3-q1 == 7), ('21 fence', q3+1.5*(q3-q1) == 35.5), ('21 whisker', max(v for v in x if v <= 35.5) == 28)]
+    v = np.array([31,33,34,35,35,36,37,38,39,58], float)
+    m, s = v.mean(), v.std(ddof=1); se = s/math.sqrt(len(v))
+    q1, q3 = q7(v,.25), q7(v,.75)
+    out += [('22 3sd not outlier', m+3*s > 58), ('22 iqr outlier', q3+1.5*(q3-q1) == 43.0 and 58 > 43),
+            ('22 se band', [x for x in v if abs(x-m) > 2*se] == [31, 58])]
+    w = [497.1,498.4,496.2,499.0,497.8,495.9,498.7,497.3,499.5,496.8,498.1,497.6,496.4,498.9,497.0,498.2]
+    t = stats.ttest_1samp(w, 500); out += [('23 t', round(t.statistic,4) == -8.6404)]
+    tb = np.array([[42,35,23],[25,30,45]]); c = stats.chi2_contingency(tb, correction=False)
+    out += [('27 chi2', round(c[0],3) == 11.816 and c[2] == 2 and (c[3] >= 5).all())]
+    rng = np.random.default_rng(1); a = rng.normal(size=200); b = 0.6*a + rng.normal(size=200)
+    r = np.corrcoef(a,b)[0,1]
+    out += [('28 invariance', abs(np.corrcoef(-a,-2*b)[0,1]-r) < 1e-12 and abs(np.corrcoef(-a,b)[0,1]+r) < 1e-12)]
+    out += [('30 width', abs(1/math.sqrt(4)-0.5) < 1e-12), ('30 z', round(stats.norm.ppf(.995),3) == 2.576)]
+    A = [62,70,58,75,66,61,73,68,59,64]; B = [69,64,78,66,74,80,60,75,70,62]
+    t = stats.ttest_ind(B, A, equal_var=True)
+    out += [('31 indep t', round(t.statistic,4) == 1.4767 and round(t.pvalue,3) == .157 and round(np.mean(B) - np.mean(A), 4) == 4.2)]
+    out += [('37 n/R2', 38 + 2 == 40 and round(.7072*100,1) == 70.7)]
+    sd = [1.3831,1.2885,0.9868]; out += [('32 eigen>=1', sum(s*s >= 1 for s in sd) == 2)]
+    out += [('34 odds', round(math.exp(.7),2) == 2.01 and abs(.8/.2-4) < 1e-12)]
+    xs = np.linspace(-3,3,61); out += [('35 r(x,x^2)', abs(np.corrcoef(xs, xs**2)[0,1]) < 1e-9)]
+    g = lambda p: 1-sum(pi*pi for pi in p)
+    out += [('41 gini', abs(g([.9,.1])-.18) < 1e-12 and abs(g([.5,.5])-.5) < 1e-12)]
+    z = .5*2 + 1.5*(-1) + .2; out += [('42 relu', abs(z+.3) < 1e-12 and max(0,z) == 0 and round(1/(1+math.exp(-z)),2) == .43)]
+    out += [('43 dist', math.hypot(3,4) == 5 and 3+4 == 7 and max(3,4) == 4)]
+    P, R_ = 40/50, 40/60; out += [('44 f1', round(2*P*R_/(P+R_),2) == .73 and (40+130)/200 == .85)]
+    T = [{'빵','우유'},{'빵','버터'},{'우유','계란'},{'빵','우유','계란'},{'빵','우유','버터'},{'계란'},{'빵'},{'우유','버터'}]
+    both = sum({'빵','우유'} <= t for t in T); bread = sum('빵' in t for t in T); milk = sum('우유' in t for t in T)
+    out += [('45 support', both/8 == .375 and both/bread == .6 and milk/8 == .625)]
+    out += [('46 missing', round(1-.9*.8*.95,3) == .316)]
+    tx = {'A':60,'B':50,'C':90,'AB':150,'AC':90,'BC':60,'ABC':100}; N = sum(tx.values())
+    nA = sum(v for k,v in tx.items() if 'A' in k); nB = sum(v for k,v in tx.items() if 'B' in k); nAB = sum(v for k,v in tx.items() if 'A' in k and 'B' in k)
+    out += [('49 conf', N == 600 and nAB/nA == .625 and round(nAB/nB,3) == .694 and nB/N == .6)]
+    out += [('50 lift', abs((80/200)/(250/1000)-1.6) < 1e-12)]
+    return out
+
+def checks49():
+    out = []
+    x = np.array([0,1,2,3]); p = np.array([.1,.3,.4,.2])
+    E = (x*p).sum(); V = (x*x*p).sum() - E*E
+    out += [('27 E', round(E,6) == 1.7), ('27 Var(2X+1)', round(4*V,6) == 3.24 and round(2*V+1,2) == 2.62), ('27 P', round(p[2:].sum(),6) == .6), ('27 E(2X+1)', round(2*E+1,6) == 4.4)]
+    rng = np.random.default_rng(2); c = rng.gamma(2, 3, 500); f = 1.8*c + 32
+    out += [('28 skew', abs(stats.skew(c)-stats.skew(f)) < 1e-9 and abs(np.std(f)-1.8*np.std(c)) < 1e-9)]
+    r = 6/(2*5); out += [('29 r', r == .6)]
+    hours = [2,3,3,4,5,5,6,7,7,8,9,10]; score = [55,58,62,60,66,64,70,71,75,74,80,83]
+    lr = stats.linregress(hours, score); t = lr.slope/lr.stderr
+    out += [('30 t', round(t,2) == 15.96 and round(lr.slope,4) == 3.4235)]
+    gain = np.array([-1.2,-0.8,-0.5,-0.3,-0.1,0.0,0.4,0.6,0.8,0.9,1.0,1.1,1.3,1.6,1.9,2.2,2.6,3.1,3.8,4.6])
+    out += [('32 summary', round(q7(gain,.25),3) == -0.025 and round(np.median(gain),2) == .95 and round(gain.mean(),2) == 1.15)]
+    sales = [41,44,39,47,52,45,43,40,48,55,44,42,46,45,12]
+    a, b = q7(sales,.25), q7(sales,.75); lo, hi = a-1.5*(b-a), b+1.5*(b-a)
+    out += [('34 sales', (a, b, lo, hi) == (41.5, 46.5, 34.0, 54.0) and [v for v in sales if v < lo or v > hi] == [55, 12])]
+    visits = [120,135,128,142,150,138,131,126,145,160,133,129,140,137,310]
+    a, b = q7(visits,.25), q7(visits,.75); out += [('34 visits', b+1.5*(b-a) == 163.75)]
+    ad = [3.1,2.8,3.5,3.0,2.9,3.3,3.2,2.7,3.4,3.6,3.0,3.1,2.9,3.2,3.3]
+    a, b = q7(ad,.25), q7(ad,.75); out += [('34 adcost', a-1.5*(b-a) < min(ad) and b+1.5*(b-a) > max(ad))]
+    i = 20; out += [('38 fences', (40-3*i, 60+3*i) == (-20, 120) and (40-1.5*i, 60+1.5*i) == (10, 90))]
+    from fractions import Fraction as F
+    tp, fn, fp, tn = 6, 10, 4, 80; out += [('44 f1', F(2*tp, 2*tp+fp+fn) == F(6,13) and F(tp,tp+fp) == F(3,5) and F(tp,tp+fn) == F(3,8) and F(tp+tn,100) == F(43,50))]
+    pY = .75; gini = 1-(pY**2+(1-pY)**2); ent = -(pY*math.log2(pY)+(1-pY)*math.log2(1-pY))
+    out += [('46 gini/entropy', round(gini,3) == .375 and round(ent,3) == .811)]
+    out += [('48 dist', math.hypot(6,8) == 10 and 6+8 == 14 and max(6,8) == 8)]
+    T = [{'라면','김치','계란'},{'라면','김치'},{'라면','우유'},{'김치','계란'},{'우유','빵'},{'빵','계란'},{'라면','김치','우유'},{'우유'}]
+    nA = sum('라면' in t for t in T); nB = sum('김치' in t for t in T); nAB = sum({'라면','김치'} <= t for t in T)
+    out += [('49 rule', nAB/8 == .375 and nAB/nA == .75 and (nAB/nA)/(nB/8) == 1.5)]
+    T = [set(s) for s in ['ABC','BC','AB','BCD','AC','BCD','AD','BD','C','BC']]
+    nB = sum('B' in t for t in T); nC = sum('C' in t for t in T); nBC = sum({'B','C'} <= t for t in T)
+    out += [('50 support/conf', (nB, nC, nBC) == (7, 7, 5) and nBC/10 == .5 and round(nBC/nB,2) == .71 and round((nBC/nB)/(nC/10),2) == 1.02)]
+    def sse(v): m = sum(v)/len(v); return sum((x-m)**2 for x in v)
+    inc = {k: sse(a+b)-sse(a)-sse(b) for k,(a,b) in {'13+6':([1,3],[6]),'6+1214':([6],[12,14]),'13+1214':([1,3],[12,14])}.items()}
+    out += [('47 ward', min(inc, key=inc.get) == '13+6' and round(inc['13+6'],2) == 10.67 and round(inc['6+1214'],2) == 32.67 and inc['13+1214'] == 121)]
+    return out
+
+def checks50():
+    out = []
+    out += [('21 esd', [v for v in [37,45,61,63] if abs(v-50) > 12] == [37, 63])]
+    out += [('22 binom', abs(stats.binomtest(6, 6, .5).pvalue - 1/32) < 1e-12 and abs(stats.binomtest(5, 5, .5).pvalue - 1/16) < 1e-12)]
+    out += [('24 indep', round(.4*.5,6) == .2 and round(.4+.5-.2,6) == .7)]
+    ssr, sst, dft = 160, 200, 17; sse = sst-ssr; dfe = dft-1; mse = sse/dfe
+    out += [('25 anova', mse == 2.5 and ssr/mse == 64 and ssr/sst == .8 and dft+1 == 18)]
+    sd = [1.5560,1.2859,1.0288,0.9890,0.9275,0.65699,0.59188,0.49659]
+    cum = np.cumsum(np.square(sd))/8
+    out += [('26 pca', round(sd[0]**2,2) == 2.42 and int(np.argmax(cum > .8))+1 == 5 and sum(s >= 1 for s in sd) == 3)]
+    lg = lambda e: 1/(1+math.exp(-e))
+    ps = lg(-9.2455+0.0925*90-0.7622); pn = lg(-9.2455+0.0925*90)
+    out += [('27 logit', round(ps,2) == .16 and round(pn,2) == .28 and pn > ps and round(math.exp(.0925),3) == 1.097 and round(math.exp(-.7622),3) == .467)]
+    out += [('29 error', (15+25)/200 == .2 and (45+115)/200 == .8 and round(25/70,2) == .36)]
+    out += [('30 boot', round((4/5)**5,3) == .328)]
+    out += [('32 rule', 100/1000 == .1 and 100/400 == .25 and 100/200 == .5 and round(.1/(.4*.2),6) == 1.25)]
+    out += [('33 odds', round(math.exp(.45),2) == 1.57 and round(3.2/.45,2) == 7.11)]
+    out += [('36 pca2', round((1+.086)/2,3) == .543)]
+    T = [{'커피','쿠키'},{'커피','쿠키','우유'},{'커피','쿠키'},{'커피','쿠키','빵'},{'커피','우유'},{'쿠키','빵'},{'쿠키'},{'우유','빵'},{'빵'},{'우유'}]
+    from fractions import Fraction as F
+    nA = sum('커피' in t for t in T); nB = sum('쿠키' in t for t in T); nAB = sum({'커피','쿠키'} <= t for t in T)
+    out += [('41 lift', F(nAB, nA) / F(nB, 10) == F(4,3) and F(nAB, nB) == F(2,3) and F(nB,10) == F(3,5))]
+    rng = np.random.default_rng(3); X1 = rng.normal(size=(300,2)); y = X1 @ [1.5, -2] + rng.normal(size=300)
+    A_ = np.c_[np.ones(300), X1]; beta = np.linalg.lstsq(A_, y, rcond=None)[0]; e = y - A_ @ beta
+    r2 = 1 - (e@e)/((y-y.mean())@(y-y.mean()))
+    out += [('45 resid', abs(e.mean()) < 1e-10 and abs(np.corrcoef(e, X1[:,0])[0,1]) < 1e-10 and abs(np.corrcoef(e,y)[0,1]-math.sqrt(1-r2)) < 1e-10)]
+    acf = [0.464,-0.094,-0.251,-0.178,-0.092,-0.046,0.049,0.063]; pacf = [0.464,-0.395,-0.009,-0.074,-0.068,-0.046,0.072,-0.060]; lim = round(1.96/math.sqrt(200),3)
+    sys.path.insert(0, os.path.join(ROOT, 'scripts', 'adsp', 'src')); import qfigs
+    tx, ty = qfigs.tv50(); out += [('34 fig r', round(np.corrcoef(tx, ty)[0,1], 2) == .79)]
+    out += [('47 fig = values', qfigs.LIM50 == .139 and qfigs.ACF50[0] == .464 and qfigs.PACF50[1] == -.395)]
+    out += [('47 acf', lim == .139 and [i+1 for i,v in enumerate(pacf) if abs(v) > lim] == [1,2])]
+    return out
+
+def checks51():
+    from fractions import Fraction as F
+    import itertools
+    out = []
+    pd = F(5,100)*F(9,10); pp = pd + F(95,100)*F(1,10)
+    out += [('22 bayes', pd/pp == F(9,28) and pp == F(7,50))]
+    out += [('24 strata', [round(100*k/1000) for k in (500,300,200)] == [50,30,20])]
+    out += [('33 interaction', round(0.01638 + 0.001194*20, 3) == 0.040)]
+    days = [3,8,15,20,26,31,35,40,44,47,50,52,55,57,58,60,61,62,63,64]
+    solved = [20,45,80,110,150,170,210,240,260,290,300,330,350,360,370,385,390,400,410,415]
+    out += [('34 summary', np.mean(days) < np.median(days) and round(q7(solved,.75)-q7(solved,.25),2) == 208.75 and max(days)-min(days) == 61)]
+    x = np.arange(-5, 5.01, .5); y = 1/(1+np.exp(-1.5*x))
+    out += [('35 corr', round(np.corrcoef(x,y)[0,1],4) == .9499 and stats.spearmanr(x,y).statistic == 1)]
+    out += [('38 logit', round(-2.4+.4*11, 9) == 2.0)]
+    draws = list(itertools.product(range(3), repeat=3)); allin = sum(len(set(d)) == 3 for d in draws)
+    out += [('43 boot', F(len(draws)-allin, len(draws)) == F(7,9) and F(sum(0 not in d for d in draws), 27) == F(8,27))]
+    d = np.array([2,3,3,5,7,10]); out += [('44 stats', d.mean() == 5 and np.median(d) == 4 and round(d.var(ddof=1),6) == 9.2)]
+    pts = np.array([1,2,3,10,11,12.]); c = np.array([2,3.])
+    for _ in range(10):
+        lab = np.argmin(abs(pts[:,None]-c[None,:]), axis=1); c = np.array([pts[lab==k].mean() for k in range(2)])
+    out += [('46 kmeans', list(c) == [2.0, 11.0])]
+    T = [set(s) for s in ['ABC','AB','ABCD','AC','BC','ABC','CD','ABD','B','C']]
+    nAB = sum({'A','B'} <= t for t in T); nABC = sum({'A','B','C'} <= t for t in T); nC = sum('C' in t for t in T)
+    out += [('49 lift', (nAB, nABC, nC) == (5, 3, 7) and round((nABC/nAB)/(nC/10),2) == .86)]
+    out += [('50 linkage', min(4,7) == 4 and max(4,7) == 7 and (4+7)/2 == 5.5)]
+    return out
+
+CHECKS = {48: checks48, 49: checks49, 50: checks50, 51: checks51}
+
+def structural(rnd, d):
+    errs = []
+    qs = d['authored']
+    if [q['number'] for q in qs] != list(range(1,51)): errs.append('numbering')
+    cnt = {s: sum(q['subject'] == s for q in qs) for s in ('1과목','2과목','3과목')}
+    if cnt != {'1과목':10,'2과목':10,'3과목':30}: errs.append(f'subject count {cnt}')
+    for q in qs:
+        n = q['number']; o = q['options']; e = q['explanation']; ci = q['correctIndex']
+        if len(o) != 4 or len(set(o)) != 4: errs.append(f'{n}: options')
+        if f'정답은 {CIRC[ci]}번' not in e: errs.append(f'{n}: answer number')
+        other = re.findall(r'정답은 ([①②③④])번', e)
+        if len(set(other)) != 1: errs.append(f'{n}: multiple answer statements')
+        covered = set(c for c in CIRC if c in e)
+        for a, b in re.findall(r'([①②③④])\s*~\s*([①②③④])', e):
+            covered |= set(CIRC[CIRC.index(a):CIRC.index(b)+1])
+        for i in range(4):
+            if i != ci and CIRC[i] not in covered: errs.append(f'{n}: option {CIRC[i]} not explained')
+    dist = [sum(q['correctIndex'] == i for q in qs) for i in range(4)]
+    if max(dist) - min(dist) > 4: errs.append(f'answer distribution {dist}')
+    return errs
+
+def r_check(rnd, d):
+    script = os.path.join(ROOT, 'scripts', 'adsp', 'r', f'round-{rnd}.R')
+    if not os.path.exists(script): return ['R script missing']
+    out = subprocess.run(['Rscript', script], capture_output=True, text=True, env={**os.environ, 'LANG': 'C.UTF-8'}).stdout
+    errs = []
+    for q in d['authored']:
+        for ref in q.get('references', []):
+            if ref.get('type') == 'ascii' and ref.get('caption', '').startswith('R'):
+                nums = set(re.findall(r'(?<![\w.])-?\d+\.\d{3,}(?:e-?\d+)?', ref['text']))
+                miss = [x for x in nums if x not in out]
+                if miss: errs.append(f"{q['number']}: R output mismatch {sorted(miss)[:5]}")
+    return errs
+
+def theory_check(round_files):
+    """theory.json 구조와 회차 문항 연결을 점검한다. R 출력은 build_theory.py 가 실제 실행으로 채운다."""
+    errs = []
+    path = os.path.join(ROOT, 'scripts', 'authored', 'adsp', 'theory.json')
+    if not os.path.exists(path): return ['theory.json 없음']
+    d = json.load(open(path)); layers = set(d['layers'])
+    tags = {c['chapterTag']: c for c in d['chapters']}
+    qids = set(); used = set()
+    for f in round_files:
+        r = json.load(open(f))
+        for q in r['authored']:
+            qids.add(f"r{r['round']}-{q['number']}"); used.add(q['chapter'].split()[0])
+    for t in sorted(used - set(tags)): errs.append(f'theory: 문항 챕터 {t} 에 해당하는 이론 장 없음')
+    for c in d['chapters']:
+        if not c['sections']: errs.append(f"theory {c['id']}: 섹션 없음")
+        for s in c['sections']:
+            if s.get('layer') not in layers: errs.append(f"theory {c['id']}/{s['id']}: layer 오류")
+            if not s.get('paragraphs'): errs.append(f"theory {c['id']}/{s['id']}: 본문 없음")
+            if 'code' in s and not s['code'].get('output'): errs.append(f"theory {c['id']}/{s['id']}: R 출력 없음")
+            t = s.get('table')
+            if t and any(len(row) != len(t['headers']) for row in t['rows']): errs.append(f"theory {c['id']}/{s['id']}: 표 열 수 불일치")
+        for s in c['sections']:
+            for fid in s.get('figures', []):
+                if fid not in d.get('figures', {}): errs.append(f"theory {c['id']}/{s['id']}: 도식 {fid} 메타 없음")
+            for qid in s.get('pastQuestions', []):
+                if qid not in qids: errs.append(f"theory {c['id']}/{s['id']}: 없는 문항 {qid}")
+        for qid in c.get('pastQuestions', []):
+            if qid not in qids: errs.append(f"theory {c['id']}: 없는 문항 {qid}")
+    # 도식 파일: 존재, XML 파싱, 라이트/다크 대응을 위해 색은 CSS 변수만 사용
+    import xml.etree.ElementTree as ET
+    base = os.path.join(ROOT, 'scripts', 'authored', 'adsp')
+    for fid, m in d.get('figures', {}).items():
+        fp = os.path.join(base, m['file'])
+        if not os.path.exists(fp): errs.append(f'figure {fid}: 파일 없음'); continue
+        txt = open(fp, encoding='utf-8').read()
+        try: ET.fromstring(txt)
+        except ET.ParseError as ex: errs.append(f'figure {fid}: SVG 파싱 실패 {ex}')
+        bare = re.findall(r'(?:fill|stroke):(#[0-9A-Fa-f]{3,6})', txt)
+        if bare: errs.append(f'figure {fid}: CSS 변수 없이 쓴 색 {bare[:3]}')
+    linked = sum(len(s.get('pastQuestions', [])) for c in d['chapters'] for s in c['sections'])
+    if linked != len(qids): errs.append(f'theory: 섹션에 연결된 문항 {linked} ≠ 전체 {len(qids)}')
+    return errs
+
+def main():
+    with_r = '--with-r' in sys.argv
+    files = sorted(glob.glob(os.path.join(ROOT, 'scripts', 'authored', 'adsp', 'round-*.json')))
+    bad = 0
+    for f in files:
+        d = json.load(open(f)); rnd = d['round']
+        errs = structural(rnd, d)
+        if rnd in CHECKS:
+            errs += [f'calc {name}' for name, ok in CHECKS[rnd]() if not ok]
+        else:
+            errs.append('no calc checks registered')
+        if with_r: errs += r_check(rnd, d)
+        print(f'round-{rnd}: ' + ('OK' if not errs else 'FAIL'))
+        for e in errs: print('   ', e)
+        bad += len(errs)
+    terrs = theory_check(files)
+    print('theory: ' + ('OK' if not terrs else 'FAIL'))
+    for e in terrs: print('   ', e)
+    bad += len(terrs)
+    sys.exit(1 if bad else 0)
+
+if __name__ == '__main__':
+    main()
