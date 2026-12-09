@@ -62,7 +62,7 @@ def main():
     out = ['<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
            f'<title>ADsP 이론 검수본</title><style>{CSS}</style></head><body><div class="wrap">',
            '<header><h1>ADsP 이론 검수본</h1><button onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme===\'dark\'?\'light\':\'dark\'">라이트/다크</button></header>',
-           '<div class="note">scripts/authored/adsp/theory.json 으로 만든 검수용 페이지입니다. 사이트에는 아직 연결되지 않았습니다. ★ = 2026년 48~51회 출제 빈도, L1·L2·L3 = 양파 레이어.</div><nav>']
+           '<div class="note">scripts/authored/adsp/theory.json 으로 만든 검수용 페이지입니다. 사이트에는 아직 연결되지 않았습니다. ★ = 2025~2026년 45~51회 출제 빈도, L1·L2·L3 = 양파 레이어.</div><nav>']
     for c in d['chapters']:
         out.append(f'<a href="#{c["id"]}">{e(c["chapterTag"] if c["id"] != "a00" else "공부법")} {e(c["title"])}</a>')
     out.append('</nav>')
@@ -74,7 +74,7 @@ def main():
             fq = s.get('freq')
             st = ''
             if fq:
-                st = f'<span class="stars">{"★" * fq["stars"] + "☆" * (3 - fq["stars"])}<span class="n">{fq["count"]}문항 · {fq["rounds"]}/4회</span></span>' if fq['count'] else '<span class="stars"><span class="n">4회 중 출제 없음</span></span>'
+                st = f'<span class="stars">{"★" * fq["stars"] + "☆" * (3 - fq["stars"])}<span class="n">{fq["count"]}문항 · {fq["rounds"]}/7회</span></span>' if fq['count'] else '<span class="stars"><span class="n">4회 중 출제 없음</span></span>'
             out.append(f'<div class="sec"><h3>{e(s["heading"])} <span class="pill {s["layer"]}">{s["layer"]} {e(d["layers"][s["layer"]])}</span>{st}</h3>')
             out += [f'<p>{e(p)}</p>' for p in s['paragraphs']]
             for fid in s.get('figures', []):

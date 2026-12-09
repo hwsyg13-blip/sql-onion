@@ -35,7 +35,8 @@ SIX = {'prob', 'reg', 'cm', 'assoc', 'tree', 'dist'}
 
 
 # 출제 경향을 세는 회차. 45~47회(2025년) 작성이 끝나면 7회분으로 넓히고 0장 문구·★ 기준을 함께 고친다.
-TREND = (48, 49, 50, 51)
+TREND = tuple(range(45, 52))   # 2025~2026년 45~51회
+NR = len(TREND)
 
 def run_r(code):
     with tempfile.NamedTemporaryFile('w', suffix='.R', delete=False) as f:
@@ -51,8 +52,8 @@ def run_r(code):
 
 def stars(cnt, rounds):
     if cnt == 0: return 0
-    if rounds == 4 or cnt >= 6: return 3
-    if rounds >= 2: return 2
+    if rounds >= NR - 1 or cnt >= 10: return 3
+    if rounds >= 3: return 2
     return 1
 
 def stats():
@@ -74,7 +75,7 @@ def stats():
     def sub_of(tid):
         return int(meta[tid][2][1])  # a11 → 1, a2x → 2, a3x → 3
     top = sorted(((meta[t][1], len(v), len(set(v)), sub_of(t)) for t, v in by_topic.items()), key=lambda r: (-r[1], -r[2]))
-    return {'linked': linked, 'n': sum(1 for r, _ in rows if r in TREND), 'ntopics': len(by_topic), 'top': top[:16], 'qtypes': qt, 'by_sec': by_sec,
+    return {'nr': NR, 'linked': linked, 'n': sum(1 for r, _ in rows if r in TREND), 'ntopics': len(by_topic), 'top': top[:16], 'qtypes': qt, 'by_sec': by_sec,
             'six_min': min(six.values()), 'six_max': max(six.values()), 'six_avg': sum(six.values()) / len(six),
             'topic_rows': [(t, meta[t][1], meta[t][2], len(v), len(set(v))) for t, v in by_topic.items()]}
 
@@ -86,7 +87,7 @@ def main():
     for mod in (figures12, figures3):
         for fid, (title, cap, fn) in mod.FIGS.items(): figs[fid] = (title, cap, fn)
     figs['fig-weight'] = ('시험 구조와 과락선', '과목마다 40% 미만이면 총점과 관계없이 불합격.', figures0.weight)
-    figs['fig-topfreq'] = ('2026년 4회 주제별 출제 수 (상위 16)', '막대 = 문항 수, 동그라미 = 4회 중 출제 회차 수. 진한 막대가 3과목.', lambda: figures0.topfreq(st['top']))
+    figs['fig-topfreq'] = (f'45~51회 {NR}회분 주제별 출제 수 (상위 16)', f'막대 = 문항 수, 동그라미 = {NR}회 중 출제 회차 수. 진한 막대가 3과목.', lambda: figures0.topfreq(st['top'], NR))
     figs['fig-qtypes'] = ('과목별 문항 유형', '3과목은 계산·R 출력 해석이 큰 몫을 차지한다.', lambda: figures0.qtypes(st['qtypes']))
     figs['fig-plan'] = ('4주 학습 계획', '점수 비중이 큰 3과목 계산부터, 범위가 좁은 1·2과목은 뒤로.', figures0.plan)
     os.makedirs(FIGDIR, exist_ok=True)
@@ -122,13 +123,13 @@ def main():
             cq += st['linked'].get(f"{c['id']}.{s['id']}", [])
         c['pastQuestions'] = cq
     doc = {'cert': 'ADSP', 'version': 2, 'layers': LAYERS,
-           'notes': '출제 기준과 2026년 48~51회 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 4회 모두 또는 6문항 이상, ★2: 2회 이상, ★1: 1회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).',
+           'notes': '출제 기준과 2025~2026년 45~51회(7회분) 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 7회 중 6회 이상 또는 10문항 이상, ★2: 3회 이상, ★1: 1~2회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).',
            'figures': fig_meta, 'chapters': chapters}
     with open(os.path.join(AUTH, 'theory.json'), 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, indent=1); f.write('\n')
     # 출제 분석 표 (docs 용)
     with open(os.path.join(AUTH, 'trend-2026.json'), 'w', encoding='utf-8') as f:
-        json.dump({'questions': st['n'], 'topics': [{'id': t, 'name': n, 'section': sref, 'count': cnt, 'rounds': r}
+        json.dump({'questions': st['n'], 'rounds': list(TREND), 'topics': [{'id': t, 'name': n, 'section': sref, 'count': cnt, 'rounds': r}
                    for t, n, sref, cnt, r in sorted(st['topic_rows'], key=lambda x: (-x[3], -x[4]))],
                    'qtypes': {str(k): dict(v) for k, v in st['qtypes'].items()}}, f, ensure_ascii=False, indent=1); f.write('\n')
     print(f'theory.json: 챕터 {len(chapters)}, 섹션 {nsec}, 도식 {len(fig_meta)}, R 실행 {ncode}')

@@ -24,21 +24,21 @@ def weight():
     f.text(280, 182, '3과목이 60점 — 3과목에서 무너지면 1·2과목을 다 맞아도 불합격', 11, 'fg3', 600)
     return f
 
-def topfreq(rows):
+def topfreq(rows, nr):
     """rows: [(이름, 문항 수, 출제 회차 수, 과목)] 상위 N"""
     n = len(rows)
     f = Fig(560, 30 + n * 26 + 30, 'topfreq', 'fig-topfreq')
     mx = max(r[1] for r in rows)
-    f.text(20, 14, '주제', 11, 'fg3', 700, 'start'); f.text(540, 14, '4회 중 출제 회차', 11, 'fg3', 700, 'end')
+    f.text(20, 14, '주제', 11, 'fg3', 700, 'start'); f.text(540, 14, f'{nr}회 중 출제 회차', 11, 'fg3', 700, 'end')
     for i, (name, cnt, rnds, sub) in enumerate(rows):
         y = 26 + i * 26
         tone = 'strong' if sub == 3 else 'point'
-        f.text(206, y + 10, name, 11.5, 'fg1', 700 if rnds == 4 else 500, 'end')
-        w = 230 * cnt / mx
+        f.text(206, y + 10, name, 11.5, 'fg1', 700 if rnds >= nr - 1 else 500, 'end')
+        w = 200 * cnt / mx
         f.rect(214, y, w, 20, tone, rx=4, sw=0.8)
         f.text(214 + w + 6, y + 10, f'{cnt}', 11, 'fg2', 800, 'start', mono=True)
-        for k in range(4):
-            f.circle(484 + k * 16, y + 10, 5.5, 'strong' if k < rnds else 'muted', sw=1)
+        for k in range(nr):
+            f.circle(540 - (nr - 1 - k) * 12, y + 10, 4.5, 'strong' if k < rnds else 'muted', sw=1)
     f.rect(214, 26 + n * 26 + 6, 12, 12, 'strong', rx=3, sw=0.8); f.text(232, 26 + n * 26 + 12, '3과목', 10.5, 'fg2', 600, 'start')
     f.rect(290, 26 + n * 26 + 6, 12, 12, 'point', rx=3, sw=0.8); f.text(308, 26 + n * 26 + 12, '1·2과목', 10.5, 'fg2', 600, 'start')
     return f
@@ -71,7 +71,7 @@ def plan():
     weeks = [('1주', '3과목 Ⅰ', '통계 기초 · 검정 · 회귀 출력', '확률 · 상관 · 회귀 표 읽기', 'strong'),
              ('2주', '3과목 Ⅱ', '시계열 · PCA · 마이닝', '혼동행렬 · 지니 · 연관 · 거리 계산', 'strong'),
              ('3주', '1·2과목', '짝짓기 표 · 2×2 그림 암기', 'DIKW · SECI · CRISP-DM · 사분면', 'point'),
-             ('4주', '회차 실전', '48~51회 시간 재고 풀기', '틀린 문항 → 해당 섹션 복귀', 'soft')]
+             ('4주', '회차 실전', '45~51회 시간 재고 풀기', '틀린 문항 → 해당 섹션 복귀', 'soft')]
     for i, (w, t, a, b, tone) in enumerate(weeks):
         y = 14 + i * 56
         f.box(14, y, 70, 46, w, None, tone, size=15)
