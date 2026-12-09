@@ -1,5 +1,5 @@
 // Auto-generated from scripts/authored/ai-mock.json
-// AI 생성 모의고사 풀 (기출 변형) · 1105문항
+// AI 생성 모의고사 풀 (기출 변형) · 1106문항
 // ⚠ 직접 편집 금지. ai-mock.json 수정 후 'node scripts/build-quiz-bank.mjs' 재실행.
 import type { QuizQuestion } from '../quizBank';
 
@@ -7831,26 +7831,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11018,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 219,
-    "title": "다음 설명 중 맞는 것은 무엇인가?",
-    "options": [
-      "모든 자료는 실질적으로 테이블에 저장되며 테이블에 있는 자료들을 꺼내 볼 수 있다.",
-      "데이터베이스 내에 테이블이란 존재하지 않는다.",
-      "아주 복잡한 자료도 테이블은 하나만 만드는 것이 바람직하다.",
-      "데이터베이스에는 단 한 개의 테이블만 존재할 수 있다."
-    ],
-    "correctIndex": 0,
-    "explanation": "관계형 데이터베이스의 데이터는 모두 테이블에 저장되고, 테이블에서 조회·수정·삭제한다(①). 데이터베이스에는 자료 성격에 따라 테이블을 여러 개 만들며(②④ 오답), 복잡한 자료를 한 테이블에 몰아 넣으면 중복과 이상 현상이 생기므로 나눠 설계한다(③ 오답).",
-    "chapter": "관계형 DB와 SELECT",
-    "_source": "cbt-mock",
-    "_origId": "cbt-177",
-    "_cbtOrigNo": 177
-  },
-  {
     "id": 11019,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -8443,32 +8423,6 @@ export const AI_MOCK: QuizQuestion[] = [
             "20"
           ]
         ]
-      }
-    ]
-  },
-  {
-    "id": 11037,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 238,
-    "title": "다음의 SQL문은 파티션별 윈도우의 전체건수에서 현재 행보다 작거나 같은 건수에 대해서 누적백분율을 구하는 SQL문이다. ( ㄱ )에 올바른 윈도우 함수는?",
-    "options": [
-      "NTILE( )",
-      "LEAD( )",
-      "LAG( )",
-      "CUME_DIST( )"
-    ],
-    "correctIndex": 3,
-    "explanation": "CUME_DIST 는 파티션 전체 건수 중 현재 행보다 앞이거나 같은(정렬 기준상 작거나 같은) 행의 비율, 즉 누적 백분율을 0 초과 1 이하로 돌려준다(④). NTILE 은 N 등분 번호, LAG·LEAD 는 앞·뒤 행의 값을 가져오는 함수다.",
-    "chapter": "윈도우 함수",
-    "_source": "cbt-mock",
-    "_origId": "cbt-197",
-    "_cbtOrigNo": 197,
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT DEPTNO, ENAME, SAL,\n       ( ㄱ ) OVER(PARTITION BY DEPTNO\n                   ORDER BY SAL DESC)\n         as PCT\nFROM EMP;"
       }
     ]
   },
@@ -13629,6 +13583,27 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 11181,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "1과목",
+    "number": 382,
+    "title": "다음 설명 중 옳은 것은 무엇인가?",
+    "options": [
+      "데이터베이스에는 단 한 개의 테이블만 존재할 수 있다.",
+      "아주 복잡한 자료도 테이블은 하나만 만드는 것이 바람직하다.",
+      "데이터베이스 내에 테이블이란 존재하지 않는다.",
+      "모든 자료는 실질적으로 테이블에 저장되며 테이블에 있는 자료들을 꺼내 볼 수 있다."
+    ],
+    "correctIndex": 3,
+    "explanation": "테이블은 데이터베이스가 자료를 실제로 저장하는 기본 단위로, 행(튜플)과 칼럼(속성)으로 이루어진다. 저장된 자료는 SELECT 로 꺼내 보고 INSERT·UPDATE·DELETE 로 바꿀 수 있다. 정답은 ④번이다. ①·③ 데이터베이스에는 자료의 성격(고객·주문·상품 등)에 따라 여러 개의 테이블을 만든다. ② 복잡한 자료를 한 테이블에 몰아넣으면 중복과 이상 현상이 생기므로, 정규화로 여러 테이블로 나누는 것이 바람직하다.",
+    "chapter": "데이터 모델 개념",
+    "_source": "sqld-1140",
+    "_origId": "sqld-0172",
+    "_category": "데이터베이스 개념",
+    "_correctRate": 10
+  },
+  {
     "id": 11182,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -16262,6 +16237,33 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "text",
         "content": "ㄱ : SELECT DEPT FROM STUDENT;\nㄴ : SELECT DISTINCT DEPT\n       FROM STUDENT;\nㄷ : SELECT NAME FROM STUDENT \n       WHERE DEPT = '영문학과';"
+      }
+    ]
+  },
+  {
+    "id": 11250,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 451,
+    "title": "다음의 SQL문은 파티션별 윈도우의 전체건수에서 현재 행보다 작거나 같은 건수에 대해서 누적백분율을 구하는 SQL문이다. (ㄱ)에 올바른 윈도우 함수는?",
+    "options": [
+      "CUME_DIST()",
+      "LAG()",
+      "LEAD()",
+      "NTILE()"
+    ],
+    "correctIndex": 0,
+    "explanation": "CUME_DIST 는 파티션 전체 건수 중 현재 행보다 앞서거나 같은 순위인 행의 비율(누적 분포)을 0 초과 1 이하로 돌려준다. 문제의 \"현재 행보다 작거나 같은 건수의 누적 백분율\"이 바로 이 정의다. 정답은 ①번이다. ② LAG 는 이전 행의 값, ③ LEAD 는 다음 행의 값을 가져온다. ④ NTILE(n) 은 행을 n 개 묶음으로 나눠 묶음 번호를 매긴다. 비슷한 PERCENT_RANK 는 (순위 − 1) / (전체 − 1) 로 0 부터 시작한다는 점이 다르다.",
+    "chapter": "윈도우 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-0260",
+    "_category": "윈도우 함수",
+    "_correctRate": 10,
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT DEPTNO, ENAME, SAL,\n       ( ㄱ ) OVER(PARTITION BY DEPTNO\n                   ORDER BY SAL DESC)\n         as PCT\nFROM EMP;"
       }
     ]
   },
@@ -33858,72 +33860,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11720,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 921,
-    "title": "다음 SQL에서 반환되는 A.ID 값으로 옳은 것은?",
-    "options": [
-      "1",
-      "2",
-      "1, 3",
-      "2, 4"
-    ],
-    "correctIndex": 2,
-    "explanation": "LEFT OUTER JOIN 은 A 의 1, 2, 3 을 모두 남기고, B 에 짝이 없는 1, 3 은 b.id 가 NULL 이 된다. WHERE b.id IS NULL 로 이 행만 고르므로 결과는 1, 3 이다. 'B 에 없는 A 행' 을 찾는 대표적인 패턴이다.",
-    "chapter": "조인",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0879",
-    "_category": "JOIN",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT a.id,\n       COALESCE(b.grade, 'NONE')\n         AS grade\nFROM A a\nLEFT OUTER JOIN B b\n  ON a.id = b.id\nWHERE b.id IS NULL\nORDER BY a.id;"
-      },
-      {
-        "type": "table",
-        "caption": "LEFT OUTER JOIN — Table A",
-        "headers": [
-          "ID",
-          "NAME"
-        ],
-        "rows": [
-          [
-            "1",
-            "SEOUL"
-          ],
-          [
-            "2",
-            "BUSAN"
-          ],
-          [
-            "3",
-            "DAEGU"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "caption": "LEFT OUTER JOIN — Table B",
-        "headers": [
-          "ID",
-          "GRADE"
-        ],
-        "rows": [
-          [
-            "2",
-            "SILVER"
-          ],
-          [
-            "4",
-            "GOLD"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11721,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -33991,93 +33927,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11722,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 923,
-    "title": "다음 SQL 실행 결과로 반환되는 부서 수는?",
-    "options": [
-      "0",
-      "1",
-      "2",
-      "3"
-    ],
-    "correctIndex": 1,
-    "explanation": "HAVING 의 세 조건을 부서별로 확인한다. SALES 는 4명이지만 평균 2750 이라 탈락, HR 은 1명이라 탈락이다. DEV 는 5명, 평균 4180, 4000 이상이 3명(5000, 4200, 4100)이라 세 조건을 모두 만족한다. 결과는 DEV 1개 부서다.",
-    "chapter": "그룹 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0881",
-    "_category": "그룹 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT dept\nFROM emp\nGROUP BY dept\nHAVING COUNT(*) >= 4\n   AND AVG(salary) > 3000\n   AND SUM(CASE WHEN salary >= 4000\n       THEN 1 ELSE 0 END) >= 2;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP 테이블",
-        "headers": [
-          "EMP_ID",
-          "DEPT",
-          "SALARY"
-        ],
-        "rows": [
-          [
-            "1",
-            "SALES",
-            "3000"
-          ],
-          [
-            "2",
-            "SALES",
-            "2500"
-          ],
-          [
-            "3",
-            "SALES",
-            "2000"
-          ],
-          [
-            "4",
-            "SALES",
-            "3500"
-          ],
-          [
-            "5",
-            "DEV",
-            "5000"
-          ],
-          [
-            "6",
-            "DEV",
-            "4200"
-          ],
-          [
-            "7",
-            "DEV",
-            "4100"
-          ],
-          [
-            "8",
-            "DEV",
-            "3900"
-          ],
-          [
-            "9",
-            "DEV",
-            "3700"
-          ],
-          [
-            "10",
-            "HR",
-            "2800"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11723,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -34100,93 +33949,6 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "sql",
         "code": "SELECT dept\nFROM emp\nGROUP BY dept\nHAVING MAX(salary) - MIN(salary)\n       >= 1000\n   AND COUNT(*) >= 4\nORDER BY dept;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP 테이블",
-        "headers": [
-          "EMP_ID",
-          "DEPT",
-          "SALARY"
-        ],
-        "rows": [
-          [
-            "1",
-            "SALES",
-            "3000"
-          ],
-          [
-            "2",
-            "SALES",
-            "2500"
-          ],
-          [
-            "3",
-            "SALES",
-            "2000"
-          ],
-          [
-            "4",
-            "SALES",
-            "3500"
-          ],
-          [
-            "5",
-            "DEV",
-            "5000"
-          ],
-          [
-            "6",
-            "DEV",
-            "4200"
-          ],
-          [
-            "7",
-            "DEV",
-            "4100"
-          ],
-          [
-            "8",
-            "DEV",
-            "3900"
-          ],
-          [
-            "9",
-            "DEV",
-            "3700"
-          ],
-          [
-            "10",
-            "HR",
-            "2800"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11724,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 925,
-    "title": "다음 SQL 실행 결과 행 수는?",
-    "options": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "correctIndex": 1,
-    "explanation": "부서별 최저 급여를 보면 SALES 2000, DEV 3700, HR 2800 이다. MIN(salary) >= 2500 을 만족하는 DEV, HR 두 부서만 남아 결과는 2행이다.",
-    "chapter": "그룹 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0883",
-    "_category": "그룹 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT dept, COUNT(*) FROM emp\nGROUP BY dept\nHAVING MIN(salary) >= 2500;"
       },
       {
         "type": "table",
@@ -34428,63 +34190,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11727,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 928,
-    "title": "다음 SQL 실행 결과 값으로 옳은 것은?",
-    "options": [
-      "302",
-      "300",
-      "304",
-      "NULL"
-    ],
-    "correctIndex": 0,
-    "explanation": "NVL(bonus, 0) 으로 NULL 을 0 으로 바꾼 합은 100 + 200 + 0 + 0 = 300 이다. COUNT(salary) 는 NULL 을 빼고 1000, 2000 두 건을 세어 2 다. 300 + 2 = 302(①).",
-    "chapter": "그룹 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0886",
-    "_category": "집계 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT SUM(NVL(bonus, 0))\n       + COUNT(salary) AS val\nFROM emp_null;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_NULL 테이블",
-        "headers": [
-          "EMP_ID",
-          "SALARY",
-          "BONUS"
-        ],
-        "rows": [
-          [
-            "1",
-            "1000",
-            "100"
-          ],
-          [
-            "2",
-            "",
-            "200"
-          ],
-          [
-            "3",
-            "2000",
-            ""
-          ],
-          [
-            "4",
-            "",
-            ""
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11728,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -34700,76 +34405,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11732,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 933,
-    "title": "다음 데이터에서 주문이 없는 고객 ID는?",
-    "options": [
-      "102, 104",
-      "101",
-      "103, 104",
-      "104"
-    ],
-    "correctIndex": 0,
-    "explanation": "주문 테이블에 나오는 고객 ID 는 101(두 건)과 103 뿐이다. 고객 테이블의 101~104 중 주문에 없는 고객은 102(LEE)와 104(CHOI)이다. NOT EXISTS 나 LEFT OUTER JOIN 후 주문 쪽이 NULL 인 행으로 구할 수 있다.",
-    "chapter": "서브쿼리",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0893",
-    "_category": "서브쿼리",
-    "references": [
-      {
-        "type": "table",
-        "caption": "CUSTOMER",
-        "headers": [
-          "CUSTOMER ID",
-          "NAME"
-        ],
-        "rows": [
-          [
-            "101",
-            "KIM"
-          ],
-          [
-            "102",
-            "LEE"
-          ],
-          [
-            "103",
-            "PARK"
-          ],
-          [
-            "104",
-            "CHOI"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "caption": "ORDERS",
-        "headers": [
-          "ORDER ID",
-          "CUSTOMER ID"
-        ],
-        "rows": [
-          [
-            "9001",
-            "101"
-          ],
-          [
-            "9002",
-            "101"
-          ],
-          [
-            "9003",
-            "103"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11733,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -34894,63 +34529,6 @@ export const AI_MOCK: QuizQuestion[] = [
         "type": "sql",
         "caption": "[SQL]",
         "code": "㉠ SAL > ANY (SELECT V FROM L)\n㉡ SAL > ALL (SELECT V FROM L)\n㉢ SAL < ANY (SELECT V FROM L)\n㉣ SAL = ANY (SELECT V FROM L)"
-      }
-    ]
-  },
-  {
-    "id": 11735,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 936,
-    "title": "다음 SQL 결과로 조회되는 사원 수는?",
-    "options": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "correctIndex": 1,
-    "explanation": "두 조건을 부서별로 본다. SALES 는 평균 2500, 최고 - 500 = 2500 이라 A(3000)만 둘 다 만족한다. DEV 는 평균 4250, 최고 - 500 = 4500 이라 C(5000)만 만족한다. 결과는 2명이다(②).",
-    "chapter": "서브쿼리",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0896",
-    "_category": "서브쿼리",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM emp e\nWHERE e.salary > (\n        SELECT AVG(s.salary)\n        FROM emp s\n        WHERE s.dept = e.dept\n      )\n  AND e.salary >= (\n        SELECT MAX(s2.salary) - 500\n        FROM emp s2\n        WHERE s2.dept = e.dept\n      );"
-      },
-      {
-        "type": "table",
-        "caption": "EMP 테이블",
-        "headers": [
-          "EMP_NAME",
-          "DEPT",
-          "SALARY"
-        ],
-        "rows": [
-          [
-            "A",
-            "SALES",
-            "3000"
-          ],
-          [
-            "B",
-            "SALES",
-            "2000"
-          ],
-          [
-            "C",
-            "DEV",
-            "5000"
-          ],
-          [
-            "D",
-            "DEV",
-            "3500"
-          ]
-        ]
       }
     ]
   },
@@ -35277,150 +34855,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11742,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 943,
-    "title": "다음 계층형 질의 결과에서 CONNECT_BY_ISLEAF = 1 이고 LEVEL = 3 인 행 수는?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "correctIndex": 2,
-    "explanation": "CEO 가 LEVEL 1, 두 MGR 이 LEVEL 2, 그 아래 SALES_A·SALES_B·DEV_A·DEV_B 가 LEVEL 3 이다. LEVEL 3 의 네 명은 모두 부하가 없어 CONNECT_BY_ISLEAF = 1 이므로 4행이다(③).",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0906",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT emp_name,\n       LEVEL AS lv,\n       CONNECT_BY_ISLEAF AS is_leaf\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id\nORDER SIBLINGS BY emp_name;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            ""
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11743,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 944,
-    "title": "다음 계층형 질의 결과에서 LEVEL = 2인 행 수는?",
-    "options": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "correctIndex": 1,
-    "explanation": "루트 CEO 가 LEVEL 1 이고, CEO 를 관리자로 둔 SALES_MGR·DEV_MGR 가 LEVEL 2 다. 그래서 LEVEL 2 는 2행이다(②). 그 아래 네 명은 LEVEL 3 이다.",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0907",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT emp_id,\n       emp_name,\n       mgr_id,\n       LEVEL AS lv\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id\nORDER SIBLINGS BY emp_name;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            ""
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11744,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -35487,145 +34921,6 @@ export const AI_MOCK: QuizQuestion[] = [
             "7",
             "DEV_B",
             "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11745,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 946,
-    "title": "다음 계층형 질의에서 DEV_A 행의 ROOT_NAME 값으로 옳은 것은?",
-    "options": [
-      "DEV_MGR",
-      "DEV_A",
-      "CEO",
-      "NULL"
-    ],
-    "correctIndex": 2,
-    "explanation": "CONNECT_BY_ROOT 는 현재 행이 속한 계층의 맨 위(START WITH 로 시작한 행) 값을 돌려준다. DEV_A 는 CEO → DEV_MGR → DEV_A 로 내려왔으므로 root_name 은 CEO 다(③). 바로 위 관리자 DEV_MGR 이 아니라는 점에 주의한다.",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0909",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT CONNECT_BY_ROOT emp_name\n         AS root_name,\n       emp_name,\n       LEVEL AS lv\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            "NULL"
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11746,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 947,
-    "title": "다음 PIVOT SQL 결과에서 SALES 행의 (Q1 + Q2) 합계는?",
-    "options": [
-      "200",
-      "210",
-      "220",
-      "300"
-    ],
-    "correctIndex": 2,
-    "explanation": "PIVOT 은 quarter_cd 값('Q1', 'Q2')을 칼럼으로 펼치고 각 칸에 SUM(amount) 를 넣는다. SALES 행은 Q1 = 100, Q2 = 120 이므로 합은 220 이다.",
-    "chapter": "PIVOT",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0911",
-    "_category": "PIVOT",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT dept, Q1, Q2\nFROM (\n  SELECT dept, quarter_cd, amount\n  FROM sales_q\n)\nPIVOT (\n  SUM(amount)\n  FOR quarter_cd IN ('Q1' AS Q1,\n                     'Q2' AS Q2)\n)\nORDER BY dept;"
-      },
-      {
-        "type": "table",
-        "caption": "SALES_Q 테이블",
-        "headers": [
-          "DEPT",
-          "QUARTER_CD",
-          "AMOUNT"
-        ],
-        "rows": [
-          [
-            "SALES",
-            "Q1",
-            "100"
-          ],
-          [
-            "SALES",
-            "Q2",
-            "120"
-          ],
-          [
-            "DEV",
-            "Q1",
-            "200"
-          ],
-          [
-            "DEV",
-            "Q2",
-            "180"
-          ],
-          [
-            "HR",
-            "Q1",
-            "90"
-          ],
-          [
-            "HR",
-            "Q2",
-            "110"
           ]
         ]
       }
@@ -35813,126 +35108,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11752,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 953,
-    "title": "다음 SQL 결과에서 rn <> rnk 인 행 수는?",
-    "options": [
-      "0",
-      "1",
-      "2",
-      "3"
-    ],
-    "correctIndex": 1,
-    "explanation": "rn(ROW_NUMBER)은 동점이어도 번호가 이어지고, rnk(RANK)는 동점에 같은 순위를 준다. SEOUL 은 동점이 없어 두 값이 같다. BUSAN 은 CHOI·JUNG 이 200 으로 동점이라 RANK 는 둘 다 2, ROW_NUMBER 는 seller 순으로 CHOI 2, JUNG 3 이다. 다른 행은 JUNG 1행이다(②).",
-    "chapter": "윈도우 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0921",
-    "_category": "윈도우 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT region,\n       seller,\n       amount,\n       ROW_NUMBER() OVER (\n         PARTITION BY region\n         ORDER BY amount DESC,\n                  seller ASC\n       ) AS rn,\n       RANK() OVER (\n         PARTITION BY region\n         ORDER BY amount DESC\n       ) AS rnk\nFROM sales_rank;"
-      },
-      {
-        "type": "table",
-        "caption": "SALES_RANK 테이블",
-        "headers": [
-          "REGION",
-          "SELLER",
-          "AMOUNT"
-        ],
-        "rows": [
-          [
-            "SEOUL",
-            "KIM",
-            "500"
-          ],
-          [
-            "SEOUL",
-            "LEE",
-            "300"
-          ],
-          [
-            "BUSAN",
-            "PARK",
-            "450"
-          ],
-          [
-            "BUSAN",
-            "CHOI",
-            "200"
-          ],
-          [
-            "BUSAN",
-            "JUNG",
-            "200"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11753,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 954,
-    "title": "BUSAN 지역 데이터에서 RANK() OVER(PARTITION BY region ORDER BY amount DESC) 결과로 옳은 것은?",
-    "options": [
-      "1, 2, 3",
-      "1, 3, 3",
-      "1, 1, 2",
-      "1, 2, 2"
-    ],
-    "correctIndex": 3,
-    "explanation": "BUSAN 파티션은 PARK 450, CHOI 200, JUNG 200 이다. amount 내림차순으로 PARK 이 1위, CHOI·JUNG 은 같은 값이라 공동 2위가 된다. RANK 는 동점 다음 순위를 건너뛰지만 BUSAN 에는 다음 행이 없으므로 결과는 1, 2, 2 이다.",
-    "chapter": "윈도우 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0922",
-    "_category": "윈도우 함수",
-    "references": [
-      {
-        "type": "table",
-        "caption": "판매 데이터",
-        "headers": [
-          "REGION",
-          "SELLER",
-          "AMOUNT"
-        ],
-        "rows": [
-          [
-            "SEOUL",
-            "KIM",
-            "500"
-          ],
-          [
-            "SEOUL",
-            "LEE",
-            "300"
-          ],
-          [
-            "BUSAN",
-            "PARK",
-            "450"
-          ],
-          [
-            "BUSAN",
-            "CHOI",
-            "200"
-          ],
-          [
-            "BUSAN",
-            "JUNG",
-            "200"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11754,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -36049,63 +35224,6 @@ export const AI_MOCK: QuizQuestion[] = [
         "type": "sql",
         "caption": "[SQL]",
         "code": "SELECT SELLER, AMOUNT,\n       RANK() OVER\n         (PARTITION BY REGION\n          ORDER BY AMOUNT DESC) RK,\n       SUM(AMOUNT) OVER\n         (PARTITION BY REGION) TOT\nFROM   판매;"
-      }
-    ]
-  },
-  {
-    "id": 11756,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 957,
-    "title": "다음 SQL 결과에서 gr = 1 이고 gp = 1 인 행 수는?",
-    "options": [
-      "0",
-      "1",
-      "2",
-      "3"
-    ],
-    "correctIndex": 1,
-    "explanation": "ROLLUP(region, product) 는 (region, product)별 4행, region별 소계 2행, 전체 합계 1행을 만든다. GROUPING 은 그 칼럼이 소계·합계를 위해 묶여 NULL 로 나온 행에서 1 이다. region별 소계는 gr = 0, gp = 1 이고, 둘 다 1 인 행은 전체 합계 1행뿐이다. 정답은 ②번이다.",
-    "chapter": "그룹 함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0926",
-    "_category": "그룹 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT region,\n       product,\n       SUM(amount) AS amt,\n       GROUPING(region) AS gr,\n       GROUPING(product) AS gp\nFROM order_amt\nGROUP BY ROLLUP(region, product);"
-      },
-      {
-        "type": "table",
-        "caption": "ORDER_AMT 테이블",
-        "headers": [
-          "REGION",
-          "PRODUCT",
-          "AMOUNT"
-        ],
-        "rows": [
-          [
-            "SEOUL",
-            "A",
-            "100"
-          ],
-          [
-            "SEOUL",
-            "B",
-            "200"
-          ],
-          [
-            "BUSAN",
-            "A",
-            "150"
-          ],
-          [
-            "BUSAN",
-            "B",
-            "50"
-          ]
-        ]
       }
     ]
   },
@@ -37077,32 +36195,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11784,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 985,
-    "title": "다음 권한 부여/회수 흐름에 대한 설명으로 옳은 것은?",
-    "options": [
-      "user2 권한은 원래 부여자 회수와 무관하게 영구 유지된다.",
-      "WITH GRANT OPTION은 조회 권한에 사용할 수 없다.",
-      "REVOKE는 객체를 삭제한다.",
-      "user1을 통해 user2에게 전달된 권한도 함께 회수될 수 있다."
-    ],
-    "correctIndex": 3,
-    "explanation": "user1 은 WITH GRANT OPTION 으로 받은 SELECT 권한을 user2 에게 다시 주었다. 이후 user1 의 권한을 REVOKE 하면 user1 을 거쳐 user2 에게 간 권한도 함께 회수된다(④, 객체 권한의 연쇄 회수). REVOKE 는 권한만 빼앗을 뿐 객체를 지우지 않는다.",
-    "chapter": "DCL·TCL",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0961",
-    "_category": "DCL",
-    "references": [
-      {
-        "type": "sql",
-        "code": "GRANT SELECT ON emp TO user1\n  WITH GRANT OPTION;\nuser1이 user2에게\nSELECT ON emp 권한 부여\nREVOKE SELECT ON emp FROM user1;"
-      }
-    ]
-  },
-  {
     "id": 11786,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -37677,66 +36769,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11813,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "1과목",
-    "number": 1014,
-    "title": "다음 테이블과 가정 기준으로 우선 분리해야 할 대상 조합으로 가장 적절한 것은?",
-    "options": [
-      "주문 관련 속성과 상품 관련 속성을 분리한다.",
-      "주문번호와 상품번호를 하나의 문자열로 합친다.",
-      "모든 컬럼을 하나의 코드 테이블로 이동한다.",
-      "고객명과 상품명을 같은 컬럼에 저장한다."
-    ],
-    "correctIndex": 0,
-    "explanation": "기본키는 (주문번호, 상품번호) 인데, 고객명·고객등급은 주문번호에만, 상품명은 상품번호에만 종속된다. 키의 일부에만 종속되는 부분 함수 종속이므로 주문 속성과 상품 속성을 각각 다른 테이블로 떼어내는 것이 먼저다(①). 이것이 제2정규화다.",
-    "chapter": "정규화",
-    "_source": "sqld-1140",
-    "_origId": "sqld-0992",
-    "_category": "정규화",
-    "references": [
-      {
-        "type": "text",
-        "content": "주문번호는 고객명과 고객등급을 결정하고, 상품번호는 상품명을 결정한다고 가정한다."
-      },
-      {
-        "type": "table",
-        "caption": "주문 테이블",
-        "headers": [
-          "ORDER_NO",
-          "PRODUCT_NO",
-          "PRODUCT_NAME",
-          "CUSTOMER_NAME",
-          "CUSTOMER_GRADE"
-        ],
-        "rows": [
-          [
-            "1001",
-            "P01",
-            "SQL BOOK",
-            "KIM",
-            "VIP"
-          ],
-          [
-            "1001",
-            "P02",
-            "DB BOOK",
-            "KIM",
-            "VIP"
-          ],
-          [
-            "1002",
-            "P03",
-            "NOTE",
-            "LEE",
-            "BASIC"
-          ]
-        ]
-      }
-    ]
-  },
-  {
     "id": 11814,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -37968,6 +37000,32 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 11823,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1024,
+    "title": "다음 권한 흐름에서 최종 결과로 옳은 것은?",
+    "options": [
+      "user2 권한은 절대 회수되지 않는다.",
+      "WITH GRANT OPTION은 조회 권한에 쓸 수 없다.",
+      "REVOKE는 테이블을 삭제한다.",
+      "user1을 통해 전파된 user2 권한도 함께 회수될 수 있다."
+    ],
+    "correctIndex": 3,
+    "explanation": "WITH GRANT OPTION 으로 받은 권한을 user1 이 user2 에게 다시 주었을 때, 원래 부여자가 user1 의 권한을 REVOKE 하면 user1 을 거쳐 전파된 user2 의 권한도 연쇄적으로 회수된다(WITH ADMIN OPTION 으로 준 시스템 권한은 연쇄 회수되지 않는다는 점과 구분). 정답은 ④번이다. ① 연쇄 회수되므로 \"절대 회수되지 않는다\"는 틀렸다. ② WITH GRANT OPTION 은 SELECT 같은 객체 권한에 쓰는 옵션이다. ③ REVOKE 는 권한만 회수하고, 테이블 삭제는 DROP 이다.",
+    "chapter": "DCL·TCL",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1004",
+    "_category": "DCL",
+    "references": [
+      {
+        "type": "sql",
+        "code": "GRANT SELECT ON emp TO user1\n  WITH GRANT OPTION;\nuser1이 user2에게\nSELECT ON emp 권한 부여\nREVOKE SELECT ON emp FROM user1;"
+      }
+    ]
+  },
+  {
     "id": 11825,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -38164,32 +37222,6 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "sql",
         "code": "UPDATE emp\nSET status = 'Y';"
-      }
-    ]
-  },
-  {
-    "id": 11829,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "1과목",
-    "number": 1030,
-    "title": "다음 표현식 결과로 옳은 것은?",
-    "options": [
-      "0",
-      "100",
-      "NULL",
-      "에러"
-    ],
-    "correctIndex": 2,
-    "explanation": "NULL 은 '알 수 없는 값' 이라 숫자와 더하거나 빼도 결과는 NULL 이다. 100 + NULL = NULL 이다(③). NULL 을 0 처럼 계산하려면 NVL(칼럼, 0) 으로 먼저 바꿔야 한다.",
-    "chapter": "함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1011",
-    "_category": "NULL",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT 100 + NULL FROM dual;"
       }
     ]
   },
@@ -38408,32 +37440,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11838,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1039,
-    "title": "다음 트랜잭션 흐름에 대한 설명으로 옳은 것은?",
-    "options": [
-      "작업1만 반영된다.",
-      "모든 작업이 취소된다.",
-      "작업2와 작업3만 반영된다.",
-      "작업1, 작업2만 반영된다."
-    ],
-    "correctIndex": 3,
-    "explanation": "ROLLBACK TO S2 는 S2 를 만든 뒤에 한 작업(작업3)만 되돌린다. 작업1, 작업2 는 그대로 남아 있다가 COMMIT 으로 확정된다(④). S1 로 돌아갔다면 작업2 도 취소되었을 것이다.",
-    "chapter": "트랜잭션 관리",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1023",
-    "_category": "트랜잭션 관리",
-    "references": [
-      {
-        "type": "text",
-        "content": "작업1: INSERT A\nSAVEPOINT S1\n작업2: UPDATE B\nSAVEPOINT S2\n작업3: INSERT C\nROLLBACK TO S2\nCOMMIT"
-      }
-    ]
-  },
-  {
     "id": 11839,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -38482,84 +37488,6 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "sql",
         "code": "SELECT SUBSTR('SQLD', 2, 2) FROM dual;"
-      }
-    ]
-  },
-  {
-    "id": 11841,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1042,
-    "title": "다음 SQL 결과로 옳은 것은?",
-    "options": [
-      "1",
-      "5",
-      "6",
-      "7"
-    ],
-    "correctIndex": 2,
-    "explanation": "INSTR(문자열, 찾을 값, 시작 위치, 몇 번째) 이다. 'SQLD SQL' 에서 1번째 글자부터 'SQL' 의 두 번째 등장 위치를 찾는다. 첫 번째는 1, 공백(5) 다음의 두 번째는 6 에서 시작하므로 결과는 6 이다(③).",
-    "chapter": "함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1027",
-    "_category": "단일행 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT INSTR('SQLD SQL', 'SQL', 1, 2)\nFROM dual;"
-      }
-    ]
-  },
-  {
-    "id": 11842,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1043,
-    "title": "다음 SQL 결과로 옳은 것은?",
-    "options": [
-      "845",
-      "845.5",
-      "845.6",
-      "846.0"
-    ],
-    "correctIndex": 1,
-    "explanation": "TRUNC(845.56, 1) 은 소수 첫째 자리까지 남기고 그 아래를 버리므로 845.5 이다(반올림하지 않음). 반올림하는 ROUND(845.56, 1) 은 845.6 이다.",
-    "chapter": "함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1029",
-    "_category": "단일행 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT TRUNC(845.56, 1) FROM dual;"
-      }
-    ]
-  },
-  {
-    "id": 11843,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1044,
-    "title": "다음 SQL 결과로 옳은 것은?",
-    "options": [
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "correctIndex": 1,
-    "explanation": "TRIM 은 양쪽 공백을 제거하므로 ' SQLD ' 가 'SQLD' 가 되고, LENGTH('SQLD') 는 4 이다. 공백을 제거하지 않은 LENGTH(' SQLD ') 는 6 이다.",
-    "chapter": "함수",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1030",
-    "_category": "단일행 함수",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT LENGTH(TRIM(' SQLD '))\nFROM dual;"
       }
     ]
   },
@@ -38905,32 +37833,6 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11851,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1052,
-    "title": "다음 SQL 결과 값으로 옳은 것은?",
-    "options": [
-      "1",
-      "2",
-      "1과 2",
-      "결과 없음"
-    ],
-    "correctIndex": 1,
-    "explanation": "Oracle 은 집합 연산자 사이에 우선순위가 없어 위에서부터 차례로 계산한다. 먼저 1 UNION 2 = {1, 2}, 여기에 INTERSECT 2 를 하면 둘 다 있는 2 만 남는다(②). (SQL 표준과 SQL Server 는 INTERSECT 를 먼저 계산하므로 결과가 다를 수 있다.)",
-    "chapter": "집합 연산자",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1038",
-    "_category": "집합 연산자",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT 1 AS n FROM DUAL UNION\nSELECT 2 FROM DUAL\nINTERSECT\nSELECT 2 AS n FROM DUAL;"
-      }
-    ]
-  },
-  {
     "id": 11852,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -38975,222 +37877,6 @@ export const AI_MOCK: QuizQuestion[] = [
     "_source": "sqld-1140",
     "_origId": "sqld-1040",
     "_category": "집합 연산자"
-  },
-  {
-    "id": 11854,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1055,
-    "title": "다음 SQL 결과에서 CEO의 LEVEL 값으로 옳은 것은?",
-    "options": [
-      "0",
-      "1",
-      "2",
-      "NULL"
-    ],
-    "correctIndex": 1,
-    "explanation": "계층형 질의에서 START WITH 로 지정한 루트 행의 LEVEL 은 1 이다. mgr_id 가 NULL 인 CEO 가 루트이므로 LEVEL 1, 그 아래 SALES_MGR·DEV_MGR 은 2, 그 아래 사원들은 3 이다. LEVEL 은 0 부터 시작하지 않는다.",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1041",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT emp_name, LEVEL\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            ""
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11855,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1056,
-    "title": "다음 SQL 결과에서 리프 노드 수로 옳은 것은?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "correctIndex": 2,
-    "explanation": "리프 노드는 자식이 없는 맨 아래 노드로, CONNECT_BY_ISLEAF 가 1 이다. 조직도에서 SALES_A, SALES_B(SALES_MGR 아래), DEV_A, DEV_B(DEV_MGR 아래)는 부하 직원이 없으므로 4명이다(③). CEO 와 두 MGR 은 자식이 있어 0 이다.",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1042",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT COUNT(*)\nFROM (\n  SELECT emp_name,\n         CONNECT_BY_ISLEAF AS is_leaf\n  FROM emp_tree\n  START WITH mgr_id IS NULL\n  CONNECT BY PRIOR emp_id = mgr_id\n) x\nWHERE is_leaf = 1;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            ""
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11856,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1057,
-    "title": "다음 SQL 결과에서 SALES_B의 루트 값으로 옳은 것은?",
-    "options": [
-      "SALES_MGR",
-      "CEO",
-      "SALES_B",
-      "NULL"
-    ],
-    "correctIndex": 1,
-    "explanation": "CONNECT_BY_ROOT 칼럼은 현재 행이 속한 계층의 맨 위(START WITH 로 시작한 행) 값을 보여 준다. SALES_B 는 CEO → SALES_MGR → SALES_B 로 내려왔으므로 루트는 CEO 다(②). 바로 위 관리자(SALES_MGR)가 아니라는 점에 주의한다.",
-    "chapter": "계층형 질의",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1044",
-    "_category": "계층형 질의",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT emp_name,\n       CONNECT_BY_ROOT emp_name\n         AS root_name\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
-      },
-      {
-        "type": "table",
-        "caption": "EMP_TREE 테이블",
-        "headers": [
-          "EMP_ID",
-          "EMP_NAME",
-          "MGR_ID"
-        ],
-        "rows": [
-          [
-            "1",
-            "CEO",
-            ""
-          ],
-          [
-            "2",
-            "SALES_MGR",
-            "1"
-          ],
-          [
-            "3",
-            "DEV_MGR",
-            "1"
-          ],
-          [
-            "4",
-            "SALES_A",
-            "2"
-          ],
-          [
-            "5",
-            "SALES_B",
-            "2"
-          ],
-          [
-            "6",
-            "DEV_A",
-            "3"
-          ],
-          [
-            "7",
-            "DEV_B",
-            "3"
-          ]
-        ]
-      }
-    ]
   },
   {
     "id": 11858,
@@ -39683,49 +38369,23 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11877,
+    "id": 11878,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
     "subject": "2과목",
-    "number": 1078,
-    "title": "다음 SQL 결과로 옳은 것은?",
+    "number": 1079,
+    "title": "다음 PIVOT SQL 결과에서 SALES 행의 (Q1 + Q2) 합계는?",
     "options": [
-      "user",
-      "@sqld.kr",
-      "sqld.kr",
-      "user@sqld.kr"
+      "210",
+      "220",
+      "300",
+      "200"
     ],
-    "correctIndex": 2,
-    "explanation": "정규식 '@(.+)$' 는 @ 와 그 뒤 끝까지를 찾고, 괄호로 묶은 부분이 1번 그룹이다. 마지막 인수 1 은 전체가 아니라 1번 그룹만 돌려달라는 뜻이라 @ 를 뺀 sqld.kr 이 나온다(③). 마지막 인수가 없으면 '@sqld.kr' 이 나온다.",
-    "chapter": "정규표현식",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1069",
-    "_category": "정규표현식",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT REGEXP_SUBSTR('user@sqld.kr',\n         '@(.+)$', 1, 1, NULL, 1)\nFROM dual;"
-      }
-    ]
-  },
-  {
-    "id": 11883,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1084,
-    "title": "다음 PIVOT SQL 결과 행 수는?",
-    "options": [
-      "3",
-      "4",
-      "6",
-      "2"
-    ],
-    "correctIndex": 0,
-    "explanation": "PIVOT 은 FOR 에 쓴 quarter_cd 값을 칼럼(Q1, Q2)으로 펼치고, 나머지 칼럼(dept)을 기준으로 행을 만든다. dept 값은 SALES, DEV, HR 세 가지이므로 결과는 3행이다(①).",
+    "correctIndex": 1,
+    "explanation": "PIVOT 은 quarter_cd 값(Q1, Q2)을 칼럼으로 펼치고 SUM(amount) 로 채운다. SALES 행은 Q1 = 100, Q2 = 120 이므로 합계는 220 이다. 정답은 ②번이다. ① 210 은 HR 의 Q1 + Q2(90 + 110 = 200)도 아닌 잘못 더한 값이다. ③ 300 은 DEV 의 Q1 + Q2(200 + 180 = 380)도 아니며 SALES 와 무관하다. ④ 200 은 HR 행의 합계다 — 행을 잘못 읽으면 고르는 함정이다.",
     "chapter": "PIVOT",
     "_source": "sqld-1140",
-    "_origId": "sqld-1079",
+    "_origId": "sqld-1071",
     "_category": "PIVOT",
     "references": [
       {
@@ -39830,95 +38490,80 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11889,
+    "id": 11896,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
     "subject": "2과목",
-    "number": 1090,
-    "title": "다음 PIVOT SQL 결과 컬럼 구성으로 옳은 것은?",
-    "options": [
-      "Q1, Q2만",
-      "dept, amount",
-      "dept, quarter_cd, amount",
-      "dept, Q1, Q2"
-    ],
-    "correctIndex": 3,
-    "explanation": "PIVOT 결과에는 행 기준이 되는 dept 와, quarter_cd 값을 펼쳐 만든 Q1, Q2 칼럼이 나온다(④). 펼치는 데 쓴 quarter_cd 와 집계 대상 amount 는 결과 칼럼으로 남지 않는다.",
-    "chapter": "PIVOT",
-    "_source": "sqld-1140",
-    "_origId": "sqld-1087",
-    "_category": "PIVOT",
-    "references": [
-      {
-        "type": "sql",
-        "code": "SELECT dept, Q1, Q2\nFROM (\n  SELECT dept, quarter_cd, amount\n  FROM sales_q\n)\nPIVOT (\n  SUM(amount)\n  FOR quarter_cd IN ('Q1' AS Q1,\n                     'Q2' AS Q2)\n);"
-      },
-      {
-        "type": "table",
-        "caption": "SALES_Q 테이블",
-        "headers": [
-          "DEPT",
-          "QUARTER_CD",
-          "AMOUNT"
-        ],
-        "rows": [
-          [
-            "SALES",
-            "Q1",
-            "100"
-          ],
-          [
-            "SALES",
-            "Q2",
-            "120"
-          ],
-          [
-            "DEV",
-            "Q1",
-            "200"
-          ],
-          [
-            "DEV",
-            "Q2",
-            "180"
-          ],
-          [
-            "HR",
-            "Q1",
-            "90"
-          ],
-          [
-            "HR",
-            "Q2",
-            "110"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": 11890,
-    "examSetId": "ai-mock",
-    "examLabel": "모의고사",
-    "subject": "2과목",
-    "number": 1091,
+    "number": 1097,
     "title": "다음 SQL 결과로 옳은 것은?",
     "options": [
-      "846",
-      "840",
-      "845",
-      "850"
+      "845.5",
+      "845.6",
+      "846.0",
+      "845"
     ],
-    "correctIndex": 3,
-    "explanation": "ROUND 의 두 번째 인수가 -1 이면 소수점 왼쪽 첫째 자리, 즉 일의 자리에서 반올림해 십의 자리까지 남긴다. 845.56 의 일의 자리 5 는 반올림되어 올라가므로 850 이다(④). 버리는 TRUNC(845.56, -1) 이라면 840 이다.",
+    "correctIndex": 0,
+    "explanation": "TRUNC(845.56, 1) 은 소수 첫째 자리까지 남기고 그 아래를 반올림 없이 버린다 → 845.5. 정답은 ①번이다. ② 845.6 은 ROUND(845.56, 1) 의 결과다. ③ 846.0 은 ROUND(845.56) 처럼 정수로 반올림한 값을 소수로 쓴 것이다. ④ 845 는 TRUNC(845.56) 또는 TRUNC(845.56, 0) 의 결과다.",
     "chapter": "함수",
     "_source": "sqld-1140",
-    "_origId": "sqld-1088",
+    "_origId": "sqld-1096",
     "_category": "단일행 함수",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT ROUND(845.56, -1) FROM dual;"
+        "code": "SELECT TRUNC(845.56, 1) FROM dual;"
+      }
+    ]
+  },
+  {
+    "id": 11899,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1100,
+    "title": "다음 SQL 결과로 옳은 것은?",
+    "options": [
+      "sqld.kr",
+      "user@sqld.kr",
+      "user",
+      "@sqld.kr"
+    ],
+    "correctIndex": 0,
+    "explanation": "REGEXP_SUBSTR 의 여섯 번째 인수 1 은 \"첫 번째 괄호(캡처 그룹)에 걸린 부분만 돌려 달라\"는 뜻이다. 패턴 '@(.+)$' 에서 괄호는 @ 뒤 끝까지이므로 결과는 sqld.kr 이다. 정답은 ①번이다. ② 전체 문자열은 패턴이 시작부터 일치할 때만 나온다. ③ user 는 @ 앞부분이라 패턴과 무관하다. ④ @sqld.kr 은 여섯 번째 인수를 생략했을 때(패턴 전체 일치)의 결과다.",
+    "chapter": "정규표현식",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1102",
+    "_category": "정규표현식",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT REGEXP_SUBSTR('user@sqld.kr',\n         '@(.+)$', 1, 1, NULL, 1)\nFROM dual;"
+      }
+    ]
+  },
+  {
+    "id": 11900,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1101,
+    "title": "다음 SQL 결과로 옳은 것은?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "TRIM 은 양쪽 공백을 지워 ' SQLD ' 를 'SQLD' 로 만들고, LENGTH 는 글자 수 4 를 돌려준다. 정답은 ①번이다. ② 5 는 LTRIM 이나 RTRIM 처럼 한쪽 공백만 지웠을 때다. ③ 6 은 공백을 지우지 않은 원래 길이다. ④ 3 은 글자를 하나 더 잘라낸 값으로, TRIM 은 공백 외의 글자는 지우지 않는다.",
+    "chapter": "함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1104",
+    "_category": "단일행 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT LENGTH(TRIM(' SQLD '))\nFROM dual;"
       }
     ]
   },
@@ -39969,6 +38614,63 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 11907,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1108,
+    "title": "다음 SQL 실행 결과 값으로 옳은 것은?",
+    "options": [
+      "302",
+      "304",
+      "NULL",
+      "300"
+    ],
+    "correctIndex": 0,
+    "explanation": "SUM(NVL(bonus, 0)) 은 NULL 을 0 으로 바꿔 100 + 200 + 0 + 0 = 300, COUNT(salary) 는 NULL 이 아닌 값만 세어 2 다. 300 + 2 = 302. 정답은 ①번이다. ② 304 는 COUNT(salary) 를 COUNT(*) 처럼 4 로 센 값이다. ③ 집계 함수는 NULL 을 건너뛰므로 결과가 NULL 이 되지 않는다. ④ 300 은 COUNT 를 더하지 않은 값이다.",
+    "chapter": "그룹 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1111",
+    "_category": "집계 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT SUM(NVL(bonus, 0))\n       + COUNT(salary) AS val\nFROM emp_null;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_NULL 테이블",
+        "headers": [
+          "EMP_ID",
+          "SALARY",
+          "BONUS"
+        ],
+        "rows": [
+          [
+            "1",
+            "1000",
+            "100"
+          ],
+          [
+            "2",
+            "",
+            "200"
+          ],
+          [
+            "3",
+            "2000",
+            ""
+          ],
+          [
+            "4",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": 11911,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -40002,70 +38704,87 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
-    "id": 11912,
+    "id": 11915,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
     "subject": "2과목",
-    "number": 1113,
-    "title": "다음 SQL 실행 결과로 반환되는 행 수는?",
+    "number": 1116,
+    "title": "다음 SQL 실행 결과로 반환되는 부서 수는?",
     "options": [
+      "1",
       "2",
       "3",
-      "4",
-      "1"
+      "0"
     ],
     "correctIndex": 0,
-    "explanation": "INNER JOIN 으로 양쪽에 있는 ID 2, 3 만 남고, 각각 B 에 한 건씩 짝지어져 COUNT(*) 는 1 이다. HAVING COUNT(*) = 1 을 둘 다 만족하므로 결과는 2행이다(①).",
-    "chapter": "조인",
+    "explanation": "HAVING 의 세 조건을 부서별로 따진다. SALES: 4명, 평균 2,750 → 평균 조건 탈락. DEV: 5명, 평균 4,180, 4,000 이상 3명 → 모두 만족. HR: 1명 → 인원 조건 탈락. 결과는 DEV 하나다. 정답은 ①번이다. ② 2 는 SALES 의 평균을 3,000 초과로 잘못 계산한 경우다. ③ 3 은 HAVING 을 무시하고 GROUP BY 결과만 센 값이다. ④ 0 은 DEV 의 고액 급여자(5,000·4,200·4,100)를 2명 미만으로 잘못 센 경우다.",
+    "chapter": "그룹 함수",
     "_source": "sqld-1140",
-    "_origId": "sqld-1116",
-    "_category": "JOIN",
+    "_origId": "sqld-1120",
+    "_category": "그룹 함수",
     "references": [
       {
         "type": "sql",
-        "code": "SELECT a.id,\n       COUNT(*) AS cnt\nFROM A a\nJOIN B b\n  ON a.id = b.id\nGROUP BY a.id\nHAVING COUNT(*) = 1\nORDER BY a.id;"
+        "code": "SELECT dept\nFROM emp\nGROUP BY dept\nHAVING COUNT(*) >= 4\n   AND AVG(salary) > 3000\n   AND SUM(CASE WHEN salary >= 4000\n       THEN 1 ELSE 0 END) >= 2;"
       },
       {
         "type": "table",
-        "caption": "A 테이블",
+        "caption": "EMP 테이블",
         "headers": [
-          "ID",
-          "NAME"
+          "EMP_ID",
+          "DEPT",
+          "SALARY"
         ],
         "rows": [
           [
             "1",
-            "ALPHA"
+            "SALES",
+            "3000"
           ],
           [
             "2",
-            "BETA"
+            "SALES",
+            "2500"
           ],
           [
             "3",
-            "GAMMA"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "caption": "B 테이블",
-        "headers": [
-          "ID",
-          "VAL"
-        ],
-        "rows": [
-          [
-            "2",
-            "X"
-          ],
-          [
-            "3",
-            "Y"
+            "SALES",
+            "2000"
           ],
           [
             "4",
-            "Z"
+            "SALES",
+            "3500"
+          ],
+          [
+            "5",
+            "DEV",
+            "5000"
+          ],
+          [
+            "6",
+            "DEV",
+            "4200"
+          ],
+          [
+            "7",
+            "DEV",
+            "4100"
+          ],
+          [
+            "8",
+            "DEV",
+            "3900"
+          ],
+          [
+            "9",
+            "DEV",
+            "3700"
+          ],
+          [
+            "10",
+            "HR",
+            "2800"
           ]
         ]
       }
@@ -40151,6 +38870,316 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "text",
         "content": "작업1: INSERT A\nSAVEPOINT S1\n작업2: UPDATE B\nSAVEPOINT S2\n작업3: DELETE C\nROLLBACK TO S1\n작업4: INSERT D\nCOMMIT"
+      }
+    ]
+  },
+  {
+    "id": 11931,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1132,
+    "title": "다음 PIVOT SQL 결과 행 수는?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "PIVOT 결과는 IN 목록에 없는 남은 칼럼(dept)마다 한 행이 된다. dept 값이 SALES, DEV, HR 세 가지이므로 3행이다. 정답은 ①번이다. ② 4 나 ④ 2 는 근거가 없는 수다. ③ 6 은 PIVOT 전의 원본 행 수다 — PIVOT 은 행을 칼럼으로 펼치므로 행 수가 줄어든다.",
+    "chapter": "PIVOT",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1141",
+    "_category": "PIVOT",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT dept, Q1, Q2\nFROM (\n  SELECT dept, quarter_cd, amount\n  FROM sales_q\n)\nPIVOT (\n  SUM(amount)\n  FOR quarter_cd IN ('Q1' AS Q1,\n                     'Q2' AS Q2)\n)\nORDER BY dept;"
+      },
+      {
+        "type": "table",
+        "caption": "SALES_Q 테이블",
+        "headers": [
+          "DEPT",
+          "QUARTER_CD",
+          "AMOUNT"
+        ],
+        "rows": [
+          [
+            "SALES",
+            "Q1",
+            "100"
+          ],
+          [
+            "SALES",
+            "Q2",
+            "120"
+          ],
+          [
+            "DEV",
+            "Q1",
+            "200"
+          ],
+          [
+            "DEV",
+            "Q2",
+            "180"
+          ],
+          [
+            "HR",
+            "Q1",
+            "90"
+          ],
+          [
+            "HR",
+            "Q2",
+            "110"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11932,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1133,
+    "title": "다음 계층형 질의 결과에서 LEVEL = 2인 행 수는?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "START WITH mgr_id IS NULL 로 CEO 가 LEVEL 1, CEO 의 부하 SALES_MGR·DEV_MGR 가 LEVEL 2, 그 아래 네 명이 LEVEL 3 이다. LEVEL 2 는 2행이다. 정답은 ①번이다. ② 3 은 CEO 까지 포함해 센 값이다. ③ 4 는 LEVEL 3 의 행 수다. ④ 1 은 LEVEL 1(CEO)의 행 수다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1143",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT emp_id,\n       emp_name,\n       mgr_id,\n       LEVEL AS lv\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id\nORDER SIBLINGS BY emp_name;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            ""
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11933,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1134,
+    "title": "다음 SQL 결과로 조회되는 부서명으로 옳은 것은?",
+    "options": [
+      "DEV, SALES",
+      "HR",
+      "SALES",
+      "DEV"
+    ],
+    "correctIndex": 0,
+    "explanation": "부서별로 급여 범위(MAX − MIN)와 인원을 본다. SALES: 3,500 − 2,000 = 1,500, 4명 → 만족. DEV: 5,000 − 3,700 = 1,300, 5명 → 만족. HR: 1명이라 범위 0, 인원 부족 → 탈락. ORDER BY dept 로 정렬하면 DEV, SALES 순이다. 정답은 ①번이다. ② HR 은 두 조건 모두 만족하지 못한다. ③·④ 두 부서 모두 조건을 만족하므로 하나만 고르면 틀린다.",
+    "chapter": "그룹 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1144",
+    "_category": "그룹 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT dept\nFROM emp\nGROUP BY dept\nHAVING MAX(salary) - MIN(salary)\n       >= 1000\n   AND COUNT(*) >= 4\nORDER BY dept;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP 테이블",
+        "headers": [
+          "EMP_ID",
+          "DEPT",
+          "SALARY"
+        ],
+        "rows": [
+          [
+            "1",
+            "SALES",
+            "3000"
+          ],
+          [
+            "2",
+            "SALES",
+            "2500"
+          ],
+          [
+            "3",
+            "SALES",
+            "2000"
+          ],
+          [
+            "4",
+            "SALES",
+            "3500"
+          ],
+          [
+            "5",
+            "DEV",
+            "5000"
+          ],
+          [
+            "6",
+            "DEV",
+            "4200"
+          ],
+          [
+            "7",
+            "DEV",
+            "4100"
+          ],
+          [
+            "8",
+            "DEV",
+            "3900"
+          ],
+          [
+            "9",
+            "DEV",
+            "3700"
+          ],
+          [
+            "10",
+            "HR",
+            "2800"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11934,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1135,
+    "title": "다음 SQL 결과로 옳은 것은?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "INSTR(문자열, 찾을 값, 시작 위치, n 번째) 는 n 번째로 나타나는 위치를 돌려준다. 'SQLD SQL' 에서 'SQL' 은 1번째 자리와 6번째 자리(공백 다음)에서 나타나므로, 두 번째 발생 위치는 6 이다. 정답은 ②번이다. ① 5 는 공백의 위치다. ③ 7 은 두 번째 SQL 의 Q 위치다. ④ 1 은 첫 번째 발생 위치(네 번째 인수가 1 일 때)다.",
+    "chapter": "함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1145",
+    "_category": "단일행 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT INSTR('SQLD SQL', 'SQL', 1, 2)\nFROM dual;"
+      }
+    ]
+  },
+  {
+    "id": 11940,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1141,
+    "title": "BUSAN 지역 데이터에서 RANK() OVER(PARTITION BY region ORDER BY amount DESC) 결과로 옳은 것은?",
+    "options": [
+      "1, 1, 2",
+      "1, 3, 3",
+      "1, 2, 3",
+      "1, 2, 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "BUSAN 의 amount 를 내림차순으로 보면 450, 200, 200 이다. RANK 는 동점에 같은 순위를 주고 그 다음 순위를 건너뛰므로 1, 2, 2 다(다음 순위가 있었다면 4). 정답은 ④번이다. ① 1, 1, 2 는 1위가 동점일 때의 모양이다. ② 1, 3, 3 은 동점 순위를 뒤쪽 번호로 매긴 것으로 RANK 의 규칙이 아니다. ③ 1, 2, 3 은 동점도 따로 번호를 매기는 ROW_NUMBER 의 결과다.",
+    "chapter": "윈도우 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1152",
+    "_category": "윈도우 함수",
+    "references": [
+      {
+        "type": "table",
+        "caption": "판매 데이터",
+        "headers": [
+          "REGION",
+          "SELLER",
+          "AMOUNT"
+        ],
+        "rows": [
+          [
+            "SEOUL",
+            "KIM",
+            "500"
+          ],
+          [
+            "SEOUL",
+            "LEE",
+            "300"
+          ],
+          [
+            "BUSAN",
+            "PARK",
+            "450"
+          ],
+          [
+            "BUSAN",
+            "CHOI",
+            "200"
+          ],
+          [
+            "BUSAN",
+            "JUNG",
+            "200"
+          ]
+        ]
       }
     ]
   },
@@ -40276,6 +39305,256 @@ export const AI_MOCK: QuizQuestion[] = [
           [
             "4",
             "Z"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11952,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1153,
+    "title": "다음 PIVOT SQL 결과 컬럼 구성으로 옳은 것은?",
+    "options": [
+      "dept, Q1, Q2",
+      "Q1, Q2만",
+      "dept, amount",
+      "dept, quarter_cd, amount"
+    ],
+    "correctIndex": 0,
+    "explanation": "PIVOT 결과에는 IN 목록에 쓰지 않은 남은 칼럼(dept)이 행 기준으로 남고, quarter_cd 값이 Q1, Q2 칼럼으로 펼쳐진다. quarter_cd 와 amount 는 PIVOT 에 쓰였으므로 결과에 남지 않는다. 정답은 ①번이다. ② dept 가 빠지면 어느 부서의 값인지 알 수 없다. ③·④ 는 PIVOT 하기 전 원본 칼럼 구성이다.",
+    "chapter": "PIVOT",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1165",
+    "_category": "PIVOT",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT dept, Q1, Q2\nFROM (\n  SELECT dept, quarter_cd, amount\n  FROM sales_q\n)\nPIVOT (\n  SUM(amount)\n  FOR quarter_cd IN ('Q1' AS Q1,\n                     'Q2' AS Q2)\n);"
+      },
+      {
+        "type": "table",
+        "caption": "SALES_Q 테이블",
+        "headers": [
+          "DEPT",
+          "QUARTER_CD",
+          "AMOUNT"
+        ],
+        "rows": [
+          [
+            "SALES",
+            "Q1",
+            "100"
+          ],
+          [
+            "SALES",
+            "Q2",
+            "120"
+          ],
+          [
+            "DEV",
+            "Q1",
+            "200"
+          ],
+          [
+            "DEV",
+            "Q2",
+            "180"
+          ],
+          [
+            "HR",
+            "Q1",
+            "90"
+          ],
+          [
+            "HR",
+            "Q2",
+            "110"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11954,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1155,
+    "title": "다음 SQL 실행 결과 행 수는?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 2,
+    "explanation": "HAVING MIN(salary) >= 2500 은 부서의 최저 급여가 2,500 이상인 부서만 남긴다. SALES 최저 2,000 → 탈락, DEV 최저 3,700 → 남음, HR 최저 2,800 → 남음. 결과는 2행이다. 정답은 ③번이다. ① 4 는 원본에 없는 부서 수다. ② 1 은 인원이 1명인 HR 을 잘못 뺀 경우다. ④ 3 은 HAVING 을 적용하지 않은 부서 수다.",
+    "chapter": "그룹 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1168",
+    "_category": "그룹 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT dept, COUNT(*) FROM emp\nGROUP BY dept\nHAVING MIN(salary) >= 2500;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP 테이블",
+        "headers": [
+          "EMP_ID",
+          "DEPT",
+          "SALARY"
+        ],
+        "rows": [
+          [
+            "1",
+            "SALES",
+            "3000"
+          ],
+          [
+            "2",
+            "SALES",
+            "2500"
+          ],
+          [
+            "3",
+            "SALES",
+            "2000"
+          ],
+          [
+            "4",
+            "SALES",
+            "3500"
+          ],
+          [
+            "5",
+            "DEV",
+            "5000"
+          ],
+          [
+            "6",
+            "DEV",
+            "4200"
+          ],
+          [
+            "7",
+            "DEV",
+            "4100"
+          ],
+          [
+            "8",
+            "DEV",
+            "3900"
+          ],
+          [
+            "9",
+            "DEV",
+            "3700"
+          ],
+          [
+            "10",
+            "HR",
+            "2800"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11955,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1156,
+    "title": "다음 SQL 결과로 옳은 것은?",
+    "options": [
+      "845",
+      "850",
+      "846",
+      "840"
+    ],
+    "correctIndex": 1,
+    "explanation": "ROUND(845.56, -1) 은 소수점 왼쪽 첫째 자리(일의 자리)에서 반올림해 십의 자리까지 남긴다. 845.56 의 일의 자리 5 에서 올림 → 850. 정답은 ②번이다. ① 845 는 TRUNC(845.56) 의 결과다. ③ 846 은 ROUND(845.56) 의 결과다. ④ 840 은 TRUNC(845.56, -1) 의 결과다.",
+    "chapter": "함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1169",
+    "_category": "단일행 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT ROUND(845.56, -1) FROM dual;"
+      }
+    ]
+  },
+  {
+    "id": 11960,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1161,
+    "title": "다음 데이터에서 주문이 없는 고객 ID는?",
+    "options": [
+      "102, 104",
+      "103, 104",
+      "104",
+      "101"
+    ],
+    "correctIndex": 0,
+    "explanation": "ORDERS 에 나오는 고객은 101(두 번)과 103 뿐이므로, CUSTOMER 중 주문이 없는 고객은 102 와 104 다(NOT EXISTS 나 LEFT OUTER JOIN … IS NULL 로 구한다). 정답은 ①번이다. ② 103 은 주문 9003 이 있다. ③ 104 만 고르면 102 를 빠뜨린다. ④ 101 은 주문이 두 건 있다.",
+    "chapter": "서브쿼리",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1174",
+    "_category": "서브쿼리",
+    "references": [
+      {
+        "type": "table",
+        "caption": "CUSTOMER",
+        "headers": [
+          "CUSTOMER ID",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "101",
+            "KIM"
+          ],
+          [
+            "102",
+            "LEE"
+          ],
+          [
+            "103",
+            "PARK"
+          ],
+          [
+            "104",
+            "CHOI"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "ORDERS",
+        "headers": [
+          "ORDER ID",
+          "CUSTOMER ID"
+        ],
+        "rows": [
+          [
+            "9001",
+            "101"
+          ],
+          [
+            "9002",
+            "101"
+          ],
+          [
+            "9003",
+            "103"
           ]
         ]
       }
@@ -40445,6 +39724,78 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "text",
         "content": "㉠ 부모의 주식별자가 자식의 주식별자 구성 요소가 된다.\n㉡ 식별 관계가 계속 이어지면 아래 엔터티로 갈수록 주식별자 칼럼 수가 늘어난다.\n㉢ 식별 관계에서는 부모 키가 자식의 PK 가 되므로 자식 쪽에 외래키가 생기지 않는다.\n㉣ 식별 관계로 받은 자식의 외래키 칼럼은 PK 의 일부이므로 NULL 이 될 수 없다."
+      }
+    ]
+  },
+  {
+    "id": 11974,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1175,
+    "title": "다음 계층형 질의에서 DEV_A 행의 ROOT_NAME 값으로 옳은 것은?",
+    "options": [
+      "NULL",
+      "DEV_MGR",
+      "DEV_A",
+      "CEO"
+    ],
+    "correctIndex": 3,
+    "explanation": "CONNECT_BY_ROOT 는 현재 행이 속한 계층의 최상위(START WITH 로 시작한) 행의 값을 돌려준다. DEV_A → DEV_MGR → CEO 로 올라가므로 root_name 은 CEO 다. 정답은 ④번이다. ① 루트 행이 있으므로 NULL 이 아니다. ② DEV_MGR 은 DEV_A 의 바로 위 상위(PRIOR)다. ③ DEV_A 는 자기 자신이다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1191",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT CONNECT_BY_ROOT emp_name\n         AS root_name,\n       emp_name,\n       LEVEL AS lv\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            "NULL"
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
       }
     ]
   },
@@ -40661,6 +40012,192 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 12015,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1216,
+    "title": "다음 SQL 결과에서 CEO의 LEVEL 값으로 옳은 것은?",
+    "options": [
+      "1",
+      "2",
+      "NULL",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "계층형 질의에서 START WITH 로 시작하는 루트 행의 LEVEL 은 1 이다. CEO 가 루트이므로 LEVEL = 1. 정답은 ①번이다. ② 2 는 CEO 바로 아래 관리자들의 LEVEL 이다. ③ 계층 질의 결과의 LEVEL 은 NULL 이 되지 않는다. ④ LEVEL 은 0 이 아니라 1 부터 시작한다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1239",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT emp_name, LEVEL\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            ""
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12016,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1217,
+    "title": "다음 SQL 결과에서 gr = 1 이고 gp = 1 인 행 수는?",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "ROLLUP(region, product) 는 (region, product) 4행, region 별 소계 2행, 전체 총계 1행을 만든다. GROUPING 은 해당 칼럼이 집계로 묶여 NULL 이 된 행에서 1 이다. 두 값이 모두 1 인 행은 총계 1행뿐이다. 정답은 ④번이다. ① 2 는 region 별 소계(gr = 0, gp = 1) 행 수다. ② 3 은 소계와 총계를 합친 수다. ③ 총계 행이 있으므로 0 이 아니다.",
+    "chapter": "그룹 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1240",
+    "_category": "그룹 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT region,\n       product,\n       SUM(amount) AS amt,\n       GROUPING(region) AS gr,\n       GROUPING(product) AS gp\nFROM order_amt\nGROUP BY ROLLUP(region, product);"
+      },
+      {
+        "type": "table",
+        "caption": "ORDER_AMT 테이블",
+        "headers": [
+          "REGION",
+          "PRODUCT",
+          "AMOUNT"
+        ],
+        "rows": [
+          [
+            "SEOUL",
+            "A",
+            "100"
+          ],
+          [
+            "SEOUL",
+            "B",
+            "200"
+          ],
+          [
+            "BUSAN",
+            "A",
+            "150"
+          ],
+          [
+            "BUSAN",
+            "B",
+            "50"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12022,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1223,
+    "title": "다음 SQL 결과로 조회되는 사원 수는?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "두 조건을 모두 만족해야 센다. SALES: 평균 2,500, 최고 3,000 − 500 = 2,500 → A(3,000)만 만족. DEV: 평균 4,250, 최고 5,000 − 500 = 4,500 → C(5,000)만 만족. 총 2명이다. 정답은 ①번이다. ② 3 은 두 번째 조건을 빼고 셌을 때도 나오지 않는 수다(평균 초과는 A·C 2명). ③ 4 는 조건 없이 전체를 센 값이다. ④ 1 은 한 부서만 계산한 경우다.",
+    "chapter": "서브쿼리",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1246",
+    "_category": "서브쿼리",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT COUNT(*)\nFROM emp e\nWHERE e.salary > (\n        SELECT AVG(s.salary)\n        FROM emp s\n        WHERE s.dept = e.dept\n      )\n  AND e.salary >= (\n        SELECT MAX(s2.salary) - 500\n        FROM emp s2\n        WHERE s2.dept = e.dept\n      );"
+      },
+      {
+        "type": "table",
+        "caption": "EMP 테이블",
+        "headers": [
+          "EMP_NAME",
+          "DEPT",
+          "SALARY"
+        ],
+        "rows": [
+          [
+            "A",
+            "SALES",
+            "3000"
+          ],
+          [
+            "B",
+            "SALES",
+            "2000"
+          ],
+          [
+            "C",
+            "DEV",
+            "5000"
+          ],
+          [
+            "D",
+            "DEV",
+            "3500"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": 12024,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -40745,6 +40282,78 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "text",
         "content": "작업1: INSERT A\nSAVEPOINT S1\n작업2: INSERT B\nROLLBACK TO S1\n작업3: INSERT C\nCOMMIT"
+      }
+    ]
+  },
+  {
+    "id": 12037,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1238,
+    "title": "다음 SQL 결과에서 리프 노드 수로 옳은 것은?",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "CONNECT_BY_ISLEAF 는 하위 행이 없는 말단 행에서 1 이다. CEO·SALES_MGR·DEV_MGR 은 부하가 있어 0 이고, SALES_A·SALES_B·DEV_A·DEV_B 네 명이 1 이다. 정답은 ①번이다. ② 5 는 말단 4명에 CEO 를 더한 잘못된 수다. ③ 2 는 중간 관리자 수다. ④ 3 은 관리자(CEO 포함) 수다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1263",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT COUNT(*)\nFROM (\n  SELECT emp_name,\n         CONNECT_BY_ISLEAF AS is_leaf\n  FROM emp_tree\n  START WITH mgr_id IS NULL\n  CONNECT BY PRIOR emp_id = mgr_id\n) x\nWHERE is_leaf = 1;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            ""
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
       }
     ]
   },
@@ -40864,6 +40473,66 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 12047,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "1과목",
+    "number": 1248,
+    "title": "다음 테이블과 가정 기준으로 우선 분리해야 할 대상 조합으로 가장 적절한 것은?",
+    "options": [
+      "모든 컬럼을 하나의 코드 테이블로 이동한다.",
+      "고객명과 상품명을 같은 컬럼에 저장한다.",
+      "주문 관련 속성과 상품 관련 속성을 분리한다.",
+      "주문번호와 상품번호를 하나의 문자열로 합친다."
+    ],
+    "correctIndex": 2,
+    "explanation": "가정에 따르면 고객명·고객등급은 주문번호에만, 상품명은 상품번호에만 종속된다. 기본키(주문번호 + 상품번호)의 일부에만 종속되는 부분 함수 종속이므로, 2정규화로 주문 속성(고객명·등급)과 상품 속성(상품명)을 각각 분리하는 것이 우선이다. 정답은 ③번이다. ① 모든 칼럼을 코드 테이블로 옮기는 것은 정규화가 아니다. ② 서로 다른 속성을 한 칼럼에 넣으면 원자성(1정규형)을 깨뜨린다. ④ 키를 문자열로 합치는 것은 종속 관계를 해결하지 못한다.",
+    "chapter": "정규화",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1275",
+    "_category": "정규화",
+    "references": [
+      {
+        "type": "text",
+        "content": "주문번호는 고객명과 고객등급을 결정하고, 상품번호는 상품명을 결정한다고 가정한다."
+      },
+      {
+        "type": "table",
+        "caption": "주문 테이블",
+        "headers": [
+          "ORDER_NO",
+          "PRODUCT_NO",
+          "PRODUCT_NAME",
+          "CUSTOMER_NAME",
+          "CUSTOMER_GRADE"
+        ],
+        "rows": [
+          [
+            "1001",
+            "P01",
+            "SQL BOOK",
+            "KIM",
+            "VIP"
+          ],
+          [
+            "1001",
+            "P02",
+            "DB BOOK",
+            "KIM",
+            "VIP"
+          ],
+          [
+            "1002",
+            "P03",
+            "NOTE",
+            "LEE",
+            "BASIC"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": 12051,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -40891,6 +40560,32 @@ export const AI_MOCK: QuizQuestion[] = [
       {
         "type": "text",
         "content": "㉠ USER1 은 GRANT SELECT ON EMP TO USER2 를 실행할 수 있다.\n㉡ USER1 이 USER2 에게 부여한 뒤 USER1 의 SELECT 권한이 회수되면, USER2 의 권한도 함께 회수된다.\n㉢ USER1 은 이 권한만으로 EMP 테이블에 INSERT 할 수 있다.\n㉣ WITH GRANT OPTION 은 객체 권한에, WITH ADMIN OPTION 은 시스템 권한과 롤에 쓴다."
+      }
+    ]
+  },
+  {
+    "id": 12055,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1256,
+    "title": "다음 표현식 결과로 옳은 것은?",
+    "options": [
+      "에러",
+      "0",
+      "100",
+      "NULL"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oracle 에서 산술 연산에 NULL 이 하나라도 들어가면 결과는 NULL 이다. 100 + NULL = NULL. 정답은 ④번이다. ① 문법 오류가 아니므로 에러는 나지 않는다. ② NULL 은 0 이 아니다(0 으로 바꾸려면 NVL(…, 0)). ③ NULL 을 무시하고 100 이 나오는 것은 SUM 같은 집계 함수에서의 동작이다.",
+    "chapter": "함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1284",
+    "_category": "NULL",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT 100 + NULL FROM dual;"
       }
     ]
   },
@@ -41047,6 +40742,124 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 12069,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1270,
+    "title": "다음 SQL 결과 값으로 옳은 것은?",
+    "options": [
+      "2",
+      "1과 2",
+      "결과 없음",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Oracle 은 집합 연산자(UNION·INTERSECT·MINUS)의 우선순위가 같아 위에서부터 차례로 계산한다. (1 UNION 2) = {1, 2}, 그 결과 INTERSECT {2} = {2} 다. 정답은 ①번이다. ② 1 과 2 는 INTERSECT 를 먼저 계산하는 표준 SQL·PostgreSQL 방식(1 UNION (2 INTERSECT 2))의 결과다 — DBMS 마다 다르므로 괄호로 순서를 밝히는 것이 안전하다. ③ 공통 값 2 가 있으므로 결과가 있다. ④ 1 은 INTERSECT 에서 걸러진다.",
+    "chapter": "집합 연산자",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1301",
+    "_category": "집합 연산자",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT 1 AS n FROM DUAL UNION\nSELECT 2 FROM DUAL\nINTERSECT\nSELECT 2 AS n FROM DUAL;"
+      }
+    ]
+  },
+  {
+    "id": 12070,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1271,
+    "title": "명령이 수행된 순서를 따라가면, 다음 트랜잭션 흐름에 대한 설명으로 옳은 것은?",
+    "options": [
+      "작업2와 작업3만 반영된다.",
+      "모든 작업이 취소된다.",
+      "작업1만 반영된다.",
+      "작업1, 작업2만 반영된다."
+    ],
+    "correctIndex": 3,
+    "explanation": "ROLLBACK TO S2 는 SAVEPOINT S2 이후의 작업(작업3)만 취소하고 트랜잭션은 계속된다. 이어진 COMMIT 으로 작업1·작업2 가 반영된다. 정답은 ④번이다. ① 작업3 은 취소되었고 작업1 은 남아 있다. ② 전체 ROLLBACK 이 아니라 저장점까지만 되돌렸다. ③ ROLLBACK TO S1 이었다면 작업1 만 반영된다.",
+    "chapter": "트랜잭션 관리",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1302",
+    "_category": "트랜잭션 관리",
+    "references": [
+      {
+        "type": "text",
+        "content": "작업1: INSERT A\nSAVEPOINT S1\n작업2: UPDATE B\nSAVEPOINT S2\n작업3: INSERT C\nROLLBACK TO S2\nCOMMIT"
+      }
+    ]
+  },
+  {
+    "id": 12074,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1275,
+    "title": "다음 SQL에서 반환되는 A.ID 값으로 옳은 것은?",
+    "options": [
+      "2",
+      "1, 3",
+      "2, 4",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "LEFT OUTER JOIN 은 A 의 모든 행을 남기고, B 에 짝이 없으면 B 칼럼을 NULL 로 채운다. WHERE b.id IS NULL 은 짝이 없는 행만 남기므로 A.ID 는 1, 3 이다(안티 조인). 정답은 ②번이다. ① 2 는 짝이 있는 행이라 WHERE 에서 걸러진다. ③ 4 는 B 에만 있는 ID 라 LEFT JOIN 결과에 나오지 않는다. ④ 1 만 고르면 3 을 빠뜨린다.",
+    "chapter": "조인",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1307",
+    "_category": "JOIN",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT a.id,\n       COALESCE(b.grade, 'NONE')\n         AS grade\nFROM A a\nLEFT OUTER JOIN B b\n  ON a.id = b.id\nWHERE b.id IS NULL\nORDER BY a.id;"
+      },
+      {
+        "type": "table",
+        "caption": "LEFT OUTER JOIN — Table A",
+        "headers": [
+          "ID",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "SEOUL"
+          ],
+          [
+            "2",
+            "BUSAN"
+          ],
+          [
+            "3",
+            "DAEGU"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "LEFT OUTER JOIN — Table B",
+        "headers": [
+          "ID",
+          "GRADE"
+        ],
+        "rows": [
+          [
+            "2",
+            "SILVER"
+          ],
+          [
+            "4",
+            "GOLD"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": 12076,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -41092,6 +40905,78 @@ export const AI_MOCK: QuizQuestion[] = [
         "type": "sql",
         "caption": "[SQL]",
         "code": "CREATE VIEW V_SALES AS\nSELECT EMP_ID, DEPT\nFROM   EMP\nWHERE  DEPT = 'SALES'\nWITH CHECK OPTION;\n\n㉠ INSERT INTO V_SALES\n     VALUES (5, 'SALES');\n㉡ INSERT INTO V_SALES\n     VALUES (6, 'DEV');\n㉢ UPDATE V_SALES SET DEPT = 'DEV'\n   WHERE EMP_ID = 1;\n㉣ DELETE FROM V_SALES\n   WHERE EMP_ID = 3;"
+      }
+    ]
+  },
+  {
+    "id": 12077,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1278,
+    "title": "다음 SQL 결과에서 SALES_B의 루트 값으로 옳은 것은?",
+    "options": [
+      "CEO",
+      "SALES_B",
+      "NULL",
+      "SALES_MGR"
+    ],
+    "correctIndex": 0,
+    "explanation": "CONNECT_BY_ROOT 는 현재 행이 속한 계층의 루트(START WITH 행) 값을 돌려준다. SALES_B → SALES_MGR → CEO 이므로 루트는 CEO 다. 정답은 ①번이다. ② SALES_B 는 자기 자신이다. ③ 루트가 있으므로 NULL 이 아니다. ④ SALES_MGR 은 바로 위 상위(PRIOR emp_name)의 값이다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1311",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT emp_name,\n       CONNECT_BY_ROOT emp_name\n         AS root_name\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            ""
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
       }
     ]
   },
@@ -41246,6 +41131,148 @@ export const AI_MOCK: QuizQuestion[] = [
     ]
   },
   {
+    "id": 12117,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1318,
+    "title": "다음 SQL 실행 결과로 반환되는 행 수는?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "INNER JOIN 은 양쪽에 모두 있는 ID(2, 3)만 남기고, 각 ID 는 B 와 한 번씩 매칭되어 COUNT(*) = 1 이다. HAVING 을 통과한 2행이 결과다. 정답은 ①번이다. ② 3 은 A 의 전체 행 수다. ③ 4 는 B 에만 있는 ID 4 까지 센 값이다. ④ 1 은 한 ID 만 매칭된다고 본 경우다.",
+    "chapter": "조인",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1355",
+    "_category": "JOIN",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT a.id,\n       COUNT(*) AS cnt\nFROM A a\nJOIN B b\n  ON a.id = b.id\nGROUP BY a.id\nHAVING COUNT(*) = 1\nORDER BY a.id;"
+      },
+      {
+        "type": "table",
+        "caption": "A 테이블",
+        "headers": [
+          "ID",
+          "NAME"
+        ],
+        "rows": [
+          [
+            "1",
+            "ALPHA"
+          ],
+          [
+            "2",
+            "BETA"
+          ],
+          [
+            "3",
+            "GAMMA"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "B 테이블",
+        "headers": [
+          "ID",
+          "VAL"
+        ],
+        "rows": [
+          [
+            "2",
+            "X"
+          ],
+          [
+            "3",
+            "Y"
+          ],
+          [
+            "4",
+            "Z"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12121,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1322,
+    "title": "다음 계층형 질의 결과에서 CONNECT_BY_ISLEAF = 1 이고 LEVEL = 3 인 행 수는?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "correctIndex": 1,
+    "explanation": "LEVEL 3 에는 SALES_A·SALES_B·DEV_A·DEV_B 네 명이 있고, 모두 부하가 없어 CONNECT_BY_ISLEAF = 1 이다. 정답은 ②번이다. ① 3 이나 ④ 2 는 일부를 빠뜨린 수다. ③ 5 는 LEVEL 1(CEO)을 더한 수로, CEO 는 하위 행이 있어 리프가 아니다.",
+    "chapter": "계층형 질의",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1359",
+    "_category": "계층형 질의",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT emp_name,\n       LEVEL AS lv,\n       CONNECT_BY_ISLEAF AS is_leaf\nFROM emp_tree\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id\nORDER SIBLINGS BY emp_name;"
+      },
+      {
+        "type": "table",
+        "caption": "EMP_TREE 테이블",
+        "headers": [
+          "EMP_ID",
+          "EMP_NAME",
+          "MGR_ID"
+        ],
+        "rows": [
+          [
+            "1",
+            "CEO",
+            ""
+          ],
+          [
+            "2",
+            "SALES_MGR",
+            "1"
+          ],
+          [
+            "3",
+            "DEV_MGR",
+            "1"
+          ],
+          [
+            "4",
+            "SALES_A",
+            "2"
+          ],
+          [
+            "5",
+            "SALES_B",
+            "2"
+          ],
+          [
+            "6",
+            "DEV_A",
+            "3"
+          ],
+          [
+            "7",
+            "DEV_B",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": 12128,
     "examSetId": "ai-mock",
     "examLabel": "모의고사",
@@ -41314,6 +41341,68 @@ export const AI_MOCK: QuizQuestion[] = [
           [
             "9003",
             "103"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12129,
+    "examSetId": "ai-mock",
+    "examLabel": "모의고사",
+    "subject": "2과목",
+    "number": 1330,
+    "title": "다음 SQL 결과에서 rn <> rnk 인 행 수는?",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "BUSAN 의 200점 두 행(CHOI, JUNG)은 RANK 로 둘 다 2 지만, ROW_NUMBER 는 seller 순으로 CHOI 2, JUNG 3 을 준다. rn ≠ rnk 인 행은 JUNG 1행이다. SEOUL 과 PARK 은 동점이 없어 두 값이 같다. 정답은 ④번이다. ① 2 는 동점 두 행을 모두 센 것이다. ② 3 은 BUSAN 전체를 센 것이다. ③ 동점이 있으므로 0 이 아니다.",
+    "chapter": "윈도우 함수",
+    "_source": "sqld-1140",
+    "_origId": "sqld-1368",
+    "_category": "윈도우 함수",
+    "references": [
+      {
+        "type": "sql",
+        "code": "SELECT region,\n       seller,\n       amount,\n       ROW_NUMBER() OVER (\n         PARTITION BY region\n         ORDER BY amount DESC,\n                  seller ASC\n       ) AS rn,\n       RANK() OVER (\n         PARTITION BY region\n         ORDER BY amount DESC\n       ) AS rnk\nFROM sales_rank;"
+      },
+      {
+        "type": "table",
+        "caption": "SALES_RANK 테이블",
+        "headers": [
+          "REGION",
+          "SELLER",
+          "AMOUNT"
+        ],
+        "rows": [
+          [
+            "SEOUL",
+            "KIM",
+            "500"
+          ],
+          [
+            "SEOUL",
+            "LEE",
+            "300"
+          ],
+          [
+            "BUSAN",
+            "PARK",
+            "450"
+          ],
+          [
+            "BUSAN",
+            "CHOI",
+            "200"
+          ],
+          [
+            "BUSAN",
+            "JUNG",
+            "200"
           ]
         ]
       }
