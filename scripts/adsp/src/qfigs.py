@@ -240,8 +240,8 @@ def f46_43():
 DEN45 = [('a', 'b', 0.4), ('d', 'e', 0.6), ('f', 'g', 0.9), ('c', 'de', 1.2), ('ab', 'cde', 2.1), ('abcde', 'fg', 3.0)]
 
 def f45_44():
-    f = Fig(460, 300, '덴드로그램', 'q45-44')
-    p = P(f, 56, 30, 370, 220, (-0.5, 6.5), (0, 3.3))
+    f = Fig(500, 300, '덴드로그램', 'q45-44')
+    p = P(f, 56, 30, 420, 220, (-0.5, 8.3), (0, 3.3))
     f.line(p.x, p.y, p.x, p.y + p.h, 'bstr', 1.2)
     for t in [0, 1, 2, 3]:
         f.line(p.x - 4, p.Y(t), p.x, p.Y(t), 'bstr', 1)
@@ -257,7 +257,7 @@ def f45_44():
     for c in 'abcdefg':
         f.text(p.X(pos[c][0]), p.Y(0) + 16, c, 12, 'fg2', 600)
     f.line(p.x, p.Y(1.5), p.x + p.w, p.Y(1.5), 'fg3', 1.3, '6 4')
-    f.text(p.x + p.w, p.Y(1.5) - 8, 'Height = 1.5', 10.5, 'fg3', 600, anchor='end')
+    f.text(p.X(7.45), p.Y(1.5) - 8, 'Height = 1.5', 10.5, 'fg3', 600)
     return f.svg()
 
 def H(svg, caption):
