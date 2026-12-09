@@ -1315,7 +1315,7 @@
         "오늘 날짜로부터 6일 후 두 번째 월요일을 출력한다."
       ],
       "correctIndex": 2,
-      "explanation": "ADD_MONTHS 함수는 6개월을 더하고 NEXT_DAY 함수는 지정된 요일의 첫 번째 날짜를 출력한다. 즉, 문제에서는 6개월 후 첫 번째 월요일을 출력한다.",
+      "explanation": "안쪽부터 계산한다. ADD_MONTHS(SYSDATE, 6)은 오늘에서 6개월 뒤 날짜이고, NEXT_DAY(날짜, '월요일')는 그 날짜 '다음'에 오는 첫 번째 월요일을 돌려준다(날짜가 월요일이면 그다음 주 월요일). 그래서 결과는 '6개월 후 첫 번째 월요일'이다. '6일 후'라는 보기는 ADD_MONTHS 가 개월이 아니라 일을 더한다고 본 착각이다(일을 더하려면 SYSDATE + 6). '두 번째 월요일'이라는 보기는 NEXT_DAY 를 두 번 적용해야 나오는 값이다. 요일 이름은 세션 언어(NLS) 설정을 따라 영어 환경에서는 'MONDAY' 로 써야 한다. PostgreSQL 에는 ADD_MONTHS·NEXT_DAY 가 없어 CURRENT_DATE + INTERVAL '6 months' 에 요일 계산을 더해 구한다.",
       "references": [
         {
           "type": "sql",
@@ -5719,7 +5719,7 @@
         "NULL"
       ],
       "correctIndex": 1,
-      "explanation": "COALESCE 는 인수를 왼쪽부터 보고 처음 나오는 NULL 이 아닌 값을 돌려준다. 첫 값은 NULL, 두 번째가 '2' 이므로 결과는 '2' 다(②). 뒤의 '1' 은 볼 필요도 없다.",
+      "explanation": "COALESCE 는 인수를 왼쪽부터 보며 처음 나오는 NULL 이 아닌 값을 돌려준다. 첫 인수는 NULL 이고 두 번째 '2' 가 NULL 이 아니므로 결과는 '2' 다. 'NULL' 은 첫 인수를 그대로 돌려준다고 본 착각, '1' 은 마지막 인수를 고른 착각, '3' 은 값을 더한다고 본 착각('2' + '1')이다. 결과는 숫자가 아니라 문자 '2' 다. PostgreSQL 도 COALESCE 가 같고, DUAL 없이 SELECT COALESCE(NULL, '2', '1') 로 쓴다.",
       "references": [
         {
           "type": "sql",
