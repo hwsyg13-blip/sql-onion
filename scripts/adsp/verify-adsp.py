@@ -216,7 +216,38 @@ def checks46():
     out += [('50 complete', min(d.values()) == 2 and min(max(6,5), max(10,9), 4) == 4 and max(6,10,5,9) == 10 and min(6,10,5,9) == 5 and (6+10+5+9)/4 == 7.5)]
     return out
 
-CHECKS = {46: checks46, 47: checks47, 48: checks48, 49: checks49, 50: checks50, 51: checks51}
+def checks45():
+    out = []
+    w = [1.2,1.5,1.8,2.0,2.1,2.3,2.4,2.6,2.7,2.9,3.0,3.1,3.3,3.4,3.6,3.8,4.0,4.2,4.5,4.9,5.3,5.8,6.4,7.2,8.5,9.4,12.6,15.4]
+    q1, q3 = q7(w,.25), q7(w,.75); i = q3-q1; hi = q3+1.5*i
+    lo_h, hi_h = np.median(w[:14]), np.median(w[14:]); hi2 = hi_h+1.5*(hi_h-lo_h)
+    out += [('21 summary', round(q1,3) == 2.55 and round(q3,3) == 5.425 and round(i,3) == 2.875 and round(np.mean(w),3) == 4.639 and np.median(w) == 3.5
+             and [x for x in w if x > hi] == [12.6,15.4] == [x for x in w if x > hi2] and round(hi,1) == 9.7)]
+    X_, Y_ = np.array([-2,-1,0,1,2]), np.array([4,1,0,1,4]); out += [('22 r0', abs(np.corrcoef(X_,Y_)[0,1]) < 1e-12)]
+    out += [('24 adj', round(1-(1-.8811)*29/26,4) == .8674 or round(1-(1-.8811)*29/26,3) == .867)]
+    TP, FN, FP, TN = 45, 5, 15, 125
+    out += [('25 cm', TP/(TP+FP) == .75 and TP/(TP+FN) == .9 and round((TP+TN)/190,3) == .895 and FP/(TP+FP) == .25)]
+    d = np.array([3,4]); out += [('26 dist', np.sqrt((d**2).sum()) == 5 and d.sum() == 7 and d.max() == 4)]
+    dist = lambda a, b: math.hypot(a, 1-b)
+    out += [('27 roc', round(dist(.1,.9),3) == .141 and round(dist(.4,.95),3) == .403 and round(dist(.05,.6),3) == .403)]
+    obs = np.array([[30,30],[30,10]]); e = obs.sum(1)[:,None]*obs.sum(0)[None,:]/obs.sum()
+    out += [('32 chi', e[0,0] == 36 and list(e.ravel()) == [36,24,24,16] and ((obs-e)**2/e).sum() == 6.25)]
+    v = [2,4,4,4,5,5,7,9]
+    out += [('33 desc', np.mean(v) == 5 and np.median(v) == 4.5 and round(np.var(v,ddof=1),3) == 4.571 and np.var(v) == 4)]
+    out += [('36 pred', round(-21.2151+4.0763*27,1) == 88.8 and round(4.0763*27,1) == 110.1 and round(4.0763-21.2151*27,1) == -568.7 and round(1.8617+.0712*27,1) == 3.8)]
+    temp = [18,20,21,23,24,25,26,28,29,30,32,33]; ice = [52,61,65,70,78,80,86,92,97,101,110,113]
+    b1, b0 = np.polyfit(temp, ice, 1); out += [('36 fit', round(b1,4) == 4.0763 and round(b0,4) == -21.2151)]
+    out += [('38 aic', min([135.2,118.9,121.0]) == 118.9 < 120.4)]
+    sd = [1.634,1.381,.506]; out += [('40 pca', round(sd[0]**2,2) == 2.67 and round(sd[1]**2,2) == 1.91 and sd[2]**2 < 1 and round(sd[2]**2/5,3) == .051)]
+    out += [('44 cut', sum(h > 1.5 for *_, h in [('a','b',.4),('d','e',.6),('f','g',.9),('c','de',1.2),('ab','cde',2.1),('abcde','fg',3.0)]) + 1 == 3)]
+    tx = {('빵','버터'):30, ('빵',):20, ('버터',):10, ('우유',):25, ('빵','버터','우유'):15}
+    c = lambda *it: sum(n for k, n in tx.items() if set(it) <= set(k))
+    out += [('45 conf', sum(tx.values()) == 100 and c('빵') == 65 and c('빵','버터') == 45 and round(45/65,2) == .69 and round(45/55,2) == .82 and round(30/65,2) == .46 and round((45/65)/(c('버터')/100),2) == 1.26)]
+    x = np.arange(1,7); y = 2.0**x
+    out += [('50 corr', round(np.corrcoef(x,y)[0,1],3) == .906 and stats.spearmanr(x,y)[0] == 1)]
+    return out
+
+CHECKS = {45: checks45, 46: checks46, 47: checks47, 48: checks48, 49: checks49, 50: checks50, 51: checks51}
 
 def structural(rnd, d):
     errs = []

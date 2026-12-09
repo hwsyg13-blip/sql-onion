@@ -236,6 +236,30 @@ def f46_43():
     p.dots([a for a, _ in ROC46], [b for _, b in ROC46], 3.8)
     return f.svg()
 
+# 덴드로그램: (왼쪽, 오른쪽, 높이). 잎은 a~g 순서
+DEN45 = [('a', 'b', 0.4), ('d', 'e', 0.6), ('f', 'g', 0.9), ('c', 'de', 1.2), ('ab', 'cde', 2.1), ('abcde', 'fg', 3.0)]
+
+def f45_44():
+    f = Fig(460, 300, '덴드로그램', 'q45-44')
+    p = P(f, 56, 30, 370, 220, (-0.5, 6.5), (0, 3.3))
+    f.line(p.x, p.y, p.x, p.y + p.h, 'bstr', 1.2)
+    for t in [0, 1, 2, 3]:
+        f.line(p.x - 4, p.Y(t), p.x, p.Y(t), 'bstr', 1)
+        f.text(p.x - 7, p.Y(t), str(t), 10.5, 'fg3', anchor='end')
+    f.text(p.x - 4, p.y - 14, 'Height', 11, 'fg3', 600, anchor='start')
+    pos = {c: (i, 0.0) for i, c in enumerate('abcdefg')}
+    for a, b, h in DEN45:
+        (xa, ya), (xb, yb) = pos[a], pos[b]
+        f.line(p.X(xa), p.Y(ya), p.X(xa), p.Y(h), 'p600', 1.8)
+        f.line(p.X(xb), p.Y(yb), p.X(xb), p.Y(h), 'p600', 1.8)
+        f.line(p.X(xa), p.Y(h), p.X(xb), p.Y(h), 'p600', 1.8)
+        pos[a + b] = ((xa + xb) / 2, h)
+    for c in 'abcdefg':
+        f.text(p.X(pos[c][0]), p.Y(0) + 16, c, 12, 'fg2', 600)
+    f.line(p.x, p.Y(1.5), p.x + p.w, p.Y(1.5), 'fg3', 1.3, '6 4')
+    f.text(p.x + p.w, p.Y(1.5) - 8, 'Height = 1.5', 10.5, 'fg3', 600, anchor='end')
+    return f.svg()
+
 def H(svg, caption):
     return {'type': 'html', 'html': svg, 'caption': caption}
 
@@ -251,6 +275,7 @@ SPEC = {
     (51, 35): ('prepend', f51_35, '그림: 데이터 산점도'),
     (51, 50): ('append', f51_50, '그림: 거리 관계'),
     (47, 29): ('append', f47_29, '그림: 수학 점수 상자그림 (30명)'),
+    (45, 44): ('append', f45_44, '그림: 덴드로그램 (점선: Height = 1.5)'),
     (46, 43): ('prepend', f46_43, '그림: ROC 곡선 (회색 점선: 무작위 분류)'),
     (47, 46): ('prepend', f47_46, '그림: 스크리 도표 (파란 점선: 고유값 1)'),
 }
