@@ -130,7 +130,7 @@ def checks50():
     out = []
     out += [('21 esd', [v for v in [37,45,61,63] if abs(v-50) > 12] == [37, 63])]
     out += [('22 binom', abs(stats.binomtest(6, 6, .5).pvalue - 1/32) < 1e-12 and abs(stats.binomtest(5, 5, .5).pvalue - 1/16) < 1e-12)]
-    out += [('24 indep', round(.4*.5,6) == .2 and round(.4+.5-.2,6) == .7)]
+    out += [('24 indep', round(.4*.5,6) == .2 and round(.4+.5-.2,6) == .7 and round(.2/.4,6) == .5)]
     ssr, sst, dft = 160, 200, 17; sse = sst-ssr; dfe = dft-1; mse = sse/dfe
     out += [('25 anova', mse == 2.5 and ssr/mse == 64 and ssr/sst == .8 and dft+1 == 18)]
     sd = [1.5560,1.2859,1.0288,0.9890,0.9275,0.65699,0.59188,0.49659]
