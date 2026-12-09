@@ -285,3 +285,8 @@
 - 배운 것: **사본(dupKey 같음)은 보기 순서가 다를 수 있다**(cbt-137·013·158·057·050·099·031·051·073 등 cbt-mock 사본은 대개 거꾸로). 해설에 ①~④·'정답은 N번' 을 쓰면 qlib edit() 로 그룹 전체에 같은 글을 넣으면 안 되고, 원본→사본 보기 위치 매핑으로 번호를 바꾸고 조사(①③ 은/이, ②④ 는/가)도 다시 맞춘다. scratchpad/putlib2.py 의 put() 가 이 처리를 하며 '정답은 N번' 이 사본 correctIndex 와 맞는지 assert 한다. audit-content 의 ANSWER_MISMATCH 가 놓친 것을 잡아 준다.
 - 배운 것: 메인 디렉터리(/home/user/sql-onion)에는 node_modules 가 없다. 새 worktree 는 scratchpad/wt-paysrv/node_modules 를 심볼릭 링크한다.
 - 배운 것: PostgreSQL 은 SELECT 'A', 1 UNION ALL SELECT 1, 'A' 에서 타입 불일치가 아니라 "invalid input syntax for type integer" 로 실패한다(unknown 리터럴을 정수로 맞추려 함). PG 문구는 짐작하지 말고 실행해서 적는다.
+
+### 2026-12-09 14시 정기 실행 — 짧은 해설 2차 + 기출 표본 (#426)
+- 잘 된 것: 해설에서 ①~④ 대신 '보기 내용'(예: 'UNION ALL 의 결과', '작업1과 작업4만')으로 오답을 가리키면, 보기 순서가 다른 사본에도 그대로 맞아 qlib edit() 로 그룹 전체에 한 번에 넣을 수 있다. putlib2 의 번호 매핑이 필요 없다. 단계 표시는 ①② 대신 (1)(2) 로 쓴다(assert 로 원문자 금지).
+- 배운 것: 오답 '착각 경로'를 쓸 때는 숫자를 직접 다시 계산한다. 처음 쓴 설명 4건(0379 '10', 0835 '40', 0702 '800', 0422 '8건')이 실제 계산과 맞지 않아 고쳤다. 근거를 못 찾는 보기는 '근거 없는 값'이라고 쓰는 편이 낫다.
+- 배운 것: authored JSON 중 sqld-quiz-1140·cbt-mock 은 src 로 직접 import 되어 빌드 산출 ts 가 바뀌지 않는다. round-*.json·ai-mock 은 src/data/rounds/*.ts 를 다시 만든다.
