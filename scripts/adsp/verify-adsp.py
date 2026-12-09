@@ -202,8 +202,26 @@ def theory_check(round_files):
             if 'code' in s and not s['code'].get('output'): errs.append(f"theory {c['id']}/{s['id']}: R 출력 없음")
             t = s.get('table')
             if t and any(len(row) != len(t['headers']) for row in t['rows']): errs.append(f"theory {c['id']}/{s['id']}: 표 열 수 불일치")
+        for s in c['sections']:
+            for fid in s.get('figures', []):
+                if fid not in d.get('figures', {}): errs.append(f"theory {c['id']}/{s['id']}: 도식 {fid} 메타 없음")
+            for qid in s.get('pastQuestions', []):
+                if qid not in qids: errs.append(f"theory {c['id']}/{s['id']}: 없는 문항 {qid}")
         for qid in c.get('pastQuestions', []):
             if qid not in qids: errs.append(f"theory {c['id']}: 없는 문항 {qid}")
+    # 도식 파일: 존재, XML 파싱, 라이트/다크 대응을 위해 색은 CSS 변수만 사용
+    import xml.etree.ElementTree as ET
+    base = os.path.join(ROOT, 'scripts', 'authored', 'adsp')
+    for fid, m in d.get('figures', {}).items():
+        fp = os.path.join(base, m['file'])
+        if not os.path.exists(fp): errs.append(f'figure {fid}: 파일 없음'); continue
+        txt = open(fp, encoding='utf-8').read()
+        try: ET.fromstring(txt)
+        except ET.ParseError as ex: errs.append(f'figure {fid}: SVG 파싱 실패 {ex}')
+        bare = re.findall(r'(?:fill|stroke):(#[0-9A-Fa-f]{3,6})', txt)
+        if bare: errs.append(f'figure {fid}: CSS 변수 없이 쓴 색 {bare[:3]}')
+    linked = sum(len(s.get('pastQuestions', [])) for c in d['chapters'] for s in c['sections'])
+    if linked != len(qids): errs.append(f'theory: 섹션에 연결된 문항 {linked} ≠ 전체 {len(qids)}')
     return errs
 
 def main():

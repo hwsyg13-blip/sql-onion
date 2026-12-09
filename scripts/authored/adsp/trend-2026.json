@@ -1,0 +1,379 @@
+{
+ "questions": 200,
+ "topics": [
+  {
+   "id": "ts",
+   "name": "시계열(정상성·ARIMA·ACF)",
+   "section": "a34.s8",
+   "count": 11,
+   "rounds": 4
+  },
+  {
+   "id": "reg",
+   "name": "회귀분석·잔차",
+   "section": "a34.s6",
+   "count": 10,
+   "rounds": 4
+  },
+  {
+   "id": "assoc",
+   "name": "연관분석(지지도·신뢰도·향상도)",
+   "section": "a35.s6",
+   "count": 8,
+   "rounds": 4
+  },
+  {
+   "id": "prob",
+   "name": "확률·확률분포·기댓값",
+   "section": "a34.s2",
+   "count": 8,
+   "rounds": 3
+  },
+  {
+   "id": "db",
+   "name": "DB 특징·활용 측면",
+   "section": "a11.s4",
+   "count": 7,
+   "rounds": 4
+  },
+  {
+   "id": "tree",
+   "name": "의사결정나무·지니",
+   "section": "a35.s2",
+   "count": 7,
+   "rounds": 4
+  },
+  {
+   "id": "split",
+   "name": "데이터 분할·붓스트랩·과적합",
+   "section": "a35.s1",
+   "count": 7,
+   "rounds": 3
+  },
+  {
+   "id": "cov",
+   "name": "공분산·상관분석",
+   "section": "a34.s5",
+   "count": 6,
+   "rounds": 4
+  },
+  {
+   "id": "nn",
+   "name": "인공신경망·SVM·기타 모형",
+   "section": "a35.s3",
+   "count": 6,
+   "rounds": 4
+  },
+  {
+   "id": "clust",
+   "name": "군집분석(계층·k-means·DBSCAN)",
+   "section": "a35.s5",
+   "count": 6,
+   "rounds": 4
+  },
+  {
+   "id": "ready",
+   "name": "준비도·성숙도",
+   "section": "a22.s3",
+   "count": 6,
+   "rounds": 3
+  },
+  {
+   "id": "master",
+   "name": "마스터플랜 고려 요소·로드맵",
+   "section": "a22.s1",
+   "count": 5,
+   "rounds": 4
+  },
+  {
+   "id": "test",
+   "name": "가설 검정·오류",
+   "section": "a34.s3",
+   "count": 5,
+   "rounds": 4
+  },
+  {
+   "id": "outlier",
+   "name": "이상값 탐지·처리",
+   "section": "a33.s4",
+   "count": 5,
+   "rounds": 3
+  },
+  {
+   "id": "learn",
+   "name": "지도·비지도 학습과 과제 연결",
+   "section": "a35.s1",
+   "count": 5,
+   "rounds": 3
+  },
+  {
+   "id": "infosys",
+   "name": "정보시스템·DW/DM",
+   "section": "a11.s5",
+   "count": 5,
+   "rounds": 3
+  },
+  {
+   "id": "consid",
+   "name": "분석 기획 고려 사항·프로젝트 관리",
+   "section": "a21.s2",
+   "count": 5,
+   "rounds": 3
+  },
+  {
+   "id": "tech",
+   "name": "빅데이터 활용 기법",
+   "section": "a12.s3",
+   "count": 4,
+   "rounds": 4
+  },
+  {
+   "id": "cm",
+   "name": "혼동행렬·평가 지표",
+   "section": "a35.s4",
+   "count": 4,
+   "rounds": 4
+  },
+  {
+   "id": "ds",
+   "name": "데이터 사이언티스트 역량",
+   "section": "a13.s1",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "topdown",
+   "name": "하향식·상향식 접근",
+   "section": "a21.s6",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "gov",
+   "name": "거버넌스·품질·플랫폼",
+   "section": "a22.s5",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "pca",
+   "name": "주성분 분석",
+   "section": "a34.s9",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "logit",
+   "name": "로지스틱 회귀",
+   "section": "a35.s2",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "dikw",
+   "name": "DIKW 피라미드",
+   "section": "a11.s2",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "sampling",
+   "name": "표본추출·표본오차",
+   "section": "a34.s1",
+   "count": 4,
+   "rounds": 3
+  },
+  {
+   "id": "anova",
+   "name": "t-검정·분산분석·비모수",
+   "section": "a34.s4",
+   "count": 4,
+   "rounds": 2
+  },
+  {
+   "id": "seci",
+   "name": "SECI·암묵지/형식지",
+   "section": "a11.s3",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "risk",
+   "name": "빅데이터 위기 요인·통제",
+   "section": "a12.s4",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "org",
+   "name": "분석 조직 구조",
+   "section": "a22.s4",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "eda",
+   "name": "R 요약 통계 읽기",
+   "section": "a31.s2",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "unit",
+   "name": "데이터 크기 단위",
+   "section": "a11.s6",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "ens",
+   "name": "앙상블(배깅·부스팅·RF)",
+   "section": "a35.s3",
+   "count": 3,
+   "rounds": 3
+  },
+  {
+   "id": "bigdata",
+   "name": "빅데이터 정의·가치",
+   "section": "a12.s1",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "paradigm",
+   "name": "가치 패러다임·맵리듀스",
+   "section": "a12.s5",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "ptype",
+   "name": "분석 주제 유형(2×2)",
+   "section": "a21.s1",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "crisp",
+   "name": "CRISP-DM",
+   "section": "a21.s4",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "scale",
+   "name": "척도",
+   "section": "a34.s1",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "dist",
+   "name": "거리 계산",
+   "section": "a35.s5",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "missing",
+   "name": "결측값 처리",
+   "section": "a33.s3",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "bdm",
+   "name": "빅데이터 분석 방법론 5단계",
+   "section": "a21.s5",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "model",
+   "name": "방법론 모델(폭포수·나선형)",
+   "section": "a21.s3",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "mds",
+   "name": "다차원척도법",
+   "section": "a34.s9",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "change",
+   "name": "빅데이터 본질적 변화",
+   "section": "a12.s2",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "proto",
+   "name": "프로토타이핑",
+   "section": "a21.s7",
+   "count": 2,
+   "rounds": 2
+  },
+  {
+   "id": "dtype1",
+   "name": "정성·정량 데이터",
+   "section": "a11.s1",
+   "count": 1,
+   "rounds": 1
+  },
+  {
+   "id": "quad",
+   "name": "우선순위 사분면",
+   "section": "a22.s2",
+   "count": 1,
+   "rounds": 1
+  },
+  {
+   "id": "ci",
+   "name": "추정·신뢰구간",
+   "section": "a34.s3",
+   "count": 1,
+   "rounds": 1
+  },
+  {
+   "id": "kdd",
+   "name": "KDD",
+   "section": "a21.s4",
+   "count": 1,
+   "rounds": 1
+  },
+  {
+   "id": "scope",
+   "name": "분석 기회 발굴 범위",
+   "section": "a21.s7",
+   "count": 1,
+   "rounds": 1
+  },
+  {
+   "id": "regvar",
+   "name": "변수 선택·AIC",
+   "section": "a34.s7",
+   "count": 1,
+   "rounds": 1
+  }
+ ],
+ "qtypes": {
+  "1": {
+   "사례 판단": 18,
+   "개념 구분": 21,
+   "계산": 1
+  },
+  "2": {
+   "사례 판단": 10,
+   "개념 구분": 30
+  },
+  "3": {
+   "R 출력 해석": 21,
+   "개념 구분": 75,
+   "사례 판단": 5,
+   "계산": 19
+  }
+ }
+}
