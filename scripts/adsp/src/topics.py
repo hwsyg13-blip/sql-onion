@@ -67,6 +67,8 @@ OVERRIDES = {
   '48-40': 'learn', '48-42': 'nn', '48-47': 'clust', '49-28': 'prob', '49-30': 'reg',
   '49-34': 'outlier', '50-25': 'reg', '50-34': 'cov', '50-48': 'split',
   '48-17': 'master', '48-37': 'reg', '49-14': 'master',
+  '47-4': 'risk', '47-5': 'bigdata', '47-6': 'tech', '47-12': 'consid', '47-16': 'master', '47-21': 'scale',
+  '47-22': 'eda', '47-26': 'prob', '47-28': 'test', '47-31': 'reg', '47-32': 'reg', '47-34': 'anova', '47-43': 'nn',
 }
 
 def classify(q, rnd=None):
@@ -95,7 +97,9 @@ def qtype(q):
 
 def load(auth_dir):
     rows = []
-    for n in (48, 49, 50, 51):
-        for q in json.load(open(os.path.join(auth_dir, f'round-{n}.json')))['authored']:
+    import glob
+    for f in sorted(glob.glob(os.path.join(auth_dir, 'round-*.json'))):
+        n = int(re.search(r'round-(\d+)', f).group(1))
+        for q in json.load(open(f))['authored']:
             rows.append((n, q))
     return rows
