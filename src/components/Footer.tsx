@@ -33,7 +33,7 @@ export const Footer = ({ pricingOpen = false }) => (
       <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
         {pricingOpen && <FooterLink href="/pricing">요금제</FooterLink>}
         <FooterLink href="/terms.html">이용약관</FooterLink>
-        <FooterLink href="/privacy.html"><strong style={{ fontWeight: 700 }}>개인정보처리방침</strong></FooterLink>
+        <FooterLink href="/privacy.html">개인정보처리방침</FooterLink>
       </nav>
       <div style={{ color: 'var(--fg-4)', fontSize: 11.5, lineHeight: 1.7 }}>
         © 2026 SQLD양파

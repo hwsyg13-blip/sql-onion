@@ -11,7 +11,6 @@ import {
 } from '../lib/adsp';
 
 const card = { background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 12, boxShadow: 'var(--shadow-sm)' };
-const h2s = { fontSize: 18, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px' };
 
 // 이론 섹션으로 갈 때 스크롤할 섹션 id (주소에는 장 id 만 넣는다)
 let pendingSection: string | null = null;
@@ -54,7 +53,6 @@ const PageHead = ({ icon: I, eyebrow, title, children }) => (
   </>
 );
 
-const Stars = ({ n }) => n ? <span aria-label={`출제 빈도 ${n}단계`} style={{ color: 'var(--point-600)', letterSpacing: 1, fontSize: 13 }}>{'★'.repeat(n)}<span style={{ color: 'var(--border-default)' }}>{'★'.repeat(3 - n)}</span></span> : null;
 
 const sectionMap = (theory) => {
   const m = {};
@@ -123,263 +121,311 @@ export const AdspQuestionCard = ({ q, picked, onPick, reveal, theory, onNavigate
 };
 
 // ───────────────────────── 홈 ─────────────────────────
+// SQLD 홈(HomeScreen)과 같은 틀: 히어로 · 바로가기 3칸 · 내 학습 현황 + 시험 정보 · 학습 순서. 장식용 그래프는 두지 않는다.
+const hoverOn = (e) => { e.currentTarget.style.borderColor = 'var(--point-500)'; };
+const hoverOff = (e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; };
+
 export const AdspHome = ({ onNavigate }) => {
-  const { rounds, theory, error } = useAdsp(true);
-  if (!rounds || !theory) return <Loading error={error}/>;
+  const { rounds, error } = useAdsp(false);
+  if (!rounds) return <Loading error={error}/>;
   const exam = nextAdspExam();
   const prog = adspProgress.get();
   const qs = allQuestions(rounds);
   const solved = qs.filter(q => prog.answers[q.id]);
   const correct = solved.filter(q => prog.answers[q.id].ok).length;
-  const topics = theory.trend.topics.slice(0, 10);
-  const maxC = Math.max(...topics.map(t => t.count));
-  const firstRound = rounds[0]?.round;
+  const planDone = Object.values(prog.plan || {}).filter(Boolean).length;
+  const nextDay = Math.min(28, planDone + 1);
+  const dDayValue = !exam ? '미정' : exam.dday === 0 ? 'D-DAY' : `D-${exam.dday}`;
+  const dDayUnit = !exam ? '일정 발표 예정' : exam.confirmed ? '남음' : '남음 (예정)';
   return (
-    <Page>
-      <section className="home-hero" style={{
-        ...card, borderRadius: 24, padding: '40px 44px', display: 'flex', gap: 32, alignItems: 'center',
-        background: 'linear-gradient(135deg, var(--point-050), var(--bg-card))', marginBottom: 20,
-      }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
-            <Tag tone="solid">ADsP · 데이터분석 준전문가</Tag>
-            {exam && <Tag tone="outline">제{exam.no}회 {exam.date.slice(5).replace('-', '/')} {exam.confirmed ? '' : '(예정)'} · D-{exam.dday}</Tag>}
+    <div className="home-page" style={{ maxWidth: 1080, margin: '0 auto', padding: '32px 28px 80px' }}>
+      <section className="home-hero" style={{ borderRadius: 20, padding: '44px 44px', display: 'flex', gap: 36, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ flex: '2 1 360px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <span style={{ fontSize: 13, color: 'var(--point-600)', fontWeight: 600, letterSpacing: '0.04em' }}>ADsP · 4주 합격 루틴</span>
           </div>
-          <h1 className="home-hero-title" style={{ fontSize: 40, fontWeight: 800, color: 'var(--fg-1)', letterSpacing: '-0.02em', lineHeight: 1.18, margin: '0 0 12px' }}>
-            ADsP 4주 합격 루틴
+          <h1 className="home-hero-title" style={{ fontSize: 44, fontWeight: 800, color: 'var(--fg-1)', letterSpacing: '-0.02em', lineHeight: 1.15, margin: '0 0 14px' }}>
+            ADsP, <span style={{ color: 'var(--point-600)' }}>양파처럼</span> 한 겹씩.
           </h1>
-          <p className="home-hero-text" style={{ fontSize: 16, color: 'var(--fg-2)', lineHeight: 1.7, margin: '0 0 22px', maxWidth: 520, wordBreak: 'keep-all' }}>
-            2026년 기출 {rounds.length}회분 {qs.length}문항을 계산·R 출력·상황 판단 문제로 다시 만들었어요. 배점이 큰 3과목부터, 많이 나온 주제부터 공부해요.
+          <p className="home-hero-text" style={{ fontSize: 16, color: 'var(--fg-2)', lineHeight: 1.7, maxWidth: 460, margin: 0 }}>
+            배점이 큰 3과목부터, 매일 1시간씩 4주만에 완성하는 ADsP 자격증. 기출 {rounds.length}회분 {qs.length}문항을 풀어 봐요.
           </p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Btn size="lg" onClick={() => onNavigate('adsp-cbt', `round-${firstRound}`)} iconRight={<Ic.ArrowRight size={16}/>}>{firstRound}회 기출 CBT 풀기</Btn>
-            <Btn size="lg" variant="outline" onClick={() => onNavigate('adsp-learn-detail', 'a00')}>공부법 먼저 보기</Btn>
+          <div style={{ display: 'flex', gap: 10, marginTop: 24, flexWrap: 'wrap' }}>
+            <Btn size="lg" onClick={() => onNavigate('adsp-plan')} iconRight={<Ic.ArrowRight/>}>4주 계획</Btn>
+            <Btn size="lg" variant="outline" onClick={() => onNavigate('adsp-learn')}>이론 보기</Btn>
           </div>
         </div>
-        <div className="home-hero-mascot" style={{ flex: '0 0 auto' }}><Mascot size={150}/></div>
+        <div className="home-hero-mascot" style={{ flex: '1 1 220px', display: 'flex', justifyContent: 'center' }}>
+          <Mascot size={168}/>
+        </div>
       </section>
 
-      <div className="adsp-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 28 }}>
+      <section style={{ marginTop: 28, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
         {[
-          { icon: Ic.ListChecks, t: '기출 CBT', d: `${rounds.map(r => r.round).join('·')}회 · 50문항 90분`, to: () => onNavigate('adsp-exams') },
-          { icon: Ic.Target, t: '주제별 연습', d: `${theory.trend.topics.length}개 주제 · 바로 채점`, to: () => onNavigate('adsp-quiz') },
-          { icon: Ic.Calendar, t: '4주 공부 계획', d: '하루 할 일과 확인 문항', to: () => onNavigate('adsp-plan') },
-        ].map(x => (
-          <button key={x.t} onClick={x.to} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', gap: 12, alignItems: 'center' }}>
-            <span style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--point-100)', color: 'var(--point-600)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}><x.icon size={20}/></span>
-            <span style={{ minWidth: 0 }}>
-              <span style={{ display: 'block', fontWeight: 700, color: 'var(--fg-1)', fontSize: 15 }}>{x.t}</span>
-              <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: 13, marginTop: 2 }}>{x.d}</span>
-            </span>
-          </button>
-        ))}
-      </div>
+          { to: () => onNavigate('adsp-exams'), tone: 'point', title: '기출문제 CBT', sub: '실제 시험처럼 OMR 답안지로', icon: Ic.ListChecks, cta: '회차 선택' },
+          { to: () => onNavigate('adsp-quiz'), tone: 'blue', title: '주제별 연습', sub: '주제를 골라 한 문제씩 · 즉시 채점', badge: '추천', icon: Ic.Target, cta: '시작하기' },
+          { to: () => onNavigate('adsp-learn-detail', 'a00'), tone: 'peach', title: '출제 경향·공부법', sub: '많이 나온 주제와 4주 공부 순서', icon: Ic.Book, cta: '읽어보기' },
+        ].map(c => {
+          const I = c.icon;
+          const accent = c.tone === 'point' ? 'var(--point-600)' : c.tone === 'blue' ? 'var(--info-fg)' : 'var(--wrong-fg)';
+          const accentBg = c.tone === 'point' ? 'var(--point-100)' : c.tone === 'blue' ? 'var(--info-bg)' : 'var(--wrong-bg)';
+          return (
+            <button key={c.title} onClick={c.to} onMouseEnter={hoverOn} onMouseLeave={hoverOff} style={{
+              textAlign: 'left', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+              borderRadius: 16, padding: '22px 22px', cursor: 'pointer', fontFamily: 'inherit',
+              boxShadow: 'var(--shadow-sm)', display: 'flex', flexDirection: 'column', gap: 14, transition: 'border-color 150ms, transform 150ms',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: accentBg, color: accent, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><I size={22}/></div>
+                {c.badge && <Tag tone={c.tone === 'point' ? 'green' : c.tone === 'blue' ? 'blue' : 'peach'} size="sm">{c.badge}</Tag>}
+              </div>
+              <div>
+                <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--fg-1)', marginBottom: 4 }}>{c.title}</div>
+                <div style={{ fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.55 }}>{c.sub}</div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: accent, fontSize: 13, fontWeight: 600, marginTop: 'auto' }}>{c.cta} <Ic.ArrowRight size={14}/></div>
+            </button>
+          );
+        })}
+      </section>
 
-      <div className="dashboard-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 16, marginBottom: 28 }}>
-        <section style={{ ...card, padding: '22px 22px' }}>
-          <h2 style={h2s}>많이 나온 주제 <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--fg-3)' }}>{rounds.length}회분 {qs.length}문항 기준</span></h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
-            {topics.map(t => (
-              <button key={t.id} onClick={() => onNavigate('adsp-quiz', t.id)} title="이 주제 연습하기" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 46px', gap: 10, alignItems: 'center', background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
-                <span style={{ minWidth: 0 }}>
-                  <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--fg-2)', marginBottom: 4, gap: 8 }}>
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
-                    <span style={{ color: 'var(--fg-3)', flex: '0 0 auto' }}>{t.rounds === rounds.length ? `${rounds.length}회 모두` : `${rounds.length}회 중 ${t.rounds}회`}</span>
-                  </span>
-                  <span style={{ display: 'block', height: 8, borderRadius: 99, background: 'var(--bg-muted)', overflow: 'hidden' }}>
-                    <span style={{ display: 'block', height: '100%', width: `${(t.count / maxC) * 100}%`, background: t.rounds === rounds.length ? 'var(--point-600)' : 'var(--point-500)', borderRadius: 99 }}/>
-                  </span>
-                </span>
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--fg-1)', textAlign: 'right' }}>{t.count}문항</span>
-              </button>
+      <section style={{ marginTop: 28, display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }} className="dashboard-grid">
+        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '22px 24px', boxShadow: 'var(--shadow-sm)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 16 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)', margin: 0 }}>내 학습 현황</h3>
+            <button onClick={() => onNavigate('adsp-plan')} style={{ background: 'none', border: 0, color: 'var(--point-600)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>4주 계획 보기 →</button>
+          </div>
+          <div className="home-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
+            {[
+              { l: '학습 진도', v: String(planDone), u: '/ 28일', c: 'var(--point-600)' },
+              { l: '푼 문항', v: String(solved.length), u: '문항', c: 'var(--info-fg)' },
+              { l: '정답률', v: String(solved.length ? Math.round(correct / solved.length * 100) : 0), u: '%', c: 'var(--point-600)' },
+              { l: '시험까지', v: dDayValue, u: dDayUnit, c: exam && exam.dday <= 7 ? 'var(--wrong-fg)' : 'var(--point-600)' },
+            ].map(s => (
+              <div key={s.l}>
+                <div style={{ fontSize: 12, color: 'var(--fg-3)', fontWeight: 600, marginBottom: 6 }}>{s.l}</div>
+                <div style={{ display: 'flex', gap: 4, alignItems: 'baseline' }}>
+                  <div style={{ fontSize: 26, fontWeight: 700, color: s.c, fontFamily: 'var(--font-mono)', letterSpacing: '-0.02em' }}>{s.v}</div>
+                  <div style={{ fontSize: 12, color: 'var(--fg-3)' }}>{s.u}</div>
+                </div>
+              </div>
             ))}
           </div>
-        </section>
-        <section style={{ ...card, padding: '22px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <h2 style={{ ...h2s, margin: 0 }}>내 학습 현황</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <Stat label="푼 문항" value={`${solved.length}`} sub={`/ ${qs.length}`}/>
-            <Stat label="정답률" value={solved.length ? `${Math.round(correct / solved.length * 100)}%` : '–'}/>
+          <div style={{ marginTop: 18 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--fg-3)', marginBottom: 6 }}>
+              <span>{nextDay}일차 · {Math.ceil(nextDay / 7)}주차 {((nextDay - 1) % 7) + 1}일째</span>
+              <span style={{ fontFamily: 'var(--font-mono)' }}>{planDone} / 28일</span>
+            </div>
+            <Progress value={planDone} total={28}/>
           </div>
-          <Progress value={solved.length} total={qs.length}/>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {rounds.map(r => {
-              const e = prog.exams[`round-${r.round}`];
-              return (
-                <div key={r.round} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, color: 'var(--fg-2)' }}>
-                  <span>{r.round}회 CBT</span>
-                  <span style={{ fontWeight: 700, color: e ? (e.pass ? 'var(--correct-fg)' : 'var(--wrong-fg)') : 'var(--fg-4)' }}>{e ? `${e.score}점 ${e.pass ? '합격' : '불합격'}` : '아직 안 풀었어요'}</span>
-                </div>
-              );
-            })}
+        </div>
+        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '22px 24px', boxShadow: 'var(--shadow-sm)' }}>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 14px' }}>시험 정보</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13.5 }}>
+            {[
+              { l: '출제', v: '4지선다 · 50문항' },
+              { l: '시간', v: '90분' },
+              { l: '합격', v: '60점 이상' },
+              { l: '과락', v: '과목별 40% 미만' },
+            ].map(r => (
+              <div key={r.l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: 'var(--fg-3)' }}>{r.l}</span>
+                <span style={{ color: 'var(--fg-1)', fontWeight: 600 }}>{r.v}</span>
+              </div>
+            ))}
           </div>
-          <div style={{ fontSize: 12, color: 'var(--fg-4)' }}>기록은 이 기기에만 저장돼요.</div>
-        </section>
-      </div>
-
-      <section style={{ marginBottom: 28 }}>
-        <h2 style={h2s}>4주 로드맵</h2>
-        <div className="home-roadmap" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-          {ADSP_PLAN.map(w => (
-            <button key={w.week} onClick={() => onNavigate('adsp-plan')} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--point-600)', marginBottom: 6 }}>{w.week}주차</div>
-              <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg-1)', marginBottom: 6 }}>{w.title}</div>
-              <div style={{ fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.55, wordBreak: 'keep-all' }}>{w.desc}</div>
-            </button>
-          ))}
         </div>
       </section>
 
-      <section style={{ ...card, padding: '20px 22px', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-        <div style={{ flex: 1, minWidth: 220 }}>
-          <div style={{ fontWeight: 700, color: 'var(--fg-1)', fontSize: 16, marginBottom: 4 }}>SQLD도 함께 준비한다면</div>
-          <div style={{ fontSize: 14, color: 'var(--fg-3)', lineHeight: 1.6, wordBreak: 'keep-all' }}>ADsP 시험이 SQLD보다 약 2주 먼저예요. 데이터 마트·결측값은 SQLD의 집계·NULL과 겹쳐요.</div>
+      <section style={{ marginTop: 28 }}>
+        <div style={{ marginBottom: 12 }}>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)', margin: 0 }}>학습 순서</h3>
         </div>
-        <Btn variant="outline" onClick={() => onNavigate('home')}>SQLD양파로 가기</Btn>
+        <ol className="home-roadmap" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+          {[
+            { n: 1, icon: Ic.Calendar, title: '4주 계획 따라가기', sub: '1~2주차: 배점이 큰 3과목 통계·마이닝', to: () => onNavigate('adsp-plan') },
+            { n: 2, icon: Ic.Target, title: '틈틈이 주제별 연습', sub: '자투리 시간에 한 문제씩 풀며 감 유지', to: () => onNavigate('adsp-quiz') },
+            { n: 3, icon: Ic.ListChecks, title: '마지막 주 실전 정리', sub: `22~28일차: 기출 ${rounds.length}회를 90분씩`, to: () => onNavigate('adsp-exams') },
+            { n: 4, icon: Ic.Sparkles, title: '시험 전 총정리', sub: '이론에서 자주 나온 섹션만 다시 읽기', to: () => onNavigate('adsp-learn') },
+          ].map(st => {
+            const I = st.icon;
+            return (
+              <li key={st.n}>
+                <button onClick={st.to} onMouseEnter={hoverOn} onMouseLeave={hoverOff} style={{
+                  width: '100%', height: '100%', textAlign: 'left', fontFamily: 'inherit', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+                  borderRadius: 14, padding: '16px 18px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 10, position: 'relative', transition: 'border-color 150ms, transform 150ms',
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--point-600)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800, fontFamily: 'var(--font-mono)', flexShrink: 0 }}>{st.n}</div>
+                    <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--point-050)', color: 'var(--point-600)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><I size={18}/></div>
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg-1)', lineHeight: 1.4 }}>{st.title}</div>
+                  <div style={{ fontSize: 12, color: 'var(--fg-3)', lineHeight: 1.55, marginTop: '-4px' }}>{st.sub}</div>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </section>
-    </Page>
+    </div>
   );
 };
 
-const Stat = ({ label, value, sub }) => (
-  <div style={{ background: 'var(--bg-muted)', borderRadius: 12, padding: '12px 14px' }}>
-    <div style={{ fontSize: 12, color: 'var(--fg-3)', marginBottom: 4 }}>{label}</div>
-    <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1)' }}>{value}<span style={{ fontSize: 13, color: 'var(--fg-3)', fontWeight: 600 }}> {sub}</span></div>
-  </div>
+// ───────────────────────── 4주 계획 ─────────────────────────
+// SQLD 3주 계획(PlanScreen)과 같은 틀: 주차 탭 · 타임라인 · 날짜 카드 · 바로가기 버튼
+const PLAN_SUBJ = ['3과목', '3과목', '1·2과목', '기출'];
+const PLAN_TAB = ['3과목', '3과목', '1·2과목', '실전'];
+
+const PlanAction = ({ icon, label, onClick }) => (
+  <button onClick={onClick}
+    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--point-500)'; e.currentTarget.style.color = 'var(--point-600)'; }}
+    onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-default)'; e.currentTarget.style.color = 'var(--fg-2)'; }}
+    style={{
+      display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 11px', background: 'var(--bg-card)', border: '1px solid var(--border-default)',
+      borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: 'var(--fg-2)', textAlign: 'left',
+      flex: '1 1 auto', minWidth: 0, transition: 'border-color 150ms, color 150ms',
+    }}>
+    <span style={{ color: 'var(--point-600)', flexShrink: 0, display: 'inline-flex' }}>{icon}</span>
+    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
+    <span style={{ marginLeft: 'auto', flexShrink: 0, opacity: 0.6, display: 'inline-flex' }}><Ic.ArrowRight size={11}/></span>
+  </button>
 );
 
-// ───────────────────────── 4주 계획 ─────────────────────────
 export const AdspPlan = ({ onNavigate }) => {
   const { theory, error } = useAdsp(true);
   const [, force] = React.useReducer(x => x + 1, 0);
+  const plan = adspProgress.get().plan;
+  const firstOpen = ADSP_PLAN.flatMap(w => w.days).find(d => !plan[`d${d.day}`])?.day ?? 28;
+  const [week, setWeek] = React.useState(Math.ceil(firstOpen / 7));
   if (!theory) return <Loading error={error}/>;
   const sm = sectionMap(theory);
-  const plan = adspProgress.get().plan;
-  const done = Object.values(plan).filter(Boolean).length;
   const exam = nextAdspExam();
+  const W = ADSP_PLAN.find(w => w.week === week);
   return (
-    <Page narrow>
-      <PageHead icon={Ic.Calendar} eyebrow="ADsP · 4주 계획" title="4주 공부 계획">
-        3과목(30문항) → 1·2과목 → 회차 실전 순서예요. 하루 칸의 이론을 읽고 끝나면 체크하세요.
-        {exam && <> 제{exam.no}회 시험{exam.confirmed ? '' : '(예정)'}까지 <strong style={{ color: 'var(--fg-1)' }}>D-{exam.dday}</strong>.</>}
-      </PageHead>
-      <div style={{ ...card, padding: '14px 18px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 14 }}>
-        <span style={{ fontWeight: 700, color: 'var(--fg-1)', fontSize: 14, flex: '0 0 auto' }}>{done} / 28일</span>
-        <div style={{ flex: 1 }}><Progress value={done} total={28}/></div>
+    <div style={{ maxWidth: 1080, margin: '0 auto', padding: '32px 28px 80px' }}>
+      <div style={{ marginBottom: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--point-600)', fontSize: 12, fontWeight: 700, letterSpacing: '0.04em' }}>
+          <Ic.Calendar size={14}/> 4-WEEK ROUTINE
+        </div>
+        <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em' }}>4주 공부계획</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: 'var(--fg-3)', flexWrap: 'wrap' }}>
+          {exam ? <>
+            <span>제{exam.no}회 시험 : {Number(exam.date.slice(5, 7))}월 {Number(exam.date.slice(8))}일{exam.confirmed ? '' : ' (예정)'}</span>
+            <span style={{ color: 'var(--border-strong)' }}>·</span>
+            <strong style={{ color: exam.dday <= 7 ? 'var(--wrong-fg)' : 'var(--point-600)', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>D-{exam.dday}</strong>
+          </> : <strong style={{ color: 'var(--point-600)' }}>다음 시험 일정 발표 예정</strong>}
+        </div>
       </div>
-      {ADSP_PLAN.map(w => (
-        <section key={w.week} style={{ marginBottom: 26 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
-            <h2 style={{ ...h2s, margin: 0 }}>{w.week}주차 · {w.title}</h2>
-            <span style={{ fontSize: 13, color: 'var(--fg-3)' }}>{w.desc}</span>
-          </div>
-          <div style={{ ...card, overflow: 'hidden' }}>
-            {w.days.map((d, i) => {
-              const k = `d${d.day}`, ok = !!plan[k];
-              return (
-                <div key={d.day} style={{ display: 'flex', gap: 12, padding: '14px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 0, alignItems: 'flex-start' }}>
-                  <button onClick={() => { adspProgress.togglePlan(k); force(); }} aria-label={`${d.day}일차 완료 표시`} aria-pressed={ok} style={{
-                    width: 26, height: 26, borderRadius: 8, flex: '0 0 auto', marginTop: 1, cursor: 'pointer',
-                    border: `1.5px solid ${ok ? 'var(--point-600)' : 'var(--border-default)'}`,
-                    background: ok ? 'var(--point-600)' : 'var(--bg-card)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                  }}>{ok && <Ic.Check size={15}/>}</button>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: ok ? 'var(--fg-3)' : 'var(--fg-1)', textDecoration: ok ? 'line-through' : 'none' }}>
-                      <span style={{ color: 'var(--point-600)', marginRight: 8 }}>{d.day}일</span>{d.title}
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                      {(d.sections || []).map(ref => sm[ref] && (
-                        <button key={ref} onClick={() => goSection(onNavigate, ref)} style={chip}>{sm[ref].s.heading}</button>
-                      ))}
-                      {d.round && <button onClick={() => onNavigate('adsp-cbt', `round-${d.round}`)} style={{ ...chip, background: 'var(--point-600)', color: '#fff', borderColor: 'var(--point-600)' }}>{d.round}회 CBT 시작</button>}
-                      {d.review && <button onClick={() => onNavigate('adsp-quiz')} style={chip}>주제별 연습으로 복습</button>}
-                    </div>
-                  </div>
+
+      <div className="plan-week-tabs" style={{ marginTop: 8, display: 'flex', gap: 0, borderBottom: '1px solid var(--border-subtle)' }}>
+        {ADSP_PLAN.map(w => {
+          const active = week === w.week;
+          const doneW = w.days.filter(d => plan[`d${d.day}`]).length;
+          return (
+            <button key={w.week} onClick={() => setWeek(w.week)} className="plan-week-tab" style={{
+              flex: 1, padding: '12px 8px', background: 'none', border: 0, cursor: 'pointer', fontFamily: 'inherit',
+              fontSize: 14, fontWeight: active ? 700 : 500, color: active ? 'var(--fg-1)' : 'var(--fg-3)',
+              borderBottom: active ? '2px solid var(--point-600)' : '2px solid transparent', marginBottom: -1,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, whiteSpace: 'nowrap',
+            }}>
+              <span>{w.week}주차 · {PLAN_TAB[w.week - 1]}</span>
+              <Tag tone={doneW === w.days.length ? 'green' : 'neutral'} size="sm">{doneW}/{w.days.length}</Tag>
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ marginTop: 20, position: 'relative', paddingLeft: 36 }}>
+        <div style={{ position: 'absolute', left: 14, top: 12, bottom: 12, width: 2, background: 'var(--border-subtle)' }}/>
+        {W.days.map(d => {
+          const k = `d${d.day}`, done = !!plan[k], current = d.day === firstOpen && !done;
+          const names = (d.sections || []).map(r => sm[r]?.s.heading).filter(Boolean);
+          return (
+            <div key={d.day} style={{ position: 'relative', marginBottom: 12 }}>
+              <button onClick={() => { adspProgress.togglePlan(k); force(); }} aria-label={`${d.day}일차 ${done ? '완료 취소' : '완료 표시'}`} aria-pressed={done} title={done ? '완료 취소' : '다 했으면 눌러서 완료 표시'} style={{
+                position: 'absolute', left: -30, top: 18, width: 30, height: 30, borderRadius: 999, cursor: 'pointer', padding: 0,
+                background: done ? 'var(--point-600)' : current ? 'var(--bg-card)' : 'var(--bg-muted)',
+                border: current || done ? '2.5px solid var(--point-600)' : '2px solid var(--border-default)',
+                color: done ? '#fff' : current ? 'var(--point-600)' : 'var(--fg-3)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, fontFamily: 'var(--font-mono)',
+              }}>{done ? <Ic.Check size={14}/> : d.day}</button>
+              <div style={{ background: 'var(--bg-card)', border: current ? '2px solid var(--point-600)' : '1px solid var(--border-subtle)', borderRadius: 12, padding: '16px 20px' }}>
+                <div style={{ display: 'flex', gap: 6, marginBottom: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <Tag tone={d.round ? 'blue' : 'green'} size="sm">{d.round ? '기출' : d.review ? '복습' : PLAN_SUBJ[w0(d.day)]}</Tag>
+                  {current && <Tag tone="solid" size="sm">To-Do</Tag>}
+                  {done && <Tag tone="neutral" size="sm">완료</Tag>}
+                  <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}><Ic.Clock size={12}/> {d.round ? 90 : 60}분</span>
                 </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </Page>
+                <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--fg-1)', marginBottom: 6 }}>Day {d.day} · {d.title}</div>
+                {names.length > 0 && <div style={{ fontSize: 12, color: 'var(--fg-3)', marginBottom: 10 }}>{names.join(' · ')}</div>}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: names.length ? 0 : 10 }}>
+                  {(d.sections || []).filter(r => sm[r]).map(r => <PlanAction key={r} icon={<Ic.Book size={12}/>} label={sm[r].s.heading} onClick={() => goSection(onNavigate, r)}/>)}
+                  {d.round && <PlanAction icon={<Ic.ListChecks size={12}/>} label={`제${d.round}회 기출 CBT`} onClick={() => onNavigate('adsp-cbt', `round-${d.round}`)}/>}
+                  {d.review && <PlanAction icon={<Ic.Target size={12}/>} label="주제별 연습으로 복습" onClick={() => onNavigate('adsp-quiz')}/>}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 16, fontSize: 12, color: 'var(--fg-4)' }}>왼쪽 동그라미를 누르면 그날을 완료로 표시해요. 기록은 이 기기에만 저장돼요.</div>
+    </div>
   );
 };
-// SQLD 의 Btn size="sm" variant="ghost" 와 같은 모양 (알약형 칩은 SQLD 에 없다)
+const w0 = (day) => Math.min(3, Math.floor((day - 1) / 7));
+
 const chip = { background: 'var(--bg-muted)', border: '1px solid var(--border-default)', color: 'var(--fg-2)', borderRadius: 10, padding: '7px 12px', fontSize: 13, lineHeight: 1.2, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 };
 
 // ───────────────────────── 이론 목록 ─────────────────────────
+// SQLD 이론 목록(TheoryListScreen)과 같은 틀: 과목 태그 + 제목 → 단순 카드(제목 + 한 줄)
+const ChapterCard = ({ title, sub, onClick }) => (
+  <button onClick={onClick} onMouseEnter={hoverOn} onMouseLeave={hoverOff} style={{
+    textAlign: 'left', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 12, padding: '14px 16px',
+    cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'var(--shadow-sm)', display: 'flex', flexDirection: 'column', gap: 6, transition: 'border-color 150ms',
+  }}>
+    <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg-1)' }}>{title}</div>
+    <div style={{ fontSize: 12, color: 'var(--fg-3)', lineHeight: 1.5 }}>{sub}</div>
+  </button>
+);
+
 export const AdspLearnList = ({ onNavigate }) => {
   const { theory, error } = useAdsp(true);
-  const [hot, setHot] = React.useState(false);
   if (!theory) return <Loading error={error}/>;
   const intro = theory.chapters.find(c => c.id === 'a00');
   const groups = [
-    { code: '1과목', title: '데이터 이해', share: '10문항' },
-    { code: '2과목', title: '데이터 분석 기획', share: '10문항' },
-    { code: '3과목', title: '데이터 분석', share: '30문항' },
+    { code: '1과목', title: '데이터 이해' },
+    { code: '2과목', title: '데이터 분석 기획' },
+    { code: '3과목', title: '데이터 분석' },
   ];
-  const seen = adspProgress.get().sections;
-  const hotList = theory.chapters.flatMap(c => c.sections.filter(s => s.freq?.stars === 3).map(s => ({ c, s })));
   return (
-    <Page>
-      <PageHead icon={Ic.Book} eyebrow="ADsP · 이론" title="이론">
-        섹션마다 L1 기본 개념 → L2 비교·구분 → L3 계산·출력 해석 순서로 깊어져요. ★는 2026년 기출 4회 중 몇 번, 몇 문항 나왔는지예요.
-      </PageHead>
+    <div style={{ maxWidth: 960, margin: '0 auto', padding: '32px 28px 80px' }}>
+      <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg-1)', margin: '0 0 6px', letterSpacing: '-0.02em' }}>이론</h1>
+      <p style={{ fontSize: 14, color: 'var(--fg-3)', margin: '0 0 28px' }}>과목 → 장 → 절 단위로, 기본 개념부터 계산까지 한 겹씩 익혀봐요</p>
       {intro && (
-        <button onClick={() => onNavigate('adsp-learn-detail', 'a00')} style={{ ...card, width: '100%', padding: '20px 22px', marginBottom: 18, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', gap: 16, alignItems: 'center', background: 'var(--point-050)', borderColor: 'var(--point-100)' }}>
-          <span style={{ fontSize: 28 }}>🧭</span>
-          <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--point-600)' }}>먼저 읽기 · 0장</span>
-            <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: 'var(--fg-1)', margin: '2px 0' }}>{intro.title}</span>
-            <span style={{ display: 'block', fontSize: 13.5, color: 'var(--fg-3)', wordBreak: 'keep-all' }}>{intro.subtitle}</span>
-          </span>
-          <Ic.ChevronRight size={18}/>
-        </button>
+        <section style={{ marginBottom: 40 }}>
+          <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--point-600)', margin: '0 0 10px', letterSpacing: '-0.01em' }}>먼저 읽기</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10 }}>
+            <ChapterCard title={intro.title} sub={intro.subtitle} onClick={() => onNavigate('adsp-learn-detail', 'a00')}/>
+          </div>
+        </section>
       )}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
-        <button onClick={() => setHot(false)} style={{ ...chip, ...(hot ? {} : chipOn) }}>장별로 보기</button>
-        <button onClick={() => setHot(true)} style={{ ...chip, ...(hot ? chipOn : {}) }}>★★★ 섹션만 ({hotList.length})</button>
-      </div>
-      {hot ? (
-        <div style={{ ...card, overflow: 'hidden' }}>
-          {hotList.map(({ c, s }, i) => (
-            <button key={c.id + s.id} onClick={() => goSection(onNavigate, `${c.id}.${s.id}`)} style={{ display: 'flex', width: '100%', gap: 12, padding: '14px 18px', background: 'none', border: 0, borderTop: i ? '1px solid var(--border-subtle)' : 0, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', alignItems: 'center' }}>
-              <Tag size="sm">{c.subjectCode}</Tag>
-              <span style={{ flex: 1, minWidth: 0, color: 'var(--fg-1)', fontWeight: 700, fontSize: 14.5 }}>{s.heading} <span style={{ color: 'var(--fg-3)', fontWeight: 500 }}>· {c.title}</span></span>
-              <span style={{ fontSize: 12.5, color: 'var(--fg-3)', flex: '0 0 auto' }}>{s.freq.count}문항</span>
-            </button>
-          ))}
-        </div>
-      ) : groups.map(g => (
-        <section key={g.code} style={{ marginBottom: 24 }}>
-          <h2 style={{ ...h2s, display: 'flex', gap: 8, alignItems: 'baseline' }}>{g.code} · {g.title} <span style={{ fontSize: 13, color: 'var(--fg-3)', fontWeight: 600 }}>{g.share}</span></h2>
-          <div className="adsp-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
-            {theory.chapters.filter(c => c.subjectCode === g.code).map(c => {
-              const stars = Math.max(0, ...c.sections.map(s => s.freq?.stars || 0));
-              const lc = { L1: 0, L2: 0, L3: 0 }; c.sections.forEach(s => lc[s.layer]++);
-              const read = c.sections.filter(s => seen[`${c.id}.${s.id}`]).length;
-              return (
-                <button key={c.id} onClick={() => onNavigate('adsp-learn-detail', c.id)} style={{ ...card, padding: '18px 18px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--point-600)' }}>{c.chapterTag}</span>
-                    <Stars n={stars}/>
-                  </span>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--fg-1)' }}>{c.title}</span>
-                  <span style={{ fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.55, wordBreak: 'keep-all', flex: 1 }}>{c.subtitle}</span>
-                  <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
-                    <Tag size="sm">기출 {c.pastQuestions.length}</Tag>
-                    {(['L1', 'L2', 'L3']).filter(l => lc[l]).map(l => <Tag key={l} size="sm" tone="outline">{l} {lc[l]}</Tag>)}
-                    {read > 0 && <Tag size="sm" tone="green">읽음 {read}/{c.sections.length}</Tag>}
-                  </span>
-                </button>
-              );
-            })}
+      {groups.map(g => (
+        <section key={g.code} style={{ marginBottom: 40 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 18 }}>
+            <Tag tone="green">{g.code}</Tag>
+            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--fg-1)', margin: 0 }}>{g.title}</h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10 }}>
+            {theory.chapters.filter(c => c.subjectCode === g.code).map(c => (
+              <ChapterCard key={c.id} title={c.title} sub={c.subtitle} onClick={() => onNavigate('adsp-learn-detail', c.id)}/>
+            ))}
           </div>
         </section>
       ))}
-    </Page>
+    </div>
   );
 };
+
 const chipOn = { background: 'var(--point-100)', color: 'var(--point-600)', borderColor: 'transparent' };
 
 // ───────────────────────── 이론 상세 ─────────────────────────
@@ -464,7 +510,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
     <section id={`sec-${s.id}`} style={{ ...card, padding: '24px 24px', scrollMarginTop: 80 }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 10 }}>
         <Tag tone={LAYER_TONE[s.layer]} size="sm">{s.layer} · {theory.layers[s.layer]}</Tag>
-        {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}><Stars n={s.freq.stars}/> 4회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
+        {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}>4회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
       </div>
       <h2 style={{ fontSize: 21, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em' }}>{s.heading}</h2>
       {s.paragraphs.map((p, i) => <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--fg-2)', margin: '0 0 10px', wordBreak: 'keep-all' }}>{renderInlineMd(p)}</p>)}
@@ -826,7 +872,7 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
             </div>
           );
         })}
-        {list.length === 0 && <div style={{ padding: 18, color: 'var(--fg-3)', fontSize: 14 }}>틀린 문항이 없어요. 🎉</div>}
+        {list.length === 0 && <div style={{ padding: 18, color: 'var(--fg-3)', fontSize: 14 }}>틀린 문항이 없어요.</div>}
       </div>
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
         <Btn variant="outline" icon={<Ic.Refresh/>} onClick={onRetry}>다시 풀기</Btn>
@@ -863,10 +909,8 @@ export const AdspQuiz = ({ topic, onNavigate }) => {
           const tq = qs.filter(q => q.topic === t.id);
           const done = tq.filter(q => prog.answers[q.id]);
           const ok = done.filter(q => prog.answers[q.id].ok).length;
-          const stars = t.rounds >= 4 && t.count >= 6 ? 3 : t.rounds >= 3 ? 2 : 1;
           return (
             <button key={t.id} onClick={() => setSel(t.id)} style={{ display: 'flex', width: '100%', gap: 12, padding: '14px 18px', background: 'none', border: 0, borderTop: i ? '1px solid var(--border-subtle)' : 0, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', alignItems: 'center' }}>
-              <Stars n={stars}/>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: 'block', color: 'var(--fg-1)', fontWeight: 700, fontSize: 14.5 }}>{t.name}</span>
                 <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: 12.5, marginTop: 2 }}>{t.count}문항 · 4회 중 {t.rounds}회{done.length ? ` · 푼 문항 ${done.length} (정답 ${ok})` : ''}</span>

@@ -203,7 +203,7 @@ ${ads ? `  <script async src="https://pagead2.googlesyndication.com/pagead/js/ad
 
 const tail = `  </main>
   <footer class="site-footer">
-    <nav><a href="/pricing">요금제</a><a href="/terms.html">이용약관</a><a href="/privacy.html"><strong>개인정보처리방침</strong></a></nav>
+    <nav><a href="/pricing">요금제</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a></nav>
     <div class="copy">© 2026 SQLD양파</div>
   </footer>
 </body>
