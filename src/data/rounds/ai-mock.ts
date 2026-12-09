@@ -132,7 +132,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "START WITH 절은 계층 구조 전개의 시작 위치를 지정하는 구문이다."
     ],
     "correctIndex": 1,
-    "explanation": "ORDER SIBLINGS BY 는 트리 모양은 그대로 두고, 같은 부모 아래 형제끼리만 정렬한다. 트리를 무시하고 전체를 다시 정렬한다는 ②가 틀렸다.",
+    "explanation": "ORDER SIBLINGS BY 는 트리 모양(부모-자식 순서)은 그대로 두고, 같은 부모 아래의 형제끼리만 정렬한다. '전체 트리를 무시하고 완전히 재정렬'은 일반 ORDER BY 의 동작이라 틀린 설명이다. 나머지는 맞다. NOCYCLE 은 이미 나온 데이터가 다시 나와 무한 반복되는 사이클을 막는다. CONNECT BY 는 다음에 전개할 자식을 지정하고, PRIOR 는 방금 읽은 부모 행의 값을 가리킨다(PRIOR 사원번호 = 관리자번호 는 위에서 아래로 전개). START WITH 는 전개를 시작할 루트 행을 지정한다. PostgreSQL 에는 CONNECT BY 가 없어 WITH RECURSIVE 로 같은 계층 전개를 쓴다.",
     "chapter": "계층형 질의",
     "_source": "ai-mock",
     "_origId": "ai-mock-003"
@@ -278,7 +278,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "ON 절에 명시된 조건에 따라 대상 테이블(Target Table)에 해당 데이터가 존재하면 UPDATE를, 존재하지 않으면 INSERT를 수행한다."
     ],
     "correctIndex": 0,
-    "explanation": "MERGE 에서 ON 절에 쓴 조인 키는 '같은 행인지' 판단하는 기준이라 UPDATE 로 바꿀 수 없다(오라클은 오류). 바꿀 수 있다는 ①이 틀렸다.",
+    "explanation": "MERGE 의 ON 절 칼럼은 대상 행과 원본 행이 '같은 행인지' 판단하는 기준이라, WHEN MATCHED 의 UPDATE 로 그 칼럼을 바꿀 수 없다(Oracle 은 ORA-38104 오류). 그래서 '수정할 수 있다'가 부적절하다. 나머지는 맞다. WHEN MATCHED 나 WHEN NOT MATCHED 중 하나만 써도 된다. 한 문장으로 입력·수정을 처리해, 먼저 SELECT 로 존재를 확인한 뒤 분기하는 방식보다 테이블을 덜 읽는다. ON 조건에 맞는 행이 있으면 UPDATE, 없으면 INSERT 한다. PostgreSQL 은 15 버전부터 MERGE 를 지원하고, 그전에는 INSERT … ON CONFLICT DO UPDATE 로 같은 일을 했다.",
     "chapter": "DML",
     "_source": "ai-mock",
     "_origId": "ai-mock-010"
@@ -1250,7 +1250,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "Durability (영속성) - 트랜잭션 실행 전후의 데이터베이스 무결성 제약조건은 항상 유지되어야 한다."
     ],
     "correctIndex": 2,
-    "explanation": "원자성은 '전부 되거나 전부 안 되거나'다 → ③이 맞다. ①은 지속성, ②는 고립성, ④는 일관성의 설명이라 짝이 바뀌었다.",
+    "explanation": "원자성(Atomicity)은 트랜잭션 안의 연산이 전부 반영되거나 전부 취소되어야 한다는 성질(All or Nothing)이라 짝이 맞다. 나머지는 설명이 서로 바뀌어 있다. '완료되면 영구적으로 반영'은 지속성(Durability), '동시에 실행돼도 서로 영향을 주지 않음'은 격리성(Isolation), '실행 전후 무결성 제약 유지'는 일관성(Consistency)의 설명이다. 외우는 요령: A=전부 아니면 전무, C=규칙 유지, I=서로 간섭 없음, D=커밋하면 영구.",
     "chapter": "트랜잭션과 Null",
     "_source": "ai-mock",
     "_origId": "ai-mock-040"
@@ -1640,7 +1640,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "두 테이블 간에 동일한 이름을 가진 모든 컬럼들에 대해 동등(=) 조인을 수행한다."
     ],
     "correctIndex": 1,
-    "explanation": "NATURAL JOIN 의 공통 컬럼은 결과에서 한 컬럼으로 합쳐지므로 앞에 테이블명·별칭을 붙이면 오류가 난다. '반드시 붙여야 한다'는 ②가 틀렸다.",
+    "explanation": "NATURAL JOIN 은 이름이 같은 칼럼을 하나로 합쳐 보여 주므로, 그 공통 칼럼 앞에 테이블명이나 별칭을 붙이면 오류가 난다(Oracle ORA-25155). 그래서 '접두사를 명시해야 한다'가 틀렸다. 나머지는 맞다. 조인 조건을 자동으로 정하므로 ON·USING 을 함께 쓸 수 없다. 이름이 같은 칼럼은 데이터 타입도 같아야 한다. 이름이 같은 모든 칼럼에 대해 동등(=) 조인을 한다. USING 절의 칼럼도 같은 이유로 접두사를 붙이지 않는다. PostgreSQL 도 NATURAL JOIN 을 지원하며 공통 칼럼은 결과에 한 번만 나온다.",
     "chapter": "조인",
     "_source": "ai-mock",
     "_origId": "ai-mock-050"
@@ -5677,7 +5677,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "관계 속성(Associative Attribute)"
     ],
     "correctIndex": 2,
-    "explanation": "파생 속성(Derived Attribute)은 다른 속성을 이용하여 계산된 속성으로 자신의 고유값을 갖지 않고 파생, 유추되어 재산정될 수 있는 속성이다.",
+    "explanation": "파생 속성은 자기 고유의 값을 갖지 않고 다른 속성을 계산해 얻는 속성이다(예: 주문금액 = 단가 × 수량, 나이 = 오늘 − 생년월일). 기본 속성은 업무에서 원래 가지고 있는 속성(예: 단가, 수량)이고, 설계 속성은 업무에는 없지만 설계하면서 만든 속성(예: 일련번호, 상태 코드)이다. '관계 속성'은 속성 분류(기본·설계·파생)에 해당하지 않는다. 파생 속성은 원본이 바뀌면 함께 갱신해야 해 정합성 관리가 필요하므로 꼭 필요한 경우에만 둔다.",
     "chapter": "속성",
     "_source": "cbt-mock",
     "_origId": "cbt-118",
@@ -17377,7 +17377,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "select * from Mytest where order by 주문금액 asc"
     ],
     "correctIndex": 0,
-    "explanation": "위의 결괏값은 주어진 테이블에서 회원번호 = 103에 해당하는 ROW를 먼저 선택한 후 선택된 ROW에 대해서 주문금액을 기준으로 내림차순 정렬한 것이다.",
+    "explanation": "결과는 회원번호 103 의 세 행이 주문금액 30000, 15000, 10000 순, 즉 내림차순이다. WHERE 회원번호 = 103 으로 거르고 ORDER BY 주문금액 DESC 로 정렬하는 문장이 맞다. ORDER BY 주문금액만 쓰면 기본값이 오름차순(ASC)이라 10000 부터 나온다. ORDER BY 가 없으면 행 순서가 보장되지 않는다. 'where order by …' 는 WHERE 뒤에 조건이 없어 문법 오류다. PostgreSQL 도 기본 정렬은 ASC 이고, ORDER BY 가 없으면 순서를 보장하지 않는다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0295",
@@ -19730,7 +19730,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "4"
     ],
     "correctIndex": 0,
-    "explanation": "CROSS JOIN 은 조인 조건 없이 왼쪽 행마다 오른쪽 모든 행을 붙인다(카티션 곱). DEPT 4행 × DEPT 4행 = 16행이 조회된다.",
+    "explanation": "CROSS JOIN 은 조인 조건 없이 왼쪽의 모든 행에 오른쪽의 모든 행을 붙인다(카티션 곱). DEPT 4행 × DEPT 4행 = 16행이다. '4' 는 같은 테이블이라 짝이 하나씩만 생긴다고 본 착각(셀프 조인에 ON A.DEPTNO = B.DEPTNO 조건을 줬을 때), '8' 은 행 수를 더한 답, '12' 는 자기 자신과의 짝(4개)을 뺀 답이다. PostgreSQL 도 CROSS JOIN 이나 FROM DEPT A, DEPT B 로 16행이다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0357",
@@ -20413,7 +20413,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "4"
     ],
     "correctIndex": 0,
-    "explanation": "1번째 테이블에서 10,20,25,30,50,60이 반환되고 2번째 테이블에서 10,20,30,40,50이 반환되기 때문에 총 행 수는 11이 된다.",
+    "explanation": "DISTINCT 는 첫 번째 SELECT 에만 적용된다. mytesta 의 COL1 에서 중복을 없앤 10, 20, 25, 30, 50, 60 이 6행이다. UNION ALL 은 중복을 제거하지 않고 붙이므로 mytestb 의 10, 20, 30, 40, 50 이 그대로 5행 더해져 6 + 5 = 11행이다. '10' 은 한 행을 빠뜨린 값, '12' 는 DISTINCT 를 무시하고 mytesta 의 중복까지 센 경우, '4' 는 근거가 없다. 전체 중복을 없애는 UNION 이었다면 10, 20, 25, 30, 40, 50, 60 의 7행이 된다. PostgreSQL 에서는 FROM 절 서브쿼리에 별칭이 필요했다(16 이후는 생략 가능).",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-0379",
@@ -20984,7 +20984,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "두 개의 테이블을 UNION하면 중복행은 제거되므로 UNION은 SORT를 유발한다."
     ],
     "correctIndex": 3,
-    "explanation": "UNION구는 두 개의 테이블에 대해 정렬을 수행하고 중복된 행을 제거하여 합집합을 생성한다. UNION ALL구는 정렬을 수행하지 않는다.",
+    "explanation": "UNION 은 두 결과를 합친 뒤 중복 행을 제거한다. 중복을 찾으려면 정렬(또는 해시)이 필요해 SORT 연산이 생긴다. 그래서 '중복이 제거되므로 SORT 를 유발한다'가 맞다. '교집합'은 INTERSECT 의 설명이고, '모든 행을 검색'은 중복을 그대로 두는 UNION ALL 의 설명이다. '중복이 제거되지 않으므로 SORT 를 유발'은 원인과 결과가 틀렸다. 중복을 제거하지 않는 UNION ALL 은 정렬이 필요 없어 더 빠르다. PostgreSQL 도 UNION 은 정렬이나 해시로 중복을 제거한다.",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-0409",
@@ -21263,7 +21263,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "A : 스칼라 서브쿼리\nB : 서브쿼리\nC : 인라인 뷰"
     ],
     "correctIndex": 1,
-    "explanation": "큰 의미에서는 모두 서브쿼리이다. SELECT구에 사용하면 스칼라 서브쿼리, FROM구에 사용하면 인라인 뷰, WHERE구에 사용하면 서브쿼리로 구분한다.",
+    "explanation": "넓게 보면 모두 서브쿼리지만, 위치에 따라 이름이 다르다. SELECT 절에서 한 값을 돌려주는 것은 스칼라 서브쿼리(A), FROM 절에서 테이블처럼 쓰는 것은 인라인 뷰(B), WHERE 절 조건에 쓰는 것은 (일반) 서브쿼리(C)다. 나머지 보기는 이 짝을 섞어 놓았다. 인라인 뷰를 SELECT 절에, 스칼라 서브쿼리를 FROM 절에 둔 보기는 위치와 이름이 맞지 않는다. 스칼라 서브쿼리는 행이 2개 이상 나오면 오류다. PostgreSQL 도 같은 분류를 쓰며, FROM 절 서브쿼리에 별칭이 필요했다(16 이후는 생략 가능).",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0419",
@@ -21408,7 +21408,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "5건"
     ],
     "correctIndex": 1,
-    "explanation": "ENAME은 모두 \"T\"로 시작한다. 따라서 SAL이 3000이상인 사람이 3건이고 JOB이 \"CLERK\"은 4건이다. 따라서 총 7건이 조회된다.",
+    "explanation": "AND 가 OR 보다 먼저 계산되므로 조건은 JOB = 'CLERK' 또는 (이름이 T 로 시작하고 SAL >= 3000)이다. 이름은 모두 'TEST…' 라 T 로 시작하니, 뒤 조건은 SAL >= 3000 인 행(TEST8 3000, TEST9 5000, TEST13 3000)으로 3건이다. CLERK 은 TEST1, TEST11, TEST12, TEST14 로 4건이다. 두 조건에 겹치는 행이 없어 4 + 3 = 7건이다. '5건'은 SAL >= 3000 을 '초과'로 읽어 3000 인 TEST8·TEST13 을 뺀 경우이고, '6건'은 그중 하나만 뺀 경우, '8건'은 근거 없는 수다. PostgreSQL 에서도 연산 우선순위와 결과가 같다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0422",
@@ -21848,7 +21848,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "1,3"
     ],
     "correctIndex": 1,
-    "explanation": "인라인 뷰에 있는 DISTINCT구는 중복을 제거하기 때문에 1,A 와 1,B 두개의 행이 조회된다. 따라서 행 수를 계산하는 COUNT는 2,2가 조회된다.",
+    "explanation": "인라인 뷰의 DISTINCT 는 (DATA1, DATA2) 두 칼럼의 조합으로 중복을 없앤다. (1, A) 와 (1, B) 두 행이 남는다. 바깥의 COUNT(칼럼)은 NULL 이 아닌 행 수를 세므로 COUNT(DATA1) = 2, COUNT(DATA2) = 2 이다. '1,1' 은 DISTINCT 가 칼럼마다 따로 적용된다고 본 경우, '2,1' 은 COUNT 가 값의 종류를 센다고(COUNT(DISTINCT DATA1)=1) 본 경우, '1,3' 은 근거가 없다. 값의 종류를 세려면 COUNT(DISTINCT DATA1) 을 써야 한다. PostgreSQL 에서는 인라인 뷰에 별칭이 필요했다(16 이후는 생략 가능).",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0431",
@@ -23315,7 +23315,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "LEFT OUTER JOIN"
     ],
     "correctIndex": 2,
-    "explanation": "주어진 두 개의 테이블에서는 같은 COL1 값을 갖는 튜플을 조회하고 우측 테이블에만 있는 값들이 추가로 조회되므로 RIGHT OUTER JOIN이다.",
+    "explanation": "결과의 앞 두 행(1, 2)은 두 테이블에 공통으로 있는 COL1 이 연결된 행이고, 마지막 행은 오른쪽(SQLD27_2)에만 있는 COL1=4 가 왼쪽 칼럼을 NULL 로 채워 나온 행이다. 오른쪽 테이블의 행을 모두 살리는 RIGHT OUTER JOIN 이다. INNER JOIN 이면 4 행이 없어야 하고, LEFT OUTER JOIN 이면 왼쪽에만 있는 COL1=3 행이 나와야 한다. FULL OUTER JOIN 이면 COL1=3 행과 COL1=4 행이 모두 나와야 한다. PostgreSQL 도 RIGHT [OUTER] JOIN 으로 같다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0477",
@@ -23542,7 +23542,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "상급종합병원에는 의사가 근무하지 않을 수가 있다."
     ],
     "correctIndex": 0,
-    "explanation": "상급종합병원에는 한 명의 혹은 여러 명의 의사가 근무하고 모델링으로는 의사가 없을 수도 있다. 진료는 의사만 할 수 있고 의사는 진료를 하지 않을 수도 있다.",
+    "explanation": "ERD 에서 진료 쪽 관계선의 의사 쪽 끝은 필수(동그라미 없음)다. 진료는 반드시 의사가 해야 하므로 '의사 없이 진료할 수 있다'가 올바르지 않다. 나머지는 맞다. 상급종합병원과 의사는 1:N 이라 한 병원에 여러 의사가 근무한다. 의사 쪽에 선택(동그라미) 표시가 있어 의사가 없는 병원도 모델상 허용된다. 읽는 요령: 관계선 끝의 까마귀발은 '여러 개', 동그라미는 '없어도 됨(선택)', 세로줄은 '반드시 있음(필수)'이다.",
     "chapter": "엔터티",
     "_source": "sqld-1140",
     "_origId": "sqld-0481",
@@ -23992,7 +23992,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "1,2,3"
     ],
     "correctIndex": 2,
-    "explanation": "MINUS 는 위 결과에서 아래 결과에 있는 행을 뺀다. {1, 2, 3} 에서 {1} 을 빼면 2, 3 이 남는다(③).",
+    "explanation": "MINUS 는 위 결과에서 아래 결과에도 있는 행을 뺀다. TEST24 의 {1, 2, 3} 에서 {1} 을 빼면 2, 3 이 남는다. '1' 은 반대로 교집합(INTERSECT)을 구했을 때, '1,2,3' 은 MINUS 를 무시했을 때, '1,2' 는 마지막 행을 뺀다고 착각했을 때의 답이다. MINUS 는 결과의 중복도 제거한다. PostgreSQL 에서는 EXCEPT 로 쓰며(SELECT * FROM test24 EXCEPT SELECT 1), DUAL 없이 FROM 을 생략한다.",
     "chapter": "DML",
     "_source": "sqld-1140",
     "_origId": "sqld-0503",
@@ -24147,7 +24147,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "0"
     ],
     "correctIndex": 2,
-    "explanation": "LIKE 조건으로 조인하면 이름이 맞는 규칙마다 한 행이 생긴다. 조조·조훈은 '조%' 에, 관우는 '%우%' 에 맞아 3 건이다. 정답은 ③ 이다.",
+    "explanation": "LIKE 를 조인 조건으로 쓰면, 이름이 패턴에 맞는 (사원, 규칙) 짝마다 한 행이 생긴다. 조조·조훈은 '조%' 에 맞고, 관우는 '%우%' 에 맞아 모두 3건이다. 한 사원이 여러 패턴에 맞으면 그만큼 행이 늘어날 수 있으니, 짝을 하나씩 세야 한다. '6' 은 테이블 행 수를 곱하는 등 조건 없이 센 경우, '4'·'0' 은 패턴의 %(0글자 이상)와 _(정확히 1글자)를 헷갈린 경우에 나온다. PostgreSQL 에서도 a.ename LIKE b.condition 조인은 같은 결과다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0510",
@@ -28512,7 +28512,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "0"
     ],
     "correctIndex": 1,
-    "explanation": "COL1이 NULL이 아닌 값은 위의 세 행인데, 이들의 COL2+COL3의 값은 순서대로 NULL, 12, NULL이 된다. 따라서 총합은 12가 출력된다.",
+    "explanation": "WHERE COL1 IS NOT NULL 로 위 세 행(A, B, B)만 남는다. 각 행의 COL2 + COL3 은 1 + NULL = NULL, 2 + 10 = 12, NULL + 20 = NULL 이다. 산술 연산에 NULL 이 하나라도 있으면 결과가 NULL 이 된다. SUM 은 NULL 을 빼고 더하므로 결과는 12 다. '33' 은 NULL 을 0 으로 보고 더한 값(1 + 12 + 20)이다. 'NULL' 은 SUM 이 NULL 을 하나라도 만나면 NULL 이 된다고 본 착각이고, '0' 은 근거가 없다. NULL 을 0 으로 계산하려면 SUM(NVL(COL2,0) + NVL(COL3,0)) 처럼 써야 한다. PostgreSQL 에서는 NVL 대신 COALESCE 를 쓴다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0691",
@@ -28701,7 +28701,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "INNER JOIN은 WHERE 절에서 사용하던 JOIN 조건을 FROM 절에서 정의하겠다는 표시이다."
     ],
     "correctIndex": 1,
-    "explanation": "두 테이블 조인 시, 조인 조건에 의해 생략되는 쪽이 둘 다 없을 경우 LEFT OUTER JOIN / RIGHT OUTER JOIN 결과는 같다.",
+    "explanation": "OUTER JOIN 에서 빠지는 행이 양쪽 모두 없으면(모든 행에 짝이 있으면) LEFT OUTER JOIN 과 RIGHT OUTER JOIN 결과가 같다. 그래서 '항상 다르다'가 옳지 않은 설명이다. 나머지는 맞다. OUTER 는 생략해 LEFT JOIN, RIGHT JOIN 으로 쓸 수 있다. INNER JOIN 은 USING 이나 ON 으로 조인 조건을 줘야 한다(조건 없이 붙이려면 CROSS JOIN, 같은 이름 칼럼으로 자동 조인은 NATURAL JOIN). INNER JOIN 은 WHERE 에 쓰던 조인 조건을 FROM 절로 옮겨 쓰는 ANSI 표기다. PostgreSQL 도 같다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0697",
@@ -28791,7 +28791,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "100"
     ],
     "correctIndex": 1,
-    "explanation": "TAB2의 STATUS가 OPEN인 CODE는 0002와 0004이므로 TAB1에서 이들을 삭제하면 AAA,BBB만 남는다. 이들의 FARE 총합은 600이다.",
+    "explanation": "TAB2 에서 STATUS 가 'OPEN' 인 CODE 는 0002, 0004 이다. DELETE 로 TAB1 에서 이 CODE 의 행(CCC 300, DDD 200)을 지우면 AAA 500 과 BBB 100 이 남아 SUM(FARE) = 600 이다. '800' 은 0002(CCC 300)만 지우고 0004 를 놓쳤을 때(500 + 100 + 200)의 값이다. '400'·'100' 은 삭제 대상을 잘못 고른 값이다. 1100 은 삭제 전 합계다. PostgreSQL 도 같은 DELETE … WHERE CODE IN (서브쿼리) 문법이다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0702",
@@ -32027,7 +32027,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "60"
     ],
     "correctIndex": 1,
-    "explanation": "서브쿼리: SELECT MIN(COL1) → 1 메인쿼리: COL1 = 1인 행 → COL2 = 10, 20 그 중 MAX(COL2) → 20",
+    "explanation": "안쪽부터 계산한다. (1) SELECT MIN(COL1) → 1 (2) COL1 = 1 인 행만 남겨 COL2 는 10, 20 (3) 그중 MAX(COL2) → 20. '10' 은 MAX 대신 MIN 을 구한 답, '40'·'60' 은 조건을 잘못 적용한 값이다. MIN 대신 MAX(COL1) = 3 을 썼다면 50, 조건 없이 전체 MAX 를 구해도 50 이다. PostgreSQL 에서는 FROM 절 서브쿼리에 별칭을 붙여야 하는데(PostgreSQL 16 이후는 생략 가능), 결과는 같다.",
     "chapter": "서브쿼리",
     "_source": "sqld-1140",
     "_origId": "sqld-0835",
@@ -32249,7 +32249,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "(라)"
     ],
     "correctIndex": 3,
-    "explanation": "합계가 높은 순으로 보려면 내림차순이어야 한다. ORDER BY 는 기본이 오름차순(ASC)이라 (라)에 DESC 를 붙여야 한다.",
+    "explanation": "요구는 '합계가 높은 순', 즉 내림차순이다. ORDER BY 의 기본값은 오름차순(ASC)이라 (라)를 ORDER BY SUM(SALARY) DESC 로 고쳐야 한다. (가) SELECT 의 DEPT_NAME, SUM(SALARY)는 GROUP BY 와 맞아 문제없다. (나) WHERE SALARY >= 2000 은 그룹을 만들기 전에 사원 행을 거르는 조건이라 WHERE 가 맞다(HAVING 은 그룹 결과를 거를 때 쓴다). (다) GROUP BY DEPT_NAME 도 부서별 합계에 맞다. PostgreSQL 도 기본 정렬은 ASC 로 같다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-0844",
@@ -33462,7 +33462,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "4"
     ],
     "correctIndex": 1,
-    "explanation": "A.ID=1은 LEFT JOIN 후 B가 없어 조건을 만족하고, A.ID=3은 이름이 G로 시작하므로 조건을 만족한다. 총 2행이다.",
+    "explanation": "LEFT JOIN 결과는 A 의 3행이 모두 남는다. ID=1(ALPHA)은 B 에 짝이 없어 b.id 가 NULL, ID=2(BETA)와 ID=3(GAMMA)은 B 와 연결된다. WHERE 는 'b.id IS NULL 또는 이름이 G 로 시작'이므로 ID=1(b.id NULL)과 ID=3(GAMMA)이 남아 2행이다. '1' 은 OR 를 AND 로 읽었거나 한 조건만 본 경우, '3' 은 WHERE 를 무시하고 LEFT JOIN 행 수만 센 경우, '4' 는 B 에만 있는 ID=4 까지 셌을 때(FULL OUTER JOIN)의 답이다. PostgreSQL 에서도 결과는 같다.",
     "chapter": "조인",
     "_source": "sqld-1140",
     "_origId": "sqld-0872",
@@ -37169,7 +37169,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "작업1, 작업2, 작업3이 모두 반영된다."
     ],
     "correctIndex": 1,
-    "explanation": "COMMIT 이전의 작업1, 작업2는 확정된다. 이후 작업3은 마지막 COMMIT 이후 수행됐으므로 ROLLBACK 시 취소된다.",
+    "explanation": "COMMIT 은 그때까지의 작업을 확정하고, ROLLBACK 은 마지막 COMMIT 이후의 작업만 취소한다. 작업1·작업2는 COMMIT 으로 확정됐고, 작업3은 그 뒤에 수행돼 ROLLBACK 으로 사라진다. 그래서 작업1과 작업2만 남는다. '작업1만'은 COMMIT 이 작업2를 포함하지 않는다고 본 착각, '작업1·2·3 모두'는 ROLLBACK 을 무시한 답, '작업2와 작업3'은 근거가 없다. PostgreSQL 은 기본이 자동 커밋이라 BEGIN 으로 트랜잭션을 열어야 같은 흐름이 된다.",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-0967",
@@ -37195,7 +37195,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "작업1, 작업2, 작업4가 반영된다."
     ],
     "correctIndex": 3,
-    "explanation": "ROLLBACK TO S2 시점에 작업3만 취소된다. SAVEPOINT S2 이전 작업1, 작업2는 유지되고, 이후 수행한 작업4가 함께 COMMIT 된다.",
+    "explanation": "ROLLBACK TO S2 는 S2 이후의 작업만 취소한다. 그래서 작업3(INSERT C)만 사라지고 S2 이전의 작업1·작업2는 남는다. 이후 작업4를 하고 COMMIT 하므로 작업1, 작업2, 작업4가 확정된다. '작업1과 작업4만'은 ROLLBACK TO S1 일 때의 답, '작업1, 작업3, 작업4'는 S2 이전과 이후를 거꾸로 본 답, '작업2, 작업4만'은 작업1을 놓친 답이다. PostgreSQL 도 SAVEPOINT 와 ROLLBACK TO 로 같은 결과다.",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-0968",
@@ -37247,7 +37247,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "작업1과 작업3만 반영된다."
     ],
     "correctIndex": 2,
-    "explanation": "ROLLBACK은 마지막 COMMIT 이후 전체 변경을 취소하므로 작업1과 작업2가 모두 취소된다. 이후 새로 수행한 작업3만 COMMIT 된다.",
+    "explanation": "조건 없는 ROLLBACK 은 SAVEPOINT 와 상관없이 마지막 COMMIT 이후의 변경을 모두 취소한다. 그래서 작업1과 작업2가 둘 다 사라진다. 이후 수행한 작업3만 COMMIT 되어 남는다. '작업1과 작업3'은 ROLLBACK 을 ROLLBACK TO S1 로 착각한 답, '작업1만'은 작업3을 놓친 답, '작업2와 작업3'은 근거가 없다. PostgreSQL 도 ROLLBACK 은 트랜잭션 전체를 취소하고, 세이브포인트까지만 되돌리려면 ROLLBACK TO S1 을 써야 한다.",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-0970",
@@ -37955,7 +37955,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "user1 계정 자체"
     ],
     "correctIndex": 1,
-    "explanation": "REVOKE INSERT ON emp FROM user1 은 emp 테이블의 INSERT 권한만 회수한다(②). 함께 받았던 SELECT 권한은 그대로 남고, 계정 자체는 영향을 받지 않는다.",
+    "explanation": "REVOKE 는 이름을 적은 권한만 회수한다. INSERT 만 적었으므로 INSERT 권한만 빠지고, 함께 부여했던 SELECT 권한은 그대로 남는다. 'SELECT 권한'은 회수 대상이 아니라 남는 권한이고, '모든 권한'을 회수하려면 REVOKE ALL ON emp FROM user1 처럼 ALL 을 써야 한다. 'user1 계정 자체'는 권한 회수가 아니라 DROP USER 로 계정을 삭제할 때의 일이다. PostgreSQL 도 같은 문법(REVOKE INSERT ON emp FROM user1)으로 동작한다.",
     "chapter": "DCL·TCL",
     "_source": "sqld-1140",
     "_origId": "sqld-1002",
@@ -38256,7 +38256,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "10"
     ],
     "correctIndex": 2,
-    "explanation": "COALESCE 는 인수를 왼쪽부터 보면서 처음 나오는 NULL 이 아닌 값을 돌려준다. NULL, NULL 다음의 5 가 첫 값이므로 결과는 5 다(③).",
+    "explanation": "COALESCE 는 인수를 왼쪽부터 보며 처음 나오는 NULL 이 아닌 값을 돌려준다. NULL, NULL 다음의 5 가 첫 값이라 결과는 5 다. '10' 은 마지막 값이나 최댓값을 고른 착각이다. 'NULL' 은 첫 인수를 그대로 돌려준다고 본 경우, '0' 은 NULL 을 0 으로 바꾸는 NVL(x, 0) 과 헷갈린 경우다. PostgreSQL 도 COALESCE 가 같고, DUAL 없이 SELECT COALESCE(NULL, NULL, 5, 10) 으로 쓴다.",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1014",
@@ -38396,7 +38396,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "아무 작업도 반영되지 않는다."
     ],
     "correctIndex": 0,
-    "explanation": "작업1 은 COMMIT 으로 이미 확정되었다. 그 뒤의 ROLLBACK 은 마지막 COMMIT 이후의 작업2 만 되돌린다. 최종적으로 작업1 만 반영된다(①).",
+    "explanation": "작업1은 COMMIT 으로 이미 확정됐다. 그 뒤의 ROLLBACK 은 마지막 COMMIT 이후의 작업2(DELETE B)만 되돌린다. 그래서 작업1만 반영된다. '작업2만'은 거꾸로 본 답이다. '모두 취소'와 '아무것도 반영되지 않음'은 ROLLBACK 이 COMMIT 된 작업까지 되돌린다고 착각한 답인데, COMMIT 한 작업은 ROLLBACK 으로 되돌릴 수 없다. PostgreSQL 에서는 BEGIN 으로 트랜잭션을 열어야 같은 흐름이 된다(기본은 자동 커밋).",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-1022",
@@ -38474,7 +38474,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "SQL"
     ],
     "correctIndex": 0,
-    "explanation": "SUBSTR('SQLD', 2, 2) 는 2번째 글자부터 2글자를 잘라 낸다. S(1) Q(2) L(3) D(4) 이므로 'QL' 이다(①).",
+    "explanation": "SUBSTR(문자열, 시작 위치, 길이)는 시작 위치부터 길이만큼 잘라 낸다. 'SQLD' 는 S(1) Q(2) L(3) D(4) 이므로 2번째 글자부터 2글자인 'QL' 이다. 'SQ' 는 1번째부터 자른 답(시작 위치를 0부터 센 착각), 'LD' 는 3번째부터 자른 답, 'SQL' 은 처음 3글자다. PostgreSQL 도 SUBSTR('SQLD', 2, 2) 또는 SUBSTRING('SQLD' FROM 2 FOR 2)로 같은 결과를 낸다(DUAL 은 생략).",
     "chapter": "함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1026",
@@ -38867,7 +38867,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "4"
     ],
     "correctIndex": 1,
-    "explanation": "UNION 은 결과를 합친 뒤 중복을 없앤다. 1, 1, 2 에서 중복된 1 하나가 빠져 1, 2 두 행이 남는다(②).",
+    "explanation": "UNION 은 세 결과(1, 1, 2)를 합친 뒤 중복을 없앤다. 1 이 두 번 나와도 하나만 남아 결과는 1, 2 두 행이다. '3' 은 중복을 제거하지 않는 UNION ALL 의 결과이고, '1' 은 값의 종류가 아니라 SELECT 블록 중 1 이 나온 블록만 센 착각, '4' 는 근거 없는 수다. PostgreSQL 도 UNION 은 중복 제거, UNION ALL 은 그대로 합치기로 같다(DUAL 은 생략).",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-1036",
@@ -38893,7 +38893,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "4"
     ],
     "correctIndex": 2,
-    "explanation": "UNION ALL 은 중복을 없애지 않고 그대로 이어 붙인다. 1, 1, 2 세 행이 모두 나온다(③). 같은 SQL 을 UNION 으로 쓰면 2행이 된다.",
+    "explanation": "UNION ALL 은 중복을 없애지 않고 그대로 이어 붙인다. 1, 1, 2 세 행이 모두 나와 3행이다. '2' 는 중복을 제거하는 UNION 일 때의 답이다. '1' 은 값 종류 중 하나만 본 착각이고, '4' 는 근거 없는 수다. UNION ALL 은 중복 제거를 위한 정렬이 없어 UNION 보다 빠르다. PostgreSQL 도 같다(DUAL 은 생략).",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-1037",
@@ -38945,7 +38945,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "결과 없음"
     ],
     "correctIndex": 0,
-    "explanation": "위에서부터 차례로 계산한다. 1 UNION 2 = {1, 2} 에서 MINUS 2 로 2 를 빼면 1 만 남는다(①).",
+    "explanation": "Oracle 에서 UNION 과 MINUS 는 우선순위가 같아 위에서부터 차례로 계산한다. (1) SELECT 1 UNION SELECT 2 → {1, 2} (2) {1, 2} MINUS {2} → {1}. 그래서 결과는 1 한 행이다. '2' 는 MINUS 로 빠진 값이고, '1과 2' 는 MINUS 를 계산하지 않았을 때, '결과 없음' 은 2 MINUS 2 를 먼저 계산하고 1 까지 잃었다고 착각할 때 나오는 답이다. 실제로 MINUS 를 먼저 계산해도 1 UNION {} = {1} 이라 결과는 같다. PostgreSQL 에서는 MINUS 대신 EXCEPT 를 쓰고, DUAL 없이 FROM 을 생략한다. PostgreSQL 은 INTERSECT 가 UNION·EXCEPT 보다 먼저 계산되므로, 순서를 분명히 하려면 괄호를 쓰는 습관이 좋다.",
     "chapter": "집합 연산자",
     "_source": "sqld-1140",
     "_origId": "sqld-1039",
@@ -39671,7 +39671,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "010-12345678"
     ],
     "correctIndex": 2,
-    "explanation": "[^0-9] 는 '숫자가 아닌 문자' 를 뜻한다. 이것을 빈 문자열('')로 바꾸므로 하이픈이 모두 사라지고 숫자만 이어진 01012345678 이 된다(③).",
+    "explanation": "정규식 [^0-9] 는 대괄호 안의 ^ 때문에 '숫자가 아닌 문자 한 개'를 뜻한다. REGEXP_REPLACE 는 일치하는 부분을 모두 빈 문자열로 바꾸므로 하이픈 두 개가 사라지고 01012345678 이 된다. '010-1234-5678' 은 아무것도 바꾸지 않았을 때, '010-12345678' 은 첫 번째 하이픈만 남았을 때(한 번만 바꾼다고 본 착각), '12345678' 은 앞의 010 까지 지웠을 때의 답이다. 대괄호 밖의 ^ 는 '문자열의 시작'이라 뜻이 다르다. PostgreSQL 은 기본으로 첫 일치만 바꾸므로 regexp_replace('010-1234-5678', '[^0-9]', '', 'g') 처럼 'g' 플래그를 붙여야 같은 결과가 나온다.",
     "chapter": "정규표현식",
     "_source": "sqld-1140",
     "_origId": "sqld-1068",
@@ -40086,7 +40086,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "2"
     ],
     "correctIndex": 0,
-    "explanation": "salary가 NULL인 행은 2,4번이고 bonus가 NULL인 행은 3,4번이므로 조건을 만족하는 행은 2,3,4번 총 3행이다.",
+    "explanation": "NVL(salary, 0) = 0 은 salary 가 NULL 이거나 0 인 행(2, 4번), bonus IS NULL 은 3, 4번이다. OR 라서 합집합 {2, 3, 4} 로 3행이다. 4번은 두 조건을 모두 만족하지만 한 번만 센다. '4' 는 겹치는 4번을 두 번 셌거나 모든 행으로 본 경우, '2' 는 한 조건만 본 경우, '1' 은 OR 를 AND 로 읽어 4번만 센 경우다. PostgreSQL 에는 NVL 이 없어 COALESCE(salary, 0) = 0 으로 쓴다.",
     "chapter": "그룹 함수",
     "_source": "sqld-1140",
     "_origId": "sqld-1132",
@@ -40143,7 +40143,7 @@ export const AI_MOCK: QuizQuestion[] = [
       "작업1과 작업4만 반영된다."
     ],
     "correctIndex": 3,
-    "explanation": "ROLLBACK TO S1 시점에 작업2와 작업3은 취소되고, 이후 수행한 작업4와 SAVEPOINT 이전의 작업1만 COMMIT 된다.",
+    "explanation": "ROLLBACK TO S1 은 S1 이후의 작업만 취소한다. 그래서 작업2(UPDATE B)와 작업3(DELETE C)이 사라지고, S1 이전의 작업1은 남는다. 이후 작업4를 하고 COMMIT 하므로 작업1과 작업4가 확정된다. '작업1, 작업2, 작업4'는 S2 로 되돌렸다고 착각한 경우, '작업1과 작업2'는 ROLLBACK TO S2 일 때의 상태에 작업4를 빠뜨린 답, '작업1만'은 작업4를 놓친 답이다. PostgreSQL 도 SAVEPOINT·ROLLBACK TO SAVEPOINT 로 같다(ROLLBACK TO S1 도 허용).",
     "chapter": "트랜잭션 관리",
     "_source": "sqld-1140",
     "_origId": "sqld-1134",

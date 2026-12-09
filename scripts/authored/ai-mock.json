@@ -166,7 +166,7 @@
         "START WITH 절은 계층 구조 전개의 시작 위치를 지정하는 구문이다."
       ],
       "correctIndex": 1,
-      "explanation": "ORDER SIBLINGS BY 는 트리 모양은 그대로 두고, 같은 부모 아래 형제끼리만 정렬한다. 트리를 무시하고 전체를 다시 정렬한다는 ②가 틀렸다."
+      "explanation": "ORDER SIBLINGS BY 는 트리 모양(부모-자식 순서)은 그대로 두고, 같은 부모 아래의 형제끼리만 정렬한다. '전체 트리를 무시하고 완전히 재정렬'은 일반 ORDER BY 의 동작이라 틀린 설명이다. 나머지는 맞다. NOCYCLE 은 이미 나온 데이터가 다시 나와 무한 반복되는 사이클을 막는다. CONNECT BY 는 다음에 전개할 자식을 지정하고, PRIOR 는 방금 읽은 부모 행의 값을 가리킨다(PRIOR 사원번호 = 관리자번호 는 위에서 아래로 전개). START WITH 는 전개를 시작할 루트 행을 지정한다. PostgreSQL 에는 CONNECT BY 가 없어 WITH RECURSIVE 로 같은 계층 전개를 쓴다."
     },
     {
       "_id": "ai-mock-005",
@@ -292,7 +292,7 @@
         "ON 절에 명시된 조건에 따라 대상 테이블(Target Table)에 해당 데이터가 존재하면 UPDATE를, 존재하지 않으면 INSERT를 수행한다."
       ],
       "correctIndex": 0,
-      "explanation": "MERGE 에서 ON 절에 쓴 조인 키는 '같은 행인지' 판단하는 기준이라 UPDATE 로 바꿀 수 없다(오라클은 오류). 바꿀 수 있다는 ①이 틀렸다."
+      "explanation": "MERGE 의 ON 절 칼럼은 대상 행과 원본 행이 '같은 행인지' 판단하는 기준이라, WHEN MATCHED 의 UPDATE 로 그 칼럼을 바꿀 수 없다(Oracle 은 ORA-38104 오류). 그래서 '수정할 수 있다'가 부적절하다. 나머지는 맞다. WHEN MATCHED 나 WHEN NOT MATCHED 중 하나만 써도 된다. 한 문장으로 입력·수정을 처리해, 먼저 SELECT 로 존재를 확인한 뒤 분기하는 방식보다 테이블을 덜 읽는다. ON 조건에 맞는 행이 있으면 UPDATE, 없으면 INSERT 한다. PostgreSQL 은 15 버전부터 MERGE 를 지원하고, 그전에는 INSERT … ON CONFLICT DO UPDATE 로 같은 일을 했다."
     },
     {
       "_id": "ai-mock-011",
@@ -1175,7 +1175,7 @@
         "Durability (영속성) - 트랜잭션 실행 전후의 데이터베이스 무결성 제약조건은 항상 유지되어야 한다."
       ],
       "correctIndex": 2,
-      "explanation": "원자성은 '전부 되거나 전부 안 되거나'다 → ③이 맞다. ①은 지속성, ②는 고립성, ④는 일관성의 설명이라 짝이 바뀌었다."
+      "explanation": "원자성(Atomicity)은 트랜잭션 안의 연산이 전부 반영되거나 전부 취소되어야 한다는 성질(All or Nothing)이라 짝이 맞다. 나머지는 설명이 서로 바뀌어 있다. '완료되면 영구적으로 반영'은 지속성(Durability), '동시에 실행돼도 서로 영향을 주지 않음'은 격리성(Isolation), '실행 전후 무결성 제약 유지'는 일관성(Consistency)의 설명이다. 외우는 요령: A=전부 아니면 전무, C=규칙 유지, I=서로 간섭 없음, D=커밋하면 영구."
     },
     {
       "_id": "ai-mock-041",
@@ -1533,7 +1533,7 @@
         "두 테이블 간에 동일한 이름을 가진 모든 컬럼들에 대해 동등(=) 조인을 수행한다."
       ],
       "correctIndex": 1,
-      "explanation": "NATURAL JOIN 의 공통 컬럼은 결과에서 한 컬럼으로 합쳐지므로 앞에 테이블명·별칭을 붙이면 오류가 난다. '반드시 붙여야 한다'는 ②가 틀렸다."
+      "explanation": "NATURAL JOIN 은 이름이 같은 칼럼을 하나로 합쳐 보여 주므로, 그 공통 칼럼 앞에 테이블명이나 별칭을 붙이면 오류가 난다(Oracle ORA-25155). 그래서 '접두사를 명시해야 한다'가 틀렸다. 나머지는 맞다. 조인 조건을 자동으로 정하므로 ON·USING 을 함께 쓸 수 없다. 이름이 같은 칼럼은 데이터 타입도 같아야 한다. 이름이 같은 모든 칼럼에 대해 동등(=) 조인을 한다. USING 절의 칼럼도 같은 이유로 접두사를 붙이지 않는다. PostgreSQL 도 NATURAL JOIN 을 지원하며 공통 칼럼은 결과에 한 번만 나온다."
     },
     {
       "_id": "ai-mock-052",
