@@ -193,6 +193,36 @@ def f51_50():
     f.text(230, 206, '선 길이는 실제 거리 비율과 다르다.', 10.5, 'fg3')
     return f.svg()
 
+BOX47 = dict(lo=40, q1=60, med=75, q3=80, hi=88, out=[22])
+EV47 = [3.310, 2.393, 1.712, 0.997, 0.360, 0.300, 0.277, 0.244, 0.220, 0.186]
+
+def f47_29():
+    b = BOX47
+    f = Fig(540, 170, '수학 점수 상자그림', 'q47-29')
+    p = P(f, 40, 30, 470, 80, (15, 95), (0, 1))
+    f.line(40, 120, 510, 120, 'bstr', 1.2)
+    for t in range(20, 91, 10):
+        f.line(p.X(t), 120, p.X(t), 124, 'bstr', 1); f.text(p.X(t), 135, str(t), 10.5, 'fg3')
+    f.text(275, 155, '수학 점수(점)', 11, 'fg3', 600)
+    yc = 70
+    f.line(p.X(b['lo']), yc, p.X(b['q1']), yc, 'fg3', 1.5); f.line(p.X(b['q3']), yc, p.X(b['hi']), yc, 'fg3', 1.5)
+    for v in (b['lo'], b['hi']): f.line(p.X(v), yc - 12, p.X(v), yc + 12, 'fg3', 1.5)
+    f.rect(p.X(b['q1']), yc - 24, p.X(b['q3']) - p.X(b['q1']), 48, 'soft', rx=3, sw=1.6)
+    f.line(p.X(b['med']), yc - 24, p.X(b['med']), yc + 24, 'p600', 3)
+    for v in b['out']: f.circle(p.X(v), yc, 5, 'card', sw=1.8, fill=V['card'], stroke=V['fg2'])
+    return f.svg()
+
+def f47_46():
+    f = Fig(540, 280, '스크리 도표', 'q47-46')
+    p = P(f, 56, 34, 450, 190, (0.5, 10.5), (0, 3.6))
+    p.frame(range(1, 11), [0, 1, 2, 3], '주성분 번호', '고유값', yfmt=lambda t: f'{t:g}')
+    f.line(p.x, p.Y(1), p.x + p.w, p.Y(1), 'ifg', 1.2, '5 3')
+    f.text(p.x + p.w - 4, p.Y(1) - 9, '고유값 = 1', 10.5, 'ifg', 600, anchor='end')
+    pts = [(p.X(i), p.Y(v)) for i, v in enumerate(EV47, start=1)]
+    f.path('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts), 'p600', 1.8)
+    p.dots(range(1, 11), EV47, 3.8)
+    return f.svg()
+
 def H(svg, caption):
     return {'type': 'html', 'html': svg, 'caption': caption}
 
@@ -207,6 +237,8 @@ SPEC = {
     (50, 47): ('prepend', f50_47, '그림: ACF·PACF 막대그래프'),
     (51, 35): ('prepend', f51_35, '그림: 데이터 산점도'),
     (51, 50): ('append', f51_50, '그림: 거리 관계'),
+    (47, 29): ('append', f47_29, '그림: 수학 점수 상자그림 (30명)'),
+    (47, 46): ('prepend', f47_46, '그림: 스크리 도표 (파란 점선: 고유값 1)'),
 }
 
 def apply(rnd, qs):

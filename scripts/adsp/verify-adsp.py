@@ -16,6 +16,39 @@ CIRC = '①②③④'
 def q7(x, p):  # R quantile type 7
     return float(np.quantile(np.array(x, float), p))
 
+def checks47():
+    out = []
+    v = [6,9,10,11,12,12,13,14,15,16,17,18,29,35]
+    q1, q3 = q7(v,.25), q7(v,.75); iqr = q3-q1
+    lo, hi = q1-1.5*iqr, q3+1.5*iqr
+    out += [('23 fences', (q1, q3, lo, hi) == (11.25, 16.75, 3.0, 25.0) and [x for x in v if x < lo or x > hi] == [29, 35])]
+    out += [('26 skew order', 3800 < 4300 < 5420)]
+    b = dict(lo=40, q1=60, med=75, q3=80, hi=88, out=[22]); i = b['q3']-b['q1']
+    out += [('29 box', i == 20 and b['q1']-1.5*i == 30 and 22 < 30 <= b['lo'] and b['hi'] <= b['q3']+1.5*i)]
+    cum = [0.3294,0.6087,0.7817,0.9320]; out += [('30 cum80', next(k+1 for k,c in enumerate(cum) if c >= .8) == 4 and 1.0188 >= 1 > 0.9498)]
+    h = np.array([2,3,3,4,5,5,6,7,7,8,9,10],float); y = np.array([52,55,61,58,66,63,70,69,75,74,80,83],float)
+    b1, b0 = np.polyfit(h, y, 1); sse = float(((y-(b0+b1*h))**2).sum()); mse = sse/10
+    out += [('31 mse', round(sse,2) == 57.79 and round(mse,2) == 5.78 and round(math.sqrt(mse),2) == 2.40 and round(sse/12,2) == 4.82 and round(sse/11,2) == 5.25)]
+    gn = [78,82,75,88,80,79,85,77,83,81,86,76]; pg = [74,79,70,77,72,81,75,73,78,71,76,80]
+    t = stats.ttest_ind(gn, pg, equal_var=False)
+    out += [('34 welch', round(t.statistic,4) == 3.3799 and round(t.pvalue,6) == .002743 and round(np.mean(gn)-np.mean(pg),2) == 5.33)]
+    out += [('35 r', round(math.sqrt(.6989),3) == .836 and round(101.3074+3.9616*20,1) == 180.5 and 28+2 == 30)]
+    x = np.arange(1,13); yy = np.array([456,691,841,906,954,967,987,995,994,1000,997,1000])
+    out += [('37 cor', round(np.corrcoef(x,yy)[0,1],4) == .7879 and round(stats.spearmanr(x,yy)[0],4) == .9807)]
+    e = [math.exp(2), math.exp(1), math.exp(.1)]
+    out += [('41 softmax', round(e[0]/sum(e),3) == .659 and round(1/(1+math.exp(-2)),3) == .881 and round(2/3.1,3) == .645)]
+    TP, FN, FP, TN = 180, 60, 40, 220
+    out += [('44 sens/spec', TP/(TP+FN) == .75 and round(TN/(TN+FP),3) == .846 and round(TP/(TP+FP),3) == .818 and round(TN/(TN+FN),3) == .786)]
+    ev = [3.310,2.393,1.712,0.997,0.360,0.300,0.277,0.244,0.220,0.186]
+    out += [('46 kaiser', sum(x >= 1 for x in ev) == 3 and round(sum(ev[:3])/10*100,1) == 74.2 and round(sum(ev[:4])/10*100,1) == 84.1 and abs(sum(ev)-10) < .01)]
+    ward = lambda a, b: len(a)*len(b)/(len(a)+len(b))*(np.mean(a)-np.mean(b))**2
+    A_, B_, C_ = [0,2], [4.5], [6,8,10,12]
+    w = {'AB': ward(A_,B_), 'BC': ward(B_,C_), 'AC': ward(A_,C_)}
+    out += [('49 ward', min(w, key=w.get) == 'AB' and round(w['AB'],2) == 8.17 and round(w['BC'],1) == 16.2 and 6-4.5 < 4.5-2)]
+    N, cof, milk, both = 100, 45, 55, 20
+    out += [('50 assoc', both/N == .2 and round(both/milk,3) == .364 and round(both/milk/(cof/N),2) == .81 and round(both/cof,2) == .44)]
+    return out
+
 def checks48():
     out = []
     x = [12,15,17,18,18,20,21,22,23,25,26,28,45]
@@ -153,7 +186,7 @@ def checks51():
     out += [('50 linkage', min(4,7) == 4 and max(4,7) == 7 and (4+7)/2 == 5.5)]
     return out
 
-CHECKS = {48: checks48, 49: checks49, 50: checks50, 51: checks51}
+CHECKS = {47: checks47, 48: checks48, 49: checks49, 50: checks50, 51: checks51}
 
 def structural(rnd, d):
     errs = []

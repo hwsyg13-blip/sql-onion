@@ -33,6 +33,10 @@ SECTION_FIGS = {
 }
 SIX = {'prob', 'reg', 'cm', 'assoc', 'tree', 'dist'}
 
+
+# 출제 경향을 세는 회차. 45~47회(2025년) 작성이 끝나면 7회분으로 넓히고 0장 문구·★ 기준을 함께 고친다.
+TREND = (48, 49, 50, 51)
+
 def run_r(code):
     with tempfile.NamedTemporaryFile('w', suffix='.R', delete=False) as f:
         f.write(code + '\n'); path = f.name
@@ -57,9 +61,12 @@ def stats():
     by_topic = collections.defaultdict(list); by_sec = collections.defaultdict(list)
     qt = {1: collections.Counter(), 2: collections.Counter(), 3: collections.Counter()}
     six = collections.Counter()
+    linked = collections.defaultdict(list)
     for rnd, q in rows:
         tid = topics.classify(q, rnd); assert tid, (rnd, q['number'])
         qid = f"r{rnd}-{q['number']}"
+        linked[meta[tid][2]].append(qid)
+        if rnd not in TREND: continue   # 출제 경향(빈도·★·그래프)은 TREND 회차로만 센다
         by_topic[tid].append(rnd); by_sec[meta[tid][2]].append((qid, rnd))
         sub = 1 if q['number'] <= 10 else 2 if q['number'] <= 20 else 3
         qt[sub][topics.qtype(q)] += 1
@@ -67,7 +74,7 @@ def stats():
     def sub_of(tid):
         return int(meta[tid][2][1])  # a11 → 1, a2x → 2, a3x → 3
     top = sorted(((meta[t][1], len(v), len(set(v)), sub_of(t)) for t, v in by_topic.items()), key=lambda r: (-r[1], -r[2]))
-    return {'n': len(rows), 'ntopics': len(by_topic), 'top': top[:16], 'qtypes': qt, 'by_sec': by_sec,
+    return {'linked': linked, 'n': sum(1 for r, _ in rows if r in TREND), 'ntopics': len(by_topic), 'top': top[:16], 'qtypes': qt, 'by_sec': by_sec,
             'six_min': min(six.values()), 'six_max': max(six.values()), 'six_avg': sum(six.values()) / len(six),
             'topic_rows': [(t, meta[t][1], meta[t][2], len(v), len(set(v))) for t, v in by_topic.items()]}
 
@@ -111,8 +118,8 @@ def main():
             qs = st['by_sec'].get(f"{c['id']}.{s['id']}", [])
             if c['id'] != 'a00':
                 s['freq'] = {'count': len(qs), 'rounds': len({r for _, r in qs}), 'stars': stars(len(qs), len({r for _, r in qs}))}
-                s['pastQuestions'] = [q for q, _ in qs]
-            cq += [q for q, _ in qs]
+                s['pastQuestions'] = st['linked'].get(f"{c['id']}.{s['id']}", [])
+            cq += st['linked'].get(f"{c['id']}.{s['id']}", [])
         c['pastQuestions'] = cq
     doc = {'cert': 'ADSP', 'version': 2, 'layers': LAYERS,
            'notes': '출제 기준과 2026년 48~51회 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 4회 모두 또는 6문항 이상, ★2: 2회 이상, ★1: 1회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).',
