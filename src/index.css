@@ -1,5 +1,24 @@
 /* D2Coding — still from CDN (no brand file provided) */
 @import url("https://cdn.jsdelivr.net/gh/wan2land/d2coding/d2coding-ligature-subset.css");
+/* 위 축소판(subset) 글꼴에는 띄어쓰기(U+0020)·줄바꿈 없는 공백(U+00A0) 글자가 없다.
+   그대로 두면 공백만 다음 글꼴(폭 0.6em)로 그려져 R 출력·SQL 결과처럼 칸을 맞춘 글이 어긋난다.
+   공백 두 글자만 든 작은 글꼴(폭 0.5em, D2Coding 반각과 같음)을 같은 이름으로 덧붙인다. */
+@font-face {
+  font-family: 'D2Coding';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/d2coding-space.ttf') format('truetype');
+  unicode-range: U+0020, U+00A0;
+}
+@font-face {
+  font-family: 'D2Coding';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/d2coding-space.ttf') format('truetype');
+  unicode-range: U+0020, U+00A0;
+}
 
 /* =============================================================
    SQLD양파 Design Tokens
