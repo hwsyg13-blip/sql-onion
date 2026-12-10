@@ -596,5 +596,15 @@
     ],
     "rounds_todo": [],
     "trend_rounds": "45-51 (build_theory.TREND, 7회분). 회차 추가 시 TREND 범위만 넓히면 0장·그림·UI 문구가 따라감"
+  },
+  "adsp_review": {
+    "until": "ADsP 오픈(12월 말)",
+    "next_round": 45,
+    "next_chapter": "a00",
+    "sim_done": {
+      "48": "desktop OK 12-10",
+      "45": "mobile OK 12-10"
+    },
+    "solve_done": []
   }
 }
