@@ -658,6 +658,7 @@ export const AdspCBT = ({ roundId, onNavigate, onExit }) => {
   const [result, setResult] = React.useState(null);
   const [submitConfirm, setSubmitConfirm] = React.useState(false);
   const [showGrid, setShowGrid] = React.useState(false);
+  const [popup, setPopup] = React.useState(false); // 제출 직후 채점 창 (SQLD와 같은 흐름)
   const answered = Object.keys(answers).length;
   React.useEffect(() => {
     if (result) return;
@@ -673,14 +674,14 @@ export const AdspCBT = ({ roundId, onNavigate, onExit }) => {
     adspProgress.exam(r.round, g.score, g.pass);
     setSubmitConfirm(false);
     setResult({ ...g, used: 90 * 60 - remaining });
-    window.scrollTo({ top: 0 });
+    setPopup(true);
   };
   React.useEffect(() => { if (remaining === 0 && r && !result) doSubmit(); }, [remaining]);
   if (!r || !theory) return <Loading error={error}/>;
   const qs = r.questions;
   const totalQ = qs.length;
   const q = qs[idx];
-  if (result) return <AdspResult r={r} answers={answers} g={result} theory={theory} onNavigate={onNavigate} onRetry={() => { setAnswers({}); setFlags(new Set()); setIdx(0); setRemaining(90 * 60); setResult(null); }}/>;
+  if (result && !popup) return <AdspResult r={r} answers={answers} g={result} theory={theory} onNavigate={onNavigate} onRetry={() => { setAnswers({}); setFlags(new Set()); setIdx(0); setRemaining(90 * 60); setResult(null); setPopup(false); }}/>;
   const timeStr = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
   const ansIdx = qs.map(x => answers[x.number]);
   const toggleFlag = (i) => setFlags(f => { const s = new Set(f); s.has(i) ? s.delete(i) : s.add(i); return s; });
@@ -762,6 +763,40 @@ export const AdspCBT = ({ roundId, onNavigate, onExit }) => {
         </aside>
       </div>
 
+      {result && popup && (() => { const c = resultCopy(result.pass, result.fail40); return (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(17,24,39,0.4)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, overflow: 'auto' }}>
+          <div role="dialog" aria-label="채점 결과" style={{ background: 'var(--bg-card)', borderRadius: 18, maxWidth: 480, width: '100%', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+            <div style={{ padding: '28px 28px 20px', display: 'flex', gap: 16, alignItems: 'center',
+              background: result.pass ? 'linear-gradient(180deg, var(--point-050) 0%, var(--bg-card) 100%)' : 'linear-gradient(180deg, var(--bg-muted) 0%, var(--bg-card) 100%)',
+              borderBottom: `1px solid ${result.pass ? 'var(--point-100)' : 'var(--border-subtle)'}` }}>
+              <Mascot size={64} variant={result.pass ? 'smile' : 'wink'}/>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--point-600)', letterSpacing: '0.04em' }}>ADsP 제{r.round}회 기출 · 채점 완료</div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--fg-1)', marginTop: 4, letterSpacing: '-0.01em', wordBreak: 'keep-all' }}>{c.title}</div>
+                <div style={{ fontSize: 12.5, color: 'var(--fg-3)', marginTop: 4, lineHeight: 1.55, wordBreak: 'keep-all' }}>{c.desc}</div>
+              </div>
+            </div>
+            <div style={{ padding: '20px 28px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center', borderBottom: '1px solid var(--border-subtle)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {result.subj.map(s => (
+                  <div key={s.code} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13 }}>
+                    <span style={{ color: 'var(--fg-3)', minWidth: 0 }}>{s.code} · {s.title}</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--fg-1)', whiteSpace: 'nowrap' }}>{s.correct}/{s.total} ({Math.round(s.correct / s.total * 100)}%)</span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ textAlign: 'center', padding: '10px 16px', background: 'var(--bg-muted)', borderRadius: 12 }}>
+                <div style={{ fontSize: 11, color: 'var(--fg-3)', fontWeight: 600 }}>총점</div>
+                <div style={{ fontSize: 32, fontWeight: 800, color: result.pass ? 'var(--point-600)' : 'var(--fg-1)', fontFamily: 'var(--font-mono)', lineHeight: 1.1 }}>{result.score}</div>
+                <div style={{ fontSize: 11, color: 'var(--fg-3)' }}>/ 100</div>
+              </div>
+            </div>
+            <div style={{ padding: '16px 28px', display: 'flex', justifyContent: 'flex-end' }}>
+              <Btn iconRight={<Ic.ArrowRight/>} onClick={() => { setPopup(false); window.scrollTo({ top: 0 }); }}>해설 보기</Btn>
+            </div>
+          </div>
+        </div>
+      ); })()}
       {submitConfirm && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(17,24,39,0.32)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={() => setSubmitConfirm(false)}>
           <div onClick={e => e.stopPropagation()} style={{ background: 'var(--bg-card)', borderRadius: 16, padding: 28, maxWidth: 440, width: '100%', boxShadow: 'var(--shadow-lg)' }}>
@@ -786,6 +821,13 @@ export const AdspCBT = ({ roundId, onNavigate, onExit }) => {
   );
 };
 
+// 결과 문구 — 합격이 아니어도 다음 행동을 권하는 말투 (SQLD 결과와 같은 문구)
+const resultCopy = (pass, fail40) => pass
+  ? { title: '합격 기준을 넘었어요!', desc: '60점 이상, 과목별 40% 이상을 모두 넘었어요. 틀린 문제만 다시 보면 더 단단해져요.' }
+  : fail40
+  ? { title: '괜찮아요, 지금부터 채우면 돼요', desc: '40%에 못 미친 과목이 있어요. 틀린 문제부터 하나씩 확인해 볼까요?' }
+  : { title: '거의 다 왔어요', desc: '60점까지 조금만 더 올리면 돼요. 틀린 문제부터 하나씩 확인해 볼까요?' };
+
 const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
   const [filter, setFilter] = React.useState('wrong');
   const [openQ, setOpenQ] = React.useState(null);
@@ -803,27 +845,23 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
     <div style={{ maxWidth: 960, margin: '0 auto', padding: '32px 28px 80px' }}>
       {/* 결과 배너 — SQLD CBTResult 와 같은 틀 */}
       <div style={{
-        background: pass ? 'linear-gradient(180deg, var(--point-050) 0%, var(--bg-page) 100%)' : 'linear-gradient(180deg, var(--wrong-bg) 0%, var(--bg-page) 100%)',
-        border: `1px solid ${pass ? 'var(--point-100)' : 'var(--wrong-border)'}`,
+        background: pass ? 'linear-gradient(180deg, var(--point-050) 0%, var(--bg-page) 100%)' : 'linear-gradient(180deg, var(--bg-muted) 0%, var(--bg-page) 100%)',
+        border: `1px solid ${pass ? 'var(--point-100)' : 'var(--border-subtle)'}`,
         borderRadius: 20, padding: '36px 36px', display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap',
       }} className="result-hero">
-        <Mascot size={128} variant={pass ? 'smile' : 'sad'}/>
+        <Mascot size={128} variant={pass ? 'smile' : 'wink'}/>
         <div style={{ flex: '1 1 320px' }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: pass ? 'var(--point-600)' : 'var(--wrong-fg)', letterSpacing: '0.04em' }}>ADsP 제{r.round}회 기출 · 결과 · {Math.floor(g.used / 60)}분 사용</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--point-600)', letterSpacing: '0.04em' }}>ADsP 제{r.round}회 기출 · 결과 · {Math.floor(g.used / 60)}분 사용</div>
           <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em', wordBreak: 'keep-all' }}>
-            {pass ? '축하해요, 합격 기준 통과!' : fail40 ? '아쉬워요, 과락 발생' : '한 걸음 남았어요'}
+            {resultCopy(pass, fail40).title}
           </h1>
           <div style={{ fontSize: 15, color: 'var(--fg-2)', lineHeight: 1.6, maxWidth: 480, wordBreak: 'keep-all' }}>
-            {pass
-              ? '60점 이상 · 과목별 40% 이상을 달성했어요. 아래 많이 틀린 주제부터 이론으로 다져요.'
-              : fail40
-              ? '총점이 60점을 넘어도 한 과목이라도 40% 미만이면 과락이에요. 3과목은 30문항 중 12문항이 기준이에요.'
-              : '조금만 더. 전체 점수를 60점까지 끌어올리면 합격이에요. 많이 틀린 주제부터 다시 봐요.'}
+            {resultCopy(pass, fail40).desc}
           </div>
         </div>
         <div style={{ flex: '0 0 auto', textAlign: 'center', padding: '14px 24px', background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12, color: 'var(--fg-3)', fontWeight: 600 }}>총점</div>
-          <div style={{ fontSize: 56, fontWeight: 800, color: pass ? 'var(--point-600)' : 'var(--wrong-fg)', fontFamily: 'var(--font-mono)', lineHeight: 1, letterSpacing: '-0.04em', margin: '6px 0' }}>{g.score}</div>
+          <div style={{ fontSize: 56, fontWeight: 800, color: pass ? 'var(--point-600)' : 'var(--fg-1)', fontFamily: 'var(--font-mono)', lineHeight: 1, letterSpacing: '-0.04em', margin: '6px 0' }}>{g.score}</div>
           <div style={{ fontSize: 12, color: 'var(--fg-3)' }}>/ 100점</div>
         </div>
       </div>
