@@ -701,7 +701,7 @@ export const CBTResult = ({result, onNavigate}) => {
 export const resultCopy = (pass, fail40) => pass
   ? { title: "합격 기준을 넘었어요!", desc: "60점 이상, 과목별 40% 이상을 모두 넘었어요. 틀린 문제만 다시 보면 더 단단해져요." }
   : fail40
-  ? { title: "괜찮아요, 지금부터 채우면 돼요", desc: "40%에 못 미친 과목이 있어요. 틀린 문제부터 하나씩 확인해 볼까요?" }
+  ? { title: "괜찮아요, 차근차근 해봐요", desc: "40%에 못 미친 과목이 있어요. 틀린 문제부터 하나씩 확인해 볼까요?" }
   : { title: "거의 다 왔어요", desc: "60점까지 조금만 더 올리면 돼요. 틀린 문제부터 하나씩 확인해 볼까요?" };
 
 export const ScoreCard = ({label, correct, total, rate, fail}) => (
