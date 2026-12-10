@@ -32,12 +32,18 @@ const SC = [
     await p.getByRole('button', { name: /제출/ }).first().click();
     await p.getByRole('button', { name: /^제출하기$/ }).last().click();
     await p.waitForTimeout(500);
-    const body = await p.locator('body').innerText();
     const score = correct * 2, fail = Object.keys(PASS).some(s => subjOk[s] < PASS[s]), pass = score >= 60 && !fail;
-    const want = pass ? '합격 기준 통과' : fail ? '과락 발생' : '한 걸음 남았어요';
-    const okMsg = body.includes(want), okScore = new RegExp(`(^|\\n)${score}(\\n|$)`).test(body);
-    if (!okMsg || !okScore) bad++;
-    console.log(`${okMsg && okScore ? 'OK ' : 'BAD'} ${sc.name}: 기대 ${score}점·${want} | 화면 문구 ${okMsg ? '일치' : '불일치'} · 점수 ${okScore ? '일치' : '불일치'}`);
+    const want = pass ? '합격 기준을 넘었어요' : fail ? '괜찮아요, 지금부터 채우면 돼요' : '거의 다 왔어요';
+    const scoreRe = new RegExp(`(^|\\n)${score}(\\n|$)`);
+    // 1) 제출 직후 채점 창 (SQLD와 같은 흐름)
+    const pop = await p.getByRole('dialog', { name: '채점 결과' }).innerText().catch(() => '');
+    const okPop = pop.includes(want) && scoreRe.test(pop);
+    // 2) "해설 보기" → 결과 화면
+    await p.getByRole('button', { name: /해설 보기/ }).last().click(); await p.waitForTimeout(400);
+    const body = await p.locator('body').innerText();
+    const okMsg = body.includes(want), okScore = scoreRe.test(body);
+    if (!okPop || !okMsg || !okScore) bad++;
+    console.log(`${okPop && okMsg && okScore ? 'OK ' : 'BAD'} ${sc.name}: 기대 ${score}점·${want} | 채점 창 ${okPop ? '일치' : '불일치'} · 결과 문구 ${okMsg ? '일치' : '불일치'} · 점수 ${okScore ? '일치' : '불일치'}`);
     await ctx.close();
   }
   console.log('pageerrors', errs.length, errs.slice(0, 3)); await b.close(); process.exit(bad ? 1 : 0);
