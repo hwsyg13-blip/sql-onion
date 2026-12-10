@@ -810,7 +810,7 @@ const AdspResult = ({ r, answers, g, theory, onNavigate, onRetry }) => {
         <Mascot size={128} variant={pass ? 'smile' : 'sad'}/>
         <div style={{ flex: '1 1 320px' }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: pass ? 'var(--point-600)' : 'var(--wrong-fg)', letterSpacing: '0.04em' }}>ADsP 제{r.round}회 기출 · 결과 · {Math.floor(g.used / 60)}분 사용</div>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--fg-1)', margin: '6px 0 6px', letterSpacing: '-0.02em', wordBreak: 'keep-all' }}>
             {pass ? '축하해요, 합격 기준 통과!' : fail40 ? '아쉬워요, 과락 발생' : '한 걸음 남았어요'}
           </h1>
           <div style={{ fontSize: 15, color: 'var(--fg-2)', lineHeight: 1.6, maxWidth: 480, wordBreak: 'keep-all' }}>
