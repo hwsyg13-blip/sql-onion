@@ -33,7 +33,7 @@ const SC = [
     await p.getByRole('button', { name: /^제출하기$/ }).last().click();
     await p.waitForTimeout(500);
     const score = correct * 2, fail = Object.keys(PASS).some(s => subjOk[s] < PASS[s]), pass = score >= 60 && !fail;
-    const want = pass ? '합격 기준을 넘었어요' : fail ? '괜찮아요, 지금부터 채우면 돼요' : '거의 다 왔어요';
+    const want = pass ? '합격 기준을 넘었어요' : fail ? '괜찮아요, 차근차근 해봐요' : '거의 다 왔어요';
     const scoreRe = new RegExp(`(^|\\n)${score}(\\n|$)`);
     // 1) 제출 직후 채점 창 (SQLD와 같은 흐름)
     const pop = await p.getByRole('dialog', { name: '채점 결과' }).innerText().catch(() => '');
