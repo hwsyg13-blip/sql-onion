@@ -599,12 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 47,
-    "next_chapter": "a11",
-    "sim_done": {
-      "48": "desktop OK 12-10",
-      "45": "desktop·mobile OK 12-10 14시"
-    },
+    "next_round": 48,
+    "next_chapter": "a12",
+    "sim_done": "45·46·47 desktop·mobile OK",
     "solve_done": [
       {
         "round": 45,
@@ -617,7 +614,9 @@
         "at": "12-10 14시",
         "match": "50/50",
         "fix": "19번 사분면 순서"
-      }
-    ]
+      },
+      47
+    ],
+    "last": "2026-12-10 22시: 47회 50/50, 조사 띄어쓰기 일괄 정리, 이론 1장 정독(당위적 특성 정의 수정)"
   }
 }
