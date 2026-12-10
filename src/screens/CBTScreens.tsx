@@ -509,24 +509,20 @@ export const CBTExam = ({examId = "round-60", onFinish, onNavigate, onExit, mock
               padding:"28px 28px 20px",
               background: grading.pass
                 ? "linear-gradient(180deg, var(--point-050) 0%, var(--bg-card) 100%)"
-                : "linear-gradient(180deg, var(--wrong-bg) 0%, var(--bg-card) 100%)",
-              borderBottom:`1px solid ${grading.pass ? "var(--point-100)" : "var(--wrong-border)"}`,
+                : "linear-gradient(180deg, var(--bg-muted) 0%, var(--bg-card) 100%)",
+              borderBottom:`1px solid ${grading.pass ? "var(--point-100)" : "var(--border-subtle)"}`,
               display:"flex",gap:16,alignItems:"center",
             }}>
-              <Mascot size={64} variant={grading.pass ? "smile" : "sad"}/>
+              <Mascot size={64} variant={grading.pass ? "smile" : "wink"}/>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontSize:11,fontWeight:700,color:grading.pass?"var(--point-600)":"var(--wrong-fg)",letterSpacing:"0.04em"}}>
+                <div style={{fontSize:11,fontWeight:700,color:"var(--point-600)",letterSpacing:"0.04em"}}>
                   {mockMode ? "실전 모의고사" : `${EXAM_SETS.find(s=>s.id===examId)?.label || examId} 기출`} · 채점 완료
                 </div>
                 <div style={{fontSize:20,fontWeight:800,color:"var(--fg-1)",marginTop:4,letterSpacing:"-0.01em"}}>
-                  {grading.pass ? "합격 기준 통과" : grading.fail40 ? "과락 발생" : "한 걸음 남았어요"}
+                  {resultCopy(grading.pass, grading.fail40).title}
                 </div>
                 <div style={{fontSize:12.5,color:"var(--fg-3)",marginTop:4,lineHeight:1.55}}>
-                  {grading.pass
-                    ? "60점 이상, 과목별 40% 이상을 모두 넘었어요. 틀린 문제의 해설로 약점을 확인해 보세요."
-                    : grading.fail40
-                    ? "총점이 60점을 넘어도 한 과목이라도 40% 미만이면 과락이에요. 약한 과목을 다시 공부해 보세요."
-                    : "60점까지 조금만 더 올리면 합격이에요. 해설을 보며 약점을 좁혀 보세요."}
+                  {resultCopy(grading.pass, grading.fail40).desc}
                 </div>
               </div>
             </div>
@@ -535,20 +531,20 @@ export const CBTExam = ({examId = "round-60", onFinish, onNavigate, onExit, mock
               <div style={{display:"flex",flexDirection:"column",gap:8}}>
                 <div style={{display:"flex",justifyContent:"space-between",fontSize:13}}>
                   <span style={{color:"var(--fg-3)"}}>1과목 · 데이터 모델링</span>
-                  <span style={{fontFamily:"var(--font-mono)",fontWeight:700,color:grading.s1Rate < 40 ? "var(--wrong-fg)" : "var(--fg-1)"}}>
-                    {grading.s1Correct}/10 ({grading.s1Rate.toFixed(0)}%) {grading.s1Rate < 40 && <span style={{color:"var(--wrong-fg)"}}>· 과락</span>}
+                  <span style={{fontFamily:"var(--font-mono)",fontWeight:700,color:"var(--fg-1)",whiteSpace:"nowrap"}}>
+                    {grading.s1Correct}/10 ({grading.s1Rate.toFixed(0)}%)
                   </span>
                 </div>
                 <div style={{display:"flex",justifyContent:"space-between",fontSize:13}}>
                   <span style={{color:"var(--fg-3)"}}>2과목 · SQL 기본·활용</span>
-                  <span style={{fontFamily:"var(--font-mono)",fontWeight:700,color:grading.s2Rate < 40 ? "var(--wrong-fg)" : "var(--fg-1)"}}>
-                    {grading.s2Correct}/40 ({grading.s2Rate.toFixed(0)}%) {grading.s2Rate < 40 && <span style={{color:"var(--wrong-fg)"}}>· 과락</span>}
+                  <span style={{fontFamily:"var(--font-mono)",fontWeight:700,color:"var(--fg-1)",whiteSpace:"nowrap"}}>
+                    {grading.s2Correct}/40 ({grading.s2Rate.toFixed(0)}%)
                   </span>
                 </div>
               </div>
               <div style={{textAlign:"center",padding:"10px 18px",background:"var(--bg-muted)",borderRadius:12}}>
                 <div style={{fontSize:11,color:"var(--fg-3)",fontWeight:600}}>총점</div>
-                <div style={{fontSize:36,fontWeight:800,color:grading.pass?"var(--point-600)":"var(--wrong-fg)",fontFamily:"var(--font-mono)",lineHeight:1,letterSpacing:"-0.04em",margin:"4px 0"}}>{grading.score}</div>
+                <div style={{fontSize:36,fontWeight:800,color:grading.pass?"var(--point-600)":"var(--fg-1)",fontFamily:"var(--font-mono)",lineHeight:1,letterSpacing:"-0.04em",margin:"4px 0"}}>{grading.score}</div>
                 <div style={{fontSize:11,color:"var(--fg-3)"}}>/ 100</div>
               </div>
             </div>
@@ -641,30 +637,26 @@ export const CBTResult = ({result, onNavigate}) => {
     <div style={{maxWidth:960,margin:"0 auto",padding:"32px 28px 80px"}}>
       {/* Result summary banner */}
       <div style={{
-        background: pass ? "linear-gradient(180deg, var(--point-050) 0%, var(--bg-page) 100%)" : "linear-gradient(180deg, var(--wrong-bg) 0%, var(--bg-page) 100%)",
-        border: `1px solid ${pass ? "var(--point-100)" : "var(--wrong-border)"}`,
+        background: pass ? "linear-gradient(180deg, var(--point-050) 0%, var(--bg-page) 100%)" : "linear-gradient(180deg, var(--bg-muted) 0%, var(--bg-page) 100%)",
+        border: `1px solid ${pass ? "var(--point-100)" : "var(--border-subtle)"}`,
         borderRadius:20,padding:"36px 36px",
         display:"flex",gap:24,alignItems:"center",flexWrap:"wrap",
       }}>
-        <Mascot size={128} variant={pass ? "smile" : "sad"}/>
+        <Mascot size={128} variant={pass ? "smile" : "wink"}/>
         <div style={{flex:"1 1 320px"}}>
-          <div style={{fontSize:12,fontWeight:700,color: pass ? "var(--point-600)" : "var(--wrong-fg)",letterSpacing:"0.04em"}}>
+          <div style={{fontSize:12,fontWeight:700,color:"var(--point-600)",letterSpacing:"0.04em"}}>
             {mockMode ? "실전 모의고사" : `${EXAM_SETS.find(s=>s.id===examId)?.label || examId} 기출`} · 결과
           </div>
-          <h1 style={{fontSize:36,fontWeight:800,color:"var(--fg-1)",margin:"6px 0 6px",letterSpacing:"-0.02em"}}>
-            {pass ? "축하해요, 합격 기준 통과!" : fail40 ? "아쉬워요, 과락 발생" : "한 걸음 남았어요"}
+          <h1 style={{fontSize:36,fontWeight:800,color:"var(--fg-1)",margin:"6px 0 6px",letterSpacing:"-0.02em",wordBreak:"keep-all"}}>
+            {resultCopy(pass, fail40).title}
           </h1>
-          <div style={{fontSize:15,color:"var(--fg-2)",lineHeight:1.6,maxWidth:480}}>
-            {pass
-              ? "60점 이상 · 과목별 40% 이상을 달성했어요. 오답 해설로 약점을 다지고 다음 회차에 도전해요."
-              : fail40
-              ? "합격 기준(60점)에는 도달했더라도 과목별 40% 미만이 있으면 과락으로 불합격이에요. 취약 과목을 다시 학습해 보세요."
-              : "조금만 더. 전체 점수를 60점까지 끌어올리면 합격이에요. 해설을 다시 보면서 약점을 좁혀가요."}
+          <div style={{fontSize:15,color:"var(--fg-2)",lineHeight:1.6,maxWidth:480,wordBreak:"keep-all"}}>
+            {resultCopy(pass, fail40).desc}
           </div>
         </div>
         <div style={{flex:"0 0 auto",textAlign:"center",padding:"14px 24px",background:"var(--bg-card)",borderRadius:14,border:"1px solid var(--border-subtle)"}}>
           <div style={{fontSize:12,color:"var(--fg-3)",fontWeight:600}}>총점</div>
-          <div style={{fontSize:56,fontWeight:800,color:pass?"var(--point-600)":"var(--wrong-fg)",fontFamily:"var(--font-mono)",lineHeight:1,letterSpacing:"-0.04em",margin:"6px 0"}}>{score}</div>
+          <div style={{fontSize:56,fontWeight:800,color:pass?"var(--point-600)":"var(--fg-1)",fontFamily:"var(--font-mono)",lineHeight:1,letterSpacing:"-0.04em",margin:"6px 0"}}>{score}</div>
           <div style={{fontSize:12,color:"var(--fg-3)"}}>/ 100점</div>
         </div>
       </div>
@@ -704,6 +696,13 @@ export const CBTResult = ({result, onNavigate}) => {
     </div>
   );
 };
+
+// 결과 문구 — 합격이 아니어도 다음 행동을 권하는 말투 (ADsP 결과와 같은 문구)
+export const resultCopy = (pass, fail40) => pass
+  ? { title: "합격 기준을 넘었어요!", desc: "60점 이상, 과목별 40% 이상을 모두 넘었어요. 틀린 문제만 다시 보면 더 단단해져요." }
+  : fail40
+  ? { title: "괜찮아요, 차근차근 해봐요", desc: "40%에 못 미친 과목이 있어요. 틀린 문제부터 하나씩 확인해 볼까요?" }
+  : { title: "거의 다 왔어요", desc: "60점까지 조금만 더 올리면 돼요. 틀린 문제부터 하나씩 확인해 볼까요?" };
 
 export const ScoreCard = ({label, correct, total, rate, fail}) => (
   <div style={{background:"var(--bg-card)",border:`1px solid ${fail ? "var(--wrong-border)" : "var(--border-subtle)"}`,borderRadius:12,padding:"18px 20px"}}>
