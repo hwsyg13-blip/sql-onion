@@ -7,8 +7,10 @@ from theorylib import ch, sec, tb, b
 
 S3 = '3과목'; T3 = '데이터 분석'
 
-def r(text):
-    return {'lang': 'r', 'run': True, 'text': text.strip('\n')}
+def r(text, echo=False):
+    c = {'lang': 'r', 'run': True, 'text': text.strip('\n')}
+    if echo: c['echo'] = True  # 출력에 명령을 '> '로 함께 보여 줌 (어떤 줄의 결과인지 바로 보이게)
+    return c
 
 C = []
 C.append(ch('a31', S3, T3, '1장', '데이터 분석 개요', '통계 분석과 데이터 마이닝, EDA, R 요약 출력 — 3과목 전체의 준비 단계', '3-1', [
@@ -53,7 +55,7 @@ seq(1, 10, by = 3)
 m <- matrix(1:6, nrow = 2)
 apply(m, 1, sum)
 apply(m, 2, sum)
-'''), traps=[
+''', echo=True), traps=[
     'matrix(1:6, nrow = 2)는 열 방향으로 채움(byrow = FALSE가 기본)',
     'apply의 1은 행, 2는 열임',
   ]),

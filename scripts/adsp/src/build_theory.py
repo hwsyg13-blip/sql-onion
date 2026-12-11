@@ -38,7 +38,15 @@ SIX = {'prob', 'reg', 'cm', 'assoc', 'tree', 'dist'}
 TREND = tuple(range(45, 52))   # 2025~2026년 45~51회
 NR = len(TREND)
 
-def run_r(code):
+def run_r(code, echo=False):
+    if echo:  # 콘솔처럼 명령과 결과를 번갈아 보여 줌
+        out = subprocess.run(['R', '--vanilla', '--quiet', '--no-save'], input=code + '\n', capture_output=True, text=True,
+                             env={**os.environ, 'LANG': 'C.UTF-8'}, timeout=120)
+        if out.returncode != 0:
+            raise SystemExit('R 실행 실패:\n' + code + '\n' + out.stderr)
+        lines = [l for l in out.stdout.rstrip('\n').split('\n')]
+        while lines and lines[-1].strip() in ('>', ''): lines.pop()
+        return '\n'.join(lines)
     with tempfile.NamedTemporaryFile('w', suffix='.R', delete=False) as f:
         f.write(code + '\n'); path = f.name
     try:
@@ -115,7 +123,7 @@ def main():
             nsec += 1
             code = s.get('code')
             if code and code.pop('run', False):
-                code['output'] = run_r(code['text']); ncode += 1
+                code['output'] = run_r(code['text'], code.get('echo', False)); ncode += 1
             qs = st['by_sec'].get(f"{c['id']}.{s['id']}", [])
             if c['id'] != 'a00':
                 s['freq'] = {'count': len(qs), 'rounds': len({r for _, r in qs}), 'stars': stars(len(qs), len({r for _, r in qs}))}
