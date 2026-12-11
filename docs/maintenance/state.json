@@ -599,9 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 51,
-    "next_chapter": "a22",
-    "sim_done": "45~50 desktop·mobile OK",
+    "next_round": 45,
+    "next_chapter": "a32",
+    "sim_done": "45~51 desktop·mobile OK (1바퀴 완료)",
     "solve_done": [
       {
         "round": 45,
@@ -638,9 +638,16 @@
         "at": "12-11 14시",
         "match": "50/50",
         "fix": "29번 표 머리글·이론 2과목 1장 보강"
+      },
+      {
+        "round": 51,
+        "at": "12-11 22시",
+        "match": "50/50",
+        "fix": "35번 R 출력 폭·이론 2과목 2장 보강"
       }
     ],
-    "last": "2026-12-11 14시: 50회 50/50, 이론 a21 보강(위험 대응·해결 방안 2×2·타당성)",
-    "chapter_order": "a00 a11 a12 a13 a21 a22 a31 a32 a33 a34 a35 (a14 없음)"
+    "last": "2026-12-11 22시: 51회 50/50(7회차 1바퀴 완료), 이론 a22 보강·a31 정독, 이론 조사 띄어쓰기 빌드 적용",
+    "chapter_order": "a00 a11 a12 a13 a21 a22 a31 a32 a33 a34 a35 (a14 없음)",
+    "pass": 2
   }
 }
