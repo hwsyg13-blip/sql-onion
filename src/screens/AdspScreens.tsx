@@ -512,7 +512,7 @@ const SectionCard = ({ ch, s, theory, qmap, onNavigate, onZoom }) => {
         <Tag tone={LAYER_TONE[s.layer]} size="sm">{s.layer} · {theory.layers[s.layer]}</Tag>
         {s.freq?.count > 0 && <span style={{ fontSize: 12.5, color: 'var(--fg-3)', display: 'inline-flex', gap: 6, alignItems: 'center' }}>{theory.trend.rounds?.length ?? 4}회 중 {s.freq.rounds}회 · {s.freq.count}문항</span>}
       </div>
-      <h2 style={{ fontSize: 21, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em' }}>{s.heading}</h2>
+      <h2 style={{ fontSize: 21, fontWeight: 700, color: 'var(--fg-1)', margin: '0 0 12px', letterSpacing: '-0.01em', wordBreak: 'keep-all' }}>{s.heading}</h2>
       {s.paragraphs.map((p, i) => <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--fg-2)', margin: '0 0 10px', wordBreak: 'keep-all' }}>{renderInlineMd(p)}</p>)}
       {s.bullets && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '12px 0' }}>
