@@ -122,6 +122,15 @@ def main():
                 s['pastQuestions'] = st['linked'].get(f"{c['id']}.{s['id']}", [])
             cq += st['linked'].get(f"{c['id']}.{s['id']}", [])
         c['pastQuestions'] = cq
+    # 영문·숫자 뒤 조사 띄어쓰기 정리 (문항과 같은 규칙, 코드·출력은 제외)
+    from common import fix_particles
+    def _fp(o):
+        if isinstance(o, dict):
+            return {k: (v if k in ('code', 'id', 'figures', 'pastQuestions') else _fp(v)) for k, v in o.items()}
+        if isinstance(o, list): return [_fp(x) for x in o]
+        if isinstance(o, str): return fix_particles(o).replace('Qu. 로 ', 'Qu.로 ')
+        return o
+    chapters = [_fp(c) for c in chapters]
     doc = {'cert': 'ADSP', 'version': 2, 'layers': LAYERS,
            'notes': '출제 기준과 2025~2026년 45~51회(7회분) 문항 분석을 바탕으로 새로 쓴 이론. freq 는 회차 문항을 주제로 분류해 센 값(★3: 7회 중 6회 이상 또는 10문항 이상, ★2: 3회 이상, ★1: 1~2회). code.output 은 build_theory.py 가 R 로 실행한 결과, figures 는 build_theory.py 가 그린 SVG(사이트 디자인 토큰 CSS 변수 사용).',
            'figures': fig_meta, 'chapters': chapters}
