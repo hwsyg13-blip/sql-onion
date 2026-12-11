@@ -571,7 +571,7 @@
         },
         {
           "type": "ascii",
-          "text": "> cor(x, y)                       # 피어슨\n[1] 0.9499\n> cor(x, y, method = \"spearman\")  # 스피어만\n[1] 1",
+          "text": "> cor(x, y)  # 피어슨\n[1] 0.9499\n> cor(x, y, method = \"spearman\")\n[1] 1",
           "caption": "R 실행 결과(반올림)"
         }
       ]
