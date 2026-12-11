@@ -501,20 +501,20 @@
         {
           "type": "table",
           "headers": [
-            "",
-            "예측 Positive",
-            "예측 Negative",
+            "실제 \\ 예측",
+            "Positive",
+            "Negative",
             "합계"
           ],
           "rows": [
             [
-              "실제 Positive",
+              "Positive",
               "45",
               "15",
               "60"
             ],
             [
-              "실제 Negative",
+              "Negative",
               "25",
               "115",
               "140"
