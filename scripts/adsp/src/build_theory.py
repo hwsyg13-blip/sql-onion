@@ -132,9 +132,11 @@ def main():
         c['pastQuestions'] = cq
     # 영문·숫자 뒤 조사 띄어쓰기 정리 (문항과 같은 규칙, 코드·출력은 제외)
     from common import fix_particles
+    from eum import to_eum  # 이론은 본문까지 음슴체(~음·~함·~임)
     def _fp(o):
         if isinstance(o, dict):
-            return {k: (v if k in ('code', 'id', 'figures', 'pastQuestions') else _fp(v)) for k, v in o.items()}
+            return {k: (v if k in ('code', 'id', 'figures', 'pastQuestions') else
+                        [to_eum(_fp(x)) for x in v] if k == 'paragraphs' else _fp(v)) for k, v in o.items()}
         if isinstance(o, list): return [_fp(x) for x in o]
         if isinstance(o, str): return fix_particles(o).replace('Qu. 로 ', 'Qu.로 ')
         return o
