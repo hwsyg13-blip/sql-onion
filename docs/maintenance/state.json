@@ -599,9 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 50,
-    "next_chapter": "a14",
-    "sim_done": "45~49 desktop·mobile OK",
+    "next_round": 51,
+    "next_chapter": "a22",
+    "sim_done": "45~50 desktop·mobile OK",
     "solve_done": [
       {
         "round": 45,
@@ -632,8 +632,15 @@
         "at": "12-11 06시",
         "match": "50/50",
         "fix": "34번 보기 '12만'·이론 3장"
+      },
+      {
+        "round": 50,
+        "at": "12-11 14시",
+        "match": "50/50",
+        "fix": "29번 표 머리글·이론 2과목 1장 보강"
       }
     ],
-    "last": "2026-12-11 06시: 48·49회 50/50, 이론 2장(수정 없음)·3장(보강)"
+    "last": "2026-12-11 14시: 50회 50/50, 이론 a21 보강(위험 대응·해결 방안 2×2·타당성)",
+    "chapter_order": "a00 a11 a12 a13 a21 a22 a31 a32 a33 a34 a35 (a14 없음)"
   }
 }
