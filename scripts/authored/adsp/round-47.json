@@ -328,7 +328,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> v23 <- c(6, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17, 18, 29, 35)\n> summary(v23)\n   Min. 1st Qu.  Median    Mean 3rd Qu. \n   6.00   11.25   13.50   15.50   16.75 \n   Max. \n  35.00 \n> IQR(v23)\n[1] 5.5",
+          "text": "> v23 <- c(6, 9, 10, 11, 12, 12, 13, 14,\n+          15, 16, 17, 18, 29, 35)\n> summary(v23)\n   Min. 1st Qu.  Median    Mean 3rd Qu. \n   6.00   11.25   13.50   15.50   16.75 \n   Max. \n  35.00 \n> IQR(v23)\n[1] 5.5",
           "caption": "R 실행 결과"
         }
       ]
@@ -472,7 +472,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> summary(prcomp(d30, scale. = TRUE))\nImportance of components:\n                          PC1    PC2    PC3\nStandard deviation     1.4059 1.2945 1.0188\nProportion of Variance 0.3294 0.2793 0.1730\nCumulative Proportion  0.3294 0.6087 0.7817\n                          PC4     PC5\nStandard deviation     0.9498 0.49460\nProportion of Variance 0.1504 0.04077\nCumulative Proportion  0.9320 0.97279\n                           PC6\nStandard deviation     0.40405\nProportion of Variance 0.02721\nCumulative Proportion  1.00000",
+          "text": "> summary(prcomp(d30, scale. = TRUE))\nImportance of components:\n                          PC1    PC2\nStandard deviation     1.4059 1.2945\nProportion of Variance 0.3294 0.2793\nCumulative Proportion  0.3294 0.6087\n                          PC3    PC4\nStandard deviation     1.0188 0.9498\nProportion of Variance 0.1730 0.1504\nCumulative Proportion  0.7817 0.9320\n                           PC5     PC6\nStandard deviation     0.49460 0.40405\nProportion of Variance 0.04077 0.02721\nCumulative Proportion  0.97279 1.00000",
           "caption": "R 실행 결과"
         }
       ]
@@ -605,7 +605,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> y37\n [1]  456  691  841  906  954  967  987  995\n [9]  994 1000  997 1000\n> round(cor(x37, y37), 4)\n[1] 0.7879\n> round(cor(x37, y37, method = \"spearman\"), 4)\n[1] 0.9807",
+          "text": "> y37\n [1]  456  691  841  906  954  967  987  995\n [9]  994 1000  997 1000\n> round(cor(x37, y37), 4)\n[1] 0.7879\n> round(cor(x37, y37,\n+           method = \"spearman\"), 4)\n[1] 0.9807",
           "caption": "R 실행 결과"
         }
       ]
