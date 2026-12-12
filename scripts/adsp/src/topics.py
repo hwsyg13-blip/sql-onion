@@ -77,6 +77,7 @@ OVERRIDES = {
     '46-4': 'infosys',
     '46-7': 'bigdata',
     '46-10': 'learn',
+    '46-11': 'quad',
     '46-14': 'topdown',
     '46-23': 'ci',
     '46-25': 'reg',
