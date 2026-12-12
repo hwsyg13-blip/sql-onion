@@ -358,7 +358,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> x <- c(31,33,34,35,35,36,37,38,39,58)\n> c(mean=mean(x), sd=sd(x), se=sd(x)/sqrt(length(x)))\n     mean        sd        se\n37.600000  7.545418  2.386071\n> quantile(x)\n   0%   25%   50%   75%  100%\n31.00 34.25 35.50 37.75 58.00",
+          "text": "> x <- c(31,33,34,35,35,36,37,38,39,58)\n> c(mean = mean(x), sd = sd(x),\n+   se = sd(x) / sqrt(length(x)))\n     mean        sd        se\n37.600000  7.545418  2.386071\n> quantile(x)\n   0%   25%   50%   75%  100%\n31.00 34.25 35.50 37.75 58.00",
           "caption": "R 실행 결과"
         }
       ]
