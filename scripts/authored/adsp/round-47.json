@@ -328,7 +328,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> v23 <- c(6, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17, 18, 29, 35)\n> summary(v23)\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.\n   6.00   11.25   13.50   15.50   16.75   35.00\n> IQR(v23)\n[1] 5.5",
+          "text": "> v23 <- c(6, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17, 18, 29, 35)\n> summary(v23)\n   Min. 1st Qu.  Median    Mean 3rd Qu. \n   6.00   11.25   13.50   15.50   16.75 \n   Max. \n  35.00 \n> IQR(v23)\n[1] 5.5",
           "caption": "R 실행 결과"
         }
       ]
@@ -379,19 +379,27 @@
           "type": "table",
           "headers": [
             "통계량",
-            "평균",
-            "중앙값",
-            "최빈값",
-            "최솟값",
-            "최댓값"
+            "연봉(만 원)"
           ],
           "rows": [
             [
-              "연봉(만 원)",
-              "5,420",
-              "4,300",
-              "3,800",
-              "2,900",
+              "평균",
+              "5,420"
+            ],
+            [
+              "중앙값",
+              "4,300"
+            ],
+            [
+              "최빈값",
+              "3,800"
+            ],
+            [
+              "최솟값",
+              "2,900"
+            ],
+            [
+              "최댓값",
               "31,000"
             ]
           ],
@@ -464,7 +472,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> summary(prcomp(d30, scale. = TRUE))\nImportance of components:\n                          PC1    PC2    PC3    PC4     PC5     PC6\nStandard deviation     1.4059 1.2945 1.0188 0.9498 0.49460 0.40405\nProportion of Variance 0.3294 0.2793 0.1730 0.1504 0.04077 0.02721\nCumulative Proportion  0.3294 0.6087 0.7817 0.9320 0.97279 1.00000",
+          "text": "> summary(prcomp(d30, scale. = TRUE))\nImportance of components:\n                          PC1    PC2    PC3\nStandard deviation     1.4059 1.2945 1.0188\nProportion of Variance 0.3294 0.2793 0.1730\nCumulative Proportion  0.3294 0.6087 0.7817\n                          PC4     PC5\nStandard deviation     0.9498 0.49460\nProportion of Variance 0.1504 0.04077\nCumulative Proportion  0.9320 0.97279\n                           PC6\nStandard deviation     0.40405\nProportion of Variance 0.02721\nCumulative Proportion  1.00000",
           "caption": "R 실행 결과"
         }
       ]
@@ -485,7 +493,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> anova(lm(s31 ~ h31))\nAnalysis of Variance Table\n\nResponse: s31\n          Df Sum Sq Mean Sq F value   Pr(>F)\nh31        1 995.88  995.88  172.32 1.25e-07 ***\nResiduals 10  57.79    5.78                     ",
+          "text": "> anova(lm(s31 ~ h31))\nAnalysis of Variance Table\n\nResponse: s31\n          Df Sum Sq Mean Sq F value\nh31        1 995.88  995.88  172.32\nResiduals 10  57.79    5.78        \n            Pr(>F)    \nh31       1.25e-07 ***\nResiduals             ",
           "caption": "R 실행 결과"
         }
       ]
@@ -562,7 +570,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> summary(lm(order ~ push))\n\nCoefficients:\n            Estimate Std. Error t value Pr(>|t|)\n(Intercept) 101.3074    12.6146   8.031 9.58e-09 ***\npush          3.9616     0.4914   8.061 8.89e-09 ***\n---\nResidual standard error: 26.97 on 28 degrees of freedom\nMultiple R-squared:  0.6989,\tAdjusted R-squared:  0.6881\nF-statistic: 64.98 on 1 and 28 DF,  p-value: 8.885e-09",
+          "text": "> summary(lm(order ~ push))\n\nCoefficients:\n            Estimate Std. Error t value\n(Intercept) 101.3074    12.6146   8.031\npush          3.9616     0.4914   8.061\n            Pr(>|t|)    \n(Intercept) 9.58e-09 ***\npush        8.89e-09 ***\n---\nResidual standard error: 26.97 on 28 degrees of freedom\nMultiple R-squared:  0.6989,\tAdjusted R-squared:  0.6881\nF-statistic: 64.98 on 1 and 28 DF,  p-value: 8.885e-09",
           "caption": "R 실행 결과"
         }
       ]
@@ -597,7 +605,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> y37\n [1]  456  691  841  906  954  967  987  995  994 1000  997 1000\n> round(cor(x37, y37), 4)\n[1] 0.7879\n> round(cor(x37, y37, method = \"spearman\"), 4)\n[1] 0.9807",
+          "text": "> y37\n [1]  456  691  841  906  954  967  987  995\n [9]  994 1000  997 1000\n> round(cor(x37, y37), 4)\n[1] 0.7879\n> round(cor(x37, y37, method = \"spearman\"), 4)\n[1] 0.9807",
           "caption": "R 실행 결과"
         }
       ]
@@ -632,7 +640,7 @@
       "references": [
         {
           "type": "ascii",
-          "text": "> summary(lm(sales ~ seats + station))\n\nCoefficients:\n            Estimate Std. Error t value Pr(>|t|)\n(Intercept)  8.19828    1.72261   4.759 7.67e-06 ***\nseats        0.42024    0.03343  12.570  < 2e-16 ***\nstationYes  10.08503    1.25814   8.016 4.60e-12 ***\n---\nResidual standard error: 5.916 on 87 degrees of freedom\nMultiple R-squared:  0.7407,\tAdjusted R-squared:  0.7347\nF-statistic: 124.3 on 2 and 87 DF,  p-value: < 2.2e-16",
+          "text": "> summary(lm(sales ~ seats + station))\n\nCoefficients:\n            Estimate Std. Error t value\n(Intercept)  8.19828    1.72261   4.759\nseats        0.42024    0.03343  12.570\nstationYes  10.08503    1.25814   8.016\n            Pr(>|t|)    \n(Intercept) 7.67e-06 ***\nseats        < 2e-16 ***\nstationYes  4.60e-12 ***\n---\nResidual standard error: 5.916 on 87 degrees of freedom\nMultiple R-squared:  0.7407,\tAdjusted R-squared:  0.7347\nF-statistic: 124.3 on 2 and 87 DF,  p-value: < 2.2e-16",
           "caption": "R 실행 결과"
         }
       ]
@@ -862,19 +870,27 @@
           "type": "table",
           "headers": [
             "구매 유형",
-            "커피만",
-            "우유만",
-            "커피와 우유 모두",
-            "둘 다 안 삼",
-            "전체"
+            "거래 건수"
           ],
           "rows": [
             [
-              "거래 건수",
-              "25",
-              "35",
-              "20",
-              "20",
+              "커피만",
+              "25"
+            ],
+            [
+              "우유만",
+              "35"
+            ],
+            [
+              "커피와 우유 모두",
+              "20"
+            ],
+            [
+              "둘 다 안 삼",
+              "20"
+            ],
+            [
+              "전체",
               "100"
             ]
           ],
