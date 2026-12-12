@@ -38,7 +38,10 @@ SIX = {'prob', 'reg', 'cm', 'assoc', 'tree', 'dist'}
 TREND = tuple(range(45, 52))   # 2025~2026년 45~51회
 NR = len(TREND)
 
+R_WIDTH = 44  # 휴대폰 코드 상자 한 줄에 들어가는 글자 수 — R 이 이 폭으로 줄을 접어 출력
+
 def run_r(code, echo=False):
+    code = f'options(width = {R_WIDTH})\n' + code
     if echo:  # 콘솔처럼 명령과 결과를 번갈아 보여 줌
         out = subprocess.run(['R', '--vanilla', '--quiet', '--no-save'], input=code + '\n', capture_output=True, text=True,
                              env={**os.environ, 'LANG': 'C.UTF-8'}, timeout=120)
@@ -46,6 +49,7 @@ def run_r(code, echo=False):
             raise SystemExit('R 실행 실패:\n' + code + '\n' + out.stderr)
         lines = [l for l in out.stdout.rstrip('\n').split('\n')]
         while lines and lines[-1].strip() in ('>', ''): lines.pop()
+        if lines and lines[0].startswith('> options(width'): lines.pop(0)
         return '\n'.join(lines)
     with tempfile.NamedTemporaryFile('w', suffix='.R', delete=False) as f:
         f.write(code + '\n'); path = f.name
