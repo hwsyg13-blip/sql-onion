@@ -1,6 +1,6 @@
 {
   "last_processed_row": null,
-  "last_run": "2026-12-09T14:0xKST (정기 실행)",
+  "last_run": "2026-12-12T06:0x KST (정기 실행, 워커 재시작으로 14시에 마무리 저장)",
   "last_gate": {
     "five_hour": 0.17,
     "seven_day": 0.86
@@ -599,9 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 45,
-    "next_chapter": "a33",
-    "sim_done": "45~51 desktop·mobile OK (1바퀴 완료)",
+    "next_round": 46,
+    "next_chapter": "a34",
+    "sim_done": "45~51 desktop·mobile OK (1바퀴), 2바퀴: 45",
     "solve_done": [
       {
         "round": 45,
@@ -644,9 +644,15 @@
         "at": "12-11 22시",
         "match": "50/50",
         "fix": "35번 R 출력 폭·이론 2과목 2장 보강"
+      },
+      {
+        "round": 45,
+        "at": "12-12 06시 (2바퀴)",
+        "match": "50/50",
+        "fix": "1·33·46번 보기 길이·이론 3과목 3장 보강"
       }
     ],
-    "last": "2026-12-11 22시: 51회 50/50(7회차 1바퀴 완료), 이론 a22 보강·a31 정독, 이론 조사 띄어쓰기 빌드 적용",
+    "last": "2026-12-12 06시: 45회 2바퀴 50/50, 보기 길이 3, 다크 모바일 0, 이론 a33 보강(극단 이상값·찾기/처리·완전 사례 비율). 미리보기 046c089 배포(dpl_DQVKrNwNdHbjbon92Z4tEmoFJQua)",
     "chapter_order": "a00 a11 a12 a13 a21 a22 a31 a32 a33 a34 a35 (a14 없음)",
     "pass": 2,
     "theory_done": [
