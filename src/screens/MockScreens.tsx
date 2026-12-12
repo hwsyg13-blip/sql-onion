@@ -206,7 +206,7 @@ export const QuestionBody = ({q, noTags}) => {
         onClose={() => setReportOpen(false)}
       />
     )}
-    <h2 style={{fontSize:20,fontWeight:700,color:"var(--fg-1)",lineHeight:1.45,margin:"0 0 4px",letterSpacing:"-0.01em"}}>{renderInlineMd(q.title)}</h2>
+    <h2 className="question-title" style={{fontSize:20,fontWeight:700,color:"var(--fg-1)",lineHeight:1.45,margin:"0 0 4px",letterSpacing:"-0.01em"}}>{renderInlineMd(q.title)}</h2>
     {/* 구형 필드 유지 (기존 데이터 호환) */}
     {q.body && <p style={{fontSize:15,lineHeight:1.7,color:"var(--fg-2)",margin:"10px 0 0"}}>{renderInlineMd(q.body)}</p>}
     {q.query && <CodeBlock>{q.query}</CodeBlock>}
