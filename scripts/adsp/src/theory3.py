@@ -21,8 +21,11 @@ C.append(ch('a31', S3, T3, '1장', '데이터 분석 개요', '통계 분석과 
   sec('s2', '1.2 R 요약 출력 읽기', 'L3', [
     'summary()는 숫자형 변수마다 최솟값, 1사분위수, 중앙값, 평균, 3사분위수, 최댓값을 보여 준다. 시험은 이 출력으로 분포 모양(평균과 중앙값 비교), 이상값 후보(1.5 × IQR), 결측(NA\'s)을 판단하게 한다.',
   ], code=r('''
-d <- data.frame(days = c(3, 5, 6, 8, 9, 10, 12, 14, 15, 40),
-                score = c(52, 55, NA, 61, 64, 66, 70, 71, 75, 78))
+d <- data.frame(
+  days  = c(3, 5, 6, 8, 9, 10, 12, 14,
+            15, 40),
+  score = c(52, 55, NA, 61, 64, 66, 70, 71,
+            75, 78))
 summary(d)
 '''), bullets=[
     b('평균 > 중앙값', 'days 처럼 평균(12.2)이 중앙값(9.5)보다 크면 오른쪽 꼬리 — 큰 값(40)이 평균을 끌어올림'),
@@ -72,11 +75,16 @@ C.append(ch('a33', S3, T3, '3장', '데이터 마트', '요약·파생 변수, r
     'reshape 패키지의 melt는 넓은 형태를 긴 형태로(id 변수 기준), cast는 다시 넓은 형태로 바꾼다. sqldf는 R 데이터프레임에 SQL을 쓰게 해 주고, plyr/dplyr는 분할-적용-결합으로 집계한다.',
     '아래는 기본 R만으로 같은 동작을 보인 예다. 시험은 함수 이름과 역할을 묻는다.',
   ], code=r('''
-wide <- data.frame(id = 1:2, q1 = c(10, 30), q2 = c(20, 40))
-long <- reshape(wide, direction = "long", varying = c("q1", "q2"),
-                v.names = "sales", timevar = "quarter", idvar = "id")
+wide <- data.frame(id = 1:2,
+                   q1 = c(10, 30),
+                   q2 = c(20, 40))
+long <- reshape(wide, direction = "long",
+                varying = c("q1", "q2"),
+                v.names = "sales",
+                timevar = "quarter",
+                idvar = "id")
 long[order(long$id), ]
-aggregate(sales ~ id, data = long, FUN = sum)
+aggregate(sales ~ id, data = long, sum)
 '''), bullets=[
     b('melt', '넓은 → 긴 형태. id 변수를 지정'),
     b('cast (dcast)', '긴 → 넓은 형태. 수식으로 행·열 지정'),
@@ -103,7 +111,8 @@ x <- c(12, 15, 14, 13, 16, 15, 14, 40)
 q <- quantile(x, c(0.25, 0.75))
 iqr <- IQR(x)
 c(Q1 = q[[1]], Q3 = q[[2]], IQR = iqr,
-  lower = q[[1]] - 1.5 * iqr, upper = q[[2]] + 1.5 * iqr)
+  lower = q[[1]] - 1.5 * iqr,
+  upper = q[[2]] + 1.5 * iqr)
 boxplot.stats(x)$out
 '''), traps=['R의 quantile 기본값(type 7)과 손계산 사분위수가 조금 다를 수 있음. 시험은 보기 숫자로 판단함', '"찾는 방법"과 "처리하는 방법"을 섞은 보기 주의. 바닥·천장 처리와 로그 변환은 처리 방법임']),
 ]))
@@ -180,7 +189,8 @@ t.test(after, before, paired = TRUE)
 set.seed(36)
 ad    <- round(runif(20, 1, 10), 1)
 price <- round(runif(20, 5, 15), 1)
-sales <- round(20 + 3 * ad - 1.5 * price + rnorm(20, 0, 3), 1)
+sales <- round(20 + 3 * ad - 1.5 * price +
+               rnorm(20, 0, 3), 1)
 fit <- lm(sales ~ ad + price)
 summary(fit)
 '''), bullets=[
@@ -288,8 +298,9 @@ prec <- TP / (TP + FP)
 rec  <- TP / (TP + FN)
 spec <- TN / (TN + FP)
 f1   <- 2 * prec * rec / (prec + rec)
-round(c(accuracy = acc, precision = prec, recall = rec,
-        specificity = spec, F1 = f1, FPR = 1 - spec), 4)
+round(c(accuracy = acc, precision = prec,
+        recall = rec, specificity = spec,
+        F1 = f1, FPR = 1 - spec), 4)
 '''), bullets=[
     b('ROC 곡선', 'x축 FPR(1 − 특이도), y축 TPR(민감도). AUC가 1에 가까울수록 좋고 0.5는 무작위'),
     b('향상도 곡선(Lift)', '상위 등급일수록 반응률이 높게 나와야 좋은 모형'),
@@ -301,8 +312,10 @@ round(c(accuracy = acc, precision = prec, recall = rec,
     '계층적 군집은 거리 행렬로 가까운 것부터 합친다(병합). 연결법: 최단(single), 최장(complete), 평균(average), 중심(centroid), 와드(ward; 군집 내 오차제곱합 증가 최소). 덴드로그램을 원하는 높이에서 잘라 군집 수를 정한다.',
     'k-means는 k를 미리 정하고, 중심 배정 → 중심 재계산을 반복한다. 이상값에 민감하고 초기값에 따라 결과가 달라진다. 실루엣 계수(1에 가까울수록 좋음)나 엘보우로 k를 고른다. 혼합분포 군집은 EM 알고리즘을 쓴다. SOM은 비지도 신경망으로 고차원을 2차원 격자에 사상한다.',
   ], code=r('''
-p <- matrix(c(1, 1,  2, 1,  4, 3,  5, 4), ncol = 2, byrow = TRUE,
-            dimnames = list(c("A", "B", "C", "D"), c("x", "y")))
+p <- matrix(c(1, 1,  2, 1,  4, 3,  5, 4),
+  ncol = 2, byrow = TRUE,
+  dimnames = list(c("A", "B", "C", "D"),
+                  c("x", "y")))
 d <- dist(p)
 round(d, 3)
 dist(p, method = "manhattan")
@@ -328,14 +341,20 @@ round(hc$height, 3)
     ['신뢰도(confidence)', 'P(B | A) = P(A ∩ B) / P(A)'],
     ['향상도(lift)', 'P(B | A) / P(B) = P(A ∩ B) / (P(A)·P(B))'],
   ]), code=r('''
-tx <- list(c("milk", "bread"), c("milk", "bread", "egg"), c("bread", "egg"),
-           c("milk", "egg"), c("milk", "bread", "butter"))
+tx <- list(c("milk", "bread"),
+           c("milk", "bread", "egg"),
+           c("bread", "egg"),
+           c("milk", "egg"),
+           c("milk", "bread", "butter"))
 n  <- length(tx)
-has <- function(items) sum(sapply(tx, function(t) all(items %in% t)))
+has <- function(items)
+  sum(sapply(tx, function(t)
+    all(items %in% t)))
 supp <- has(c("milk", "bread")) / n
-conf <- has(c("milk", "bread")) / has("milk")
+conf <- has(c("milk","bread")) / has("milk")
 lift <- conf / (has("bread") / n)
-round(c(support = supp, confidence = conf, lift = lift), 4)
+round(c(support = supp, confidence = conf,
+        lift = lift), 4)
 '''), bullets=[
     b('위 출력 읽기', '우유 → 빵의 신뢰도는 0.75로 높아 보이지만 빵 자체가 80% 거래에 있어 향상도는 0.9375(< 1)임. 우유를 산 사람이 오히려 빵을 덜 산다는 뜻이라 추천 규칙으로 쓰면 안 됨'),
   ], traps=[
