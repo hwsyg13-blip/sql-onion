@@ -10,7 +10,7 @@ f1 <- rnorm(n); f2 <- rnorm(n); f3 <- rnorm(n)
 d30 <- data.frame(q1 = f1 + rnorm(n, 0, .45), q2 = f1 + rnorm(n, 0, .5), q3 = f2 + rnorm(n, 0, .5),
                   q4 = f2 + rnorm(n, 0, .6), q5 = f3 + rnorm(n, 0, .8), q6 = rnorm(n))
 p30 <- prcomp(d30, scale. = TRUE)
-cat("=== Q30 ===\n"); print(summary(p30))
+cat("=== Q30 ===\n"); options(width=40); print(summary(p30)); options(width=44)
 
 # Q31 단순회귀 분산분석표: 공부 시간 → 점수, 12명
 h31 <- c(2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 9, 10)

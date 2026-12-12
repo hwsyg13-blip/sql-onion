@@ -36,18 +36,18 @@ B.append(Q(30, '3-4', '고객 설문 6문항(200명)을 표준화해 주성분 �
 ], 2, 'Cumulative Proportion(누적 설명 비율)을 위에서부터 읽는다. PC3 까지 0.7817(78.2%)로 80% 에 못 미치고, PC4 까지 0.9320(93.2%)이 되어 처음으로 80% 를 넘는다. 그래서 4개가 필요하다. 정답은 ③번이다. ② 3개는 "표준편차 1 이상(고유값 1 이상)"이라는 다른 기준(카이저 기준)으로 고를 때의 개수다. PC3 의 표준편차 1.0188 이 1 을 겨우 넘기 때문에 생기는 함정이다. 기준이 다르면 답도 다르다. ① 2개는 60.9% 에 그친다. ④ 5개는 80% 를 넘지만 최소 개수가 아니다.', [
   R('''> summary(prcomp(d30, scale. = TRUE))
 Importance of components:
-                          PC1    PC2    PC3
-Standard deviation     1.4059 1.2945 1.0188
-Proportion of Variance 0.3294 0.2793 0.1730
-Cumulative Proportion  0.3294 0.6087 0.7817
-                          PC4     PC5
-Standard deviation     0.9498 0.49460
-Proportion of Variance 0.1504 0.04077
-Cumulative Proportion  0.9320 0.97279
-                           PC6
-Standard deviation     0.40405
-Proportion of Variance 0.02721
-Cumulative Proportion  1.00000'''),
+                          PC1    PC2
+Standard deviation     1.4059 1.2945
+Proportion of Variance 0.3294 0.2793
+Cumulative Proportion  0.3294 0.6087
+                          PC3    PC4
+Standard deviation     1.0188 0.9498
+Proportion of Variance 0.1730 0.1504
+Cumulative Proportion  0.7817 0.9320
+                           PC5     PC6
+Standard deviation     0.49460 0.40405
+Proportion of Variance 0.04077 0.02721
+Cumulative Proportion  0.97279 1.00000'''),
 ]))
 
 B.append(Q(31, '3-4', '학생 12명의 공부 시간(h31)으로 점수(s31)를 설명하는 단순회귀의 분산분석표다. 잔차의 평균제곱(MSE)과 잔차 표준오차를 바르게 짝지은 것은?', [
@@ -145,7 +145,8 @@ B.append(Q(37, '3-4', '마케팅 예산(x37, 천만 원)과 방문자 수(y37)�
  [9]  994 1000  997 1000
 > round(cor(x37, y37), 4)
 [1] 0.7879
-> round(cor(x37, y37, method = "spearman"), 4)
+> round(cor(x37, y37,
++           method = "spearman"), 4)
 [1] 0.9807'''),
 ]))
 
