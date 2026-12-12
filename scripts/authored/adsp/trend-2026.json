@@ -63,7 +63,7 @@
    "id": "ready",
    "name": "준비도·성숙도",
    "section": "a22.s3",
-   "count": 12,
+   "count": 11,
    "rounds": 6
   },
   {
@@ -228,6 +228,13 @@
    "rounds": 5
   },
   {
+   "id": "quad",
+   "name": "우선순위 사분면",
+   "section": "a22.s2",
+   "count": 5,
+   "rounds": 3
+  },
+  {
    "id": "bdm",
    "name": "빅데이터 분석 방법론 5단계",
    "section": "a21.s5",
@@ -268,13 +275,6 @@
    "section": "a22.s4",
    "count": 4,
    "rounds": 4
-  },
-  {
-   "id": "quad",
-   "name": "우선순위 사분면",
-   "section": "a22.s2",
-   "count": 4,
-   "rounds": 3
   },
   {
    "id": "anova",
