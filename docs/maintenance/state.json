@@ -599,9 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 47,
-    "next_chapter": "a35",
-    "sim_done": "45~51 desktop·mobile OK (1바퀴), 2바퀴: 45·46",
+    "next_round": 48,
+    "next_chapter": "a00",
+    "sim_done": "2바퀴: 45·46·47",
     "solve_done": [
       {
         "round": 45,
@@ -656,6 +656,10 @@
         "at": "12-12 14시 (2바퀴)",
         "match": "50/50",
         "fix": "보기 길이 9·21번 R 출력·49번 표 모바일 폭·이론 a34 회귀 가정"
+      },
+      {
+        "round": 47,
+        "at": "12-12 14시 (2바퀴)"
       }
     ],
     "last": "2026-12-12 14시: 46회 2바퀴 50/50, 보기 길이 9, 21·49번 모바일 폭, 이론 a34(비상관성=잔차끼리), 46-11 주제 quad 고정. 미리보기 f8fa900 (dpl_FwpXXUqve3MemesBKr32Jw1LvBZ8)",
@@ -664,6 +668,7 @@
     "theory_done": [
       "a31",
       "a32"
-    ]
+    ],
+    "note_inner_scroll": "1바퀴 다크 점검은 페이지 스크롤만 봐서 R 블록 안쪽 넘침을 놓쳤음. 48~51회는 R width 44 다시 출력 점검 필요. 이론 R 출력은 build_theory.run_r 에서 width 44 고정."
   }
 }
