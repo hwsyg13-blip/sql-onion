@@ -26,7 +26,8 @@ gender basic standard premium
 	Pearson's Chi-squared test
 
 data:  tb
-X-squared = 11.816, df = 2, p-value = 0.002718
+X-squared = 11.816, df = 2, p-value =
+0.002718
 
 > round(chisq.test(tb)$expected, 1)
       plan
@@ -44,8 +45,8 @@ B.append(Q(28, '3-4', '학생들의 키 X(cm)와 몸무게 Y(kg)의 상관계수
 
 B.append(Q(29, '3-4', '단순 선형회귀를 적합한 뒤 그린 잔차도가 아래와 같다. 해석과 조치로 가장 적절한 것은?', [
   '잔차가 0 위아래로 고르게 있으므로 모형 가정이 잘 맞는다.',
-  '과적합이 원인이므로 릿지나 라쏘로 회귀계수를 줄여야 한다.',
-  '잔차가 U자 곡선을 그리므로 선형성이 깨졌다. 제곱항을 넣거나 변수를 변환한 모형을 검토한다.',
+  '과적합이 원인이므로 릿지나 라쏘로 회귀계수를 줄여 다시 적합한다.',
+  '잔차가 U자 곡선을 그리므로 선형성이 깨졌다. 제곱항이나 변수 변환을 검토한다.',
   '적합값이 커질수록 잔차가 넓게 퍼지는 깔때기 모양이므로 등분산성이 깨졌다.',
 ], 2, '적합값이 작을 때와 클 때는 잔차가 양수, 가운데에서는 음수인 U자 패턴이다. 직선으로는 설명되지 않는 곡선 관계가 남아 있다는 뜻이라 선형성 가정이 깨졌다. 설명변수의 제곱항을 넣는 다항회귀나 로그 변환 등 비선형 관계를 반영하는 모형을 검토한다. 정답은 ③번이다. ① 잔차가 0 위아래에 있다는 것만으로는 부족하다. 위치에 따라 부호가 체계적으로 바뀌면 패턴이 있는 것이다. ② 릿지·라쏘는 변수가 많아 생기는 과적합이나 다중공선성을 다루는 방법이고, 곡선 관계를 직선으로 만들어 주지는 않는다. ④ 깔때기 모양(퍼짐이 커짐)은 등분산성 위배의 모습인데, 이 그림은 퍼짐이 아니라 중심이 휘어 있다.', [
   {'type': 'ascii', 'text': RESID, 'caption': '잔차도 (가로: 적합값, 세로: 잔차)'},
@@ -86,10 +87,18 @@ B.append(Q(32, '3-4', '변수 5개를 표준화해 주성분 분석을 한 결�
 ], 0, '고유값은 각 주성분 표준편차의 제곱이다. PC1 = 1.3831² ≈ 1.91, PC2 = 1.2885² ≈ 1.66, PC3 = 0.9868² ≈ 0.97이라 1 이상은 PC1, PC2 두 개뿐이다. Standard deviation 행을 고유값으로 착각하면 PC3도 1에 가까워 보여 틀리기 쉽다. 정답은 ①번이다. ② Proportion of Variance의 PC1 값이 0.3826이다. ③ 누적 비율이 PC2에서 0.7146, PC3에서 0.9094이므로 80%를 넘기려면 3개가 필요하다. ④ 주성분은 서로 직교(상관 0)하므로 주성분 회귀는 다중공선성 해결 방법으로 쓰인다.', [
   R('''> summary(prcomp(df, scale. = TRUE))
 Importance of components:
-                          PC1    PC2    PC3     PC4     PC5
-Standard deviation     1.3831 1.2885 0.9868 0.53765 0.40501
-Proportion of Variance 0.3826 0.3321 0.1948 0.05781 0.03281
-Cumulative Proportion  0.3826 0.7146 0.9094 0.96719 1.00000'''),
+                          PC1    PC2
+Standard deviation     1.3831 1.2885
+Proportion of Variance 0.3826 0.3321
+Cumulative Proportion  0.3826 0.7146
+                          PC3     PC4
+Standard deviation     0.9868 0.53765
+Proportion of Variance 0.1948 0.05781
+Cumulative Proportion  0.9094 0.96719
+                           PC5
+Standard deviation     0.40501
+Proportion of Variance 0.03281
+Cumulative Proportion  1.00000'''),
 ]))
 
 B.append(Q(33, '3-4', '매장 120곳의 월 매출(sales, 백만 원)을 광고비(ad, 백만 원), 매장 면적(area, ㎡), 직원 수(staff)로 설명하는 다중회귀분석 결과다. 해석으로 옳지 않은 것은?', [
@@ -98,14 +107,20 @@ B.append(Q(33, '3-4', '매장 120곳의 월 매출(sales, 백만 원)을 광고�
   '직원 수의 p-value는 0.701이라 유의수준 0.05에서 유의하지 않다.',
   'F-검정의 p-value가 2.2e-16보다 작으므로 세 설명변수 모두 매출에 유의한 영향을 준다.',
 ], 3, 'F-검정의 귀무가설은 "모든 회귀계수가 0"이다. 이를 기각하면 "적어도 하나의 설명변수는 유의하다"까지만 말할 수 있다. 개별 변수의 유의성은 각 변수의 t-검정(Pr(>|t|))으로 따로 본다. 실제로 staff는 p = 0.701로 유의하지 않다. 정답은 ④번이다. ① ad(< 2e-16)와 area(5.89e-12)는 0.05보다 훨씬 작다. ② 회귀계수 2.43312는 다른 변수를 고정했을 때 ad가 1 늘 때 sales의 평균 변화량이다. ③ 은 staff의 t-검정 결과를 바르게 읽었다. 참고로 결정계수 0.7349는 세 변수가 함께 매출 변동의 약 73.5%를 설명한다는 뜻이다.', [
-  R('''> summary(lm(sales ~ ad + area + staff, data = d))
+  R('''> summary(lm(sales ~ ad + area + staff,
++            data = d))
 
 Coefficients:
-            Estimate Std. Error t value Pr(>|t|)
-(Intercept) 15.08846    3.11197   4.849 3.90e-06 ***
-ad           2.43312    0.15088  16.126  < 2e-16 ***
-area         0.12553    0.01637   7.668 5.89e-12 ***
-staff        0.09327    0.24220   0.385    0.701
+            Estimate Std. Error t value
+(Intercept) 15.08846    3.11197   4.849
+ad           2.43312    0.15088  16.126
+area         0.12553    0.01637   7.668
+staff        0.09327    0.24220   0.385
+            Pr(>|t|)
+(Intercept) 3.90e-06 ***
+ad           < 2e-16 ***
+area        5.89e-12 ***
+staff          0.701
 ---
 Residual standard error: 8.852 on 116 degrees of freedom
 Multiple R-squared:  0.7349,	Adjusted R-squared:  0.728
@@ -142,9 +157,12 @@ B.append(Q(37, '3-4', '택배 40건의 배송 거리(dist, km)로 배송 시간(
   R('''> summary(lm(time ~ dist))
 
 Coefficients:
-            Estimate Std. Error t value Pr(>|t|)
-(Intercept)  44.5211    10.2891   4.327 0.000106 ***
-dist          8.2289     0.8589   9.581 1.11e-11 ***
+            Estimate Std. Error t value
+(Intercept)  44.5211    10.2891   4.327
+dist          8.2289     0.8589   9.581
+            Pr(>|t|)
+(Intercept) 0.000106 ***
+dist        1.11e-11 ***
 ---
 Residual standard error: 31.32 on 38 degrees of freedom
 Multiple R-squared:  0.7072,	Adjusted R-squared:  0.6995

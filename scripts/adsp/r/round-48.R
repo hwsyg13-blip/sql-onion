@@ -1,4 +1,4 @@
-options(width=72)
+options(width=44)
 set.seed(4801)
 # Q31 independent two-sample t: 온라인반 A, 오프라인반 B 각 10명
 A <- c(62,70,58,75,66,61,73,68,59,64)
@@ -17,7 +17,7 @@ invisible(rnorm(32,0,4))
 # Q32 PCA
 x1<-rnorm(80); x2<-x1*0.8+rnorm(80,0,0.5); x3<-rnorm(80); x4<-x3*0.6+rnorm(80,0,0.8); x5<-rnorm(80)
 p<-prcomp(data.frame(x1,x2,x3,x4,x5),scale.=TRUE)
-cat("=== Q32 ===\n"); print(summary(p))
+cat("=== Q32 ===\n"); options(width=40); print(summary(p)); options(width=44)
 # Q21 boxplot stats
 v21 <- c(12,15,17,18,18,20,21,22,23,25,26,28,45)
 cat("=== Q21 ===\n"); print(quantile(v21)); print(IQR(v21)); print(boxplot.stats(v21)$out)
