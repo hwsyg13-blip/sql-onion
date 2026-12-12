@@ -2,9 +2,9 @@ options(width=72)
 # Q21 결측값 평균 대체: 고객 20명 월 방문 횟수(NA 5개)
 v21 <- c(4, 7, NA, 5, 9, 6, NA, 3, 8, 5, NA, 6, 10, 4, NA, 7, 5, NA, 6, 8)
 imp <- ifelse(is.na(v21), mean(v21, na.rm = TRUE), v21)
-cat("=== Q21 ===\n"); print(v21)
+cat("=== Q21 ===\n"); options(width=34); print(v21); options(width=72)
 cat("n_obs:", sum(!is.na(v21)), " mean:", round(mean(v21, na.rm = TRUE), 3), " sd:", round(sd(v21, na.rm = TRUE), 3), "\n")
-cat("after mean imputation  n:", length(imp), " mean:", round(mean(imp), 3), " sd:", round(sd(imp), 3), "\n")
+cat("after mean imputation\nn:", length(imp), " mean:", round(mean(imp), 3), " sd:", round(sd(imp), 3), "\n")
 
 # Q26 일표본 t-검정: 생수 500mL 표시, 15병 실측
 w26 <- c(501.2, 498.7, 500.9, 499.4, 502.1, 499.8, 500.6, 498.9, 501.5, 500.2, 499.1, 501.8, 500.4, 499.6, 500.9)
