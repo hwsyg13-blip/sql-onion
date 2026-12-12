@@ -1,4 +1,4 @@
-options(width=72)
+options(width=44)
 # Q23 상자그림 울타리: 편의점 14곳의 하루 폐기 도시락 수
 v23 <- c(6, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17, 18, 29, 35)
 cat("=== Q23 ===\n"); print(summary(v23)); print(IQR(v23)); print(boxplot.stats(v23)$out)
