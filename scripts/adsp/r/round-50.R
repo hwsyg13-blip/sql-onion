@@ -1,0 +1,25 @@
+options(width=72)
+set.seed(5001)
+cat("=== Q22 ===\n"); print(binom.test(6, 6, p=0.5))
+# Q26 PCA 8 variables
+n <- 150; f1 <- rnorm(n); f2 <- rnorm(n); f3 <- rnorm(n)
+X <- data.frame(v1=f1+rnorm(n,0,.6), v2=f1+rnorm(n,0,.7), v3=f1+rnorm(n,0,.8), v4=f2+rnorm(n,0,.6), v5=f2+rnorm(n,0,.9), v6=f3+rnorm(n,0,.7), v7=rnorm(n), v8=rnorm(n))
+cat("=== Q26 ===\n"); print(summary(prcomp(X, scale.=TRUE)))
+# Q27 logistic
+n <- 2000; student <- rbinom(n,1,.3); balance <- round(pmax(0, rnorm(n, 80 + 15*student, 35)))
+eta <- -9 + 0.09*balance - 0.7*student; default <- rbinom(n,1,plogis(eta))
+m27 <- glm(default ~ balance + student, family=binomial)
+cat("=== Q27 ===\n"); print(round(coef(summary(m27)),4)); cat("sum default", sum(default), "\n")
+# Q36 PCA two vars r~0.1
+a <- rnorm(300); b <- 0.1*a + sqrt(1-0.01)*rnorm(300)
+p36 <- prcomp(data.frame(A=a,B=b), scale.=TRUE)
+cat("=== Q36 ===\n"); cat("cor", round(cor(a,b),3), "\n"); print(p36); print(summary(p36))
+# Q47 AR(2)
+z <- arima.sim(list(ar=c(0.6,-0.3)), n=200)
+cat("=== Q47 ===\n"); ac <- acf(z, lag.max=8, plot=FALSE); pc <- pacf(z, lag.max=8, plot=FALSE)
+print(round(ac$acf[2:9],3)); print(round(pc$acf[1:8],3)); cat("limit", round(1.96/sqrt(200),3), "\n")
+# Q49 dummy regression
+n <- 400; income <- round(runif(n,20,150)); st <- rbinom(n,1,.25)
+bal <- round(200 + 6*income + 380*st + rnorm(n,0,300))
+student <- factor(st, labels=c("No","Yes")); m49 <- lm(bal ~ income + student)
+cat("=== Q49 ===\n"); print(summary(m49))
