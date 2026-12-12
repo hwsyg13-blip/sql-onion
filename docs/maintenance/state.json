@@ -1,6 +1,6 @@
 {
   "last_processed_row": null,
-  "last_run": "2026-12-12T06:0x KST (정기 실행, 워커 재시작으로 14시에 마무리 저장)",
+  "last_run": "2026-12-12T14:0x KST (정기 실행)",
   "last_gate": {
     "five_hour": 0.17,
     "seven_day": 0.86
@@ -599,9 +599,9 @@
   },
   "adsp_review": {
     "until": "ADsP 오픈(12월 말)",
-    "next_round": 46,
-    "next_chapter": "a34",
-    "sim_done": "45~51 desktop·mobile OK (1바퀴), 2바퀴: 45",
+    "next_round": 47,
+    "next_chapter": "a35",
+    "sim_done": "45~51 desktop·mobile OK (1바퀴), 2바퀴: 45·46",
     "solve_done": [
       {
         "round": 45,
@@ -650,9 +650,15 @@
         "at": "12-12 06시 (2바퀴)",
         "match": "50/50",
         "fix": "1·33·46번 보기 길이·이론 3과목 3장 보강"
+      },
+      {
+        "round": 46,
+        "at": "12-12 14시 (2바퀴)",
+        "match": "50/50",
+        "fix": "보기 길이 9·21번 R 출력·49번 표 모바일 폭·이론 a34 회귀 가정"
       }
     ],
-    "last": "2026-12-12 06시: 45회 2바퀴 50/50, 보기 길이 3, 다크 모바일 0, 이론 a33 보강(극단 이상값·찾기/처리·완전 사례 비율). 미리보기 046c089 배포(dpl_DQVKrNwNdHbjbon92Z4tEmoFJQua)",
+    "last": "2026-12-12 14시: 46회 2바퀴 50/50, 보기 길이 9, 21·49번 모바일 폭, 이론 a34(비상관성=잔차끼리), 46-11 주제 quad 고정. 미리보기 f8fa900 (dpl_FwpXXUqve3MemesBKr32Jw1LvBZ8)",
     "chapter_order": "a00 a11 a12 a13 a21 a22 a31 a32 a33 a34 a35 (a14 없음)",
     "pass": 2,
     "theory_done": [
